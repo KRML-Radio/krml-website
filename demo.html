@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadiantForge | Platform Demo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    /* ============================================
+       CSS VARIABLES
+    ============================================ */
+    :root {
+      --color-bg-primary: #0a0a0c;
+      --color-bg-secondary: #111114;
+      --color-bg-panel: #16161a;
+      --color-bg-input: #1c1c21;
+      --color-bg-hover: #222228;
+      --color-text-primary: #f0f0f2;
+      --color-text-secondary: #9a9aa0;
+      --color-text-muted: #6a6a70;
+      --color-accent: #e8d44d;
+      --color-accent-dim: rgba(232, 212, 77, 0.15);
+      --color-success: #4ade80;
+      --color-warning: #fbbf24;
+      --color-danger: #f87171;
+      --color-info: #60a5fa;
+      --color-border: #2a2a30;
+      --color-border-subtle: #1f1f24;
+
+      --spacing-xs: 4px;
+      --spacing-sm: 8px;
+      --spacing-md: 12px;
+      --spacing-lg: 16px;
+      --spacing-xl: 24px;
+      --spacing-2xl: 32px;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+
+      --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+      --transition-fast: 150ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--color-text-primary);
+      background: var(--color-bg-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       APP LAYOUT
+    ============================================ */
+    .app {
+      display: grid;
+      grid-template-rows: 48px 1fr;
+      grid-template-columns: 280px 1fr 320px;
+      grid-template-areas:
+        "header header header"
+        "sidebar main results";
+      height: 100vh;
+    }
+
+    @media (max-width: 1200px) {
+      .app {
+        grid-template-columns: 240px 1fr 280px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: 48px auto auto 1fr;
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "results"
+          "main";
+      }
+    }
+
+    /* ============================================
+       HEADER
+    ============================================ */
+    .header {
+      grid-area: header;
+      background: var(--color-bg-secondary);
+      border-bottom: 1px solid var(--color-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--spacing-xl);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xl);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--color-accent);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: var(--spacing-lg);
+    }
+
+    .header-nav a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color var(--transition-fast);
+    }
+
+    .header-nav a:hover,
+    .header-nav a.active {
+      color: var(--color-text-primary);
+    }
+
+    .header-nav a.active {
+      color: var(--color-accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-xs) var(--spacing-md);
+      background: var(--color-bg-panel);
+      border-radius: var(--radius-md);
+      font-size: 12px;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-accent) 0%, #a89530 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-bg-primary);
+    }
+
+    /* ============================================
+       SIDEBAR - INPUT PANEL
+    ============================================ */
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--color-bg-secondary);
+      border-right: 1px solid var(--color-border-subtle);
+      overflow-y: auto;
+      padding: var(--spacing-lg);
+    }
+
+    .panel-section {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .panel-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border-subtle);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: var(--spacing-sm) var(--spacing-md);
+      font-size: 13px;
+      color: var(--color-text-primary);
+      background: var(--color-bg-input);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-family);
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .form-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%236a6a70' d='M5 7L1 3h8z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-sm);
+    }
+
+    .input-with-unit {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .input-with-unit input {
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+      border-right: none;
+    }
+
+    .input-unit {
+      padding: var(--spacing-sm) var(--spacing-sm);
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: 11px;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Upload Zone */
+    .upload-zone {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .upload-zone:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-dim);
+    }
+
+    .upload-icon {
+      font-size: 24px;
+      margin-bottom: var(--spacing-sm);
+      opacity: 0.5;
+    }
+
+    .upload-text {
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .upload-text strong {
+      color: var(--color-accent);
+    }
+
+    .upload-formats {
+      font-size: 10px;
+      color: var(--color-text-muted);
+      margin-top: var(--spacing-xs);
+    }
+
+    /* File loaded state */
+    .file-loaded {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: var(--color-bg-input);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+
+    .file-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--color-accent-dim);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .file-info {
+      flex: 1;
+    }
+
+    .file-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .file-meta {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* Checkboxes */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      cursor: pointer;
+    }
+
+    .checkbox-box {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--color-bg-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .checkbox-item.checked .checkbox-box {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .checkbox-label {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+
+    .checkbox-item.checked .checkbox-label {
+      color: var(--color-text-primary);
+    }
+
+    /* Run Button */
+    .run-button {
+      width: 100%;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: var(--color-accent);
+      color: var(--color-bg-primary);
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      transition: all var(--transition-fast);
+    }
+
+    .run-button:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .run-button.running {
+      background: var(--color-bg-panel);
+      color: var(--color-text-secondary);
+      cursor: wait;
+    }
+
+    /* ============================================
+       MAIN - VISUALIZATION
+    ============================================ */
+    .main {
+      grid-area: main;
+      background: var(--color-bg-primary);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .viz-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: var(--color-bg-secondary);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .viz-tabs {
+      display: flex;
+      gap: var(--spacing-xs);
+    }
+
+    .viz-tab {
+      padding: var(--spacing-sm) var(--spacing-md);
+      font-size: 12px;
+      color: var(--color-text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .viz-tab:hover {
+      color: var(--color-text-secondary);
+      background: var(--color-bg-panel);
+    }
+
+    .viz-tab.active {
+      color: var(--color-text-primary);
+      background: var(--color-bg-panel);
+      border-color: var(--color-border);
+    }
+
+    .viz-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    .viz-control-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--color-text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      transition: all var(--transition-fast);
+    }
+
+    .viz-control-btn:hover {
+      color: var(--color-text-primary);
+      border-color: var(--color-border);
+    }
+
+    .viz-canvas {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 3D Visualization Placeholder */
+    .viz-3d {
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(ellipse at center, var(--color-bg-secondary) 0%, var(--color-bg-primary) 70%),
+        linear-gradient(rgba(232, 212, 77, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 212, 77, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 30px 30px, 30px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .chip-visualization {
+      width: 300px;
+      height: 300px;
+      position: relative;
+      transform: perspective(800px) rotateX(15deg) rotateY(-15deg);
+      transform-style: preserve-3d;
+    }
+
+    .chip-body {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+      border: 2px solid #2a2a40;
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .chip-die {
+      position: absolute;
+      top: 15%;
+      left: 15%;
+      width: 70%;
+      height: 70%;
+      background: linear-gradient(135deg, #2d2d4a 0%, #1a1a30 100%);
+      border: 1px solid #3a3a50;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* Heat map overlay */
+    .heat-overlay {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 30% 40%, rgba(248, 113, 113, 0.6) 0%, transparent 30%),
+        radial-gradient(circle at 70% 30%, rgba(251, 191, 36, 0.5) 0%, transparent 25%),
+        radial-gradient(circle at 50% 70%, rgba(251, 191, 36, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(74, 222, 128, 0.3) 0%, transparent 25%);
+      animation: heatPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes heatPulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    /* Circuit pattern */
+    .circuit-pattern {
+      position: absolute;
+      inset: 5%;
+      opacity: 0.3;
+      background-image: 
+        linear-gradient(0deg, #4a4a6a 1px, transparent 1px),
+        linear-gradient(90deg, #4a4a6a 1px, transparent 1px);
+      background-size: 15px 15px;
+    }
+
+    /* Chip pins */
+    .chip-pins {
+      position: absolute;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip-pins.top { top: -8px; left: 20%; right: 20%; flex-direction: row; justify-content: space-between; }
+    .chip-pins.bottom { bottom: -8px; left: 20%; right: 20%; flex-direction: row; justify-content: space-between; }
+    .chip-pins.left { left: -8px; top: 20%; bottom: 20%; flex-direction: column; justify-content: space-between; }
+    .chip-pins.right { right: -8px; top: 20%; bottom: 20%; flex-direction: column; justify-content: space-between; }
+
+    .pin {
+      width: 6px;
+      height: 6px;
+      background: #888;
+      border-radius: 1px;
+    }
+
+    .chip-pins.left .pin,
+    .chip-pins.right .pin {
+      width: 6px;
+      height: 4px;
+    }
+
+    /* Annotation markers */
+    .annotation-marker {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: var(--color-danger);
+      border: 2px solid var(--color-bg-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      animation: markerPulse 2s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    .annotation-marker.warning {
+      background: var(--color-warning);
+    }
+
+    .annotation-marker.info {
+      background: var(--color-info);
+    }
+
+    @keyframes markerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .marker-1 { top: 25%; left: 35%; }
+    .marker-2 { top: 35%; left: 65%; }
+    .marker-3 { top: 65%; left: 50%; }
+
+    /* Legend */
+    .viz-legend {
+      position: absolute;
+      bottom: var(--spacing-lg);
+      left: var(--spacing-lg);
+      background: rgba(17, 17, 20, 0.9);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+    }
+
+    .legend-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .legend-scale {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .legend-gradient {
+      width: 120px;
+      height: 12px;
+      background: linear-gradient(90deg, #4ade80, #fbbf24, #f87171);
+      border-radius: 2px;
+    }
+
+    .legend-labels {
+      display: flex;
+      justify-content: space-between;
+      width: 120px;
+      font-size: 9px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Simulation info overlay */
+    .sim-info {
+      position: absolute;
+      top: var(--spacing-lg);
+      left: var(--spacing-lg);
+      background: rgba(17, 17, 20, 0.9);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      font-size: 11px;
+    }
+
+    .sim-info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--spacing-xl);
+      padding: 2px 0;
+    }
+
+    .sim-info-label {
+      color: var(--color-text-muted);
+    }
+
+    .sim-info-value {
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+    }
+
+    /* ============================================
+       RESULTS PANEL
+    ============================================ */
+    .results {
+      grid-area: results;
+      background: var(--color-bg-secondary);
+      border-left: 1px solid var(--color-border-subtle);
+      overflow-y: auto;
+      padding: var(--spacing-lg);
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .results-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .results-status {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: 11px;
+      color: var(--color-success);
+    }
+
+    .results-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    /* Metric Cards */
+    .metric-card {
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .metric-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .metric-card-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+    }
+
+    .metric-card-badge {
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-danger {
+      background: rgba(248, 113, 113, 0.15);
+      color: var(--color-danger);
+    }
+
+    .badge-warning {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--color-warning);
+    }
+
+    .badge-success {
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--color-success);
+    }
+
+    .metric-card-value {
+      font-size: 28px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .metric-card-value.danger { color: var(--color-danger); }
+    .metric-card-value.warning { color: var(--color-warning); }
+    .metric-card-value.success { color: var(--color-success); }
+
+    .metric-card-sub {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* Progress bar */
+    .metric-progress {
+      height: 4px;
+      background: var(--color-bg-input);
+      border-radius: 2px;
+      margin-top: var(--spacing-sm);
+      overflow: hidden;
+    }
+
+    .metric-progress-bar {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    .metric-progress-bar.danger { background: var(--color-danger); }
+    .metric-progress-bar.warning { background: var(--color-warning); }
+    .metric-progress-bar.success { background: var(--color-success); }
+
+    /* Findings List */
+    .findings-list {
+      margin-top: var(--spacing-lg);
+    }
+
+    .finding-item {
+      display: flex;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .finding-item:hover {
+      border-color: var(--color-border);
+      background: var(--color-bg-hover);
+    }
+
+    .finding-marker {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .finding-marker.critical {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    .finding-marker.moderate {
+      background: var(--color-warning);
+      color: var(--color-bg-primary);
+    }
+
+    .finding-marker.low {
+      background: var(--color-info);
+      color: white;
+    }
+
+    .finding-content {
+      flex: 1;
+    }
+
+    .finding-title {
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .finding-desc {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* Recommendations */
+    .recommendations {
+      margin-top: var(--spacing-xl);
+    }
+
+    .recommendation-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-md);
+      background: var(--color-accent-dim);
+      border: 1px solid rgba(232, 212, 77, 0.2);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .recommendation-icon {
+      color: var(--color-accent);
+      font-size: 14px;
+    }
+
+    .recommendation-text {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+
+    /* Export Button */
+    .export-btn {
+      width: 100%;
+      padding: var(--spacing-md);
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      transition: all var(--transition-fast);
+      margin-top: var(--spacing-lg);
+    }
+
+    .export-btn:hover {
+      background: var(--color-bg-hover);
+      color: var(--color-text-primary);
+      border-color: var(--color-accent);
+    }
+
+    /* Confidence indicator */
+    .confidence-section {
+      margin-top: var(--spacing-lg);
+      padding: var(--spacing-md);
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .confidence-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .confidence-label {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .confidence-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-success);
+      font-family: var(--font-mono);
+    }
+
+    .confidence-bar {
+      height: 6px;
+      background: var(--color-bg-input);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      width: 94%;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-success));
+      border-radius: 3px;
+    }
+
+    .confidence-note {
+      font-size: 10px;
+      color: var(--color-text-muted);
+      margin-top: var(--spacing-sm);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">RADIANT<span>FORGE</span></div>
+        <nav class="header-nav">
+          <a href="#" class="active">Simulation</a>
+          <a href="#">Digital Twins</a>
+          <a href="#">Materials Library</a>
+          <a href="#">Reports</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span>Systems Nominal</span>
+        </div>
+        <div class="user-badge">
+          <div class="user-avatar">CV</div>
+          <span>Partner Access</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar - Input Panel -->
+    <aside class="sidebar">
+      <div class="panel-section">
+        <h3 class="panel-title">Radiation Source</h3>
+        <div class="form-group">
+          <label class="form-label">Source Type</label>
+          <select class="form-select">
+            <option>Cobalt-60 (γ)</option>
+            <option>Cesium-137 (γ)</option>
+            <option>Proton Beam</option>
+            <option>Heavy Ion (Xe)</option>
+            <option>Neutron Source</option>
+            <option>Custom Spectrum</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Dose Rate</label>
+            <div class="input-with-unit">
+              <input type="text" class="form-input" value="100">
+              <span class="input-unit">rad/s</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Total Dose</label>
+            <div class="input-with-unit">
+              <input type="text" class="form-input" value="50">
+              <span class="input-unit">krad</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Duration</label>
+            <div class="input-with-unit">
+              <input type="text" class="form-input" value="24">
+              <span class="input-unit">hrs</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Distance</label>
+            <div class="input-with-unit">
+              <input type="text" class="form-input" value="30">
+              <span class="input-unit">cm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="panel-title">Environment</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Temperature</label>
+            <div class="input-with-unit">
+              <input type="text" class="form-input" value="25">
+              <span class="input-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pressure</label>
+            <select class="form-select">
+              <option>Vacuum</option>
+              <option>1 atm</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="panel-title">Device Under Test</h3>
+        <div class="file-loaded">
+          <div class="file-icon">GDS</div>
+          <div class="file-info">
+            <div class="file-name">rad_controller_v2.gds</div>
+            <div class="file-meta">45nm CMOS • 2.4M gates • Uploaded 2 min ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="panel-title">Analysis Types</h3>
+        <div class="checkbox-group">
+          <label class="checkbox-item checked">
+            <span class="checkbox-box">✓</span>
+            <span class="checkbox-label">Total Ionizing Dose (TID)</span>
+          </label>
+          <label class="checkbox-item checked">
+            <span class="checkbox-box">✓</span>
+            <span class="checkbox-label">Single Event Upset (SEU)</span>
+          </label>
+          <label class="checkbox-item checked">
+            <span class="checkbox-box">✓</span>
+            <span class="checkbox-label">Single Event Latchup (SEL)</span>
+          </label>
+          <label class="checkbox-item">
+            <span class="checkbox-box"></span>
+            <span class="checkbox-label">Displacement Damage</span>
+          </label>
+          <label class="checkbox-item">
+            <span class="checkbox-box"></span>
+            <span class="checkbox-label">EMI Susceptibility</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="run-button">
+        <span>▶</span> Run Simulation
+      </button>
+    </aside>
+
+    <!-- Main - Visualization -->
+    <main class="main">
+      <div class="viz-toolbar">
+        <div class="viz-tabs">
+          <button class="viz-tab active">3D View</button>
+          <button class="viz-tab">Cross-Section</button>
+          <button class="viz-tab">Topology</button>
+          <button class="viz-tab">Dose Map</button>
+        </div>
+        <div class="viz-controls">
+          <button class="viz-control-btn" title="Reset View">⟲</button>
+          <button class="viz-control-btn" title="Zoom In">+</button>
+          <button class="viz-control-btn" title="Zoom Out">−</button>
+          <button class="viz-control-btn" title="Toggle Annotations">◉</button>
+          <button class="viz-control-btn" title="Screenshot">⎘</button>
+        </div>
+      </div>
+      <div class="viz-canvas">
+        <div class="viz-3d">
+          <div class="chip-visualization">
+            <div class="chip-body">
+              <div class="chip-pins top">
+                <span class="pin"></span><span class="pin"></span><span class="pin"></span>
+                <span class="pin"></span><span class="pin"></span><span class="pin"></span>
+              </div>
+              <div class="chip-pins bottom">
+                <span class="pin"></span><span class="pin"></span><span class="pin"></span>
+                <span class="pin"></span><span class="pin"></span><span class="pin"></span>
+              </div>
+              <div class="chip-pins left">
+                <span class="pin"></span><span class="pin"></span><span class="pin"></span>
+                <span class="pin"></span><span class="pin"></span>
+              </div>
+              <div class="chip-pins right">
+                <span class="pin"></span><span class="pin"></span><span class="pin"></span>
+                <span class="pin"></span><span class="pin"></span>
+              </div>
+              <div class="chip-die">
+                <div class="circuit-pattern"></div>
+                <div class="heat-overlay"></div>
+              </div>
+            </div>
+            <div class="annotation-marker marker-1">1</div>
+            <div class="annotation-marker warning marker-2">2</div>
+            <div class="annotation-marker info marker-3">3</div>
+          </div>
+        </div>
+
+        <div class="sim-info">
+          <div class="sim-info-row">
+            <span class="sim-info-label">Simulation</span>
+            <span class="sim-info-value">RF-2024-00847</span>
+          </div>
+          <div class="sim-info-row">
+            <span class="sim-info-label">Model Version</span>
+            <span class="sim-info-value">v3.2.1-stable</span>
+          </div>
+          <div class="sim-info-row">
+            <span class="sim-info-label">Compute Time</span>
+            <span class="sim-info-value">4m 23s</span>
+          </div>
+        </div>
+
+        <div class="viz-legend">
+          <div class="legend-title">Vulnerability Index</div>
+          <div class="legend-scale">
+            <div class="legend-gradient"></div>
+          </div>
+          <div class="legend-labels">
+            <span>Low</span>
+            <span>Med</span>
+            <span>High</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Results Panel -->
+    <aside class="results">
+      <div class="results-header">
+        <h2 class="results-title">Analysis Results</h2>
+        <span class="results-status">Complete</span>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-header">
+          <span class="metric-card-title">TID Tolerance</span>
+          <span class="metric-card-badge badge-warning">Moderate Risk</span>
+        </div>
+        <div class="metric-card-value warning">42.7 krad</div>
+        <div class="metric-card-sub">Estimated failure threshold (Si)</div>
+        <div class="metric-progress">
+          <div class="metric-progress-bar warning" style="width: 85%"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-header">
+          <span class="metric-card-title">SEU Cross-Section</span>
+          <span class="metric-card-badge badge-danger">High Risk</span>
+        </div>
+        <div class="metric-card-value danger">3.2×10⁻⁸</div>
+        <div class="metric-card-sub">cm²/bit @ LET threshold 1.5 MeV·cm²/mg</div>
+        <div class="metric-progress">
+          <div class="metric-progress-bar danger" style="width: 92%"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-header">
+          <span class="metric-card-title">SEL Immunity</span>
+          <span class="metric-card-badge badge-success">Low Risk</span>
+        </div>
+        <div class="metric-card-value success">&gt;80 MeV</div>
+        <div class="metric-card-sub">LET threshold (no latchup observed)</div>
+        <div class="metric-progress">
+          <div class="metric-progress-bar success" style="width: 15%"></div>
+        </div>
+      </div>
+
+      <div class="findings-list">
+        <h3 class="panel-title">Critical Findings</h3>
+        <div class="finding-item">
+          <div class="finding-marker critical">1</div>
+          <div class="finding-content">
+            <div class="finding-title">SRAM Block Vulnerability</div>
+            <div class="finding-desc">Configuration memory susceptible to bit-flips at 23.5 krad</div>
+          </div>
+        </div>
+        <div class="finding-item">
+          <div class="finding-marker moderate">2</div>
+          <div class="finding-content">
+            <div class="finding-title">I/O Driver Degradation</div>
+            <div class="finding-desc">Output impedance shift predicted at 35 krad exposure</div>
+          </div>
+        </div>
+        <div class="finding-item">
+          <div class="finding-marker low">3</div>
+          <div class="finding-content">
+            <div class="finding-title">PLL Phase Noise</div>
+            <div class="finding-desc">Minor timing margin reduction under dose rate effects</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="recommendations">
+        <h3 class="panel-title">AI Recommendations</h3>
+        <div class="recommendation-item">
+          <span class="recommendation-icon">💡</span>
+          <span class="recommendation-text">Consider TMR implementation for configuration SRAM to achieve SEU immunity target</span>
+        </div>
+        <div class="recommendation-item">
+          <span class="recommendation-icon">💡</span>
+          <span class="recommendation-text">Add 2mm Al shielding to reduce TID exposure by ~40% in target orbit</span>
+        </div>
+      </div>
+
+      <div class="confidence-section">
+        <div class="confidence-header">
+          <span class="confidence-label">Prediction Confidence</span>
+          <span class="confidence-value">94.2%</span>
+        </div>
+        <div class="confidence-bar">
+          <div class="confidence-fill"></div>
+        </div>
+        <div class="confidence-note">Based on 847 validation datasets • Monte Carlo: 10⁶ particles</div>
+      </div>
+
+      <button class="export-btn">
+        <span>📄</span> Export Full Report
+      </button>
+    </aside>
+  </div>
+</body>
+</html>
