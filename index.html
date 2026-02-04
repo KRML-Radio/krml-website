@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyclotron | RadiantForge — AI-Driven Radiation Hardening Platform</title>
+  <meta name="description" content="Cyclotron builds RadiantForge — the AI-driven digital twin platform transforming radiation and EMI resilience across defense, space, and critical infrastructure.">
+  <style>
+    /* ============================================
+       CSS VARIABLES
+    ============================================ */
+    :root {
+      /* Colors */
+      --color-bg-primary: #0d0d0f;
+      --color-bg-secondary: #141418;
+      --color-bg-card: #1a1a1f;
+      --color-bg-card-hover: #222228;
+      --color-text-primary: #f0f0f2;
+      --color-text-secondary: #9a9aa0;
+      --color-text-muted: #6a6a70;
+      --color-accent: #e8d44d;
+      --color-accent-hover: #f0dc5a;
+      --color-border: #2a2a30;
+      --color-border-subtle: #1f1f24;
+
+      /* Spacing */
+      --spacing-xs: 8px;
+      --spacing-sm: 12px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 32px;
+      --spacing-2xl: 48px;
+      --spacing-3xl: 64px;
+      --spacing-4xl: 96px;
+
+      /* Layout */
+      --max-width: 1320px;
+      --container-padding: 48px;
+      --grid-gap: 24px;
+      --grid-columns: 12;
+
+      /* Border Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+
+      /* Typography */
+      --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg: 1.125rem;
+      --font-size-xl: 1.25rem;
+      --font-size-2xl: 1.5rem;
+      --font-size-3xl: 2rem;
+      --font-size-4xl: 2.5rem;
+      --font-size-5xl: 3.5rem;
+
+      /* Transitions */
+      --transition-fast: 150ms ease;
+      --transition-base: 250ms ease;
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      :root {
+        --container-padding: 32px;
+        --grid-columns: 8;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      :root {
+        --container-padding: 20px;
+        --grid-columns: 1;
+      }
+    }
+
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family);
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      color: var(--color-text-primary);
+      background-color: var(--color-bg-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: var(--font-size-5xl); }
+    h2 { font-size: var(--font-size-3xl); }
+    h3 { font-size: var(--font-size-xl); }
+
+    @media (max-width: 768px) {
+      h1 { font-size: var(--font-size-3xl); }
+      h2 { font-size: var(--font-size-2xl); }
+      h3 { font-size: var(--font-size-lg); }
+    }
+
+    p {
+      color: var(--color-text-secondary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ============================================
+       LAYOUT
+    ============================================ */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding-left: var(--container-padding);
+      padding-right: var(--container-padding);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-columns), 1fr);
+      gap: var(--grid-gap);
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .col-span-6 { grid-column: span 6; }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+
+    @media (max-width: 1024px) {
+      .col-span-6, .col-span-7, .col-span-5 { grid-column: span 8; }
+    }
+
+    @media (max-width: 640px) {
+      .col-span-6, .col-span-7, .col-span-5 { grid-column: span 1; }
+    }
+
+    section {
+      padding: var(--spacing-4xl) 0;
+    }
+
+    /* ============================================
+       NAVIGATION
+    ============================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(13, 13, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo {
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--color-text-primary);
+    }
+
+    .nav-logo span {
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+    }
+
+    .nav-links a {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-text-primary);
+    }
+
+    .nav-cta {
+      margin-left: var(--spacing-lg);
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-cta {
+        margin-left: 0;
+      }
+    }
+
+    /* ============================================
+       BUTTONS
+    ============================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-sm) var(--spacing-lg);
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-bg-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(232, 212, 77, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-bg-card);
+      border-color: var(--color-text-muted);
+    }
+
+    .btn-lg {
+      padding: var(--spacing-md) var(--spacing-xl);
+      font-size: var(--font-size-base);
+    }
+
+    /* ============================================
+       CARDS
+    ============================================ */
+    .card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      transition: all var(--transition-base);
+    }
+
+    .card:hover {
+      background: var(--color-bg-card-hover);
+      border-color: var(--color-border);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-text-primary);
+    }
+
+    .card-text {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    /* ============================================
+       PLACEHOLDER VISUALS
+    ============================================ */
+    .placeholder-visual {
+      background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-card) 100%);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .placeholder-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232, 212, 77, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 212, 77, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .placeholder-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, var(--color-bg-primary) 70%);
+    }
+
+    .placeholder-visual span {
+      position: relative;
+      z-index: 1;
+      padding: var(--spacing-md);
+      text-align: center;
+    }
+
+    /* ============================================
+       HERO SECTION
+    ============================================ */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .hero-content {
+      grid-column: span 6;
+    }
+
+    .hero-visual {
+      grid-column: span 6;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-content, .hero-visual {
+        grid-column: span 8;
+      }
+      .hero {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-content, .hero-visual {
+        grid-column: span 1;
+      }
+    }
+
+    .hero h1 {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .hero-subhead {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-xl);
+      max-width: 540px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-2xl);
+      flex-wrap: wrap;
+    }
+
+    .credibility-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .credibility-strip span {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    .credibility-strip span::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      opacity: 0.6;
+    }
+
+    .hero-visual-block {
+      height: 500px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-visual-block {
+        height: 300px;
+      }
+    }
+
+    /* ============================================
+       PROBLEM SECTION
+    ============================================ */
+    .problem {
+      background: var(--color-bg-secondary);
+    }
+
+    .problem-content {
+      grid-column: span 7;
+    }
+
+    .problem-visual {
+      grid-column: span 5;
+    }
+
+    @media (max-width: 1024px) {
+      .problem-content, .problem-visual {
+        grid-column: span 8;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .problem-content, .problem-visual {
+        grid-column: span 1;
+      }
+    }
+
+    .problem h2 {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .problem-copy {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .pain-points {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .pain-points li {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm) 0;
+      color: var(--color-text-secondary);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .pain-points li::before {
+      content: '—';
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .problem-bold {
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      font-style: italic;
+    }
+
+    .problem-visual-block {
+      height: 400px;
+    }
+
+    /* ============================================
+       SOLUTION SECTION
+    ============================================ */
+    .solution {
+      text-align: center;
+    }
+
+    .solution h2 {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .solution-subhead {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      max-width: 720px;
+      margin: 0 auto var(--spacing-3xl);
+    }
+
+    .solution-cards {
+      margin-top: var(--spacing-2xl);
+    }
+
+    .solution-card {
+      text-align: left;
+    }
+
+    .solution-card-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--color-accent) 0%, rgba(232, 212, 77, 0.6) 100%);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--color-bg-primary);
+    }
+
+    /* ============================================
+       METRICS SECTION
+    ============================================ */
+    .metrics {
+      background: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border-subtle);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .metrics-title {
+      text-align: center;
+      margin-bottom: var(--spacing-3xl);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: var(--font-size-sm);
+    }
+
+    .metric-block {
+      text-align: center;
+      padding: var(--spacing-lg);
+    }
+
+    .metric-value {
+      font-size: var(--font-size-4xl);
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: var(--spacing-xs);
+      font-family: var(--font-mono);
+    }
+
+    .metric-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    /* ============================================
+       WHO IT SERVES SECTION
+    ============================================ */
+    .serves h2 {
+      text-align: center;
+      margin-bottom: var(--spacing-3xl);
+    }
+
+    .serves-cards {
+      margin-top: var(--spacing-2xl);
+    }
+
+    /* ============================================
+       TECHNOLOGY SECTION
+    ============================================ */
+    .technology {
+      background: var(--color-bg-secondary);
+    }
+
+    .tech-content {
+      grid-column: span 6;
+    }
+
+    .tech-visual {
+      grid-column: span 6;
+    }
+
+    @media (max-width: 1024px) {
+      .tech-content, .tech-visual {
+        grid-column: span 8;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tech-content, .tech-visual {
+        grid-column: span 1;
+      }
+    }
+
+    .technology h2 {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .tech-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-md) 0;
+      color: var(--color-text-secondary);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .tech-list li::before {
+      content: '›';
+      color: var(--color-accent);
+      font-weight: 600;
+      font-size: var(--font-size-lg);
+      line-height: 1.4;
+    }
+
+    .tech-visual-block {
+      height: 380px;
+    }
+
+    /* ============================================
+       GOVERNANCE SECTION
+    ============================================ */
+    .governance h2 {
+      text-align: center;
+      margin-bottom: var(--spacing-3xl);
+    }
+
+    .governance-cards {
+      margin-top: var(--spacing-2xl);
+    }
+
+    .governance-card {
+      padding: var(--spacing-2xl);
+    }
+
+    .governance-card-title {
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      margin-bottom: var(--spacing-lg);
+      color: var(--color-accent);
+    }
+
+    .governance-card ul li {
+      padding: var(--spacing-sm) 0;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .governance-card ul li::before {
+      content: '✓';
+      color: var(--color-accent);
+      font-size: var(--font-size-sm);
+    }
+
+    /* ============================================
+       FINAL CTA SECTION
+    ============================================ */
+    .final-cta {
+      text-align: center;
+      background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+    }
+
+    .final-cta h2 {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .final-cta-copy {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      max-width: 680px;
+      margin: 0 auto var(--spacing-xl);
+    }
+
+    .final-cta .btn {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .final-cta-small {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    .footer {
+      background: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border-subtle);
+      padding: var(--spacing-3xl) 0 var(--spacing-xl);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--spacing-2xl);
+      margin-bottom: var(--spacing-3xl);
+    }
+
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand {
+      max-width: 300px;
+    }
+
+    .footer-logo {
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .footer-logo span {
+      color: var(--color-accent);
+    }
+
+    .footer-mission {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+    }
+
+    .footer-column h4 {
+      font-size: var(--font-size-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .footer-column ul li {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .footer-column ul li a {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--color-text-primary);
+    }
+
+    .footer-bottom {
+      padding-top: var(--spacing-xl);
+      border-top: 1px solid var(--color-border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    .footer-copyright {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: var(--spacing-lg);
+    }
+
+    .footer-legal a {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-legal a:hover {
+      color: var(--color-text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">CYCLOTRON<span>.</span></a>
+      <div class="nav-links">
+        <a href="#platform">Platform</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#technology">Technology</a>
+        <a href="#security">Security</a>
+        <a href="#community">Community</a>
+        <a href="#company">Company</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#partner" class="btn btn-primary">Partner Access</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="platform">
+    <div class="container">
+      <div class="grid">
+        <div class="hero-content">
+          <h1>Radiation Hardening at the Speed of Computation</h1>
+          <p class="hero-subhead">Cyclotron builds RadiantForge — the AI-driven digital twin platform transforming radiation and EMI resilience across defense, space, and critical infrastructure.</p>
+          <div class="hero-ctas">
+            <a href="#partner" class="btn btn-primary btn-lg">Request Partnership Access</a>
+            <a href="#solutions" class="btn btn-secondary btn-lg">Explore RadiantForge</a>
+          </div>
+          <div class="credibility-strip">
+            <span>Physics-Informed AI</span>
+            <span>Mission-Grade Security</span>
+            <span>Open Science Core</span>
+            <span>Defense-Ready Infrastructure</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="placeholder-visual hero-visual-block">
+            <span>Hybrid Hero Visual<br>(Space + Chip + Radiation)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM SECTION -->
+  <section class="problem" id="solutions">
+    <div class="container">
+      <div class="grid">
+        <div class="problem-content">
+          <h2>The Radiation Bottleneck Is Holding Back Critical Systems</h2>
+          <p class="problem-copy">Electronics designed for space, defense, and nuclear environments must survive extreme radiation and electromagnetic interference. Yet qualification still depends on scarce physical facilities, destructive testing, and multi-year scheduling cycles.</p>
+          <ul class="pain-points">
+            <li>12–18 month facility wait times</li>
+            <li>Six- and seven-figure test campaigns</li>
+            <li>Destructive component failures</li>
+            <li>Tiny design search spaces</li>
+            <li>Knowledge trapped in silos</li>
+          </ul>
+          <p class="problem-bold">"Innovation should not wait for beam time."</p>
+        </div>
+        <div class="problem-visual">
+          <div class="placeholder-visual problem-visual-block">
+            <span>Radiation Facility / Lab Image</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION SECTION -->
+  <section class="solution">
+    <div class="container">
+      <h2>Meet RadiantForge — The Digital Twin Engine for Radiation Resilience</h2>
+      <p class="solution-subhead">RadiantForge replaces slow, destructive radiation testing with validated, physics-informed AI simulation.</p>
+      <div class="grid grid-3 solution-cards">
+        <div class="card solution-card">
+          <div class="solution-card-icon">A</div>
+          <h3 class="card-title">Build Digital Twins</h3>
+          <p class="card-text">Create physics-accurate 3D models of devices, materials, and shielding using collaborative digital twin tooling.</p>
+        </div>
+        <div class="card solution-card">
+          <div class="solution-card-icon">B</div>
+          <h3 class="card-title">Predict Radiation Effects</h3>
+          <p class="card-text">Simulate TID, SEU/SEE, and EMI behavior in minutes — with confidence intervals and traceability.</p>
+        </div>
+        <div class="card solution-card">
+          <div class="solution-card-icon">C</div>
+          <h3 class="card-title">Optimize Before Fabrication</h3>
+          <p class="card-text">Iterate geometry, materials, and environments to maximize resilience before physical testing or tape-out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS SECTION -->
+  <section class="metrics">
+    <div class="container">
+      <p class="metrics-title">From Months to Minutes</p>
+      <div class="grid grid-4">
+        <div class="metric-block">
+          <div class="metric-value">75%</div>
+          <p class="metric-label">Reduction in design-to-validation cycle</p>
+        </div>
+        <div class="metric-block">
+          <div class="metric-value">&lt;1%</div>
+          <p class="metric-label">Target prediction error vs benchmark tests</p>
+        </div>
+        <div class="metric-block">
+          <div class="metric-value">50%</div>
+          <p class="metric-label">Reduction in physical radiation testing burden</p>
+        </div>
+        <div class="metric-block">
+          <div class="metric-value">30+</div>
+          <p class="metric-label">Next-generation rad-hard architectures in development pipeline</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT SERVES SECTION -->
+  <section class="serves" id="company">
+    <div class="container">
+      <h2>Built for Missions Where Failure Is Not an Option</h2>
+      <div class="grid grid-2 serves-cards">
+        <div class="card">
+          <h3 class="card-title">Defense & Space Programs</h3>
+          <p class="card-text">Qualify mission electronics faster while maintaining regulatory and operational trust.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Semiconductor & Hardware Companies</h3>
+          <p class="card-text">Detect radiation vulnerabilities before fabrication and reduce costly redesign cycles.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">National Laboratories</h3>
+          <p class="card-text">Accelerate material discovery and radiation research using AI-powered simulation.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Universities & Open Researchers</h3>
+          <p class="card-text">Access open-core tools, contribute validation data, and gain recognition through federated collaboration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY SECTION -->
+  <section class="technology" id="technology">
+    <div class="container">
+      <div class="grid">
+        <div class="tech-content">
+          <h2>Built on Physics. Scaled with AI. Secured for Mission Use.</h2>
+          <ul class="tech-list">
+            <li>Physics-informed neural networks combining Monte Carlo simulation and experimental data</li>
+            <li>Graph neural networks modeling device topology</li>
+            <li>Transformer models capturing radiation spectra and temporal effects</li>
+            <li>Federated learning for classified and proprietary datasets</li>
+            <li>Explainable AI with full prediction traceability</li>
+          </ul>
+        </div>
+        <div class="tech-visual">
+          <div class="placeholder-visual tech-visual-block">
+            <span>Architecture Diagram Placeholder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOVERNANCE SECTION -->
+  <section class="governance" id="security">
+    <div class="container">
+      <h2>Open Science at the Core. Secure Sovereignty at the Edge.</h2>
+      <div class="grid grid-2 governance-cards" id="community">
+        <div class="card governance-card">
+          <h3 class="governance-card-title">Open Core</h3>
+          <ul>
+            <li>Community-validated datasets</li>
+            <li>Transparent model development</li>
+            <li>Contributor recognition and DOIs</li>
+            <li>Academic and national lab participation</li>
+          </ul>
+        </div>
+        <div class="card governance-card">
+          <h3 class="governance-card-title">Strategic Perimeter</h3>
+          <ul>
+            <li>FedRAMP-ready architecture</li>
+            <li>ITAR-aligned controls</li>
+            <li>Encrypted compute enclaves</li>
+            <li>Mission-specific deployment environments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section class="final-cta" id="partner">
+    <div class="container">
+      <h2>Build the Next Generation of Radiation-Resilient Systems</h2>
+      <p class="final-cta-copy">RadiantForge is forming early partnerships with government agencies, industry leaders, and research institutions to co-develop the future of radiation-hardened electronics.</p>
+      <a href="#" class="btn btn-primary btn-lg">Request Partnership Access</a>
+      <p class="final-cta-small">Join the RadiantForge Alliance — where simulation becomes infrastructure.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">CYCLOTRON<span>.</span></div>
+          <p class="footer-mission">Building RadiantForge — the AI-driven digital twin platform for radiation and EMI hardening across defense, space, and critical infrastructure.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#platform">Overview</a></li>
+            <li><a href="#solutions">RadiantForge</a></li>
+            <li><a href="#technology">Technology</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#company">About</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#security">Security</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:partners@cyclotron.us">partners@cyclotron.us</a></li>
+            <li><a href="#partner">Partnership Access</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Cyclotron. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
