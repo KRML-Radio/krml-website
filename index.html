@@ -649,6 +649,64 @@
     }
 
     /* ============================================
+       VISION SECTION
+    ============================================ */
+    .vision {
+      background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 50%, var(--color-bg-secondary) 100%);
+      border-top: 1px solid var(--color-accent);
+      border-bottom: 1px solid var(--color-accent);
+      padding: var(--spacing-4xl) 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vision::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232, 212, 77, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 212, 77, 0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .vision-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .vision-label {
+      font-size: var(--font-size-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--color-accent);
+      margin-bottom: var(--spacing-lg);
+      font-weight: 600;
+    }
+
+    .vision-statement {
+      font-size: var(--font-size-xl);
+      line-height: 1.8;
+      color: var(--color-text-primary);
+      font-weight: 400;
+    }
+
+    .vision-statement .highlight {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .vision-statement {
+        font-size: var(--font-size-lg);
+      }
+    }
+
+    /* ============================================
        FINAL CTA SECTION
     ============================================ */
     .final-cta {
@@ -950,10 +1008,10 @@
         <div class="card governance-card">
           <h3 class="governance-card-title">Open Core</h3>
           <ul>
-            <li>Community validates predictions and datasets</li>
-            <li>Transparent and flexible model development</li>
+            <li>Community-validated datasets</li>
+            <li>Transparent model development</li>
             <li>Contributor recognition and DOIs</li>
-            <li>Academic and national lab participation - led by Naval Postgraduate School via Nvidia's GB300 and Omniverse</li>
+            <li>Academic and national lab participation</li>
           </ul>
         </div>
         <div class="card governance-card">
@@ -965,6 +1023,18 @@
             <li>Mission-specific deployment environments</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION SECTION -->
+  <section class="vision" id="vision">
+    <div class="container">
+      <div class="vision-content">
+        <p class="vision-label">Our Vision</p>
+        <p class="vision-statement">
+          You are invited to lead the transition from a hardware-constrained past to a <span class="highlight">simulation-first future</span> where the 18-month radiation testing bottleneck is finally broken. Your participation in RadiantForge is the key to transforming your development cycles from a multi-million dollar gamble into a <span class="highlight">high-fidelity, AI-driven certainty</span>. By joining this ecosystem, you aren't just adopting a tool—you are securing a strategic advantage that allows you to design, validate, and deploy mission-critical electronics at the <span class="highlight">speed of computation</span>, ensuring your projects reach the launchpad while your competitors are still waiting for beam time. Join us in forging a new future where we bridge the gap between open-science acceleration and industrial-grade security, forging a <span class="highlight">global standard</span> that ensures the hardware powering our modern world is resilient, scalable, and built to survive the harshest environments on Earth and beyond.
+        </p>
       </div>
     </div>
   </section>
