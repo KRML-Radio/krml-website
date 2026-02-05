@@ -24,6 +24,7 @@
       --color-warning: #fbbf24;
       --color-danger: #f87171;
       --color-info: #60a5fa;
+      --color-emi: #a78bfa;
       --color-border: #2a2a30;
       --color-border-subtle: #1f1f24;
 
@@ -66,7 +67,7 @@
     .app {
       display: grid;
       grid-template-rows: 48px 1fr;
-      grid-template-columns: 280px 1fr 320px;
+      grid-template-columns: 280px 1fr 340px;
       grid-template-areas:
         "header header header"
         "sidebar main results";
@@ -75,7 +76,7 @@
 
     @media (max-width: 1200px) {
       .app {
-        grid-template-columns: 240px 1fr 280px;
+        grid-template-columns: 240px 1fr 300px;
       }
     }
 
@@ -169,6 +170,43 @@
       50% { opacity: 0.5; }
     }
 
+    .live-metrics {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+      padding: var(--spacing-xs) var(--spacing-md);
+      background: var(--color-bg-panel);
+      border-radius: var(--radius-md);
+      font-size: 11px;
+    }
+
+    .live-metric {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    .live-metric-label {
+      color: var(--color-text-muted);
+    }
+
+    .live-metric-value {
+      color: var(--color-accent);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .live-metric-value.animated {
+      animation: valueFlicker 3s infinite;
+    }
+
+    @keyframes valueFlicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+      52% { opacity: 1; }
+      54% { opacity: 0.9; }
+    }
+
     .user-badge {
       display: flex;
       align-items: center;
@@ -247,13 +285,14 @@
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       font-family: var(--font-family);
-      transition: border-color var(--transition-fast);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
     .form-input:focus,
     .form-select:focus {
       outline: none;
       border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-dim);
     }
 
     .form-select {
@@ -291,42 +330,6 @@
       align-items: center;
     }
 
-    /* Upload Zone */
-    .upload-zone {
-      border: 2px dashed var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--spacing-xl);
-      text-align: center;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .upload-zone:hover {
-      border-color: var(--color-accent);
-      background: var(--color-accent-dim);
-    }
-
-    .upload-icon {
-      font-size: 24px;
-      margin-bottom: var(--spacing-sm);
-      opacity: 0.5;
-    }
-
-    .upload-text {
-      font-size: 12px;
-      color: var(--color-text-muted);
-    }
-
-    .upload-text strong {
-      color: var(--color-accent);
-    }
-
-    .upload-formats {
-      font-size: 10px;
-      color: var(--color-text-muted);
-      margin-top: var(--spacing-xs);
-    }
-
     /* File loaded state */
     .file-loaded {
       display: flex;
@@ -336,6 +339,24 @@
       background: var(--color-bg-input);
       border-radius: var(--radius-md);
       border: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .file-loaded::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-success));
+      animation: fileLoadProgress 2s ease-out forwards;
+    }
+
+    @keyframes fileLoadProgress {
+      from { width: 0; }
+      to { width: 100%; }
     }
 
     .file-icon {
@@ -377,6 +398,11 @@
       align-items: center;
       gap: var(--spacing-sm);
       cursor: pointer;
+      transition: transform var(--transition-fast);
+    }
+
+    .checkbox-item:hover {
+      transform: translateX(2px);
     }
 
     .checkbox-box {
@@ -411,7 +437,7 @@
     .run-button {
       width: 100%;
       padding: var(--spacing-md) var(--spacing-lg);
-      background: var(--color-accent);
+      background: linear-gradient(135deg, var(--color-accent) 0%, #c4b340 100%);
       color: var(--color-bg-primary);
       border: none;
       border-radius: var(--radius-md);
@@ -423,17 +449,28 @@
       justify-content: center;
       gap: var(--spacing-sm);
       transition: all var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .run-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      to { left: 100%; }
     }
 
     .run-button:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-
-    .run-button.running {
-      background: var(--color-bg-panel);
-      color: var(--color-text-secondary);
-      cursor: wait;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(232, 212, 77, 0.4);
     }
 
     /* ============================================
@@ -483,6 +520,11 @@
       border-color: var(--color-border);
     }
 
+    .viz-tab.emi-active {
+      color: var(--color-emi);
+      border-color: var(--color-emi);
+    }
+
     .viz-controls {
       display: flex;
       align-items: center;
@@ -507,6 +549,7 @@
     .viz-control-btn:hover {
       color: var(--color-text-primary);
       border-color: var(--color-border);
+      transform: scale(1.05);
     }
 
     .viz-canvas {
@@ -518,19 +561,75 @@
       overflow: hidden;
     }
 
-    /* 3D Visualization Placeholder */
+    /* 3D Visualization */
     .viz-3d {
       width: 100%;
       height: 100%;
       background: 
-        radial-gradient(ellipse at center, var(--color-bg-secondary) 0%, var(--color-bg-primary) 70%),
-        linear-gradient(rgba(232, 212, 77, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(232, 212, 77, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 30px 30px, 30px 30px;
+        radial-gradient(ellipse at center, var(--color-bg-secondary) 0%, var(--color-bg-primary) 70%);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+    }
+
+    /* Animated grid background */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(232, 212, 77, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 212, 77, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      animation: gridScroll 20s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      to { background-position: 30px 30px; }
+    }
+
+    /* EMI Field Visualization */
+    .emi-field {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .emi-wave {
+      position: absolute;
+      border: 2px solid var(--color-emi);
+      border-radius: 50%;
+      opacity: 0;
+      animation: emiWaveExpand 3s ease-out infinite;
+    }
+
+    .emi-wave:nth-child(1) { top: 30%; left: 20%; animation-delay: 0s; }
+    .emi-wave:nth-child(2) { top: 50%; left: 60%; animation-delay: 1s; }
+    .emi-wave:nth-child(3) { top: 70%; left: 40%; animation-delay: 2s; }
+
+    @keyframes emiWaveExpand {
+      0% { width: 20px; height: 20px; margin: -10px; opacity: 0.8; }
+      100% { width: 300px; height: 300px; margin: -150px; opacity: 0; }
+    }
+
+    /* Scanning line effect */
+    .scan-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+      animation: scanDown 4s linear infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes scanDown {
+      0% { top: 0; opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { top: 100%; opacity: 0; }
     }
 
     .chip-visualization {
@@ -539,6 +638,12 @@
       position: relative;
       transform: perspective(800px) rotateX(15deg) rotateY(-15deg);
       transform-style: preserve-3d;
+      animation: chipFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes chipFloat {
+      0%, 100% { transform: perspective(800px) rotateX(15deg) rotateY(-15deg) translateY(0); }
+      50% { transform: perspective(800px) rotateX(15deg) rotateY(-15deg) translateY(-10px); }
     }
 
     .chip-body {
@@ -565,7 +670,7 @@
       overflow: hidden;
     }
 
-    /* Heat map overlay */
+    /* Heat map overlay with animation */
     .heat-overlay {
       position: absolute;
       inset: 0;
@@ -582,6 +687,25 @@
       50% { opacity: 1; }
     }
 
+    /* EMI interference pattern on chip */
+    .emi-interference {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 4px,
+        rgba(167, 139, 250, 0.1) 4px,
+        rgba(167, 139, 250, 0.1) 8px
+      );
+      animation: emiInterference 0.5s steps(2) infinite;
+    }
+
+    @keyframes emiInterference {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(8px); }
+    }
+
     /* Circuit pattern */
     .circuit-pattern {
       position: absolute;
@@ -591,6 +715,30 @@
         linear-gradient(0deg, #4a4a6a 1px, transparent 1px),
         linear-gradient(90deg, #4a4a6a 1px, transparent 1px);
       background-size: 15px 15px;
+    }
+
+    /* Data flow lines */
+    .data-flow {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .data-line {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+      animation: dataFlow 2s linear infinite;
+    }
+
+    .data-line:nth-child(1) { top: 20%; animation-delay: 0s; }
+    .data-line:nth-child(2) { top: 40%; animation-delay: 0.5s; }
+    .data-line:nth-child(3) { top: 60%; animation-delay: 1s; }
+    .data-line:nth-child(4) { top: 80%; animation-delay: 1.5s; }
+
+    @keyframes dataFlow {
+      0% { left: -50%; width: 50%; }
+      100% { left: 100%; width: 50%; }
     }
 
     /* Chip pins */
@@ -610,6 +758,14 @@
       height: 6px;
       background: #888;
       border-radius: 1px;
+      animation: pinGlow 2s ease-in-out infinite;
+    }
+
+    .pin:nth-child(odd) { animation-delay: 0.5s; }
+
+    @keyframes pinGlow {
+      0%, 100% { box-shadow: none; }
+      50% { box-shadow: 0 0 4px var(--color-accent); }
     }
 
     .chip-pins.left .pin,
@@ -635,6 +791,11 @@
       cursor: pointer;
       animation: markerPulse 2s ease-in-out infinite;
       z-index: 10;
+      transition: transform var(--transition-fast);
+    }
+
+    .annotation-marker:hover {
+      transform: scale(1.2);
     }
 
     .annotation-marker.warning {
@@ -645,24 +806,30 @@
       background: var(--color-info);
     }
 
+    .annotation-marker.emi {
+      background: var(--color-emi);
+    }
+
     @keyframes markerPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(248, 113, 113, 0); }
     }
 
     .marker-1 { top: 25%; left: 35%; }
     .marker-2 { top: 35%; left: 65%; }
     .marker-3 { top: 65%; left: 50%; }
+    .marker-4 { top: 50%; left: 25%; }
 
     /* Legend */
     .viz-legend {
       position: absolute;
       bottom: var(--spacing-lg);
       left: var(--spacing-lg);
-      background: rgba(17, 17, 20, 0.9);
+      background: rgba(17, 17, 20, 0.95);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       padding: var(--spacing-md);
+      backdrop-filter: blur(8px);
     }
 
     .legend-title {
@@ -695,16 +862,41 @@
       margin-top: 2px;
     }
 
+    .legend-section {
+      margin-top: var(--spacing-md);
+      padding-top: var(--spacing-md);
+      border-top: 1px solid var(--color-border-subtle);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-size: 10px;
+      color: var(--color-text-secondary);
+      margin-top: var(--spacing-xs);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.emi { background: var(--color-emi); }
+    .legend-dot.radiation { background: var(--color-danger); }
+
     /* Simulation info overlay */
     .sim-info {
       position: absolute;
       top: var(--spacing-lg);
       left: var(--spacing-lg);
-      background: rgba(17, 17, 20, 0.9);
+      background: rgba(17, 17, 20, 0.95);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       padding: var(--spacing-md);
       font-size: 11px;
+      backdrop-filter: blur(8px);
     }
 
     .sim-info-row {
@@ -721,6 +913,85 @@
     .sim-info-value {
       color: var(--color-text-primary);
       font-family: var(--font-mono);
+    }
+
+    .sim-info-value.live {
+      animation: valueBlink 1s infinite;
+    }
+
+    @keyframes valueBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* EMI Spectrum Analyzer */
+    .emi-spectrum {
+      position: absolute;
+      bottom: var(--spacing-lg);
+      right: var(--spacing-lg);
+      background: rgba(17, 17, 20, 0.95);
+      border: 1px solid var(--color-emi);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      width: 200px;
+      backdrop-filter: blur(8px);
+    }
+
+    .spectrum-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-emi);
+      margin-bottom: var(--spacing-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    .spectrum-live {
+      width: 6px;
+      height: 6px;
+      background: var(--color-emi);
+      border-radius: 50%;
+      animation: pulse 1s infinite;
+    }
+
+    .spectrum-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 50px;
+    }
+
+    .spectrum-bar {
+      flex: 1;
+      background: linear-gradient(to top, var(--color-emi), rgba(167, 139, 250, 0.3));
+      border-radius: 2px 2px 0 0;
+      animation: spectrumBounce 0.5s ease-in-out infinite alternate;
+    }
+
+    .spectrum-bar:nth-child(1) { height: 60%; animation-delay: 0s; }
+    .spectrum-bar:nth-child(2) { height: 80%; animation-delay: 0.1s; }
+    .spectrum-bar:nth-child(3) { height: 45%; animation-delay: 0.2s; }
+    .spectrum-bar:nth-child(4) { height: 90%; animation-delay: 0.3s; }
+    .spectrum-bar:nth-child(5) { height: 70%; animation-delay: 0.4s; }
+    .spectrum-bar:nth-child(6) { height: 55%; animation-delay: 0.5s; }
+    .spectrum-bar:nth-child(7) { height: 85%; animation-delay: 0.6s; }
+    .spectrum-bar:nth-child(8) { height: 40%; animation-delay: 0.7s; }
+    .spectrum-bar:nth-child(9) { height: 65%; animation-delay: 0.8s; }
+    .spectrum-bar:nth-child(10) { height: 75%; animation-delay: 0.9s; }
+
+    @keyframes spectrumBounce {
+      0% { transform: scaleY(1); }
+      100% { transform: scaleY(0.6); }
+    }
+
+    .spectrum-freq {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
     }
 
     /* ============================================
@@ -760,6 +1031,7 @@
       height: 6px;
       background: currentColor;
       border-radius: 50%;
+      animation: pulse 1s infinite;
     }
 
     /* Metric Cards */
@@ -769,6 +1041,20 @@
       border-radius: var(--radius-lg);
       padding: var(--spacing-md);
       margin-bottom: var(--spacing-md);
+      transition: all var(--transition-fast);
+    }
+
+    .metric-card:hover {
+      border-color: var(--color-border);
+      transform: translateX(-2px);
+    }
+
+    .metric-card.emi-card {
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .metric-card.emi-card:hover {
+      border-color: var(--color-emi);
     }
 
     .metric-card-header {
@@ -808,6 +1094,11 @@
       color: var(--color-success);
     }
 
+    .badge-emi {
+      background: rgba(167, 139, 250, 0.15);
+      color: var(--color-emi);
+    }
+
     .metric-card-value {
       font-size: 28px;
       font-weight: 700;
@@ -818,6 +1109,7 @@
     .metric-card-value.danger { color: var(--color-danger); }
     .metric-card-value.warning { color: var(--color-warning); }
     .metric-card-value.success { color: var(--color-success); }
+    .metric-card-value.emi { color: var(--color-emi); }
 
     .metric-card-sub {
       font-size: 11px;
@@ -836,12 +1128,18 @@
     .metric-progress-bar {
       height: 100%;
       border-radius: 2px;
-      transition: width 0.5s ease;
+      transition: width 1s ease;
+      animation: progressGrow 1.5s ease-out forwards;
+    }
+
+    @keyframes progressGrow {
+      from { width: 0; }
     }
 
     .metric-progress-bar.danger { background: var(--color-danger); }
     .metric-progress-bar.warning { background: var(--color-warning); }
     .metric-progress-bar.success { background: var(--color-success); }
+    .metric-progress-bar.emi { background: var(--color-emi); }
 
     /* Findings List */
     .findings-list {
@@ -863,6 +1161,7 @@
     .finding-item:hover {
       border-color: var(--color-border);
       background: var(--color-bg-hover);
+      transform: translateX(-2px);
     }
 
     .finding-marker {
@@ -889,6 +1188,11 @@
 
     .finding-marker.low {
       background: var(--color-info);
+      color: white;
+    }
+
+    .finding-marker.emi {
+      background: var(--color-emi);
       color: white;
     }
 
@@ -921,10 +1225,23 @@
       border: 1px solid rgba(232, 212, 77, 0.2);
       border-radius: var(--radius-md);
       margin-bottom: var(--spacing-sm);
+      transition: all var(--transition-fast);
+    }
+
+    .recommendation-item:hover {
+      border-color: var(--color-accent);
+    }
+
+    .recommendation-item.emi-rec {
+      background: rgba(167, 139, 250, 0.1);
+      border-color: rgba(167, 139, 250, 0.2);
+    }
+
+    .recommendation-item.emi-rec:hover {
+      border-color: var(--color-emi);
     }
 
     .recommendation-icon {
-      color: var(--color-accent);
       font-size: 14px;
     }
 
@@ -956,6 +1273,7 @@
       background: var(--color-bg-hover);
       color: var(--color-text-primary);
       border-color: var(--color-accent);
+      transform: translateY(-2px);
     }
 
     /* Confidence indicator */
@@ -1000,6 +1318,12 @@
       width: 94%;
       background: linear-gradient(90deg, var(--color-accent), var(--color-success));
       border-radius: 3px;
+      animation: confidenceGrow 2s ease-out forwards;
+    }
+
+    @keyframes confidenceGrow {
+      from { width: 0; }
+      to { width: 94%; }
     }
 
     .confidence-note {
@@ -1023,6 +1347,16 @@
         </nav>
       </div>
       <div class="header-right">
+        <div class="live-metrics">
+          <div class="live-metric">
+            <span class="live-metric-label">GPU:</span>
+            <span class="live-metric-value animated">87%</span>
+          </div>
+          <div class="live-metric">
+            <span class="live-metric-label">Particles:</span>
+            <span class="live-metric-value animated">2.4M</span>
+          </div>
+        </div>
         <div class="status-indicator">
           <span class="status-dot"></span>
           <span>Systems Nominal</span>
@@ -1084,6 +1418,28 @@
       </div>
 
       <div class="panel-section">
+        <h3 class="panel-title">EMI Environment</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Frequency Range</label>
+            <select class="form-select">
+              <option>1 MHz - 1 GHz</option>
+              <option>1 GHz - 10 GHz</option>
+              <option>10 GHz - 40 GHz</option>
+              <option>Full Spectrum</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Field Strength</label>
+            <div class="input-with-unit">
+              <input type="text" class="form-input" value="200">
+              <span class="input-unit">V/m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
         <h3 class="panel-title">Environment</h3>
         <div class="form-row">
           <div class="form-group">
@@ -1133,9 +1489,13 @@
             <span class="checkbox-box"></span>
             <span class="checkbox-label">Displacement Damage</span>
           </label>
-          <label class="checkbox-item">
-            <span class="checkbox-box"></span>
+          <label class="checkbox-item checked">
+            <span class="checkbox-box">✓</span>
             <span class="checkbox-label">EMI Susceptibility</span>
+          </label>
+          <label class="checkbox-item checked">
+            <span class="checkbox-box">✓</span>
+            <span class="checkbox-label">EMI Emissions Analysis</span>
           </label>
         </div>
       </div>
@@ -1153,6 +1513,7 @@
           <button class="viz-tab">Cross-Section</button>
           <button class="viz-tab">Topology</button>
           <button class="viz-tab">Dose Map</button>
+          <button class="viz-tab emi-active">EMI Field</button>
         </div>
         <div class="viz-controls">
           <button class="viz-control-btn" title="Reset View">⟲</button>
@@ -1164,6 +1525,16 @@
       </div>
       <div class="viz-canvas">
         <div class="viz-3d">
+          <div class="grid-bg"></div>
+          <div class="scan-line"></div>
+          
+          <!-- EMI Wave Effects -->
+          <div class="emi-field">
+            <div class="emi-wave"></div>
+            <div class="emi-wave"></div>
+            <div class="emi-wave"></div>
+          </div>
+
           <div class="chip-visualization">
             <div class="chip-body">
               <div class="chip-pins top">
@@ -1184,12 +1555,20 @@
               </div>
               <div class="chip-die">
                 <div class="circuit-pattern"></div>
+                <div class="data-flow">
+                  <div class="data-line"></div>
+                  <div class="data-line"></div>
+                  <div class="data-line"></div>
+                  <div class="data-line"></div>
+                </div>
                 <div class="heat-overlay"></div>
+                <div class="emi-interference"></div>
               </div>
             </div>
             <div class="annotation-marker marker-1">1</div>
             <div class="annotation-marker warning marker-2">2</div>
             <div class="annotation-marker info marker-3">3</div>
+            <div class="annotation-marker emi marker-4">E</div>
           </div>
         </div>
 
@@ -1204,7 +1583,11 @@
           </div>
           <div class="sim-info-row">
             <span class="sim-info-label">Compute Time</span>
-            <span class="sim-info-value">4m 23s</span>
+            <span class="sim-info-value live">4m 23s</span>
+          </div>
+          <div class="sim-info-row">
+            <span class="sim-info-label">Monte Carlo</span>
+            <span class="sim-info-value live">10⁶ particles</span>
           </div>
         </div>
 
@@ -1217,6 +1600,40 @@
             <span>Low</span>
             <span>Med</span>
             <span>High</span>
+          </div>
+          <div class="legend-section">
+            <div class="legend-item">
+              <span class="legend-dot emi"></span>
+              <span>EMI Susceptibility</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot radiation"></span>
+              <span>Radiation Hotspot</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMI Spectrum Analyzer -->
+        <div class="emi-spectrum">
+          <div class="spectrum-title">
+            <span class="spectrum-live"></span>
+            EMI Spectrum
+          </div>
+          <div class="spectrum-bars">
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+            <div class="spectrum-bar"></div>
+          </div>
+          <div class="spectrum-freq">
+            <span>1 MHz</span>
+            <span>1 GHz</span>
           </div>
         </div>
       </div>
@@ -1265,6 +1682,30 @@
         </div>
       </div>
 
+      <div class="metric-card emi-card">
+        <div class="metric-card-header">
+          <span class="metric-card-title">EMI Susceptibility</span>
+          <span class="metric-card-badge badge-emi">Moderate</span>
+        </div>
+        <div class="metric-card-value emi">-42 dBm</div>
+        <div class="metric-card-sub">Interference threshold @ 2.4 GHz</div>
+        <div class="metric-progress">
+          <div class="metric-progress-bar emi" style="width: 65%"></div>
+        </div>
+      </div>
+
+      <div class="metric-card emi-card">
+        <div class="metric-card-header">
+          <span class="metric-card-title">EMI Emissions</span>
+          <span class="metric-card-badge badge-warning">Review</span>
+        </div>
+        <div class="metric-card-value warning">+8 dB</div>
+        <div class="metric-card-sub">Above MIL-STD-461G RE102 limit @ 450 MHz</div>
+        <div class="metric-progress">
+          <div class="metric-progress-bar warning" style="width: 78%"></div>
+        </div>
+      </div>
+
       <div class="findings-list">
         <h3 class="panel-title">Critical Findings</h3>
         <div class="finding-item">
@@ -1288,6 +1729,13 @@
             <div class="finding-desc">Minor timing margin reduction under dose rate effects</div>
           </div>
         </div>
+        <div class="finding-item">
+          <div class="finding-marker emi">E</div>
+          <div class="finding-content">
+            <div class="finding-title">Clock Line EMI Coupling</div>
+            <div class="finding-desc">High-speed clock traces susceptible to RF injection at 2.4 GHz</div>
+          </div>
+        </div>
       </div>
 
       <div class="recommendations">
@@ -1300,6 +1748,14 @@
           <span class="recommendation-icon">💡</span>
           <span class="recommendation-text">Add 2mm Al shielding to reduce TID exposure by ~40% in target orbit</span>
         </div>
+        <div class="recommendation-item emi-rec">
+          <span class="recommendation-icon">📡</span>
+          <span class="recommendation-text">Add ferrite beads on clock distribution network to suppress EMI coupling above 1 GHz</span>
+        </div>
+        <div class="recommendation-item emi-rec">
+          <span class="recommendation-icon">📡</span>
+          <span class="recommendation-text">Implement spread-spectrum clocking to reduce emissions peak at 450 MHz by ~6 dB</span>
+        </div>
       </div>
 
       <div class="confidence-section">
@@ -1310,7 +1766,7 @@
         <div class="confidence-bar">
           <div class="confidence-fill"></div>
         </div>
-        <div class="confidence-note">Based on 847 validation datasets • Monte Carlo: 10⁶ particles</div>
+        <div class="confidence-note">Based on 847 validation datasets • Monte Carlo: 10⁶ particles • EMI: FDTD mesh 0.5mm</div>
       </div>
 
       <button class="export-btn">
