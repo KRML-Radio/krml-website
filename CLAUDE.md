@@ -15,11 +15,11 @@ cyclotron-website/
 ├── hero-satellites.jpg          # Hero section image
 ├── chip.jpg                     # Problem section image
 ├── simulation.jpg               # Technology section image (legacy)
-├── sensor-dashboard.jpg         # Technology section — sensor data dashboard
-├── magneto-optical-trap.jpg     # Solution section — vacuum chamber render
-├── matter-wave-interference.jpg # Solution section — interference visualization
-├── quantum-navigation.jpg       # Who It Serves section — submarine navigation
-├── digital-twin-ai.jpg          # Governance section — AI model network diagram
+├── hero-interference.png         # Solution section — matter-wave interference visual
+├── interferometer-hardware.png   # Solution section — atom interferometer hardware
+├── platform-dashboard.png        # Technology section — sensor data dashboard
+├── gps-denied-nav.png            # Who It Serves section — submarine navigation
+├── federated-learning.png        # Governance section — federated learning network
 └── CLAUDE.md                    # This file
 ```
 
