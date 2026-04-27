@@ -1510,13 +1510,132 @@
       margin-top: var(--spacing-sm);
       transition: color 0.3s ease;
     }
+    /* ============================================
+       DISCLAIMER MODAL
+    ============================================ */
+    .disclaimer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: var(--spacing-xl);
+      backdrop-filter: blur(4px);
+    }
+
+    .disclaimer-overlay.hidden {
+      display: none;
+    }
+
+    .disclaimer-modal {
+      background: var(--color-bg-panel);
+      border: 1px solid rgba(232, 212, 77, 0.35);
+      border-radius: 10px;
+      max-width: 560px;
+      width: 100%;
+      padding: var(--spacing-2xl);
+    }
+
+    .disclaimer-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .disclaimer-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .disclaimer-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: 0.02em;
+    }
+
+    .disclaimer-body {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .disclaimer-body p + p {
+      margin-top: var(--spacing-md);
+    }
+
+    .disclaimer-body strong {
+      color: var(--color-text-primary);
+    }
+
+    .disclaimer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      flex-wrap: wrap;
+    }
+
+    .disclaimer-back {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      text-decoration: none;
+    }
+
+    .disclaimer-back:hover {
+      color: var(--color-text-secondary);
+    }
+
+    .disclaimer-accept {
+      background: var(--color-accent);
+      color: #0a0a0c;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background var(--transition-fast);
+    }
+
+    .disclaimer-accept:hover {
+      background: #f0df60;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- Disclaimer Modal -->
+  <div class="disclaimer-overlay" id="disclaimer-overlay">
+    <div class="disclaimer-modal">
+      <div class="disclaimer-header">
+        <span class="disclaimer-icon">⚠</span>
+        <h2>Interactive Demo — For Illustrative Purposes Only</h2>
+      </div>
+      <div class="disclaimer-body">
+        <p>This simulator is a <strong>conceptual demonstration</strong> of the RadiantForge platform interface. It is intended to illustrate workflow, user experience, and analytical capabilities.</p>
+        <p><strong>Results, metrics, and outputs shown are not scientifically validated.</strong> Calculations use simplified physics-inspired models and are not suitable for engineering decisions, safety assessments, compliance analysis, or any mission-critical application.</p>
+        <p>The RadiantForge production platform uses validated physics engines, certified materials libraries, and rigorous verification workflows not represented here. <a href="index.html" style="color:var(--color-accent)">Contact Cyclotron</a> for access to validated tooling.</p>
+      </div>
+      <div class="disclaimer-actions">
+        <a href="index.html" class="disclaimer-back">← Back to cyclotron.us</a>
+        <button class="disclaimer-accept" id="disclaimer-accept">I Understand — Enter Demo</button>
+      </div>
+    </div>
+  </div>
+
   <div class="app">
     <!-- Header -->
     <header class="header">
       <div class="header-left">
+        <a href="index.html" style="color:var(--color-text-muted);text-decoration:none;font-size:12px;margin-right:4px;white-space:nowrap;">← cyclotron.us</a>
         <div class="logo">RADIANT<span>FORGE</span></div>
         <nav class="header-nav">
           <a href="#" class="active">Simulation</a>
@@ -2342,6 +2461,11 @@
           setTimeout(() => marker.classList.add('visible'), i * 200);
         });
       }, 1000);
+    });
+
+    // Disclaimer modal
+    document.getElementById('disclaimer-accept').addEventListener('click', () => {
+      document.getElementById('disclaimer-overlay').classList.add('hidden');
     });
   </script>
 </body>
