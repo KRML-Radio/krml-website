@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch — KRML Sessions · Monterey Bay</title>
+  <meta name="description" content="KRML Sessions — intimate live recordings from Monterey Bay. Artists in the studio, one take, no overdubs.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1F1F1F">
+  <style>
+    :root {
+      --color-sand:       #F5F3EF;
+      --color-fog:        #E8ECEB;
+      --color-charcoal:   #1F1F1F;
+      --color-charcoal-2: #252525;
+      --color-charcoal-3: #2e2e2e;
+      --color-ocean:      #2F5D62;
+      --color-gold:       #C9A66B;
+      --color-gold-light: #E2C48A;
+      --color-surface:    #F0EDE8;
+      --color-border:     #D8D4CE;
+      --color-text-muted: #6B6560;
+
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+      --space-1:4px; --space-2:8px; --space-3:16px;
+      --space-4:24px; --space-5:40px; --space-6:64px;
+
+      --radius-sm:4px; --radius-md:8px; --radius-lg:16px;
+      --transition: 200ms ease;
+      --player-height: 64px;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--font-sans);
+      background:var(--color-charcoal);
+      color:var(--color-sand);
+      line-height:1.5;
+      padding-bottom:var(--player-height);
+    }
+    @media(min-width:768px){body{padding-bottom:0}}
+    a{color:inherit;text-decoration:none}
+    button{cursor:pointer;border:none;background:none;font:inherit}
+    img{display:block;max-width:100%}
+
+    .container{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--space-3)}
+    @media(min-width:768px){.container{padding:0 var(--space-4)}}
+    .section{padding:var(--space-6) 0}
+
+    /* ============================================================
+       AUDIO PLAYER
+    ============================================================ */
+    .audio-player{
+      position:fixed;bottom:0;left:0;right:0;z-index:200;
+      background:#111;color:var(--color-sand);
+      height:var(--player-height);display:flex;align-items:center;
+      padding:0 var(--space-3);gap:var(--space-3);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    @media(min-width:768px){
+      .audio-player{position:static;height:auto;padding:var(--space-2) var(--space-4);border-top:none;border-bottom:1px solid rgba(255,255,255,.08)}
+    }
+    .player-play-btn{
+      width:40px;height:40px;border-radius:50%;
+      background:var(--color-gold);color:var(--color-charcoal);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      transition:transform var(--transition),background var(--transition);
+    }
+    .player-play-btn:hover{transform:scale(1.08);background:var(--color-gold-light)}
+    .player-info{flex:1;min-width:0}
+    .player-track{font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .player-meta{font-size:.75rem;color:rgba(245,243,239,.5)}
+    .player-meta span{color:var(--color-gold)}
+    .player-live{display:flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.4);flex-shrink:0}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .dot{width:6px;height:6px;border-radius:50%;background:#e74c3c;animation:pulse 2s infinite}
+
+    /* ============================================================
+       NAV — dark version
+    ============================================================ */
+    .nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(31,31,31,.97);backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,.08);height:60px;
+    }
+    .nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+    .nav-logo{font-family:var(--font-serif);font-size:1.375rem;letter-spacing:.08em;color:var(--color-sand)}
+    .nav-logo span{color:var(--color-gold)}
+    .nav-links{display:none;list-style:none;gap:var(--space-3);align-items:center}
+    @media(min-width:768px){.nav-links{display:flex}}
+    .nav-links a{font-size:.8125rem;font-weight:500;color:rgba(245,243,239,.5);transition:color var(--transition)}
+    .nav-links a:hover,.nav-links a.active{color:var(--color-sand)}
+    .nav-links a.active{font-weight:700}
+    .nav-join{display:flex;align-items:center;gap:var(--space-1);background:var(--color-gold);color:var(--color-charcoal);font-size:.8125rem;font-weight:600;padding:7px 14px;border-radius:999px;transition:background var(--transition)}
+    .nav-join:hover{background:var(--color-gold-light)}
+
+    /* ============================================================
+       PAGE HEADER
+    ============================================================ */
+    .page-header{
+      padding:var(--space-5) 0 var(--space-4);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .page-header-inner{
+      display:flex;flex-direction:column;gap:var(--space-3);
+    }
+    @media(min-width:768px){
+      .page-header-inner{flex-direction:row;align-items:flex-end;justify-content:space-between}
+    }
+    .page-eyebrow{
+      font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--color-gold);margin-bottom:var(--space-2);
+    }
+    .page-title{
+      font-family:var(--font-serif);
+      font-size:clamp(2rem,5vw,3rem);
+      line-height:1.1;letter-spacing:-.02em;
+    }
+    .page-desc{
+      font-size:.9375rem;color:rgba(245,243,239,.55);
+      line-height:1.65;max-width:520px;margin-top:var(--space-2);
+    }
+    .page-header-stats{
+      display:flex;gap:var(--space-4);flex-shrink:0;
+    }
+    .stat{text-align:right}
+    .stat-number{font-family:var(--font-serif);font-size:2rem;line-height:1;color:var(--color-gold)}
+    .stat-label{font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.35);margin-top:3px}
+
+    /* ============================================================
+       FEATURED SESSION
+    ============================================================ */
+    .featured-session{
+      padding:var(--space-5) 0;
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .featured-session-inner{
+      display:grid;gap:var(--space-4);
+    }
+    @media(min-width:900px){
+      .featured-session-inner{grid-template-columns:1fr 380px;align-items:center}
+    }
+
+    /* Video player mock */
+    .video-player{
+      aspect-ratio:16/9;
+      border-radius:var(--radius-lg);
+      background:var(--color-charcoal-2);
+      position:relative;overflow:hidden;cursor:pointer;
+    }
+    .video-player-bg{
+      position:absolute;inset:0;
+      background:linear-gradient(160deg,#0f2830 0%,#1a3a40 50%,#2F5D62 100%);
+      transition:filter 400ms ease;
+    }
+    .video-player:hover .video-player-bg{filter:brightness(1.15)}
+    .video-player-grid{
+      position:absolute;inset:0;
+      background-image:
+        linear-gradient(rgba(245,243,239,.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(245,243,239,.03) 1px,transparent 1px);
+      background-size:40px 40px;
+    }
+    .video-player-center{
+      position:absolute;inset:0;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .video-play-ring{
+      width:80px;height:80px;border-radius:50%;
+      border:2px solid rgba(201,166,107,.4);
+      display:flex;align-items:center;justify-content:center;
+      position:relative;transition:all var(--transition);
+    }
+    .video-player:hover .video-play-ring{
+      border-color:rgba(201,166,107,.8);transform:scale(1.06);
+    }
+    .video-play-btn{
+      width:60px;height:60px;border-radius:50%;
+      background:var(--color-gold);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .video-play-btn svg{width:22px;height:22px;color:var(--color-charcoal)}
+    .video-player-meta{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:var(--space-3);
+      background:linear-gradient(to top,rgba(15,20,25,.95) 0%,transparent 100%);
+    }
+    .video-session-label{
+      font-size:.625rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--color-gold);margin-bottom:4px;
+    }
+    .video-title{
+      font-family:var(--font-serif);font-size:1rem;line-height:1.3;
+    }
+    .video-duration{
+      position:absolute;bottom:var(--space-3);right:var(--space-3);
+      font-size:.75rem;font-weight:600;
+      background:rgba(31,31,31,.85);padding:2px 8px;border-radius:4px;
+      color:rgba(245,243,239,.8);
+    }
+
+    /* Session info panel */
+    .session-info-panel{}
+    .session-new-badge{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(201,166,107,.12);border:1px solid rgba(201,166,107,.25);
+      color:var(--color-gold);
+      font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      padding:4px 10px;border-radius:999px;margin-bottom:var(--space-3);
+    }
+    .session-artist{
+      font-family:var(--font-serif);
+      font-size:clamp(1.5rem,3.5vw,2.25rem);
+      line-height:1.1;margin-bottom:var(--space-1);
+    }
+    .session-subtitle{
+      font-size:.9375rem;color:rgba(245,243,239,.5);margin-bottom:var(--space-3);
+    }
+    .session-desc{
+      font-size:.9375rem;color:rgba(245,243,239,.65);
+      line-height:1.7;margin-bottom:var(--space-4);
+    }
+    .session-tracks{
+      margin-bottom:var(--space-4);
+      border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-md);
+      overflow:hidden;
+    }
+    .session-track-item{
+      display:flex;align-items:center;gap:var(--space-3);
+      padding:var(--space-2) var(--space-3);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      cursor:pointer;transition:background var(--transition);
+    }
+    .session-track-item:last-child{border-bottom:none}
+    .session-track-item:hover{background:rgba(245,243,239,.05)}
+    .track-num{
+      font-size:.75rem;color:rgba(245,243,239,.3);width:18px;text-align:center;flex-shrink:0;
+    }
+    .track-play-icon{display:none;color:var(--color-gold)}
+    .session-track-item:hover .track-num{display:none}
+    .session-track-item:hover .track-play-icon{display:block}
+    .track-name{font-size:.875rem;flex:1}
+    .track-duration{font-size:.75rem;color:rgba(245,243,239,.35)}
+    .session-ctas{display:flex;gap:var(--space-2);flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:var(--space-1);
+      font-size:.875rem;font-weight:600;padding:10px 20px;border-radius:999px;
+      transition:all var(--transition);white-space:nowrap;
+    }
+    .btn--gold{background:var(--color-gold);color:var(--color-charcoal)}
+    .btn--gold:hover{background:var(--color-gold-light)}
+    .btn--outline-dark{background:transparent;color:var(--color-sand);border:1.5px solid rgba(245,243,239,.2)}
+    .btn--outline-dark:hover{border-color:rgba(245,243,239,.6)}
+    .btn--sm{padding:7px 14px;font-size:.8125rem}
+
+    /* Related links */
+    .session-related{
+      margin-top:var(--space-4);padding-top:var(--space-4);
+      border-top:1px solid rgba(255,255,255,.08);
+      display:flex;flex-direction:column;gap:var(--space-2);
+    }
+    .session-related-label{
+      font-size:.6875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      color:rgba(245,243,239,.3);margin-bottom:var(--space-1);
+    }
+    .session-related-links{display:flex;gap:var(--space-2);flex-wrap:wrap}
+    .related-link{
+      font-size:.8125rem;color:rgba(245,243,239,.55);
+      padding:5px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      transition:all var(--transition);display:flex;align-items:center;gap:5px;
+    }
+    .related-link:hover{color:var(--color-sand);border-color:rgba(255,255,255,.25)}
+    .related-link-icon{font-size:.7em;opacity:.7}
+
+    /* ============================================================
+       FILTER BAR — dark
+    ============================================================ */
+    .filter-bar{
+      border-bottom:1px solid rgba(255,255,255,.07);
+      padding:var(--space-3) 0;
+      background:var(--color-charcoal);
+      position:sticky;top:60px;z-index:90;
+    }
+    .filter-bar-inner{
+      display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap;
+    }
+    .filter-chip{
+      font-size:.8125rem;font-weight:500;
+      padding:6px 14px;border-radius:999px;white-space:nowrap;
+      border:1.5px solid rgba(255,255,255,.1);color:rgba(245,243,239,.5);
+      transition:all var(--transition);
+    }
+    .filter-chip.active{
+      background:var(--color-gold);color:var(--color-charcoal);
+      border-color:var(--color-gold);font-weight:600;
+    }
+    .filter-chip:hover:not(.active){
+      border-color:rgba(255,255,255,.3);color:var(--color-sand);
+    }
+    .filter-divider{width:1px;height:20px;background:rgba(255,255,255,.1);flex-shrink:0}
+    .sort-select{
+      font-size:.8125rem;font-family:var(--font-sans);
+      padding:6px 28px 6px 12px;border-radius:999px;
+      border:1.5px solid rgba(255,255,255,.1);
+      background:transparent;color:rgba(245,243,239,.5);
+      appearance:none;cursor:pointer;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(245,243,239,0.4)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 10px center;
+    }
+    .sort-select:focus{outline:none;border-color:rgba(255,255,255,.3)}
+    .sort-select option{background:var(--color-charcoal-2)}
+    .results-label{margin-left:auto;font-size:.8125rem;color:rgba(245,243,239,.3)}
+
+    /* ============================================================
+       SESSIONS GRID
+    ============================================================ */
+    .sessions-section{padding:var(--space-5) 0}
+    .sessions-grid{
+      display:grid;gap:var(--space-3);
+    }
+    @media(min-width:640px){.sessions-grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:1024px){.sessions-grid{grid-template-columns:1fr 1fr 1fr}}
+
+    .session-card{
+      border-radius:var(--radius-md);overflow:hidden;
+      background:var(--color-charcoal-2);
+      border:1px solid rgba(255,255,255,.07);
+      cursor:pointer;
+      transition:border-color var(--transition),transform var(--transition),box-shadow var(--transition);
+    }
+    .session-card:hover{
+      border-color:rgba(201,166,107,.3);
+      transform:translateY(-2px);
+      box-shadow:0 8px 32px rgba(0,0,0,.4);
+    }
+    .session-card-thumb{
+      aspect-ratio:16/9;position:relative;overflow:hidden;
+    }
+    .session-card-thumb-bg{
+      position:absolute;inset:0;
+      transition:filter 400ms ease;
+    }
+    .session-card:hover .session-card-thumb-bg{filter:brightness(1.2)}
+    .thumb--sara{background:linear-gradient(160deg,#0f2830,#2F5D62)}
+    .thumb--del{background:linear-gradient(160deg,#1a2f1a,#4a6b3a)}
+    .thumb--bird{background:linear-gradient(160deg,#1a1a2e,#16213e)}
+    .thumb--symphony{background:linear-gradient(160deg,#2f2010,#6b4a20)}
+    .thumb--default{background:linear-gradient(160deg,#252525,#353535)}
+    .session-card-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(15,20,25,.8) 0%,transparent 60%);
+    }
+    .session-card-play{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      width:48px;height:48px;border-radius:50%;
+      background:rgba(201,166,107,.9);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:opacity var(--transition),transform var(--transition);
+    }
+    .session-card:hover .session-card-play{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+    .session-card-play svg{width:18px;height:18px;color:var(--color-charcoal)}
+    .session-card-duration{
+      position:absolute;bottom:var(--space-2);right:var(--space-2);
+      font-size:.6875rem;font-weight:600;
+      background:rgba(31,31,31,.8);padding:2px 7px;border-radius:4px;
+      color:rgba(245,243,239,.8);
+    }
+    .session-card-new{
+      position:absolute;top:var(--space-2);left:var(--space-2);
+      font-size:.5625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      background:var(--color-gold);color:var(--color-charcoal);
+      padding:2px 7px;border-radius:999px;
+    }
+    .session-card-body{padding:var(--space-3)}
+    .session-card-show{
+      font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--color-gold);margin-bottom:4px;
+    }
+    .session-card-artist{font-family:var(--font-serif);font-size:1rem;line-height:1.3;margin-bottom:3px}
+    .session-card-title{font-size:.8125rem;color:rgba(245,243,239,.5);margin-bottom:var(--space-2)}
+    .session-card-meta{
+      display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);
+    }
+    .session-card-date{font-size:.75rem;color:rgba(245,243,239,.35)}
+    .session-card-links{display:flex;gap:var(--space-1)}
+    .session-card-link{
+      font-size:.6875rem;padding:3px 8px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);color:rgba(245,243,239,.45);
+      transition:all var(--transition);
+    }
+    .session-card-link:hover{border-color:rgba(255,255,255,.3);color:var(--color-sand)}
+
+    /* Empty state */
+    .sessions-empty{
+      grid-column:1/-1;text-align:center;padding:var(--space-6);
+      color:rgba(245,243,239,.4);
+    }
+    .sessions-empty-title{font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-2);color:rgba(245,243,239,.6)}
+
+    /* ============================================================
+       SHORT CLIPS
+    ============================================================ */
+    .clips-section{
+      border-top:1px solid rgba(255,255,255,.07);
+      padding:var(--space-5) 0;
+    }
+    .clips-section-header{
+      display:flex;align-items:baseline;justify-content:space-between;
+      margin-bottom:var(--space-4);
+    }
+    .clips-section-title{font-family:var(--font-serif);font-size:1.25rem}
+    .clips-section-desc{font-size:.8125rem;color:rgba(245,243,239,.4)}
+    .clips-scroll{
+      display:flex;gap:var(--space-3);overflow-x:auto;padding-bottom:var(--space-2);
+      scrollbar-width:none;-ms-overflow-style:none;
+    }
+    .clips-scroll::-webkit-scrollbar{display:none}
+    .clip-card{
+      flex-shrink:0;width:160px;
+      border-radius:var(--radius-md);overflow:hidden;
+      background:var(--color-charcoal-2);border:1px solid rgba(255,255,255,.07);
+      cursor:pointer;transition:border-color var(--transition),transform var(--transition);
+    }
+    @media(min-width:768px){.clip-card{width:200px}}
+    .clip-card:hover{border-color:rgba(201,166,107,.3);transform:translateY(-2px)}
+    .clip-thumb{
+      aspect-ratio:9/16;position:relative;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .clip-thumb-bg{position:absolute;inset:0}
+    .clip-play-icon{
+      position:relative;z-index:1;
+      width:36px;height:36px;border-radius:50%;
+      background:rgba(201,166,107,.85);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:opacity var(--transition);
+    }
+    .clip-card:hover .clip-play-icon{opacity:1}
+    .clip-play-icon svg{width:14px;height:14px;color:var(--color-charcoal)}
+    .clip-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(15,20,25,.85) 0%,transparent 50%);
+    }
+    .clip-label{
+      position:absolute;bottom:var(--space-2);left:var(--space-2);right:var(--space-2);
+      font-size:.6875rem;font-weight:600;line-height:1.3;
+    }
+    .clip-duration{
+      position:absolute;top:var(--space-2);right:var(--space-2);
+      font-size:.625rem;font-weight:600;
+      background:rgba(31,31,31,.8);padding:1px 5px;border-radius:3px;
+      color:rgba(245,243,239,.7);
+    }
+
+    /* ============================================================
+       ABOUT SESSIONS
+    ============================================================ */
+    .about-section{
+      border-top:1px solid rgba(255,255,255,.07);
+      padding:var(--space-5) 0;
+      background:var(--color-charcoal-2);
+    }
+    .about-inner{
+      display:grid;gap:var(--space-5);
+    }
+    @media(min-width:768px){.about-inner{grid-template-columns:1fr 1fr;align-items:center}}
+    .about-title{font-family:var(--font-serif);font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin-bottom:var(--space-3)}
+    .about-body{font-size:.9375rem;color:rgba(245,243,239,.6);line-height:1.75;margin-bottom:var(--space-4)}
+    .about-rules{list-style:none;display:flex;flex-direction:column;gap:var(--space-2)}
+    .about-rule{
+      display:flex;gap:var(--space-3);align-items:flex-start;
+      font-size:.875rem;color:rgba(245,243,239,.65);
+    }
+    .about-rule-icon{
+      width:28px;height:28px;border-radius:50%;
+      background:rgba(201,166,107,.12);border:1px solid rgba(201,166,107,.2);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      font-size:.75rem;margin-top:1px;
+    }
+    .about-cta-block{
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius-lg);padding:var(--space-4);
+    }
+    .about-cta-title{font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-2)}
+    .about-cta-desc{font-size:.875rem;color:rgba(245,243,239,.55);line-height:1.6;margin-bottom:var(--space-3)}
+    .about-cta-form{display:flex;flex-direction:column;gap:var(--space-2)}
+    .about-form-input{
+      font-size:.875rem;font-family:var(--font-sans);
+      padding:10px 14px;border-radius:var(--radius-md);
+      border:1.5px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);color:var(--color-sand);
+      outline:none;width:100%;transition:border-color var(--transition);
+    }
+    .about-form-input::placeholder{color:rgba(245,243,239,.3)}
+    .about-form-input:focus{border-color:var(--color-gold)}
+    .about-form-textarea{resize:vertical;min-height:80px}
+
+    /* ============================================================
+       MEMBERSHIP STRIP
+    ============================================================ */
+    .membership-strip{
+      border-top:1px solid rgba(255,255,255,.07);
+      padding:var(--space-5) 0;
+    }
+    .membership-strip-inner{
+      display:flex;flex-direction:column;gap:var(--space-3);
+    }
+    @media(min-width:768px){
+      .membership-strip-inner{flex-direction:row;align-items:center;justify-content:space-between}
+    }
+    .membership-strip-text{}
+    .membership-strip-label{
+      font-size:.6875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--color-gold);margin-bottom:var(--space-1);
+    }
+    .membership-strip-title{
+      font-family:var(--font-serif);font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.2;margin-bottom:4px;
+    }
+    .membership-strip-desc{font-size:.875rem;color:rgba(245,243,239,.5)}
+    .membership-strip-ctas{display:flex;gap:var(--space-2);flex-wrap:wrap;flex-shrink:0}
+
+    /* ============================================================
+       FOOTER — dark
+    ============================================================ */
+    .footer{
+      border-top:1px solid rgba(255,255,255,.07);
+      padding:var(--space-4) 0;font-size:.8125rem;
+      color:rgba(245,243,239,.35);
+    }
+    .footer-inner{
+      display:flex;flex-direction:column;gap:var(--space-3);
+    }
+    @media(min-width:640px){.footer-inner{flex-direction:row;align-items:center;justify-content:space-between}}
+    .footer-logo{font-family:var(--font-serif);font-size:1.25rem;letter-spacing:.08em;color:rgba(245,243,239,.25)}
+    .footer-logo span{color:rgba(201,166,107,.5)}
+    .footer-links{display:flex;gap:var(--space-3);flex-wrap:wrap}
+    .footer-links a{color:rgba(245,243,239,.35);transition:color var(--transition)}
+    .footer-links a:hover{color:var(--color-sand)}
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO PLAYER -->
+  <div class="audio-player">
+    <button class="player-play-btn" onclick="togglePlay()" aria-label="Play/pause">
+      <svg id="globalPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5,3 19,12 5,21"/>
+      </svg>
+    </button>
+    <div class="player-info">
+      <div class="player-track">Coastal Mornings with Sam Tidewell</div>
+      <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
+    </div>
+    <div class="player-live"><span class="dot"></span> LIVE</div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo">KRML <span>94.7</span></a>
+        <ul class="nav-links">
+          <li><a href="/listen">Listen</a></li>
+          <li><a href="/watch" class="active">Watch</a></li>
+          <li><a href="/go">Go</a></li>
+          <li><a href="/discover">Discover</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/shop">Shop</a></li>
+          <li><a href="/partners">Partners</a></li>
+        </ul>
+        <a href="/membership" class="nav-join">Join</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <div>
+          <div class="page-eyebrow">KRML Sessions</div>
+          <h1 class="page-title">In the studio.<br>One take.</h1>
+          <p class="page-desc">Artists come in, set up, and play. No overdubs, no pitch correction, no second chances. Just the song and the room.</p>
+        </div>
+        <div class="page-header-stats">
+          <div class="stat">
+            <div class="stat-number" id="statSessions">—</div>
+            <div class="stat-label">Sessions</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURED SESSION -->
+  <section class="featured-session" aria-labelledby="featured-session-title">
+    <div class="container">
+      <div class="featured-session-inner">
+
+        <!-- Video -->
+        <div class="video-player" onclick="handleVideoPlay('session-sara-watkins-2026')"
+             role="button" aria-label="Watch Sara Watkins KRML Session" tabindex="0">
+          <div class="video-player-bg"></div>
+          <div class="video-player-grid" aria-hidden="true"></div>
+          <div class="video-player-center">
+            <div class="video-play-ring">
+              <div class="video-play-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-player-meta">
+            <div class="video-session-label">KRML Session · May 13, 2026</div>
+            <div class="video-title">Sara Watkins — Live from Studio A</div>
+          </div>
+          <div class="video-duration">12:47</div>
+        </div>
+
+        <!-- Info -->
+        <div>
+          <div class="session-new-badge">
+            <span class="dot" style="background:var(--color-gold);width:5px;height:5px"></span>
+            New Session
+          </div>
+          <h2 class="session-artist" id="featured-session-title">Sara Watkins</h2>
+          <p class="session-subtitle">KRML Session · Studio A · Monterey</p>
+          <p class="session-desc">She came in the morning before her Golden Bough show. Three songs, one take each. The kind of session that makes this job feel like a privilege.</p>
+
+          <div class="session-tracks" role="list" aria-label="Session tracks">
+            <div class="session-track-item" onclick="krmlTrack('session_track_click',{track:1,session:'sara-watkins-2026'})">
+              <span class="track-num">1</span>
+              <svg class="track-play-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              <span class="track-name">Look At What the Light Did Now</span>
+              <span class="track-duration">4:12</span>
+            </div>
+            <div class="session-track-item" onclick="krmlTrack('session_track_click',{track:2,session:'sara-watkins-2026'})">
+              <span class="track-num">2</span>
+              <svg class="track-play-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              <span class="track-name">Where Will I Be</span>
+              <span class="track-duration">3:58</span>
+            </div>
+            <div class="session-track-item" onclick="krmlTrack('session_track_click',{track:3,session:'sara-watkins-2026'})">
+              <span class="track-num">3</span>
+              <svg class="track-play-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              <span class="track-name">Young in All the Wrong Ways</span>
+              <span class="track-duration">4:37</span>
+            </div>
+          </div>
+
+          <div class="session-ctas">
+            <button class="btn btn--gold" onclick="handleVideoPlay('session-sara-watkins-2026')">Watch Session</button>
+            <a href="/go#sara-watkins-golden-bough" class="btn btn--outline-dark btn--sm">Tonight's Show →</a>
+          </div>
+
+          <div class="session-related">
+            <div class="session-related-label">Related</div>
+            <div class="session-related-links">
+              <a href="/go#sara-watkins-golden-bough" class="related-link" onclick="krmlTrack('session_related_event')">
+                <span class="related-link-icon">📍</span> Tonight at Golden Bough
+              </a>
+              <a href="/discover#sara-watkins" class="related-link" onclick="krmlTrack('session_related_artist')">
+                <span class="related-link-icon">◎</span> Artist Page
+              </a>
+              <a href="/culture/monterey/archives" class="related-link" onclick="krmlTrack('session_related_archive')">
+                <span class="related-link-icon">◫</span> Session Archive
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar" aria-label="Session filters">
+    <div class="container">
+      <div class="filter-bar-inner">
+        <button class="filter-chip active" data-filter="all" onclick="setFilter('all',this)">All Sessions</button>
+        <button class="filter-chip" data-filter="folk" onclick="setFilter('folk',this)">Folk & Americana</button>
+        <button class="filter-chip" data-filter="bluegrass" onclick="setFilter('bluegrass',this)">Bluegrass</button>
+        <button class="filter-chip" data-filter="indie" onclick="setFilter('indie',this)">Indie & Alt</button>
+        <button class="filter-chip" data-filter="classical" onclick="setFilter('classical',this)">Classical</button>
+        <div class="filter-divider" aria-hidden="true"></div>
+        <select class="sort-select" onchange="setSort(this.value)" aria-label="Sort sessions">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="show">By Show</option>
+        </select>
+        <span class="results-label" id="resultsLabel">— sessions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESSIONS GRID -->
+  <section class="sessions-section" aria-labelledby="sessions-grid-title">
+    <div class="container">
+      <h2 class="sr-only" id="sessions-grid-title">All Sessions</h2>
+      <div class="sessions-grid" id="sessionsGrid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- SHORT CLIPS -->
+  <section class="clips-section" aria-labelledby="clips-title">
+    <div class="container">
+      <div class="clips-section-header">
+        <div>
+          <h2 class="clips-section-title" id="clips-title">Short Clips</h2>
+          <div class="clips-section-desc">Moments from the sessions. Made for sharing.</div>
+        </div>
+      </div>
+      <div class="clips-scroll" id="clipsScroll" role="list"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT KRML SESSIONS -->
+  <section class="about-section" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-inner">
+        <div>
+          <h2 class="about-title" id="about-title">What a KRML Session is.</h2>
+          <p class="about-body">
+            We invite artists into Studio A. We set up mics, roll tape, and leave the room alone except for an engineer. There's no setlist approval, no branding brief, no second takes unless the artist wants one. The session belongs to the music.
+          </p>
+          <p class="about-body">
+            We've been doing this since 2022. Every session gets published in full — video, audio, and a short interview. Members get early access before the public release.
+          </p>
+          <ul class="about-rules">
+            <li class="about-rule">
+              <div class="about-rule-icon">◉</div>
+              Live to tape — no overdubs, no pitch correction
+            </li>
+            <li class="about-rule">
+              <div class="about-rule-icon">◉</div>
+              Artist chooses the songs
+            </li>
+            <li class="about-rule">
+              <div class="about-rule-icon">◉</div>
+              Published in full — no edits for time or content
+            </li>
+            <li class="about-rule">
+              <div class="about-rule-icon">◉</div>
+              Members get 48h early access
+            </li>
+          </ul>
+        </div>
+        <div class="about-cta-block">
+          <h3 class="about-cta-title">Want to do a session?</h3>
+          <p class="about-cta-desc">We book sessions 4–6 weeks out. We prioritize artists who are playing Monterey Bay, but we'll consider anyone if the music is right.</p>
+          <form class="about-cta-form" onsubmit="handleSessionSubmit(event)">
+            <input class="about-form-input" type="text" placeholder="Artist or band name" id="sessionArtist" required>
+            <input class="about-form-input" type="url" placeholder="Music URL (Spotify, Bandcamp, etc.)" id="sessionMusic">
+            <textarea class="about-form-input about-form-textarea" placeholder="Tell us about the project and any upcoming Monterey Bay shows…" id="sessionNote"></textarea>
+            <input class="about-form-input" type="email" placeholder="Your email" id="sessionEmail" required>
+            <button type="submit" class="btn btn--gold" style="align-self:flex-start">Send Inquiry</button>
+          </form>
+          <p id="sessionConfirm" style="display:none;font-size:.875rem;color:rgba(245,243,239,.6);margin-top:var(--space-3)">
+            Got it. We'll be in touch if it's a good fit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP STRIP -->
+  <section class="membership-strip">
+    <div class="container">
+      <div class="membership-strip-inner">
+        <div class="membership-strip-text">
+          <div class="membership-strip-label">Soundtrack Club</div>
+          <div class="membership-strip-title">Members get sessions 48 hours early.</div>
+          <div class="membership-strip-desc">Plus playlists, member perks, and early merch drops.</div>
+        </div>
+        <div class="membership-strip-ctas">
+          <a href="/membership" class="btn btn--gold" onclick="krmlTrack('watch_membership_click')">Join for $9/month</a>
+          <a href="/membership" class="btn btn--outline-dark btn--sm" onclick="krmlTrack('watch_learn_more')">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">KRML <span>94.7</span></div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/listen">Listen</a>
+          <a href="/go">Events</a>
+          <a href="/membership">Membership</a>
+          <a href="/shop">Shop</a>
+          <a href="/culture/monterey/archives">Archives</a>
+        </div>
+        <span>© 2026 KRML · Monterey Bay</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/data.js"></script>
+  <script>
+    // ============================================================
+    // EXTENDED SESSIONS MOCK
+    // The two real sessions from data.js + historical backfill
+    // ============================================================
+    const ALL_SESSIONS = [
+      ...KRML_DATA.sessions,
+      {
+        id:"session-bird-bee-2026", title:"The Bird and The Bee — KRML Session",
+        slug:"session-bird-bee-2026", artistId:"the-bird-and-the-bee",
+        description:"Inara and Greg brought just a piano and a loop pedal. Four songs in two hours. The session that convinced us we needed a better piano.",
+        publishDate:"2026-03-22", relatedShowId:"sheroes", relatedEventId:"bird-bee-carmel",
+        featured:false, urgencyTier:"P3_FEATURED",
+        _genres:["indie","bossa-nova"], _duration:"18:33", _tracks:4
+      },
+      {
+        id:"session-symphony-2025", title:"Monterey Symphony String Quartet — KRML Session",
+        slug:"session-symphony-2025", artistId:"monterey-peninsula-orchestra",
+        description:"Four members of the Symphony came in on a Thursday afternoon. Haydn, a Pärt arrangement, and a piece written the week before by the first violinist.",
+        publishDate:"2025-10-14", relatedShowId:null, relatedEventId:"symphony-spring-2026",
+        featured:false, urgencyTier:"P3_FEATURED",
+        _genres:["classical"], _duration:"24:10", _tracks:3
+      },
+      {
+        id:"session-mccoury-2025b", title:"Del McCoury — Solo Acoustic",
+        slug:"session-del-mccoury-2025-solo", artistId:"del-mccoury",
+        description:"Del came back a week after the full band session and asked if he could do a solo set. Just him and a guitar. We said yes immediately.",
+        publishDate:"2025-11-15", relatedShowId:"long-strange-trip", relatedEventId:"del-mccoury-sunset-center",
+        featured:false, urgencyTier:"P3_FEATURED",
+        _genres:["bluegrass","folk"], _duration:"16:42", _tracks:4
+      }
+    ];
+
+    const GENRE_MAP = {
+      "sara-watkins":            ["folk","americana"],
+      "del-mccoury":             ["bluegrass","americana"],
+      "the-bird-and-the-bee":    ["indie","bossa-nova"],
+      "monterey-peninsula-orchestra": ["classical"]
+    };
+
+    const THUMB_MAP = {
+      "sara-watkins":"sara", "del-mccoury":"del",
+      "the-bird-and-the-bee":"bird", "monterey-peninsula-orchestra":"symphony"
+    };
+
+    const DURATION_MAP = {
+      "session-sara-watkins-2026":"12:47",
+      "session-del-mccoury-2025":"31:22",
+      "session-bird-bee-2026":"18:33",
+      "session-symphony-2025":"24:10",
+      "session-mccoury-2025b":"16:42"
+    };
+
+    const TRACK_COUNT = {
+      "session-sara-watkins-2026":3, "session-del-mccoury-2025":5,
+      "session-bird-bee-2026":4, "session-symphony-2025":3, "session-mccoury-2025b":4
+    };
+
+    // ============================================================
+    // STATE
+    // ============================================================
+    let activeFilter = "all";
+    let activeSort   = "newest";
+
+    function setFilter(val, btn) {
+      activeFilter = val;
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderSessions();
+      krmlTrack("watch_filter", { filter: val });
+    }
+
+    function setSort(val) {
+      activeSort = val;
+      renderSessions();
+      krmlTrack("watch_sort", { sort: val });
+    }
+
+    // ============================================================
+    // RENDER SESSIONS
+    // ============================================================
+    function filterAndSort(sessions) {
+      let result = [...sessions];
+      if (activeFilter !== "all") {
+        result = result.filter(s => {
+          const genres = s._genres || GENRE_MAP[s.artistId] || [];
+          return genres.includes(activeFilter);
+        });
+      }
+      if (activeSort === "newest") result.sort((a,b) => new Date(b.publishDate) - new Date(a.publishDate));
+      if (activeSort === "oldest") result.sort((a,b) => new Date(a.publishDate) - new Date(b.publishDate));
+      if (activeSort === "show")   result.sort((a,b) => (a.relatedShowId||"zzz").localeCompare(b.relatedShowId||"zzz"));
+      return result;
+    }
+
+    function renderSessions() {
+      const grid = document.getElementById("sessionsGrid");
+      const filtered = filterAndSort(ALL_SESSIONS);
+      document.getElementById("resultsLabel").textContent = filtered.length + " session" + (filtered.length!==1?"s":"");
+      document.getElementById("statSessions").textContent = ALL_SESSIONS.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="sessions-empty"><div class="sessions-empty-title">No sessions in this genre yet.</div><p>Check back soon — we record year-round.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(session => {
+        const artist = getArtist(session.artistId);
+        const show = session.relatedShowId ? KRML_DATA.shows.find(s=>s.id===session.relatedShowId) : null;
+        const event = session.relatedEventId ? getEvent(session.relatedEventId) : null;
+        const thumb = THUMB_MAP[session.artistId] || "default";
+        const dur = DURATION_MAP[session.id] || session._duration || "–:––";
+        const tracks = TRACK_COUNT[session.id] || session._tracks || "–";
+        const isNew = new Date(session.publishDate) >= new Date("2026-05-01");
+        const dateStr = new Date(session.publishDate).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+
+        return `
+          <div class="session-card" role="listitem"
+               onclick="handleVideoPlay('${session.id}')"
+               onkeydown="if(event.key==='Enter')handleVideoPlay('${session.id}')"
+               tabindex="0">
+            <div class="session-card-thumb">
+              <div class="session-card-thumb-bg thumb--${thumb}"></div>
+              <div class="session-card-overlay"></div>
+              <div class="session-card-play">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+              ${isNew ? '<div class="session-card-new">New</div>' : ""}
+              <div class="session-card-duration">${dur}</div>
+            </div>
+            <div class="session-card-body">
+              <div class="session-card-show">${show ? show.name : "KRML Session"}</div>
+              <div class="session-card-artist">${artist ? artist.name : session.title.split("—")[0].trim()}</div>
+              <div class="session-card-title">${tracks} songs · Live in Studio A</div>
+              <div class="session-card-meta">
+                <div class="session-card-date">${dateStr}</div>
+                <div class="session-card-links">
+                  ${event ? `<a href="/go#${event.id}" class="session-card-link" onclick="krmlTrack('session_event_link',{session:'${session.id}'})">Event</a>` : ""}
+                  <a href="/culture/monterey/archives" class="session-card-link" onclick="krmlTrack('session_archive_link')">Archive</a>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // ============================================================
+    // SHORT CLIPS MOCK
+    // ============================================================
+    const CLIPS = [
+      { id:"clip-sara-1", label:"Sara Watkins — \"Young in All the Wrong Ways\" (Live)", dur:"4:37", thumb:"sara", artist:"Sara Watkins" },
+      { id:"clip-del-1",  label:"Del McCoury — \"True Life Blues\" (One Take)", dur:"3:18", thumb:"del",  artist:"Del McCoury" },
+      { id:"clip-sara-2", label:"Sara on songwriting: \"The song tells you where it wants to go.\"", dur:"2:11", thumb:"sara", artist:"Sara Watkins" },
+      { id:"clip-bird-1", label:"The Bird and The Bee — \"Again and Again\" (Live)", dur:"3:44", thumb:"bird", artist:"The Bird and The Bee" },
+      { id:"clip-del-2",  label:"Del McCoury Solo: \"Hills of Roane County\"", dur:"4:02", thumb:"del",  artist:"Del McCoury" },
+      { id:"clip-sym-1",  label:"Monterey Symphony — Pärt: Spiegel im Spiegel", dur:"9:58", thumb:"symphony", artist:"Monterey Symphony" },
+      { id:"clip-bird-2", label:"Inara George on the studio: \"It felt like a chapel.\"", dur:"1:48", thumb:"bird", artist:"The Bird and The Bee" }
+    ];
+
+    function renderClips() {
+      const scroll = document.getElementById("clipsScroll");
+      scroll.innerHTML = CLIPS.map(clip => `
+        <div class="clip-card" role="listitem"
+             onclick="handleVideoPlay('${clip.id}')"
+             title="${clip.label}">
+          <div class="clip-thumb">
+            <div class="clip-thumb-bg thumb--${clip.thumb}" style="position:absolute;inset:0"></div>
+            <div class="clip-overlay"></div>
+            <div class="clip-play-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+            <div class="clip-label">${clip.label}</div>
+            <div class="clip-duration">${clip.dur}</div>
+          </div>
+        </div>`).join("");
+    }
+
+    // ============================================================
+    // VIDEO PLAY (stub — swap in real embed)
+    // ============================================================
+    function handleVideoPlay(id) {
+      krmlTrack("session_video_play", { id });
+      // TODO: open video modal or navigate to /watch/[slug]
+      // For now: brief visual feedback
+      const card = document.querySelector(`[onclick*="${id}"]`);
+      if (card) {
+        card.style.outline = "2px solid var(--color-gold)";
+        setTimeout(() => { card.style.outline = ""; }, 800);
+      }
+    }
+
+    // ============================================================
+    // SESSION SUBMIT
+    // ============================================================
+    function handleSessionSubmit(e) {
+      e.preventDefault();
+      krmlTrack("session_inquiry_submit", {
+        artist: document.getElementById("sessionArtist").value
+      });
+      e.target.style.display = "none";
+      document.getElementById("sessionConfirm").style.display = "block";
+    }
+
+    // ============================================================
+    // PLAYER
+    // ============================================================
+    let isPlaying = false;
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const icon = document.getElementById("globalPlayIcon");
+      icon.innerHTML = isPlaying
+        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+        : '<polygon points="5,3 19,12 5,21"/>';
+      krmlTrack("player_toggle", { playing: isPlaying });
+    }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSessions();
+      renderClips();
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
+      krmlTrack("page_view", { page:"watch" });
+    });
+
+    // ============================================================
+    // UTILITY
+    // ============================================================
+    const sr = s => `<span class="sr-only">${s}</span>`;
+  </script>
+  <style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}</style>
+</body>
+</html>
