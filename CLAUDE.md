@@ -1,114 +1,187 @@
-# CLAUDE.md — Cyclotron Website
+# CLAUDE.md — KRML.com
 
 ## Project Overview
 
-**Cyclotron** is a static marketing website for the RadiantForge platform — an AI-driven digital twin system for radiation and EMI hardening across defense, space, and critical infrastructure. The site consists of a landing page and an interactive demo/simulator.
+**KRML 94.7** is the Cultural Operating System for Monterey Bay. The site is the daily interface to Monterey Bay culture — where music, place, and people meet in real time, and where that experience can be carried anywhere.
 
-**Live site:** Served as static HTML (no build step required)
+**Live site:** krml.com — served as static HTML (no build step required)
+
+## Product Principle
+
+> Freshness beats completeness.
+> Taste beats volume.
+> DJ-led beats algorithm-led.
+> Place is the product.
+> Membership is belonging.
+> Merch is memory.
+> The archive compounds the now.
+
+Every homepage section drives one of: **Listen · Watch · Go · Join · Shop · Submit**
+
+---
 
 ## Repository Structure
 
 ```
-cyclotron-website/
-├── index.html                  # Main landing page (~1,240 lines)
-├── demo.html                   # Interactive RadiantForge simulator demo (~2,350 lines)
-├── hero-satellites.jpg          # Hero section image
-├── chip.jpg                     # Problem section image
-├── simulation.jpg               # Technology section image (legacy)
-├── hero-interference.png         # Solution section — matter-wave interference visual
-├── interferometer-hardware.png   # Solution section — atom interferometer hardware
-├── platform-dashboard.png        # Technology section — sensor data dashboard
-├── gps-denied-nav.png            # Who It Serves section — submarine navigation
-├── federated-learning.png        # Governance section — federated learning network
-└── CLAUDE.md                    # This file
+krml.com/
+├── index.html               # Homepage — Cultural OS, Right Now feed, all major sections
+├── data.js                  # All mock data + utility functions (CMS-ready schemas)
+├── manifest.json            # PWA manifest
+├── sw.js                    # Service worker — offline fallback for dead zones
+├── stay/
+│   └── index.html           # Hotel concierge white-label page (/stay/[partnerSlug])
+├── culture/
+│   └── index.html           # SEO archive (/culture/[location]/archives)
+└── CLAUDE.md                # This file
 ```
+
+**Planned routes** (static directories to add):
+- `/listen/` — Live player, shows, DJs
+- `/watch/` — KRML Sessions, clips
+- `/go/` — Events, venues, local guide
+- `/discover/` — Artists, vibes, editorial
+- `/community/` — Submissions, local involvement
+- `/membership/` — Soundtrack Club
+- `/partners/` — Advertisers, sponsors, hotels
+- `/shop/` — Merch, Fourthwall integration
+
+---
 
 ## Architecture
 
-This is a **zero-dependency static site** — no build tools, no frameworks, no package.json.
+**Zero-dependency static site** — no build tools, no frameworks, no package.json.
 
-- **Pure HTML5** with embedded `<style>` and `<script>` blocks
-- **Vanilla JavaScript** (ES6+) — no libraries or CDN imports
-- All CSS and JS is inline within the HTML files
-- Images are served from the repository root
+- Pure HTML5 with embedded `<style>` and `<script>` blocks
+- Vanilla JavaScript (ES6+)
+- All CSS and JS inline within HTML files
+- `data.js` loaded as a plain script tag — acts as the CMS layer
+- Images served from root alongside HTML files
+
+---
 
 ## Key Files
 
-### `index.html` — Landing Page
-Sections: Navigation, Hero, Problem, Solution, Metrics, Who It Serves, Technology, Governance, Vision, Partnership Form (CTA), Footer.
+### `index.html` — Homepage
+Sections (in order):
+1. **GlobalAudioPlayer** — sticky bottom (mobile) / top bar (desktop). Mock state.
+2. **Navigation** — sticky, backdrop-blur, links to all primary routes
+3. **RightNowHero** — P1/P2/P3 urgency-tiered feed, low-energy mode banner
+4. **FeaturedSession** — video placeholder + artist/event CTAs
+5. **EventsGrid** — Tonight/Weekend/Week filter toggle
+6. **VibesGrid** — Show cards as cultural entry points (not demographics)
+7. **TakeKRMLWithYou** — Listen Anywhere, Text Me, Playlist, PWA install
+8. **MerchDrop** — Single featured drop, editorial framing
+9. **MembershipCards** — Two tiers, emotional framing first
+10. **CulturalPulseTeaser** — V2-ready, mock listening data
+11. **EmailCapture** — Soft, weekly newsletter
+12. **Footer**
 
-- **Form submission** via [Formspree](https://formspree.io/f/mojnaqqv)
-- **Sticky navigation** with backdrop-filter blur
-- **Responsive** with breakpoints at 640px, 768px, and 1024px
+### `data.js` — Content Models + Utilities
+All mock data lives here. CMS-ready schemas for:
+- `shows` · `djs` · `artists` · `events` · `venues`
+- `sessions` · `rightNowItems` · `merchDrops`
+- `membershipTiers` · `partners`
 
-### `demo.html` — RadiantForge Simulator
-A 3-column app layout (sidebar inputs | 3D visualization | results panel) that simulates radiation and EMI analysis.
+Key utilities exported to `window`:
+- `KRML_DATA` — full data object
+- `krmlTrack(event, props)` — analytics stub (Cultural Pulse hooks)
+- `getActiveRightNowItems(items)` — filters expired
+- `sortRightNow(items)` — P1 → P2 → P3, then by timestamp
+- `isLowEnergyMode(items)` — true if no editorial update in 3h
+- `getUrgencyLabel(tier)` — "Now" / "Today" / "This Week"
+- `formatEventTime(isoString)` — "Fri May 15 · 7:30pm"
 
-- **State management** via a global `state` object
-- **Simulation engine** with physics-inspired calculations (inverse square law, temperature factors)
-- **Radiation sources**: Cobalt-60, Cesium-137, Proton, Heavy Ion, Neutron
-- **Analysis types**: TID, SEU, SEL, EMI Susceptibility, EMI Emissions
-- **Interactive 3D chip visualization** with CSS transforms, heat maps, EMI interference patterns
-- **Real-time spectrum analyzer** with animated bars
-- `noindex, nofollow` meta tag (not intended for search indexing)
+### `stay/index.html` — Hotel Concierge
+Reads partner slug from URL path (`/stay/post-ranch`). Renders:
+- Partner-branded hero ("Curated by KRML")
+- Filtered Right Now feed
+- Nearby events grid
+- Partner-specific member perks
+- Take KRML With You block
+- Membership CTA
 
-## CSS Conventions
+### `culture/index.html` — SEO Archive
+- Location tabs: All · Monterey · Carmel · Big Sur · Pacific Grove · Marina
+- Type filters: Events · Sessions · DJ Picks · Surf · Notes
+- Paginated archive grid
+- Reads location from URL: `/culture/carmel/archives`
 
-- **CSS Variables** defined in `:root` for theming (colors, spacing, typography, transitions)
-- **Dark theme**: Primary background `#0d0d0f`, accent color `#e8d44d` (gold)
-- **Semantic color tokens**: `--color-success` (#4ade80), `--color-warning` (#fbbf24), `--color-danger` (#f87171), `--color-emi` (#a78bfa)
-- **BEM-like naming**: `.component`, `.component-element`, `.component--modifier`
-- **Grid system**: CSS Grid with 12-column desktop, 8-column tablet, 1-column mobile
-- **Mobile-first responsive** via `@media (max-width: ...)` breakpoints
-- **Hardware-accelerated animations** using `transform` and `opacity`
+### `sw.js` — Service Worker
+- Caches shell (index.html, data.js, stay, culture)
+- Network-first for HTML, cache-first for static assets
+- Offline fallback: "You're offline. Here's what was happening around Monterey Bay the last time you checked."
 
-## JavaScript Patterns (demo.html)
+---
 
-```javascript
-// Global state object pattern
-const state = { params: {...}, analysisTypes: [...], isProcessing: false };
+## Right Now Feed Logic
 
-// Utility functions
-const randomInRange = (min, max) => Math.random() * (max - min) + min;
+**Urgency tiers:**
+- `P1_FLASH` — expires in under 4 hours. Dominates top of feed. Red accent.
+- `P2_DAILY` — expires at midnight. Main daily feed. Gold accent.
+- `P3_FEATURED` — 7-day stickiness. Fills low-energy mode. Muted accent.
 
-// Direct DOM manipulation
-document.getElementById('element-id');
-document.querySelectorAll('.class').forEach(el => { ... });
+**Low-energy mode** (no editorial update in 3h):
+- Feed mix shifts to 40% evergreen / 30% upcoming events / 20% automated / 10% highlights
+- Banner: "Still happening around the Bay · Last updated Xh ago"
+- Should feel intentional, not stale.
 
-// Event-driven with delegation
-document.querySelectorAll('.form-input').forEach(input => {
-  input.addEventListener('change', handler);
-});
+**Expired items** leave the homepage but persist in `/culture/[location]/archives`.
 
-// Async simulation with step-by-step processing overlay
-async function runSimulation() { ... }
+---
+
+## Design System
+
+**Palette:**
+```
+--color-sand:    #F5F3EF   (primary background)
+--color-fog:     #E8ECEB   (surface variant)
+--color-charcoal:#1F1F1F   (primary text, dark sections)
+--color-ocean:   #2F5D62   (accent — links, CTAs, tags)
+--color-gold:    #C9A66B   (secondary accent — player, labels, price)
 ```
 
-## Development Workflow
+**Typography:**
+- Headlines: `Georgia, "Times New Roman", serif` — editorial weight
+- Body: `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`
 
-### No Build Step
-Files are served directly. Open `index.html` or `demo.html` in a browser to preview.
+**Spacing scale:** 4 / 8 / 16 / 24 / 40 / 64 / 96px (`--space-1` through `--space-7`)
 
-### No Tests, Linters, or Formatters
-There is no testing infrastructure, ESLint, Prettier, or CI/CD pipeline configured.
+**Visual direction:** Modern coastal + editorial + cinematic.
+Avoid: generic radio templates, stock imagery, tourist kitsch, cluttered event-board aesthetic.
 
-### Deployment
-Static files — deploy to any web server or static hosting service (GitHub Pages, Vercel, Netlify, S3, etc.).
+---
+
+## Analytics Hooks (Cultural Pulse Foundation)
+
+All user interactions call `krmlTrack(eventName, props)`. Events tracked:
+- `page_view` · `player_toggle` · `player_save` · `player_artist` · `player_events`
+- `feed_item_click` · `events_filter` · `event_card_click` · `event_ticket_click`
+- `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
+- `merch_shop_click` · `merch_alldrops_click`
+- `membership_join_click` · `membership_tier_click`
+- `takewithyou_listen` · `takewithyou_text_link` · `takewithyou_playlist` · `pwa_install`
+- `email_subscribe` · `concierge_page_view` · `archive_page_view`
+
+Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
+
+---
 
 ## Editing Guidelines
 
-1. **All CSS is in `<style>` blocks** at the top of each HTML file — keep styles organized by section with comment headers
-2. **All JS is in `<script>` blocks** at the bottom of `demo.html` — there is no external JS
-3. **Images go in the repository root** alongside the HTML files
-4. **Maintain the dark theme** — use existing CSS variables, do not hardcode colors
-5. **Preserve responsive breakpoints** at 640px, 768px, and 1024px
-6. **Keep it vanilla** — do not introduce npm, build tools, or external dependencies
-7. **Form submissions** go through Formspree — the endpoint is `https://formspree.io/f/mojnaqqv`
+1. **All CSS in `<style>` blocks** at the top of each HTML file, organized by section
+2. **All JS in `<script>` blocks** at the bottom of each HTML file
+3. **Mock data in `data.js`** — this is the CMS layer, edit content here
+4. **Images go in the repository root** alongside HTML files
+5. **Maintain the design system** — use CSS variables, do not hardcode colors
+6. **Responsive breakpoints:** 640px, 768px, 1024px (mobile-first)
+7. **Keep it vanilla** — no npm, no build tools, no external dependencies
+8. **Every section must drive one of:** Listen · Watch · Go · Join · Shop · Submit
+
+---
 
 ## Contact / Brand
 
-- **Company**: Cyclotron
-- **Product**: RadiantForge
-- **Email**: partners@cyclotron.us
-- **Accent color**: Gold/yellow (#e8d44d)
-- **Copyright**: 2026 Cyclotron
+- **Station:** KRML 94.7
+- **Location:** Monterey Bay, California
+- **Shop:** Fourthwall — `krml.fourthwall.com`
+- **Copyright:** 2026 KRML
