@@ -3,1254 +3,1839 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cyclotron | RadiantForge — AI-Driven Radiation Hardening Platform</title>
-  <meta name="description" content="Cyclotron builds RadiantForge — the AI-driven digital twin platform transforming radiation and EMI resilience across defense, space, and critical infrastructure.">
+  <title>KRML 94.7 — The Cultural OS of Monterey Bay</title>
+  <meta name="description" content="KRML is the daily interface to Monterey Bay culture—where music, place, and people meet in real time.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1F1F1F">
   <style>
-    /* ============================================
-       CSS VARIABLES
-    ============================================ */
+    /* ============================================================
+       DESIGN SYSTEM — KRML
+    ============================================================ */
     :root {
-      /* Colors */
-      --color-bg-primary: #0d0d0f;
-      --color-bg-secondary: #141418;
-      --color-bg-card: #1a1a1f;
-      --color-bg-card-hover: #222228;
-      --color-text-primary: #f0f0f2;
-      --color-text-secondary: #9a9aa0;
-      --color-text-muted: #6a6a70;
-      --color-accent: #e8d44d;
-      --color-accent-hover: #f0dc5a;
-      --color-border: #2a2a30;
-      --color-border-subtle: #1f1f24;
+      --color-sand:   #F5F3EF;
+      --color-fog:    #E8ECEB;
+      --color-charcoal: #1F1F1F;
+      --color-ocean:  #2F5D62;
+      --color-gold:   #C9A66B;
+      --color-gold-light: #E2C48A;
+      --color-white:  #FFFFFF;
+      --color-surface: #F0EDE8;
+      --color-surface-dark: #2A2A2A;
+      --color-border: #D8D4CE;
+      --color-text-muted: #6B6560;
+      --color-urgency-flash: #C0392B;
+      --color-urgency-daily: #2F5D62;
+      --color-urgency-featured: #8A7A65;
 
-      /* Spacing */
-      --spacing-xs: 8px;
-      --spacing-sm: 12px;
-      --spacing-md: 16px;
-      --spacing-lg: 24px;
-      --spacing-xl: 32px;
-      --spacing-2xl: 48px;
-      --spacing-3xl: 64px;
-      --spacing-4xl: 96px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 
-      /* Layout */
-      --max-width: 1320px;
-      --container-padding: 48px;
-      --grid-gap: 24px;
-      --grid-columns: 12;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 40px;
+      --space-6: 64px;
+      --space-7: 96px;
 
-      /* Border Radius */
       --radius-sm: 4px;
       --radius-md: 8px;
-      --radius-lg: 12px;
-      --radius-xl: 16px;
+      --radius-lg: 16px;
 
-      /* Typography */
-      --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-      --font-size-xs: 0.75rem;
-      --font-size-sm: 0.875rem;
-      --font-size-base: 1rem;
-      --font-size-lg: 1.125rem;
-      --font-size-xl: 1.25rem;
-      --font-size-2xl: 1.5rem;
-      --font-size-3xl: 2rem;
-      --font-size-4xl: 2.5rem;
-      --font-size-5xl: 3.5rem;
+      --transition: 200ms ease;
 
-      /* Transitions */
-      --transition-fast: 150ms ease;
-      --transition-base: 250ms ease;
+      --player-height-mobile: 64px;
+      --nav-height: 60px;
     }
 
-    /* Tablet */
-    @media (max-width: 1024px) {
-      :root {
-        --container-padding: 32px;
-        --grid-columns: 8;
-      }
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Mobile */
-    @media (max-width: 640px) {
-      :root {
-        --container-padding: 20px;
-        --grid-columns: 1;
-      }
-    }
-
-    /* ============================================
-       RESET & BASE
-    ============================================ */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: var(--font-family);
-      font-size: var(--font-size-base);
-      line-height: 1.6;
-      color: var(--color-text-primary);
-      background-color: var(--color-bg-primary);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      font-family: var(--font-sans);
+      background: var(--color-sand);
+      color: var(--color-charcoal);
+      line-height: 1.5;
+      padding-bottom: var(--player-height-mobile);
     }
 
-    h1, h2, h3, h4, h5, h6 {
-      line-height: 1.2;
-      font-weight: 600;
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .t-display {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.1;
       letter-spacing: -0.02em;
     }
-
-    h1 { font-size: var(--font-size-5xl); }
-    h2 { font-size: var(--font-size-3xl); }
-    h3 { font-size: var(--font-size-xl); }
-
-    @media (max-width: 768px) {
-      h1 { font-size: var(--font-size-3xl); }
-      h2 { font-size: var(--font-size-2xl); }
-      h3 { font-size: var(--font-size-lg); }
+    .t-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
     }
-
-    p {
-      color: var(--color-text-secondary);
+    .t-title {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      line-height: 1.3;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .t-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
+    .t-body { font-size: 0.9375rem; line-height: 1.6; }
+    .t-small { font-size: 0.8125rem; line-height: 1.5; }
 
-    ul {
-      list-style: none;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    /* ============================================
+    /* ============================================================
        LAYOUT
-    ============================================ */
+    ============================================================ */
     .container {
-      max-width: var(--max-width);
+      width: 100%;
+      max-width: 1200px;
       margin: 0 auto;
-      padding-left: var(--container-padding);
-      padding-right: var(--container-padding);
+      padding: 0 var(--space-3);
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 var(--space-4); }
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(var(--grid-columns), 1fr);
-      gap: var(--grid-gap);
+    .section { padding: var(--space-6) 0; }
+    @media (min-width: 768px) { .section { padding: var(--space-7) 0; } }
+
+    .grid-2 { display: grid; gap: var(--space-3); }
+    .grid-3 { display: grid; gap: var(--space-3); }
+    .grid-4 { display: grid; gap: var(--space-3); }
+    @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+    @media (min-width: 640px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+
+    /* ============================================================
+       SECTION HEADER
+    ============================================================ */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      flex-wrap: wrap;
     }
-
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-4 { grid-template-columns: repeat(4, 1fr); }
-
-    @media (max-width: 1024px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .section-header__title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
     }
-
-    @media (max-width: 640px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .section-header__link {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-ocean);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
     }
+    .section-header__link:hover { text-decoration: underline; }
 
-    .col-span-6 { grid-column: span 6; }
-    .col-span-7 { grid-column: span 7; }
-    .col-span-5 { grid-column: span 5; }
-
-    @media (max-width: 1024px) {
-      .col-span-6, .col-span-7, .col-span-5 { grid-column: span 8; }
-    }
-
-    @media (max-width: 640px) {
-      .col-span-6, .col-span-7, .col-span-5 { grid-column: span 1; }
-    }
-
-    section {
-      padding: var(--spacing-4xl) 0;
-    }
-
-    /* ============================================
+    /* ============================================================
        NAVIGATION
-    ============================================ */
+    ============================================================ */
     .nav {
       position: sticky;
       top: 0;
-      z-index: 1000;
-      background: rgba(13, 13, 15, 0.92);
+      z-index: 100;
+      background: rgba(245, 243, 239, 0.95);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--color-border-subtle);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      height: var(--nav-height);
     }
-
     .nav-inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      gap: var(--space-3);
     }
-
     .nav-logo {
-      font-size: var(--font-size-xl);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--color-text-primary);
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      color: var(--color-charcoal);
+      flex-shrink: 0;
     }
-
     .nav-logo span {
-      color: var(--color-accent);
+      color: var(--color-gold);
     }
-
     .nav-links {
+      display: none;
+      list-style: none;
+      gap: var(--space-3);
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+    .nav-links a {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: color var(--transition);
+      padding: var(--space-1) 0;
+    }
+    .nav-links a:hover { color: var(--color-charcoal); }
+    .nav-listen-btn {
       display: flex;
       align-items: center;
-      gap: var(--spacing-lg);
+      gap: var(--space-1);
+      background: var(--color-charcoal);
+      color: var(--color-sand);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background var(--transition);
+    }
+    .nav-listen-btn:hover { background: var(--color-ocean); }
+    .nav-listen-btn .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e74c3c;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .nav-menu-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: var(--space-2);
+    }
+    @media (min-width: 768px) { .nav-menu-btn { display: none; } }
+    .nav-menu-btn span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background: var(--color-charcoal);
+      transition: transform var(--transition), opacity var(--transition);
     }
 
-    .nav-links a {
-      font-size: var(--font-size-sm);
-      color: var(--color-text-secondary);
-      transition: color var(--transition-fast);
+    /* ============================================================
+       GLOBAL AUDIO PLAYER — bottom sticky on mobile, top on desktop
+    ============================================================ */
+    .audio-player {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: var(--color-charcoal);
+      color: var(--color-sand);
+      height: var(--player-height-mobile);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-3);
+      gap: var(--space-3);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    @media (min-width: 768px) {
+      .audio-player {
+        position: static;
+        height: auto;
+        padding: var(--space-2) var(--space-4);
+        border-top: none;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      body { padding-bottom: 0; }
+    }
+    .player-play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      color: var(--color-charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light); }
+    .player-play-btn svg { width: 16px; height: 16px; }
+    .player-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .player-track {
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-meta {
+      font-size: 0.75rem;
+      color: rgba(245,243,239,0.6);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-meta span { color: var(--color-gold); }
+    .player-actions {
+      display: none;
+      gap: var(--space-2);
+      align-items: center;
+    }
+    @media (min-width: 640px) { .player-actions { display: flex; } }
+    .player-action-btn {
+      font-size: 0.75rem;
+      color: rgba(245,243,239,0.7);
+      padding: 4px 10px;
+      border: 1px solid rgba(245,243,239,0.2);
+      border-radius: 999px;
+      transition: all var(--transition);
+    }
+    .player-action-btn:hover {
+      color: var(--color-sand);
+      border-color: rgba(245,243,239,0.5);
+    }
+    .player-live-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 500;
+      color: rgba(245,243,239,0.5);
+      flex-shrink: 0;
+    }
+    .player-live-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e74c3c;
+      animation: pulse 2s infinite;
     }
 
-    .nav-links a:hover {
-      color: var(--color-text-primary);
+    /* ============================================================
+       HERO — RIGHT NOW
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--color-charcoal);
     }
-
-    .nav-cta {
-      margin-left: var(--spacing-lg);
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        #0f2830 0%,
+        #1a3a40 40%,
+        #2F5D62 100%
+      );
     }
-
-    @media (max-width: 1024px) {
-      .nav-links {
-        display: none;
-      }
-      .nav-cta {
-        margin-left: 0;
-      }
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(15,40,48,0.3) 0%,
+        rgba(15,40,48,0.85) 60%,
+        rgba(15,40,48,0.97) 100%
+      );
     }
-
-    /* ============================================
-       BUTTONS
-    ============================================ */
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: var(--space-6) 0 var(--space-5);
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+    .hero-eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e74c3c;
+      animation: pulse 2s infinite;
+    }
+    .hero-eyebrow span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,243,239,0.7);
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      line-height: 1.05;
+      color: var(--color-sand);
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-5);
+      max-width: 640px;
+    }
+    .hero-feed {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    @media (min-width: 768px) {
+      .hero-feed { flex-direction: row; gap: var(--space-3); }
+    }
+    .hero-feed-item {
+      flex: 1;
+      background: rgba(245,243,239,0.08);
+      border: 1px solid rgba(245,243,239,0.12);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      transition: background var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+    .hero-feed-item:hover {
+      background: rgba(245,243,239,0.14);
+      border-color: rgba(245,243,239,0.24);
+    }
+    .hero-feed-item--p1 { border-left: 3px solid var(--color-urgency-flash); }
+    .hero-feed-item--p2 { border-left: 3px solid var(--color-gold); }
+    .hero-feed-item--p3 { border-left: 3px solid rgba(245,243,239,0.3); }
+    .feed-item-tier {
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .feed-item-tier--p1 { color: #e88080; }
+    .feed-item-tier--p2 { color: var(--color-gold); }
+    .feed-item-tier--p3 { color: rgba(245,243,239,0.45); }
+    .feed-item-title {
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      color: var(--color-sand);
+      margin-bottom: 4px;
+    }
+    .feed-item-desc {
+      font-size: 0.8125rem;
+      color: rgba(245,243,239,0.6);
+      line-height: 1.45;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: var(--spacing-sm) var(--spacing-lg);
-      font-size: var(--font-size-sm);
+      gap: var(--space-1);
+      font-size: 0.875rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      border-radius: var(--radius-md);
-      border: none;
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: all var(--transition);
+      white-space: nowrap;
     }
-
-    .btn-primary {
-      background: var(--color-accent);
-      color: var(--color-bg-primary);
+    .btn--primary {
+      background: var(--color-gold);
+      color: var(--color-charcoal);
     }
-
-    .btn-primary:hover {
-      background: var(--color-accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 20px rgba(232, 212, 77, 0.3);
-    }
-
-    .btn-secondary {
+    .btn--primary:hover { background: var(--color-gold-light); }
+    .btn--outline-light {
       background: transparent;
-      color: var(--color-text-primary);
-      border: 1px solid var(--color-border);
+      color: var(--color-sand);
+      border: 1.5px solid rgba(245,243,239,0.4);
     }
-
-    .btn-secondary:hover {
-      background: var(--color-bg-card);
-      border-color: var(--color-text-muted);
-    }
-
-    .btn-demo {
+    .btn--outline-light:hover { border-color: rgba(245,243,239,0.8); }
+    .btn--outline {
       background: transparent;
-      color: var(--color-accent);
-      border: 1px solid rgba(232, 212, 77, 0.4);
+      color: var(--color-charcoal);
+      border: 1.5px solid var(--color-border);
     }
-
-    .btn-demo:hover {
-      background: rgba(232, 212, 77, 0.08);
-      border-color: var(--color-accent);
+    .btn--outline:hover { border-color: var(--color-charcoal); }
+    .btn--ocean {
+      background: var(--color-ocean);
+      color: var(--color-white);
     }
+    .btn--ocean:hover { background: #245058; }
 
-    .btn-lg {
-      padding: var(--spacing-md) var(--spacing-xl);
-      font-size: var(--font-size-base);
-    }
-
-    /* ============================================
-       CARDS
-    ============================================ */
-    .card {
-      background: var(--color-bg-card);
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-lg);
-      padding: var(--spacing-xl);
-      transition: all var(--transition-base);
-    }
-
-    .card:hover {
-      background: var(--color-bg-card-hover);
-      border-color: var(--color-border);
-      transform: translateY(-2px);
-    }
-
-    .card-title {
-      font-size: var(--font-size-lg);
-      font-weight: 600;
-      margin-bottom: var(--spacing-sm);
-      color: var(--color-text-primary);
-    }
-
-    .card-text {
-      font-size: var(--font-size-sm);
-      color: var(--color-text-secondary);
-    }
-
-    /* ============================================
-       IMAGES
-    ============================================ */
-    .hero-image, .section-image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--color-border-subtle);
-    }
-
-    .hero-image {
-      min-height: 400px;
-      max-height: 500px;
-    }
-
-    .section-image {
-      min-height: 300px;
-      max-height: 400px;
-    }
-
-    /* ============================================
-       HERO SECTION
-    ============================================ */
-    .hero {
-      min-height: calc(100vh - 72px);
-      display: flex;
+    /* Low energy mode banner */
+    .low-energy-banner {
+      display: none;
       align-items: center;
-      padding: var(--spacing-3xl) 0;
+      gap: var(--space-2);
+      background: rgba(245,243,239,0.06);
+      border: 1px solid rgba(245,243,239,0.1);
+      border-radius: var(--radius-sm);
+      padding: var(--space-2) var(--space-3);
+      margin-bottom: var(--space-3);
+      font-size: 0.8125rem;
+      color: rgba(245,243,239,0.5);
     }
+    .low-energy-banner.visible { display: flex; }
+    .low-energy-banner .icon { font-size: 1em; }
 
-    .hero-content {
-      grid-column: span 6;
+    /* ============================================================
+       FEATURED SESSION
+    ============================================================ */
+    .session-section { background: var(--color-charcoal); color: var(--color-sand); }
+    .session-inner {
+      display: grid;
+      gap: var(--space-4);
     }
-
-    .hero-visual {
-      grid-column: span 6;
+    @media (min-width: 768px) {
+      .session-inner { grid-template-columns: 1fr 1fr; align-items: center; }
     }
-
-    @media (max-width: 1024px) {
-      .hero-content, .hero-visual {
-        grid-column: span 8;
-      }
-      .hero {
-        min-height: auto;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero-content, .hero-visual {
-        grid-column: span 1;
-      }
-    }
-
-    .hero h1 {
-      margin-bottom: var(--spacing-lg);
-    }
-
-    .hero-subhead {
-      font-size: var(--font-size-lg);
-      color: var(--color-text-secondary);
-      margin-bottom: var(--spacing-xl);
-      max-width: 540px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: var(--spacing-md);
-      margin-bottom: var(--spacing-2xl);
-      flex-wrap: wrap;
-    }
-
-    .credibility-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--spacing-md);
-      font-size: var(--font-size-xs);
-      color: var(--color-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .credibility-strip span {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-xs);
-    }
-
-    .credibility-strip span::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--color-accent);
-      border-radius: 50%;
-      opacity: 0.6;
-    }
-
-    /* ============================================
-       PROBLEM SECTION
-    ============================================ */
-    .problem {
-      background: var(--color-bg-secondary);
-    }
-
-    .problem-content {
-      grid-column: span 7;
-    }
-
-    .problem-visual {
-      grid-column: span 5;
-    }
-
-    @media (max-width: 1024px) {
-      .problem-content, .problem-visual {
-        grid-column: span 8;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .problem-content, .problem-visual {
-        grid-column: span 1;
-      }
-    }
-
-    .problem h2 {
-      margin-bottom: var(--spacing-lg);
-    }
-
-    .problem-copy {
-      font-size: var(--font-size-lg);
-      margin-bottom: var(--spacing-xl);
-    }
-
-    .pain-points {
-      margin-bottom: var(--spacing-xl);
-    }
-
-    .pain-points li {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-sm);
-      padding: var(--spacing-sm) 0;
-      color: var(--color-text-secondary);
-      border-bottom: 1px solid var(--color-border-subtle);
-    }
-
-    .pain-points li::before {
-      content: '—';
-      color: var(--color-accent);
-      font-weight: 600;
-    }
-
-    .problem-bold {
-      font-size: var(--font-size-xl);
-      font-weight: 600;
-      color: var(--color-text-primary);
-      font-style: italic;
-    }
-
-    /* ============================================
-       SOLUTION SECTION
-    ============================================ */
-    .solution {
-      text-align: center;
-    }
-
-    .solution h2 {
-      margin-bottom: var(--spacing-md);
-    }
-
-    .solution-subhead {
-      font-size: var(--font-size-lg);
-      color: var(--color-text-secondary);
-      max-width: 720px;
-      margin: 0 auto var(--spacing-3xl);
-    }
-
-    .solution-cards {
-      margin-top: var(--spacing-2xl);
-    }
-
-    .solution-card {
-      text-align: left;
-    }
-
-    .solution-visuals {
-      margin-top: var(--spacing-3xl);
-    }
-
-    .serves-feature-image,
-    .governance-feature-image {
-      margin-bottom: var(--spacing-2xl);
-    }
-
-    .solution-card-icon {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg, var(--color-accent) 0%, rgba(232, 212, 77, 0.6) 100%);
+    .session-video-placeholder {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #1a3a40 0%, #0f2830 100%);
       border-radius: var(--radius-md);
-      margin-bottom: var(--spacing-md);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      color: var(--color-bg-primary);
-    }
-
-    /* ============================================
-       METRICS SECTION
-    ============================================ */
-    .metrics {
-      background: var(--color-bg-secondary);
-      border-top: 1px solid var(--color-border-subtle);
-      border-bottom: 1px solid var(--color-border-subtle);
-    }
-
-    .metrics-title {
-      text-align: center;
-      margin-bottom: var(--spacing-3xl);
-      color: var(--color-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: var(--font-size-sm);
-    }
-
-    .metric-block {
-      text-align: center;
-      padding: var(--spacing-lg);
-    }
-
-    .metric-value {
-      font-size: var(--font-size-4xl);
-      font-weight: 700;
-      color: var(--color-accent);
-      margin-bottom: var(--spacing-xs);
-      font-family: var(--font-mono);
-    }
-
-    .metric-label {
-      font-size: var(--font-size-sm);
-      color: var(--color-text-secondary);
-    }
-
-    /* ============================================
-       WHO IT SERVES SECTION
-    ============================================ */
-    .serves h2 {
-      text-align: center;
-      margin-bottom: var(--spacing-3xl);
-    }
-
-    .serves-cards {
-      margin-top: var(--spacing-2xl);
-    }
-
-    /* ============================================
-       TECHNOLOGY SECTION
-    ============================================ */
-    .technology {
-      background: var(--color-bg-secondary);
-    }
-
-    .tech-content {
-      grid-column: span 6;
-    }
-
-    .tech-visual {
-      grid-column: span 6;
-    }
-
-    @media (max-width: 1024px) {
-      .tech-content, .tech-visual {
-        grid-column: span 8;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .tech-content, .tech-visual {
-        grid-column: span 1;
-      }
-    }
-
-    .technology h2 {
-      margin-bottom: var(--spacing-xl);
-    }
-
-    .tech-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--spacing-sm);
-      padding: var(--spacing-md) 0;
-      color: var(--color-text-secondary);
-      border-bottom: 1px solid var(--color-border-subtle);
-    }
-
-    .tech-list li::before {
-      content: '›';
-      color: var(--color-accent);
-      font-weight: 600;
-      font-size: var(--font-size-lg);
-      line-height: 1.4;
-    }
-
-    /* ============================================
-       GOVERNANCE SECTION
-    ============================================ */
-    .governance h2 {
-      text-align: center;
-      margin-bottom: var(--spacing-3xl);
-    }
-
-    .governance-cards {
-      margin-top: var(--spacing-2xl);
-    }
-
-    .governance-card {
-      padding: var(--spacing-2xl);
-    }
-
-    .governance-card-title {
-      font-size: var(--font-size-xl);
-      font-weight: 600;
-      margin-bottom: var(--spacing-lg);
-      color: var(--color-accent);
-    }
-
-    .governance-card ul li {
-      padding: var(--spacing-sm) 0;
-      color: var(--color-text-secondary);
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-sm);
-    }
-
-    .governance-card ul li::before {
-      content: '✓';
-      color: var(--color-accent);
-      font-size: var(--font-size-sm);
-    }
-
-    /* ============================================
-       VISION SECTION
-    ============================================ */
-    .vision {
-      background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 50%, var(--color-bg-secondary) 100%);
-      border-top: 1px solid var(--color-accent);
-      border-bottom: 1px solid var(--color-accent);
-      padding: var(--spacing-4xl) 0;
       position: relative;
       overflow: hidden;
     }
-
-    .vision::before {
-      content: '';
+    .session-video-placeholder::before {
+      content: "";
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(232, 212, 77, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(232, 212, 77, 0.02) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(201,166,107,0.04) 40px,
+        rgba(201,166,107,0.04) 41px
+      );
     }
-
-    .vision-content {
+    .session-play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
       z-index: 1;
-      max-width: 900px;
-      margin: 0 auto;
-      text-align: center;
+      transition: transform var(--transition), background var(--transition);
     }
-
-    .vision-label {
-      font-size: var(--font-size-xs);
+    .session-play-btn:hover { transform: scale(1.1); background: var(--color-gold-light); }
+    .session-play-btn svg { width: 24px; height: 24px; color: var(--color-charcoal); }
+    .session-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--color-accent);
-      margin-bottom: var(--spacing-lg);
-      font-weight: 600;
+      color: var(--color-gold);
+      margin-bottom: var(--space-2);
+    }
+    .session-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.1;
+      margin-bottom: var(--space-3);
+    }
+    .session-desc {
+      font-size: 0.9375rem;
+      color: rgba(245,243,239,0.7);
+      line-height: 1.65;
+      margin-bottom: var(--space-4);
+    }
+    .session-ctas {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
     }
 
-    .vision-statement {
-      font-size: var(--font-size-xl);
-      line-height: 1.8;
-      color: var(--color-text-primary);
-      font-weight: 400;
+    /* ============================================================
+       EVENTS
+    ============================================================ */
+    .events-section { background: var(--color-surface); }
+    .events-toggle {
+      display: flex;
+      gap: 4px;
+      background: var(--color-border);
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: var(--space-4);
+      width: fit-content;
     }
-
-    .vision-statement .highlight {
-      color: var(--color-accent);
-      font-weight: 600;
-    }
-
-    @media (max-width: 768px) {
-      .vision-statement {
-        font-size: var(--font-size-lg);
-      }
-    }
-
-    /* ============================================
-       FINAL CTA SECTION
-    ============================================ */
-    .final-cta {
-      text-align: center;
-      background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
-    }
-
-    .final-cta h2 {
-      margin-bottom: var(--spacing-lg);
-    }
-
-    .final-cta-copy {
-      font-size: var(--font-size-lg);
-      color: var(--color-text-secondary);
-      max-width: 680px;
-      margin: 0 auto var(--spacing-xl);
-    }
-
-    .final-cta-small {
-      font-size: var(--font-size-sm);
-      color: var(--color-text-muted);
-      font-style: italic;
-      margin-top: var(--spacing-xl);
-    }
-
-    /* Partnership Form */
-    .partner-form {
-      max-width: 560px;
-      margin: 0 auto;
-      text-align: left;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-md);
-    }
-
-    @media (max-width: 640px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-group {
-      margin-bottom: var(--spacing-md);
-    }
-
-    .form-group label {
-      display: block;
-      font-size: var(--font-size-sm);
-      color: var(--color-text-secondary);
-      margin-bottom: var(--spacing-xs);
+    .events-toggle-btn {
+      font-size: 0.8125rem;
       font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: var(--color-text-muted);
+      transition: all var(--transition);
     }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: var(--spacing-sm) var(--spacing-md);
-      font-size: var(--font-size-base);
-      font-family: var(--font-family);
-      color: var(--color-text-primary);
-      background: var(--color-bg-card);
+    .events-toggle-btn.active {
+      background: var(--color-charcoal);
+      color: var(--color-sand);
+      font-weight: 600;
+    }
+    .event-card {
+      background: var(--color-sand);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
     }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--color-accent);
-      box-shadow: 0 0 0 3px rgba(232, 212, 77, 0.15);
+    .event-card:hover {
+      border-color: var(--color-ocean);
+      box-shadow: 0 4px 20px rgba(47,93,98,0.12);
     }
-
-    .form-group input::placeholder,
-    .form-group textarea::placeholder {
+    .event-card-image {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--color-fog) 0%, var(--color-border) 100%);
+      position: relative;
+    }
+    .event-card-urgency {
+      position: absolute;
+      top: var(--space-2);
+      left: var(--space-2);
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .event-card-urgency--p1 { background: var(--color-urgency-flash); color: white; }
+    .event-card-urgency--p2 { background: var(--color-charcoal); color: var(--color-gold); }
+    .event-card-body { padding: var(--space-3); }
+    .event-card-venue {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-bottom: 4px;
+    }
+    .event-card-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.3;
+      margin-bottom: var(--space-1);
+    }
+    .event-card-time {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-3);
+    }
+    .event-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+    .event-card-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--color-fog);
       color: var(--color-text-muted);
     }
-
-    .form-group textarea {
-      min-height: 100px;
-      resize: vertical;
+    .tag--ocean { background: rgba(47,93,98,0.1); color: var(--color-ocean); }
+    .event-card-ticket {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-ocean);
+      white-space: nowrap;
     }
+    .event-card-ticket:hover { text-decoration: underline; }
 
-    .form-group select {
+    /* ============================================================
+       VIBES / EXPLORE
+    ============================================================ */
+    .vibes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+    @media (min-width: 768px) {
+      .vibes-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .vibe-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      position: relative;
       cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239a9aa0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 36px;
+      background: var(--color-charcoal);
+    }
+    .vibe-card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 400ms ease;
+    }
+    .vibe-card:hover .vibe-card-bg { transform: scale(1.04); }
+    .vibe-card--sheroes .vibe-card-bg {
+      background: linear-gradient(160deg, #3d1f3d 0%, #6b3f6b 100%);
+    }
+    .vibe-card--long-strange-trip .vibe-card-bg {
+      background: linear-gradient(160deg, #1a2f1a 0%, #4a6b3a 100%);
+    }
+    .vibe-card--made-here .vibe-card-bg {
+      background: linear-gradient(160deg, #2f2418 0%, #6b5030 100%);
+    }
+    .vibe-card--coastal-mornings .vibe-card-bg {
+      background: linear-gradient(160deg, #0f2830 0%, #2F5D62 100%);
+    }
+    .vibe-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,20,25,0.9) 0%, rgba(15,20,25,0.2) 60%);
+    }
+    .vibe-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: var(--space-3);
+    }
+    .vibe-card-tag {
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 4px;
+    }
+    .vibe-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.0625rem;
+      color: var(--color-sand);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .vibe-card-time {
+      font-size: 0.75rem;
+      color: rgba(245,243,239,0.55);
+    }
+    .vibe-card-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
     }
 
-    .form-submit {
+    /* Decorative abstract patterns for vibe cards */
+    .vibe-card--sheroes .vibe-card-pattern::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-radial-gradient(circle at 60% 30%, transparent 0, transparent 20px, rgba(255,255,255,0.5) 21px, transparent 22px);
+    }
+    .vibe-card--long-strange-trip .vibe-card-pattern::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-conic-gradient(rgba(255,255,255,0.3) 0deg 1deg, transparent 1deg 30deg);
+    }
+
+    /* ============================================================
+       TAKE KRML WITH YOU
+    ============================================================ */
+    .takewithyou-section {
+      background: var(--color-ocean);
+      color: var(--color-sand);
+    }
+    .takewithyou-inner {
+      display: grid;
+      gap: var(--space-5);
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .takewithyou-inner { grid-template-columns: 1fr 1fr; }
+    }
+    .takewithyou-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,243,239,0.55);
+      margin-bottom: var(--space-2);
+    }
+    .takewithyou-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: var(--space-3);
+    }
+    .takewithyou-desc {
+      font-size: 0.9375rem;
+      color: rgba(245,243,239,0.7);
+      line-height: 1.65;
+      margin-bottom: var(--space-4);
+    }
+    .takewithyou-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .takewithyou-action {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      background: rgba(245,243,239,0.1);
+      border: 1px solid rgba(245,243,239,0.2);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .takewithyou-action:hover {
+      background: rgba(245,243,239,0.16);
+      border-color: rgba(245,243,239,0.35);
+    }
+    .takewithyou-action-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: rgba(245,243,239,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.125rem;
+    }
+    .takewithyou-action-text strong {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+    .takewithyou-action-text small {
+      font-size: 0.75rem;
+      color: rgba(245,243,239,0.55);
+    }
+    .takewithyou-visual {
+      display: none;
+    }
+    @media (min-width: 768px) { .takewithyou-visual { display: block; } }
+    .takewithyou-phone-mock {
+      width: 220px;
+      margin: 0 auto;
+      background: var(--color-charcoal);
+      border-radius: 28px;
+      padding: var(--space-3);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+      border: 6px solid rgba(255,255,255,0.08);
+    }
+    .phone-mock-player {
+      background: rgba(245,243,239,0.06);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      margin-bottom: var(--space-2);
+    }
+    .phone-mock-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 6px;
+    }
+    .phone-mock-track { font-size: 0.75rem; font-weight: 600; color: var(--color-sand); }
+    .phone-mock-artist { font-size: 0.6875rem; color: rgba(245,243,239,0.5); margin-bottom: var(--space-2); }
+    .phone-mock-bar {
+      height: 2px;
+      background: rgba(245,243,239,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .phone-mock-bar-fill {
+      height: 100%;
+      width: 40%;
+      background: var(--color-gold);
+      border-radius: 999px;
+    }
+    .phone-mock-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+    }
+    .phone-mock-play {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-mock-btn { font-size: 0.75rem; color: rgba(245,243,239,0.4); }
+    .phone-mock-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .phone-mock-item {
+      background: rgba(245,243,239,0.05);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      font-size: 0.6875rem;
+      color: rgba(245,243,239,0.6);
+    }
+    .phone-mock-item strong { display: block; color: var(--color-sand); font-size: 0.75rem; }
+
+    /* ============================================================
+       MERCH DROP
+    ============================================================ */
+    .merch-section { background: var(--color-fog); }
+    .merch-inner {
+      display: grid;
+      gap: var(--space-5);
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .merch-inner { grid-template-columns: 1fr 1fr; }
+    }
+    .merch-image-placeholder {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--color-sand) 0%, var(--color-border) 100%);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .merch-image-placeholder::before {
+      content: "SHEROES / KRML";
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 4vw, 1.75rem);
+      letter-spacing: 0.2em;
+      color: var(--color-charcoal);
+      opacity: 0.15;
+      position: absolute;
       text-align: center;
-      margin-top: var(--spacing-lg);
+      padding: var(--space-3);
+    }
+    .merch-image-placeholder::after {
+      content: "";
+      position: absolute;
+      inset: 20%;
+      border: 1.5px solid rgba(31,31,31,0.08);
+      border-radius: var(--radius-md);
+    }
+    .merch-drop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-charcoal);
+      color: var(--color-gold);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: var(--space-3);
+    }
+    .merch-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      line-height: 1.15;
+      margin-bottom: var(--space-2);
+    }
+    .merch-desc {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      margin-bottom: var(--space-3);
+    }
+    .merch-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: var(--space-4);
+    }
+    .merch-principle {
+      font-size: 0.8125rem;
+      font-style: italic;
+      color: var(--color-text-muted);
+      border-left: 2px solid var(--color-gold);
+      padding-left: var(--space-2);
+      margin-bottom: var(--space-4);
     }
 
-    .form-submit .btn {
-      width: 100%;
-      max-width: 300px;
+    /* ============================================================
+       MEMBERSHIP
+    ============================================================ */
+    .membership-section { background: var(--color-charcoal); color: var(--color-sand); }
+    .membership-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+    .membership-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: var(--space-3);
+    }
+    .membership-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: var(--space-3);
+    }
+    .membership-desc {
+      font-size: 0.9375rem;
+      color: rgba(245,243,239,0.65);
+      line-height: 1.65;
+      margin-bottom: var(--space-5);
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .membership-cards {
+      display: grid;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+    @media (min-width: 640px) { .membership-cards { grid-template-columns: 1fr 1fr; } }
+    .membership-card {
+      background: rgba(245,243,239,0.06);
+      border: 1px solid rgba(245,243,239,0.12);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      text-align: left;
+      transition: all var(--transition);
+    }
+    .membership-card:hover {
+      background: rgba(245,243,239,0.1);
+      border-color: rgba(245,243,239,0.22);
+    }
+    .membership-card--featured {
+      border-color: var(--color-gold);
+    }
+    .membership-card--featured:hover { border-color: var(--color-gold-light); }
+    .membership-card-name {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      margin-bottom: 4px;
+    }
+    .membership-card-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      margin-bottom: var(--space-3);
+    }
+    .membership-card-price span {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: rgba(245,243,239,0.4);
+    }
+    .membership-card-benefits {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      margin-bottom: var(--space-4);
+    }
+    .membership-card-benefits li {
+      font-size: 0.8125rem;
+      color: rgba(245,243,239,0.7);
+      display: flex;
+      gap: var(--space-2);
+    }
+    .membership-card-benefits li::before {
+      content: "✓";
+      color: var(--color-gold);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .membership-emotional-job {
+      font-size: 0.8125rem;
+      font-style: italic;
+      color: rgba(245,243,239,0.4);
+      margin-bottom: var(--space-4);
+      line-height: 1.5;
     }
 
+    /* ============================================================
+       EMAIL CAPTURE
+    ============================================================ */
+    .email-section { background: var(--color-surface); }
+    .email-inner { max-width: 480px; margin: 0 auto; text-align: center; }
+    .email-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: var(--space-2);
+    }
+    .email-desc {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-4);
+    }
+    .email-form {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+    .email-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      font-family: var(--font-sans);
+      background: var(--color-sand);
+      color: var(--color-charcoal);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .email-input:focus { border-color: var(--color-ocean); }
+    .email-input::placeholder { color: var(--color-text-muted); }
 
-    /* ============================================
+    /* ============================================================
+       CULTURAL PULSE TEASER
+    ============================================================ */
+    .pulse-section { background: var(--color-sand); }
+    .pulse-inner {
+      display: grid;
+      gap: var(--space-3);
+    }
+    @media (min-width: 768px) { .pulse-inner { grid-template-columns: 1fr 2fr; gap: var(--space-5); align-items: center; } }
+    .pulse-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .pulse-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      background: var(--color-fog);
+      border-radius: var(--radius-md);
+    }
+    .pulse-item-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-ocean);
+      flex-shrink: 0;
+    }
+    .pulse-item-dot--gold { background: var(--color-gold); }
+    .pulse-item-text { font-size: 0.875rem; color: var(--color-charcoal); }
+    .pulse-item-text small { display: block; font-size: 0.75rem; color: var(--color-text-muted); }
+
+    /* ============================================================
        FOOTER
-    ============================================ */
+    ============================================================ */
     .footer {
-      background: var(--color-bg-secondary);
-      border-top: 1px solid var(--color-border-subtle);
-      padding: var(--spacing-3xl) 0 var(--spacing-xl);
+      background: var(--color-charcoal);
+      color: rgba(245,243,239,0.55);
+      padding: var(--space-6) 0 var(--space-4);
     }
-
     .footer-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: var(--spacing-2xl);
-      margin-bottom: var(--spacing-3xl);
+      gap: var(--space-5);
+      margin-bottom: var(--space-5);
     }
-
-    @media (max-width: 1024px) {
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
     }
-
-    @media (max-width: 640px) {
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .footer-brand {
-      max-width: 300px;
-    }
-
-    .footer-logo {
-      font-size: var(--font-size-xl);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: var(--spacing-md);
-    }
-
-    .footer-logo span {
-      color: var(--color-accent);
-    }
-
-    .footer-mission {
-      font-size: var(--font-size-sm);
-      color: var(--color-text-muted);
-    }
-
-    .footer-column h4 {
-      font-size: var(--font-size-xs);
-      text-transform: uppercase;
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: normal;
       letter-spacing: 0.1em;
-      color: var(--color-text-muted);
-      margin-bottom: var(--spacing-md);
+      color: var(--color-sand);
+      margin-bottom: var(--space-2);
     }
-
-    .footer-column ul li {
-      margin-bottom: var(--spacing-sm);
+    .footer-brand-name span { color: var(--color-gold); }
+    .footer-brand-desc { font-size: 0.875rem; line-height: 1.6; max-width: 280px; }
+    .footer-col-title {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,243,239,0.35);
+      margin-bottom: var(--space-2);
     }
-
-    .footer-column ul li a {
-      font-size: var(--font-size-sm);
-      color: var(--color-text-secondary);
-      transition: color var(--transition-fast);
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 0.875rem;
+      color: rgba(245,243,239,0.55);
+      transition: color var(--transition);
     }
-
-    .footer-column ul li a:hover {
-      color: var(--color-text-primary);
-    }
-
+    .footer-links a:hover { color: var(--color-sand); }
     .footer-bottom {
-      padding-top: var(--spacing-xl);
-      border-top: 1px solid var(--color-border-subtle);
+      border-top: 1px solid rgba(245,243,239,0.1);
+      padding-top: var(--space-4);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
       flex-wrap: wrap;
-      gap: var(--spacing-md);
+    }
+    .footer-bottom-copy { font-size: 0.8125rem; }
+    .footer-bottom-freq {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: rgba(245,243,239,0.2);
+      letter-spacing: 0.05em;
     }
 
-    .footer-copyright {
-      font-size: var(--font-size-xs);
-      color: var(--color-text-muted);
-    }
-
-    .footer-legal {
-      display: flex;
-      gap: var(--spacing-lg);
-    }
-
-    .footer-legal a {
-      font-size: var(--font-size-xs);
-      color: var(--color-text-muted);
-      transition: color var(--transition-fast);
-    }
-
-    .footer-legal a:hover {
-      color: var(--color-text-secondary);
-    }
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .text-gold { color: var(--color-gold); }
+    .text-ocean { color: var(--color-ocean); }
+    .text-muted { color: var(--color-text-muted); }
+    .mt-2 { margin-top: var(--space-2); }
+    .mt-3 { margin-top: var(--space-3); }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
 
-  <!-- NAVIGATION -->
-  <nav class="nav">
-    <div class="container nav-inner">
-      <a href="#" class="nav-logo">CYCLOTRON<span>.</span></a>
-      <div class="nav-links">
-        <a href="#platform">Platform</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#technology">Technology</a>
-        <a href="#security">Security</a>
-        <a href="#community">Community</a>
-        <a href="#company">Company</a>
-        <a href="#vision">Vision</a>
-        <a href="demo.html">Try Demo</a>
+  <!-- ============================================================
+       GLOBAL AUDIO PLAYER (desktop: rendered before nav as top bar)
+  ============================================================ -->
+  <div class="audio-player" id="audioPlayer" role="region" aria-label="Live audio player">
+    <button class="player-play-btn" id="playBtn" onclick="togglePlay()" aria-label="Play/pause">
+      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5,3 19,12 5,21"/>
+      </svg>
+    </button>
+    <div class="player-info">
+      <div class="player-track" id="playerTrack">Coastal Mornings with Sam Tidewell</div>
+      <div class="player-meta">
+        <span>Live from Monterey Bay</span> &middot; KRML 94.7
       </div>
-      <div class="nav-cta">
-        <a href="#partner" class="btn btn-primary">Partner Access</a>
+    </div>
+    <div class="player-actions">
+      <button class="player-action-btn" onclick="krmlTrack('player_save')">Save Track</button>
+      <button class="player-action-btn" onclick="krmlTrack('player_artist')">Artist</button>
+      <button class="player-action-btn" onclick="krmlTrack('player_events')">Local Events</button>
+    </div>
+    <div class="player-live-badge">
+      <span class="dot"></span>
+      LIVE
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="nav" role="navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo">KRML <span>94.7</span></a>
+        <ul class="nav-links" role="list">
+          <li><a href="/listen">Listen</a></li>
+          <li><a href="/watch">Watch</a></li>
+          <li><a href="/go">Go</a></li>
+          <li><a href="/discover">Discover</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/shop">Shop</a></li>
+          <li><a href="/partners">Partners</a></li>
+        </ul>
+        <a href="/membership" class="nav-listen-btn" onclick="krmlTrack('nav_membership_click')">
+          <span class="dot"></span>
+          Join
+        </a>
+        <button class="nav-menu-btn" aria-label="Open menu" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </nav>
 
-  <!-- HERO SECTION -->
-  <section class="hero" id="platform">
-    <div class="container">
-      <div class="grid">
-        <div class="hero-content">
-          <h1>Radiation Hardening at the Speed of Computation</h1>
-          <p class="hero-subhead">Cyclotron builds RadiantForge — the AI-driven digital twin platform transforming radiation and EMI resilience across defense, space, and critical infrastructure.</p>
-          <div class="hero-ctas">
-            <a href="#partner" class="btn btn-primary btn-lg">Request Partnership Access</a>
-            <a href="#solutions" class="btn btn-secondary btn-lg">Explore RadiantForge</a>
-            <a href="demo.html" class="btn btn-demo btn-lg">Try Interactive Demo →</a>
-          </div>
-          <div class="credibility-strip">
-            <span>Physics-Informed AI</span>
-            <span>Mission-Grade Security</span>
-            <span>Open Science Core</span>
-            <span>Defense-Ready Infrastructure</span>
-          </div>
+  <!-- ============================================================
+       HERO: RIGHT NOW IN MONTEREY BAY
+  ============================================================ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span>Right Now in Monterey Bay</span>
         </div>
-        <div class="hero-visual">
-          <img src="hero-satellites.jpg" alt="Satellites orbiting Earth in space" class="hero-image">
+        <h1 class="hero-title" id="hero-title">What's happening here, right now.</h1>
+
+        <!-- Low energy mode banner -->
+        <div class="low-energy-banner" id="lowEnergyBanner">
+          <span class="icon">◎</span>
+          Still happening around the Bay &nbsp;·&nbsp; <span id="lastUpdatedTime">Last updated 3h ago</span>
+        </div>
+
+        <!-- Feed renders here -->
+        <div class="hero-feed" id="heroFeed" role="list"></div>
+
+        <div class="hero-ctas">
+          <a href="/listen" class="btn btn--primary" onclick="krmlTrack('hero_listen_click')">
+            ▶ Listen Live
+          </a>
+          <a href="/go" class="btn btn--outline-light" onclick="krmlTrack('hero_go_click')">
+            See What's Happening Today
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEM SECTION -->
-  <section class="problem" id="solutions">
+  <!-- ============================================================
+       FEATURED SESSION
+  ============================================================ -->
+  <section class="section session-section" aria-labelledby="session-title">
     <div class="container">
-      <div class="grid">
-        <div class="problem-content">
-          <h2>The Radiation Bottleneck Is Holding Back Critical Systems</h2>
-          <p class="problem-copy">Electronics designed for space, defense, and nuclear environments must survive extreme radiation and electromagnetic interference. Yet qualification still depends on scarce physical facilities, destructive testing, and multi-year scheduling cycles.</p>
-          <ul class="pain-points">
-            <li>12–18 month facility wait times</li>
-            <li>Six- and seven-figure test campaigns</li>
-            <li>Destructive component failures</li>
-            <li>Tiny design search spaces</li>
-            <li>Knowledge trapped in silos</li>
-          </ul>
-          <p class="problem-bold">"Innovation should not wait for beam time."</p>
+      <div class="session-inner" id="featuredSession">
+        <div class="session-video-placeholder">
+          <button class="session-play-btn" onclick="krmlTrack('session_play', {sessionId: 'session-sara-watkins-2026'})" aria-label="Watch KRML Session">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,3 19,12 5,21"/>
+            </svg>
+          </button>
         </div>
-        <div class="problem-visual">
-          <img src="chip.jpg" alt="Microprocessor chip with circuit board" class="section-image">
+        <div class="session-info">
+          <p class="session-label">KRML Session</p>
+          <h2 class="session-title" id="session-title">Sara Watkins — Live from the Studio</h2>
+          <p class="session-desc">She came in the morning before her Golden Bough show. Three songs, one take each. The kind of session that makes this job feel like a privilege.</p>
+          <div class="session-ctas">
+            <a href="/watch" class="btn btn--primary" onclick="krmlTrack('session_watch_click')">Watch Now</a>
+            <a href="/go#sara-watkins-golden-bough" class="btn btn--outline-light" onclick="krmlTrack('session_event_click')">Tonight's Show →</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SOLUTION SECTION -->
-  <section class="solution">
+  <!-- ============================================================
+       EVENTS: TONIGHT / THIS WEEK
+  ============================================================ -->
+  <section class="section events-section" aria-labelledby="events-title">
     <div class="container">
-      <h2>Meet RadiantForge — The Digital Twin Engine for Radiation Resilience</h2>
-      <p class="solution-subhead">RadiantForge replaces slow, destructive radiation testing with validated, physics-informed AI simulation.</p>
-      <div class="grid grid-3 solution-cards">
-        <div class="card solution-card">
-          <div class="solution-card-icon">A</div>
-          <h3 class="card-title">Build Digital Twins</h3>
-          <p class="card-text">Create physics-accurate 3D models of devices, materials, and shielding using collaborative digital twin tooling.</p>
-        </div>
-        <div class="card solution-card">
-          <div class="solution-card-icon">B</div>
-          <h3 class="card-title">Predict Radiation Effects</h3>
-          <p class="card-text">Simulate TID, SEU/SEE, and EMI behavior in minutes — with confidence intervals and traceability.</p>
-        </div>
-        <div class="card solution-card">
-          <div class="solution-card-icon">C</div>
-          <h3 class="card-title">Optimize Before Fabrication</h3>
-          <p class="card-text">Iterate geometry, materials, and environments to maximize resilience before physical testing or tape-out.</p>
-        </div>
+      <div class="section-header">
+        <h2 class="section-header__title" id="events-title">Events</h2>
+        <a href="/go" class="section-header__link" onclick="krmlTrack('events_seeall_click')">Full Calendar →</a>
       </div>
-      <div class="grid grid-2 solution-visuals">
+      <div class="events-toggle" role="group" aria-label="Event filter">
+        <button class="events-toggle-btn active" data-filter="tonight" onclick="filterEvents('tonight', this)">Tonight</button>
+        <button class="events-toggle-btn" data-filter="weekend" onclick="filterEvents('weekend', this)">Weekend</button>
+        <button class="events-toggle-btn" data-filter="week" onclick="filterEvents('week', this)">This Week</button>
+      </div>
+      <div class="grid-3" id="eventsGrid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EXPLORE KRML / VIBES
+  ============================================================ -->
+  <section class="section" aria-labelledby="vibes-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-header__title" id="vibes-title">Explore KRML</h2>
+        <a href="/discover" class="section-header__link" onclick="krmlTrack('vibes_explore_click')">All Shows →</a>
+      </div>
+      <div class="vibes-grid" id="vibesGrid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TAKE KRML WITH YOU
+  ============================================================ -->
+  <section class="section takewithyou-section" aria-labelledby="takewithyou-title">
+    <div class="container">
+      <div class="takewithyou-inner">
         <div>
-          <img src="interferometer-hardware.png" alt="Atom interferometer hardware for quantum sensing" class="section-image">
+          <p class="takewithyou-label">Wherever You Are</p>
+          <h2 class="takewithyou-title" id="takewithyou-title">Leaving Monterey? Take KRML with you.</h2>
+          <p class="takewithyou-desc">The fog, the kelp, the music—you can carry it. KRML streams live 24 hours a day. Add it to your home screen, follow the playlist, or just keep the tab open.</p>
+          <div class="takewithyou-actions">
+            <button class="takewithyou-action" onclick="krmlTrack('takewithyou_listen')">
+              <div class="takewithyou-action-icon">📻</div>
+              <div class="takewithyou-action-text">
+                <strong>Listen Anywhere</strong>
+                <small>Stream KRML live on any device</small>
+              </div>
+            </button>
+            <button class="takewithyou-action" onclick="handleTextLink()">
+              <div class="takewithyou-action-icon">💬</div>
+              <div class="takewithyou-action-text">
+                <strong>Text Me the Link</strong>
+                <small>Get the streaming link on your phone</small>
+              </div>
+            </button>
+            <button class="takewithyou-action" onclick="krmlTrack('takewithyou_playlist')">
+              <div class="takewithyou-action-icon">🎵</div>
+              <div class="takewithyou-action-text">
+                <strong>Follow the Playlist</strong>
+                <small>Curated weekly by KRML DJs</small>
+              </div>
+            </button>
+            <button class="takewithyou-action" id="pwaInstallBtn" onclick="handlePWAInstall()" style="display:none">
+              <div class="takewithyou-action-icon">📲</div>
+              <div class="takewithyou-action-text">
+                <strong>Add to Home Screen</strong>
+                <small>One tap to KRML, no app store needed</small>
+              </div>
+            </button>
+          </div>
         </div>
+        <div class="takewithyou-visual">
+          <div class="takewithyou-phone-mock" aria-hidden="true">
+            <div class="phone-mock-player">
+              <div class="phone-mock-label">● Live · KRML 94.7</div>
+              <div class="phone-mock-track">Coastal Mornings</div>
+              <div class="phone-mock-artist">Sam Tidewell · Monterey Bay</div>
+              <div class="phone-mock-bar"><div class="phone-mock-bar-fill"></div></div>
+              <div class="phone-mock-controls">
+                <span class="phone-mock-btn">⏮</span>
+                <div class="phone-mock-play">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#1F1F1F">
+                    <polygon points="5,3 19,12 5,21"/>
+                  </svg>
+                </div>
+                <span class="phone-mock-btn">⏭</span>
+              </div>
+            </div>
+            <div class="phone-mock-items">
+              <div class="phone-mock-item">
+                <strong>Tonight in Monterey</strong>
+                Free music · Cannery Row · 5pm
+              </div>
+              <div class="phone-mock-item">
+                <strong>Sara Watkins</strong>
+                Golden Bough · 7:30pm · 3 tickets left
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MERCH DROP
+  ============================================================ -->
+  <section class="section merch-section" aria-labelledby="merch-title">
+    <div class="container">
+      <div class="merch-inner">
+        <div class="merch-image-placeholder" role="img" aria-label="Sheroes Tee — Spring 2026"></div>
         <div>
-          <img src="hero-interference.png" alt="Matter-wave interference pattern visualization" class="section-image">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- METRICS SECTION -->
-  <section class="metrics">
-    <div class="container">
-      <p class="metrics-title">From Months to Minutes</p>
-      <div class="grid grid-4">
-        <div class="metric-block">
-          <div class="metric-value">>80%</div>
-          <p class="metric-label">Reduction in design-to-validation cycle</p>
-        </div>
-        <div class="metric-block">
-          <div class="metric-value">&lt;1%</div>
-          <p class="metric-label">Target prediction error vs benchmark tests</p>
-        </div>
-        <div class="metric-block">
-          <div class="metric-value">>50%</div>
-          <p class="metric-label">Reduction in physical radiation testing burden</p>
-        </div>
-        <div class="metric-block">
-          <div class="metric-value">30+</div>
-          <p class="metric-label">Next-generation rad-hard architectures in development pipeline</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHO IT SERVES SECTION -->
-  <section class="serves" id="company">
-    <div class="container">
-      <h2>Built for Missions Where Failure Is Not an Option</h2>
-      <div class="serves-feature-image">
-        <img src="gps-denied-nav.png" alt="GPS-denied submarine navigation using quantum sensors" class="section-image" style="width:100%; max-height:480px;">
-      </div>
-      <div class="grid grid-2 serves-cards">
-        <div class="card">
-          <h3 class="card-title">Defense & Space Programs</h3>
-          <p class="card-text">Qualify mission electronics faster while maintaining regulatory and operational trust.</p>
-        </div>
-        <div class="card">
-          <h3 class="card-title">Semiconductor & Hardware Companies</h3>
-          <p class="card-text">Detect radiation vulnerabilities before fabrication and reduce costly redesign cycles.</p>
-        </div>
-        <div class="card">
-          <h3 class="card-title">National Laboratories</h3>
-          <p class="card-text">Accelerate material discovery and radiation research using AI-powered simulation.</p>
-        </div>
-        <div class="card">
-          <h3 class="card-title">Universities & Open Researchers</h3>
-          <p class="card-text">Access open-core tools, contribute validation data, and gain recognition through federated collaboration.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TECHNOLOGY SECTION -->
-  <section class="technology" id="technology">
-    <div class="container">
-      <div class="grid">
-        <div class="tech-content">
-          <h2>Built on Physics. Scaled with AI. Secured for Mission Use.</h2>
-          <ul class="tech-list">
-            <li>Physics-informed neural networks combining Monte Carlo simulation and experimental data</li>
-            <li>Graph neural networks modeling device topology</li>
-            <li>Transformer models capturing radiation spectra and temporal effects</li>
-            <li>Federated learning for classified and proprietary datasets</li>
-            <li>Explainable AI with full prediction traceability</li>
-          </ul>
-        </div>
-        <div class="tech-visual">
-          <img src="platform-dashboard.png" alt="RadiantForge platform dashboard with real-time sensor data" class="section-image">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GOVERNANCE SECTION -->
-  <section class="governance" id="security">
-    <div class="container">
-      <h2>Open Science at the Core. Secure Sovereignty at the Edge.</h2>
-      <div class="governance-feature-image">
-        <img src="federated-learning.png" alt="Federated learning network for digital twin AI" class="section-image" style="width:100%; max-height:480px;">
-      </div>
-      <div class="grid grid-2 governance-cards" id="community">
-        <div class="card governance-card">
-          <h3 class="governance-card-title">Open Core</h3>
-          <ul>
-            <li>Community validates AI predictions and datasets</li>
-            <li>Transparent model development</li>
-            <li>Contributor recognition and DOIs</li>
-            <li>Academic and national lab participation - Led by Naval Postgraduate School via NVIDIA's Omniverse and DGX GB300 SuperPod</li>
-          </ul>
-        </div>
-        <div class="card governance-card">
-          <h3 class="governance-card-title">Strategic Perimeter</h3>
-          <ul>
-            <li>FedRAMP-ready architecture</li>
-            <li>ITAR-aligned controls</li>
-            <li>Encrypted compute enclaves</li>
-            <li>Mission-specific deployment environments</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VISION SECTION -->
-  <section class="vision" id="vision">
-    <div class="container">
-      <div class="vision-content">
-        <p class="vision-label">Our Vision</p>
-        <p class="vision-statement">
-          You are invited to lead the transition from a hardware-constrained past to a <span class="highlight">simulation-first future</span> where the 18-month radiation testing bottleneck is finally broken. Your participation in RadiantForge is the key to transforming your development cycles from a multi-million dollar gamble into a <span class="highlight">high-fidelity, AI-driven certainty</span>. By joining this ecosystem, you aren't just adopting a tool—you are securing a strategic advantage that allows you to design, validate, and deploy mission-critical electronics at the <span class="highlight">speed of computation</span>, ensuring your projects reach the launchpad while your competitors are still waiting for beam time. Join us in forging a new future where we bridge the gap between open-science acceleration and industrial-grade security, forging a <span class="highlight">global standard</span> that ensures the hardware powering our modern world is resilient, scalable, and built to survive the harshest environments on Earth and beyond.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA SECTION -->
-  <section class="final-cta" id="partner">
-    <div class="container">
-      <h2>Build the Next Generation of Radiation-Resilient Systems</h2>
-      <p class="final-cta-copy">RadiantForge is forming early partnerships with government agencies, industry leaders, and research institutions to co-develop the future of radiation-hardened electronics.</p>
-      
-      <form class="partner-form" action="https://formspree.io/f/mojnaqqv" method="POST">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Name *</label>
-            <input type="text" id="name" name="name" required placeholder="Your name">
+          <div class="merch-drop-badge">
+            <span>◉</span> Limited Drop
           </div>
-          <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" required placeholder="you@organization.com">
+          <h2 class="merch-title" id="merch-title">Sheroes Tee — Spring 2026</h2>
+          <p class="merch-desc">Vintage wash. Wide cut. "Sheroes / KRML" in Lucía's handwriting. 100% organic cotton. Made in limited quantities—when they're gone, they're gone.</p>
+          <p class="merch-principle">Artifacts of place, moments, and belonging.</p>
+          <p class="merch-price">$42</p>
+          <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+            <a href="https://krml.fourthwall.com/sheroes-tee" class="btn btn--primary" target="_blank" rel="noopener" onclick="krmlTrack('merch_shop_click', {itemId:'sheroes-tee'})">Shop Now</a>
+            <a href="/shop" class="btn btn--outline" onclick="krmlTrack('merch_alldrops_click')">All Drops →</a>
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="organization">Organization *</label>
-            <input type="text" id="organization" name="organization" required placeholder="Company or institution">
-          </div>
-          <div class="form-group">
-            <label for="role">Role</label>
-            <input type="text" id="role" name="role" placeholder="Your title or role">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="sector">Sector *</label>
-          <select id="sector" name="sector" required>
-            <option value="" disabled selected>Select your sector</option>
-            <option value="defense">Defense & Space Programs</option>
-            <option value="semiconductor">Semiconductor & Hardware</option>
-            <option value="national-lab">National Laboratory</option>
-            <option value="university">University & Research</option>
-            <option value="government">Government Agency</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="message">How can RadiantForge help you?</label>
-          <textarea id="message" name="message" placeholder="Tell us about your radiation hardening challenges or partnership interests..."></textarea>
-        </div>
-        <div class="form-submit">
-          <button type="submit" class="btn btn-primary btn-lg">Request Partnership Access</button>
-        </div>
-      </form>
-
-      <p class="final-cta-small">Join the RadiantForge Alliance — where simulation becomes infrastructure.</p>
+      </div>
     </div>
   </section>
 
+  <!-- ============================================================
+       MEMBERSHIP
+  ============================================================ -->
+  <section class="section membership-section" aria-labelledby="membership-title">
+    <div class="container">
+      <div class="membership-inner">
+        <p class="membership-label">Soundtrack Club</p>
+        <h2 class="membership-title" id="membership-title">Stay part of Monterey Bay,<br>wherever you are.</h2>
+        <p class="membership-desc">KRML is the sound of this place. Membership keeps it going—and keeps you connected to it.</p>
+        <div class="membership-cards" id="membershipCards"></div>
+        <a href="/membership" class="btn btn--primary" onclick="krmlTrack('membership_join_click')">Join KRML</a>
+      </div>
+    </div>
+  </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
+  <!-- ============================================================
+       CULTURAL PULSE TEASER (V2-ready)
+  ============================================================ -->
+  <section class="section pulse-section" aria-labelledby="pulse-title">
+    <div class="container">
+      <div class="pulse-inner">
+        <div>
+          <p class="t-label text-muted" style="margin-bottom:var(--space-2)">KRML Cultural Pulse</p>
+          <h2 class="t-headline" id="pulse-title" style="margin-bottom:var(--space-2)">What Monterey Bay is listening to right now</h2>
+          <p class="t-body text-muted" style="margin-bottom:var(--space-4)">Listening in Carmel, Seaside, Santa Cruz, Austin, and 41 other cities. Real taste, real time.</p>
+          <a href="/discover" class="btn btn--ocean" onclick="krmlTrack('pulse_discover_click')">See the KRML Community</a>
+        </div>
+        <div class="pulse-items" id="pulseItems">
+          <div class="pulse-item">
+            <span class="pulse-item-dot"></span>
+            <div class="pulse-item-text">
+              <strong>Listening in</strong>
+              <small>Carmel · Seaside · Santa Cruz · Austin · 41 more</small>
+            </div>
+          </div>
+          <div class="pulse-item">
+            <span class="pulse-item-dot pulse-item-dot--gold"></span>
+            <div class="pulse-item-text">
+              <strong>Trending: Sara Watkins</strong>
+              <small>Up 340% since session drop this morning</small>
+            </div>
+          </div>
+          <div class="pulse-item">
+            <span class="pulse-item-dot"></span>
+            <div class="pulse-item-text">
+              <strong>Most-clicked event</strong>
+              <small>Sara Watkins · Golden Bough · Tonight</small>
+            </div>
+          </div>
+          <div class="pulse-item">
+            <span class="pulse-item-dot pulse-item-dot--gold"></span>
+            <div class="pulse-item-text">
+              <strong>Coastal Mornings</strong>
+              <small>Highest engagement show this week</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EMAIL CAPTURE
+  ============================================================ -->
+  <section class="section email-section" aria-labelledby="email-title">
+    <div class="container">
+      <div class="email-inner">
+        <h2 class="email-title" id="email-title">Monterey in your inbox.</h2>
+        <p class="email-desc">A weekly note on what's worth your time. Music, events, sessions, and whatever's good right now. No noise.</p>
+        <form class="email-form" id="emailForm" onsubmit="handleEmailSubmit(event)">
+          <input
+            type="email"
+            class="email-input"
+            placeholder="your@email.com"
+            required
+            aria-label="Email address"
+            id="emailInput"
+          />
+          <button type="submit" class="btn btn--primary">Subscribe</button>
+        </form>
+        <p class="t-small text-muted mt-2" id="emailConfirm" style="display:none">You're in. Look for it next week.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-logo">CYCLOTRON<span>.</span></div>
-          <p class="footer-mission">Building RadiantForge — the AI-driven digital twin platform for radiation and EMI hardening across defense, space, and critical infrastructure.</p>
+        <div>
+          <div class="footer-brand-name">KRML <span>94.7</span></div>
+          <p class="footer-brand-desc">The daily interface to Monterey Bay culture—where music, place, and people meet in real time.</p>
         </div>
-        <div class="footer-column">
-          <h4>Platform</h4>
-          <ul>
-            <li><a href="#platform">Overview</a></li>
-            <li><a href="#solutions">RadiantForge</a></li>
-            <li><a href="#technology">Technology</a></li>
+        <div>
+          <p class="footer-col-title">Listen</p>
+          <ul class="footer-links" role="list">
+            <li><a href="/listen">Live Stream</a></li>
+            <li><a href="/discover">Shows & DJs</a></li>
+            <li><a href="/watch">KRML Sessions</a></li>
+            <li><a href="/discover">Artists</a></li>
           </ul>
         </div>
-        <div class="footer-column">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#company">About</a></li>
-            <li><a href="#community">Community</a></li>
-            <li><a href="#security">Security</a></li>
+        <div>
+          <p class="footer-col-title">Experience</p>
+          <ul class="footer-links" role="list">
+            <li><a href="/go">Events</a></li>
+            <li><a href="/community">Community</a></li>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="/membership">Membership</a></li>
           </ul>
         </div>
-        <div class="footer-column">
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="mailto:partners@cyclotron.us">partners@cyclotron.us</a></li>
-            <li><a href="#partner">Partnership Access</a></li>
+        <div>
+          <p class="footer-col-title">KRML</p>
+          <ul class="footer-links" role="list">
+            <li><a href="/partners">Partners</a></li>
+            <li><a href="/community">Submit Music</a></li>
+            <li><a href="/stay/post-ranch">Hotel Concierge</a></li>
+            <li><a href="/culture/monterey/archives">Archives</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copyright">&copy; 2026 Cyclotron. All rights reserved.</p>
-        <div class="footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Security</a>
-        </div>
+        <p class="footer-bottom-copy">© 2026 KRML · Monterey Bay, California</p>
+        <div class="footer-bottom-freq">94.7</div>
       </div>
     </div>
   </footer>
 
+  <!-- ============================================================
+       DATA + SCRIPTS
+  ============================================================ -->
+  <script src="/data.js"></script>
+  <script>
+    // ============================================================
+    // PLAYER STATE
+    // ============================================================
+    let isPlaying = false;
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const icon = document.getElementById("playIcon");
+      if (isPlaying) {
+        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+      } else {
+        icon.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
+      }
+      krmlTrack("player_toggle", { playing: isPlaying });
+    }
+
+    // ============================================================
+    // RENDER RIGHT NOW HERO FEED
+    // ============================================================
+    function renderHeroFeed() {
+      const feed = document.getElementById("heroFeed");
+      const banner = document.getElementById("lowEnergyBanner");
+      const items = getActiveRightNowItems(KRML_DATA.rightNowItems);
+      const sorted = sortRightNow(items);
+      const lowEnergy = isLowEnergyMode(KRML_DATA.rightNowItems);
+
+      if (lowEnergy) {
+        banner.classList.add("visible");
+        document.getElementById("lastUpdatedTime").textContent = "Last updated 3h ago";
+      }
+
+      // Show up to 4 items in hero
+      const display = sorted.slice(0, 4);
+      feed.innerHTML = display.map(item => {
+        const tierClass = item.urgencyTier === "P1_FLASH" ? "p1" :
+                          item.urgencyTier === "P2_DAILY" ? "p2" : "p3";
+        const tierLabel = getUrgencyLabel(item.urgencyTier);
+        return `
+          <div class="hero-feed-item hero-feed-item--${tierClass}" role="listitem"
+               onclick="krmlTrack('feed_item_click', {id:'${item.id}', tier:'${item.urgencyTier}'})">
+            <div class="feed-item-tier feed-item-tier--${tierClass}">${tierLabel}</div>
+            <div class="feed-item-title">${item.title}</div>
+            <div class="feed-item-desc">${item.description}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ============================================================
+    // RENDER EVENTS GRID
+    // ============================================================
+    const allEvents = KRML_DATA.events;
+    let currentFilter = "tonight";
+
+    function filterEvents(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".events-toggle-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderEvents();
+      krmlTrack("events_filter", { filter });
+    }
+
+    function renderEvents() {
+      const grid = document.getElementById("eventsGrid");
+      const now = new Date("2026-05-13T14:00:00");
+      const todayEnd = new Date("2026-05-14T04:00:00");
+      const weekendEnd = new Date("2026-05-18T04:00:00");
+      const weekEnd = new Date("2026-05-21T04:00:00");
+
+      let filtered = allEvents.filter(e => {
+        const start = new Date(e.startDateTime);
+        if (currentFilter === "tonight") return start >= now && start < todayEnd;
+        if (currentFilter === "weekend") return start >= now && start < weekendEnd;
+        return start >= now && start < weekEnd;
+      });
+
+      if (filtered.length === 0) {
+        filtered = allEvents.slice(0, 3);
+      }
+
+      const venues = KRML_DATA.venues;
+      grid.innerHTML = filtered.slice(0, 6).map(event => {
+        const venue = venues.find(v => v.id === event.venueId);
+        const tierClass = event.urgencyTier === "P1_FLASH" ? "p1" :
+                          event.urgencyTier === "P2_DAILY" ? "p2" : "";
+        const tierLabel = event.urgencyTier === "P1_FLASH" ? "Tonight" :
+                          event.urgencyTier === "P2_DAILY" ? "Today" : "";
+        const isFree = event.tags.includes("free");
+        return `
+          <div class="event-card" role="listitem"
+               onclick="krmlTrack('event_card_click', {id:'${event.id}'})">
+            <div class="event-card-image">
+              ${tierClass ? `<span class="event-card-urgency event-card-urgency--${tierClass}">${tierLabel}</span>` : ""}
+            </div>
+            <div class="event-card-body">
+              <div class="event-card-venue">${venue ? venue.name : "Monterey Bay"} · ${venue ? venue.city : ""}</div>
+              <div class="event-card-title">${event.name}</div>
+              <div class="event-card-time">${formatEventTime(event.startDateTime)}</div>
+              <div class="event-card-footer">
+                <div class="event-card-tags">
+                  ${isFree ? '<span class="tag tag--ocean">Free</span>' : ""}
+                  ${event.tags.includes("krml-live") ? '<span class="tag tag--ocean">KRML Live</span>' : ""}
+                </div>
+                ${event.ticketUrl
+                  ? `<a href="${event.ticketUrl}" class="event-card-ticket" target="_blank" rel="noopener" onclick="krmlTrack('event_ticket_click', {id:'${event.id}'})">Tickets →</a>`
+                  : isFree ? '<span class="event-card-ticket">Free Entry</span>' : ""
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ============================================================
+    // RENDER VIBES GRID
+    // ============================================================
+    function renderVibes() {
+      const grid = document.getElementById("vibesGrid");
+      const vibeMap = {
+        "sheroes": { modifier: "sheroes", tag: "Show" },
+        "long-strange-trip": { modifier: "long-strange-trip", tag: "Show" },
+        "made-here": { modifier: "made-here", tag: "Show" },
+        "coastal-mornings": { modifier: "coastal-mornings", tag: "Show" }
+      };
+
+      grid.innerHTML = KRML_DATA.shows.slice(0, 4).map(show => {
+        const vm = vibeMap[show.id] || {};
+        const nextAir = show.airTimes[0];
+        const timeStr = nextAir ? `${nextAir.day} · ${nextAir.start}` : "";
+        return `
+          <div class="vibe-card vibe-card--${vm.modifier}" role="listitem"
+               onclick="krmlTrack('vibe_card_click', {showId:'${show.id}'})">
+            <div class="vibe-card-bg"></div>
+            <div class="vibe-card-pattern"></div>
+            <div class="vibe-card-overlay"></div>
+            <div class="vibe-card-content">
+              <div class="vibe-card-tag">${vm.tag || "KRML"}</div>
+              <div class="vibe-card-title">${show.name}</div>
+              <div class="vibe-card-time">${timeStr}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ============================================================
+    // RENDER MEMBERSHIP CARDS
+    // ============================================================
+    function renderMembership() {
+      const container = document.getElementById("membershipCards");
+      container.innerHTML = KRML_DATA.membershipTiers.map(tier => {
+        return `
+          <div class="membership-card ${tier.featured ? "membership-card--featured" : ""}">
+            <div class="membership-card-name">${tier.name}</div>
+            <div class="membership-card-price">$${tier.price}<span> / ${tier.billingInterval}</span></div>
+            <ul class="membership-card-benefits">
+              ${tier.benefits.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+            <p class="membership-emotional-job">"${tier.emotionalJob}"</p>
+            <a href="/membership" class="btn ${tier.featured ? "btn--primary" : "btn--outline-light"}"
+               onclick="krmlTrack('membership_tier_click', {tier:'${tier.id}'})">
+              Join for $${tier.price}/${tier.billingInterval}
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ============================================================
+    // EMAIL CAPTURE
+    // ============================================================
+    function handleEmailSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("emailInput").value;
+      krmlTrack("email_subscribe", { email });
+      document.getElementById("emailForm").style.display = "none";
+      document.getElementById("emailConfirm").style.display = "block";
+    }
+
+    // ============================================================
+    // TEXT LINK
+    // ============================================================
+    function handleTextLink() {
+      const phone = prompt("What's your phone number? We'll send the KRML streaming link.");
+      if (phone) krmlTrack("takewithyou_text_link", { phone_provided: true });
+    }
+
+    // ============================================================
+    // PWA INSTALL
+    // ============================================================
+    let deferredPWAPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPWAPrompt = e;
+      document.getElementById("pwaInstallBtn").style.display = "flex";
+    });
+
+    function handlePWAInstall() {
+      if (deferredPWAPrompt) {
+        deferredPWAPrompt.prompt();
+        deferredPWAPrompt.userChoice.then(result => {
+          krmlTrack("pwa_install", { outcome: result.outcome });
+          deferredPWAPrompt = null;
+        });
+      }
+    }
+
+    // ============================================================
+    // MOBILE MENU (stub — expand for full nav)
+    // ============================================================
+    function toggleMenu() {
+      krmlTrack("nav_menu_open");
+      // V2: render full-screen mobile menu overlay
+    }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHeroFeed();
+      renderEvents();
+      renderVibes();
+      renderMembership();
+
+      // Register service worker
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+
+      // Track page view
+      krmlTrack("page_view", { page: "homepage" });
+    });
+  </script>
 </body>
 </html>

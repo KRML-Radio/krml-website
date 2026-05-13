@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRML Archives — Monterey Bay Culture</title>
+  <meta name="description" content="KRML's archive of Monterey Bay culture—past events, sessions, DJ picks, surf reports, and cultural notes.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1F1F1F">
+  <style>
+    :root {
+      --color-sand: #F5F3EF; --color-fog: #E8ECEB; --color-charcoal: #1F1F1F;
+      --color-ocean: #2F5D62; --color-gold: #C9A66B; --color-gold-light: #E2C48A;
+      --color-border: #D8D4CE; --color-text-muted: #6B6560; --color-surface: #F0EDE8;
+      --color-urgency-flash: #C0392B;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;
+      --radius-sm:4px;--radius-md:8px;--radius-lg:16px;--transition:200ms ease;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:var(--font-sans);background:var(--color-sand);color:var(--color-charcoal);line-height:1.5}
+    a{color:inherit;text-decoration:none} button{cursor:pointer;border:none;background:none;font:inherit}
+
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245,243,239,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border); height: 60px;
+    }
+    .nav-inner {
+      max-width: 1000px; margin: 0 auto; height: 100%;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-3);
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 1.25rem; letter-spacing: 0.08em; }
+    .nav-logo span { color: var(--color-gold); }
+    .nav-back { font-size: 0.8125rem; color: var(--color-text-muted); }
+    .nav-back:hover { color: var(--color-charcoal); }
+
+    .archive-header {
+      background: var(--color-charcoal); color: var(--color-sand);
+      padding: var(--space-6) var(--space-3) var(--space-5);
+    }
+    .archive-header-inner { max-width: 1000px; margin: 0 auto; }
+    .archive-breadcrumb {
+      font-size: 0.75rem; color: rgba(245,243,239,0.4);
+      margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);
+    }
+    .archive-breadcrumb a:hover { color: rgba(245,243,239,0.8); }
+    .archive-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.1; margin-bottom: var(--space-2);
+    }
+    .archive-desc { font-size: 0.9375rem; color: rgba(245,243,239,0.65); max-width: 560px; line-height: 1.65; }
+
+    .archive-content { max-width: 1000px; margin: 0 auto; padding: var(--space-5) var(--space-3); }
+
+    /* FILTERS */
+    .archive-filters {
+      display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-5);
+    }
+    .filter-btn {
+      font-size: 0.8125rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1.5px solid var(--color-border); color: var(--color-text-muted);
+      transition: all var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--color-charcoal); color: var(--color-sand); border-color: var(--color-charcoal);
+    }
+
+    /* LOCATION TABS */
+    .location-tabs {
+      display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2);
+    }
+    .location-tab {
+      font-size: 0.875rem; font-weight: 500; padding: 6px 0;
+      color: var(--color-text-muted); border-bottom: 2px solid transparent;
+      margin-bottom: -1px; transition: all var(--transition);
+    }
+    .location-tab.active { color: var(--color-charcoal); border-bottom-color: var(--color-charcoal); }
+    .location-tab:hover { color: var(--color-charcoal); }
+
+    /* ARCHIVE GRID */
+    .archive-grid { display: grid; gap: var(--space-3); }
+    @media(min-width:600px){ .archive-grid { grid-template-columns: 1fr 1fr; } }
+    @media(min-width:900px){ .archive-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+    .archive-card {
+      background: var(--color-fog); border: 1px solid var(--color-border);
+      border-radius: var(--radius-md); padding: var(--space-3); cursor: pointer;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .archive-card:hover { border-color: var(--color-ocean); box-shadow: 0 4px 16px rgba(47,93,98,0.1); }
+    .archive-card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--space-2);
+    }
+    .archive-card-type {
+      font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 999px; background: var(--color-border); color: var(--color-text-muted);
+    }
+    .archive-card-type--event_highlight { background: rgba(47,93,98,0.1); color: var(--color-ocean); }
+    .archive-card-type--session_drop { background: rgba(201,166,107,0.15); color: #8a6d3a; }
+    .archive-card-type--dj_pick { background: rgba(106,90,205,0.1); color: #5a4a9a; }
+    .archive-card-type--surf_report { background: rgba(0,128,180,0.1); color: #0070a0; }
+    .archive-card-date { font-size: 0.75rem; color: var(--color-text-muted); }
+    .archive-card-title { font-family: var(--font-serif); font-size: 0.9375rem; line-height: 1.35; margin-bottom: 4px; }
+    .archive-card-desc { font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.5; margin-bottom: var(--space-2); }
+    .archive-card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+    .archive-tag {
+      font-size: 0.625rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 999px; background: var(--color-sand); color: var(--color-text-muted);
+    }
+
+    /* PAGINATION */
+    .archive-pagination {
+      display: flex; align-items: center; justify-content: center;
+      gap: var(--space-2); padding-top: var(--space-5);
+    }
+    .pagination-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--color-border);
+      font-size: 0.875rem; color: var(--color-text-muted); transition: all var(--transition);
+    }
+    .pagination-btn:hover { border-color: var(--color-charcoal); color: var(--color-charcoal); }
+    .pagination-btn.active { background: var(--color-charcoal); color: var(--color-sand); border-color: var(--color-charcoal); }
+    .pagination-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* SEO CONTEXT */
+    .seo-context {
+      background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4);
+      margin-top: var(--space-6);
+    }
+    .seo-context-title { font-family: var(--font-serif); font-size: 1.125rem; margin-bottom: var(--space-2); }
+    .seo-context-body { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.65; }
+    .seo-links { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-3); }
+    .seo-link { font-size: 0.8125rem; color: var(--color-ocean); font-weight: 600; }
+    .seo-link:hover { text-decoration: underline; }
+
+    .footer {
+      background: var(--color-charcoal); color: rgba(245,243,239,0.45);
+      padding: var(--space-4) var(--space-3); text-align: center; font-size: 0.8125rem; margin-top: var(--space-6);
+    }
+    .footer a { color: rgba(245,243,239,0.6); }
+    .footer a:hover { color: var(--color-sand); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">KRML <span>94.7</span></a>
+      <a href="/" class="nav-back">← Back to KRML</a>
+    </div>
+  </nav>
+
+  <div class="archive-header">
+    <div class="archive-header-inner">
+      <div class="archive-breadcrumb">
+        <a href="/">KRML</a> <span>›</span>
+        <a href="/culture/">Culture</a> <span>›</span>
+        <span id="locationBreadcrumb">Monterey Bay</span> <span>›</span>
+        <span>Archives</span>
+      </div>
+      <h1 class="archive-title" id="archiveTitle">Monterey Bay · Cultural Archive</h1>
+      <p class="archive-desc">Everything that was Right Now—preserved. Past events, sessions, surf reports, DJ picks, and cultural notes from the Monterey Bay region.</p>
+    </div>
+  </div>
+
+  <div class="archive-content">
+
+    <!-- Location Tabs -->
+    <div class="location-tabs" role="tablist" id="locationTabs">
+      <button class="location-tab active" data-location="all" onclick="filterByLocation('all', this)" role="tab">All Locations</button>
+      <button class="location-tab" data-location="monterey" onclick="filterByLocation('monterey', this)" role="tab">Monterey</button>
+      <button class="location-tab" data-location="carmel" onclick="filterByLocation('carmel', this)" role="tab">Carmel</button>
+      <button class="location-tab" data-location="big-sur" onclick="filterByLocation('big-sur', this)" role="tab">Big Sur</button>
+      <button class="location-tab" data-location="pacific-grove" onclick="filterByLocation('pacific-grove', this)" role="tab">Pacific Grove</button>
+      <button class="location-tab" data-location="marina" onclick="filterByLocation('marina', this)" role="tab">Marina</button>
+    </div>
+
+    <!-- Type Filters -->
+    <div class="archive-filters" role="group" aria-label="Filter by type">
+      <button class="filter-btn active" data-type="all" onclick="filterByType('all', this)">All</button>
+      <button class="filter-btn" data-type="event_highlight" onclick="filterByType('event_highlight', this)">Events</button>
+      <button class="filter-btn" data-type="session_drop" onclick="filterByType('session_drop', this)">Sessions</button>
+      <button class="filter-btn" data-type="dj_pick" onclick="filterByType('dj_pick', this)">DJ Picks</button>
+      <button class="filter-btn" data-type="surf_report" onclick="filterByType('surf_report', this)">Surf</button>
+      <button class="filter-btn" data-type="cultural_note" onclick="filterByType('cultural_note', this)">Notes</button>
+    </div>
+
+    <!-- Archive Grid -->
+    <div class="archive-grid" id="archiveGrid" role="list"></div>
+
+    <!-- Pagination -->
+    <div class="archive-pagination" id="pagination"></div>
+
+    <!-- SEO Context -->
+    <div class="seo-context">
+      <h2 class="seo-context-title">About This Archive</h2>
+      <p class="seo-context-body">
+        KRML's archive preserves every "Right Now" moment from the Monterey Bay region.
+        Events, sessions, DJ picks, surf conditions, and cultural notes—everything that was
+        happening, kept for the record. Browse by location, type, or artist.
+        The archive is updated continuously as new moments expire from the live feed.
+      </p>
+      <div class="seo-links">
+        <a href="/discover" class="seo-link">Discover Artists →</a>
+        <a href="/watch" class="seo-link">All Sessions →</a>
+        <a href="/go" class="seo-link">Upcoming Events →</a>
+        <a href="/culture/carmel/archives" class="seo-link">Carmel Archives →</a>
+        <a href="/culture/big-sur/archives" class="seo-link">Big Sur Archives →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <a href="/">KRML 94.7</a> · Monterey Bay, California ·
+    <a href="/community">Submit Music</a> · <a href="/partners">Partners</a>
+  </footer>
+
+  <script src="/data.js"></script>
+  <script>
+    // Mock archive data — in production this would come from a CMS/API
+    // including all expired rightNowItems + historical records
+    const ARCHIVE_MOCK = [
+      ...KRML_DATA.rightNowItems,
+      // Simulate expired/historical items
+      {
+        id: "arch-001", title: "Big Wave Alert: Maverick's Swell Hits Asilomar", slug: "surf-mavericks-0412",
+        type: "surf_report", description: "10–15ft faces at dawn. The kind of morning that makes Monterey Bay what it is.",
+        timestamp: "2026-04-12T07:00:00", expirationTime: "2026-04-12T20:00:00",
+        urgencyTier: "P1_FLASH", priority: "now", autoGenerated: true,
+        locationTags: ["asilomar", "pacific-grove"], vibeTags: ["surf", "big-wave"]
+      },
+      {
+        id: "arch-002", title: "KRML Session: Del McCoury Band — Studio A", slug: "session-del-mccoury-2025",
+        type: "session_drop", description: "Del and the boys set up in Studio A. The crew came in for lunch and ended up staying until 6pm.",
+        timestamp: "2025-11-08T12:00:00", expirationTime: "2025-11-15T00:00:00",
+        urgencyTier: "P2_DAILY", priority: "today", autoGenerated: false,
+        locationTags: ["monterey"], vibeTags: ["bluegrass", "session", "americana"]
+      },
+      {
+        id: "arch-003", title: "Monterey Jazz Festival Weekend — Day 1",
+        slug: "jazz-fest-day1-2025", type: "festival",
+        description: "The 68th Monterey Jazz Festival opens. Three stages, thirty artists, and the kind of September air that makes it perfect.",
+        timestamp: "2025-09-19T16:00:00", expirationTime: "2025-09-20T00:00:00",
+        urgencyTier: "P1_FLASH", priority: "now", autoGenerated: false,
+        locationTags: ["monterey"], vibeTags: ["jazz", "festival", "outdoor"]
+      },
+      {
+        id: "arch-004", title: "Lucía's Pick: 'Diamonds and Rust' — Joan Baez, Live 1975",
+        slug: "dj-pick-lucia-baez-0301", type: "dj_pick",
+        description: "\"I play this every March. It just fits the light.\" — Lucía",
+        timestamp: "2026-03-01T14:00:00", expirationTime: "2026-03-02T07:00:00",
+        urgencyTier: "P2_DAILY", priority: "today", autoGenerated: false,
+        locationTags: [], vibeTags: ["folk", "dj-pick", "morning"]
+      },
+      {
+        id: "arch-005", title: "Road Note: Highway 1 Open at Deetjen's", slug: "road-hwy1-deetjens-0220",
+        type: "road_closure",
+        description: "After three weeks of repair work, Highway 1 through Big Sur reopened at Deetjen's. The coast is open.",
+        timestamp: "2026-02-20T10:00:00", expirationTime: "2026-02-20T23:59:00",
+        urgencyTier: "P2_DAILY", priority: "today", autoGenerated: false,
+        locationTags: ["big-sur"], vibeTags: ["road", "big-sur", "community"]
+      },
+      {
+        id: "arch-006", title: "Made Here: Marina Oyster Festival Recap", slug: "marina-oyster-2026",
+        type: "cultural_note",
+        description: "Three hours of local food, music, and fog. KRML was there. Photos and a playlist in the archive.",
+        timestamp: "2026-04-05T20:00:00", expirationTime: "2026-04-06T23:59:00",
+        urgencyTier: "P3_FEATURED", priority: "this_week", autoGenerated: false,
+        locationTags: ["marina"], vibeTags: ["food", "community", "local"]
+      }
+    ];
+
+    let currentType = "all";
+    let currentLocation = "all";
+    let page = 0;
+    const PER_PAGE = 9;
+
+    function filterByType(type, btn) {
+      currentType = type;
+      page = 0;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderArchive();
+      krmlTrack("archive_filter_type", { type });
+    }
+
+    function filterByLocation(loc, btn) {
+      currentLocation = loc;
+      page = 0;
+      document.querySelectorAll(".location-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (loc !== "all") {
+        document.getElementById("archiveTitle").textContent =
+          `${loc.charAt(0).toUpperCase() + loc.slice(1).replace(/-/g," ")} · Cultural Archive`;
+        document.getElementById("locationBreadcrumb").textContent =
+          loc.charAt(0).toUpperCase() + loc.slice(1).replace(/-/g," ");
+      } else {
+        document.getElementById("archiveTitle").textContent = "Monterey Bay · Cultural Archive";
+        document.getElementById("locationBreadcrumb").textContent = "Monterey Bay";
+      }
+      renderArchive();
+      krmlTrack("archive_filter_location", { location: loc });
+    }
+
+    function typeLabel(type) {
+      const labels = {
+        event_highlight: "Event", surf_report: "Surf", dj_pick: "DJ Pick",
+        session_drop: "Session", festival: "Festival", road_closure: "Road",
+        cultural_note: "Note", merch_drop: "Merch"
+      };
+      return labels[type] || type;
+    }
+
+    function renderArchive() {
+      let items = [...ARCHIVE_MOCK];
+      if (currentType !== "all") items = items.filter(i => i.type === currentType);
+      if (currentLocation !== "all") {
+        items = items.filter(i => i.locationTags && i.locationTags.includes(currentLocation));
+      }
+      items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      const total = items.length;
+      const slice = items.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+      const grid = document.getElementById("archiveGrid");
+
+      if (slice.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1;color:var(--color-text-muted);font-size:.9375rem;padding:var(--space-5) 0">
+          No archived items for this filter yet. Check back as the live feed expires new content.
+        </p>`;
+      } else {
+        grid.innerHTML = slice.map(item => {
+          const date = new Date(item.timestamp);
+          const dateStr = date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+          const tags = [...(item.locationTags || []), ...(item.vibeTags || [])].slice(0, 4);
+          return `
+            <div class="archive-card" role="listitem"
+                 onclick="krmlTrack('archive_card_click', {id:'${item.id}', type:'${item.type}'})">
+              <div class="archive-card-meta">
+                <span class="archive-card-type archive-card-type--${item.type}">${typeLabel(item.type)}</span>
+                <span class="archive-card-date">${dateStr}</span>
+              </div>
+              <div class="archive-card-title">${item.title}</div>
+              <div class="archive-card-desc">${item.description}</div>
+              <div class="archive-card-tags">
+                ${tags.map(t => `<span class="archive-tag">${t}</span>`).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderPagination(total);
+    }
+
+    function renderPagination(total) {
+      const pages = Math.ceil(total / PER_PAGE);
+      const container = document.getElementById("pagination");
+      if (pages <= 1) { container.innerHTML = ""; return; }
+      let html = `<button class="pagination-btn" onclick="goPage(${page - 1})" ${page === 0 ? "disabled" : ""}>← Prev</button>`;
+      for (let i = 0; i < pages; i++) {
+        html += `<button class="pagination-btn ${i === page ? "active" : ""}" onclick="goPage(${i})">${i + 1}</button>`;
+      }
+      html += `<button class="pagination-btn" onclick="goPage(${page + 1})" ${page >= pages - 1 ? "disabled" : ""}>Next →</button>`;
+      container.innerHTML = html;
+    }
+
+    function goPage(p) {
+      page = p;
+      renderArchive();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Check for location in URL: culture/[location]/archives
+    function initFromURL() {
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const cultureIdx = parts.indexOf("culture");
+      if (cultureIdx >= 0 && parts[cultureIdx + 1] && parts[cultureIdx + 1] !== "archives") {
+        const loc = parts[cultureIdx + 1];
+        const locTab = document.querySelector(`[data-location="${loc}"]`);
+        if (locTab) filterByLocation(loc, locTab);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initFromURL();
+      renderArchive();
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+      krmlTrack("archive_page_view", { location: currentLocation });
+    });
+  </script>
+</body>
+</html>
