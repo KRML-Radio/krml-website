@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover — KRML 94.7 Monterey Bay</title>
+  <meta name="description" content="Artists, DJs, shows, and the music being made around Monterey Bay. Curated by the people who know it best.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1F1F1F">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-sand:    #F5F3EF;
+      --color-fog:     #E8ECEB;
+      --color-charcoal:#1F1F1F;
+      --color-ocean:   #2F5D62;
+      --color-gold:    #C9A66B;
+      --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px;
+      --space-5: 40px; --space-6: 64px; --space-7: 96px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--color-sand);
+      color: var(--color-charcoal);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px; line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245,243,239,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(31,31,31,0.08);
+      padding: 0 var(--space-5); height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: Georgia, serif; font-size: 18px; font-weight: normal; color: var(--color-charcoal); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-logo span { color: var(--color-ocean); }
+    .nav-links { display: flex; gap: var(--space-5); list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--color-charcoal); text-decoration: none; opacity: 0.6; letter-spacing: 0.02em; text-transform: uppercase; transition: opacity 0.15s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; }
+    .nav-links a.active { color: var(--color-ocean); }
+    .nav-cta { background: var(--color-charcoal); color: var(--color-sand); border: none; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background 0.15s; }
+    .nav-cta:hover { background: var(--color-ocean); }
+    .nav-mobile-menu { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    @media (max-width: 768px) { .nav-links { display: none; } .nav-mobile-menu { display: block; } }
+
+    /* ── HERO ── */
+    .discover-hero {
+      background: var(--color-charcoal); color: var(--color-sand);
+      padding: var(--space-7) var(--space-5) var(--space-6);
+      position: relative; overflow: hidden;
+    }
+    .discover-hero::before {
+      content: "DISCOVER";
+      position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+      font-family: Georgia, serif; font-size: clamp(80px, 14vw, 180px);
+      font-weight: normal; color: rgba(255,255,255,0.025);
+      pointer-events: none; line-height: 1; white-space: nowrap;
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-3); }
+    .hero-inner h1 { font-family: Georgia, serif; font-size: clamp(36px, 6vw, 68px); font-weight: normal; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: var(--space-4); max-width: 640px; }
+    .hero-inner h1 em { font-style: normal; color: var(--color-gold); }
+    .hero-sub { font-size: 16px; line-height: 1.65; opacity: 0.65; max-width: 500px; margin-bottom: var(--space-5); }
+    .hero-nav-pills { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+    .hero-pill {
+      padding: 8px 18px; border-radius: 20px;
+      font-size: 13px; font-weight: 500;
+      border: 1.5px solid rgba(245,243,239,0.2);
+      background: none; color: rgba(245,243,239,0.7);
+      cursor: pointer; text-decoration: none;
+      transition: all 0.15s;
+    }
+    .hero-pill:hover, .hero-pill.active { background: rgba(245,243,239,0.12); color: var(--color-sand); border-color: rgba(245,243,239,0.4); }
+
+    /* ── TABS ── */
+    .tab-bar {
+      background: white; border-bottom: 1px solid rgba(31,31,31,0.08);
+      position: sticky; top: 56px; z-index: 90;
+    }
+    .tab-bar-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 var(--space-5);
+      display: flex; gap: 0; overflow-x: auto; scrollbar-width: none;
+    }
+    .tab-bar-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 0 var(--space-4); height: 48px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+      background: none; border: none; border-bottom: 2px solid transparent;
+      cursor: pointer; white-space: nowrap; color: var(--color-charcoal); opacity: 0.45;
+      transition: all 0.15s; flex-shrink: 0;
+    }
+    .tab-btn:hover { opacity: 0.8; }
+    .tab-btn.active { opacity: 1; color: var(--color-ocean); border-bottom-color: var(--color-ocean); }
+
+    /* ── MAIN ── */
+    .discover-main { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-5); }
+
+    .tab-panel { display: none; padding: var(--space-6) 0; }
+    .tab-panel.visible { display: block; }
+
+    /* ── SECTION HEADERS ── */
+    .section-header { margin-bottom: var(--space-5); }
+    .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-charcoal); opacity: 0.4; margin-bottom: var(--space-2); }
+    .section-header h2 { font-family: Georgia, serif; font-size: 32px; font-weight: normal; letter-spacing: -0.01em; }
+    .section-header p { font-size: 15px; opacity: 0.55; margin-top: var(--space-2); max-width: 540px; }
+
+    /* ── ARTISTS GRID ── */
+    .artists-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-4); }
+    .artist-card {
+      background: white; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(31,31,31,0.07);
+      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+    }
+    .artist-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(31,31,31,0.10); }
+    .artist-thumb {
+      aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .artist-initial {
+      font-family: Georgia, serif; font-size: 64px;
+      color: rgba(255,255,255,0.2); line-height: 1; user-select: none;
+    }
+    .artist-local-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(47,93,98,0.9); color: white;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 10px;
+    }
+    .artist-info { padding: var(--space-3) var(--space-3) var(--space-4); }
+    .artist-genres { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: var(--space-2); }
+    .genre-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 10px; background: rgba(31,31,31,0.06); color: rgba(31,31,31,0.55); }
+    .artist-name { font-family: Georgia, serif; font-size: 18px; font-weight: normal; margin-bottom: 4px; }
+    .artist-bio { font-size: 12px; line-height: 1.55; opacity: 0.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: var(--space-2); }
+    .artist-links { display: flex; gap: var(--space-3); }
+    .artist-link { font-size: 11px; font-weight: 600; color: var(--color-ocean); text-decoration: none; letter-spacing: 0.04em; }
+    .artist-link:hover { opacity: 0.7; }
+
+    /* ── DJ CARDS ── */
+    .dj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-4); }
+    .dj-card {
+      background: var(--color-charcoal); color: var(--color-sand);
+      border-radius: 16px; overflow: hidden;
+      display: grid; grid-template-columns: 100px 1fr;
+      transition: transform 0.2s; cursor: pointer;
+    }
+    .dj-card:hover { transform: translateY(-2px); }
+    .dj-photo {
+      aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-size: 36px; color: rgba(245,243,239,0.2);
+      position: relative;
+    }
+    .dj-on-air {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      background: var(--color-gold); color: var(--color-charcoal);
+      font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 8px; white-space: nowrap;
+    }
+    .dj-info { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); justify-content: center; }
+    .dj-show-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold); }
+    .dj-name { font-family: Georgia, serif; font-size: 20px; font-weight: normal; line-height: 1.2; }
+    .dj-bio { font-size: 12px; line-height: 1.55; opacity: 0.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .dj-ig { font-size: 11px; color: var(--color-gold); opacity: 0.7; }
+
+    /* ── VIBES / SHOWS ── */
+    .vibes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
+    .vibe-card {
+      border-radius: 16px; overflow: hidden; cursor: pointer;
+      position: relative; aspect-ratio: 3/2;
+      transition: transform 0.2s;
+    }
+    .vibe-card:hover { transform: scale(1.02); }
+    .vibe-bg { position: absolute; inset: 0; }
+    .vibe-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.75) 100%);
+    }
+    .vibe-content { position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-4); color: white; }
+    .vibe-airtimes { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-bottom: 6px; }
+    .vibe-name { font-family: Georgia, serif; font-size: 22px; font-weight: normal; line-height: 1.2; margin-bottom: 6px; }
+    .vibe-desc { font-size: 12px; line-height: 1.5; opacity: 0.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .vibe-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .vibe-tag-pill { font-size: 10px; padding: 3px 8px; border-radius: 10px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); }
+
+    /* ── EDITORIAL STORIES ── */
+    .editorial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    @media (max-width: 768px) { .editorial-grid { grid-template-columns: 1fr; } }
+    .editorial-featured { grid-column: 1 / -1; }
+
+    .story-card {
+      background: white; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(31,31,31,0.07);
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .story-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(31,31,31,0.10); }
+    .story-card.featured { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) { .story-card.featured { grid-template-columns: 1fr; } }
+    .story-thumb { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; }
+    .story-card.featured .story-thumb { aspect-ratio: auto; min-height: 280px; }
+    .story-thumb-label { font-family: Georgia, serif; font-size: 72px; color: rgba(255,255,255,0.18); user-select: none; }
+    .story-body { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); justify-content: center; }
+    .story-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ocean); }
+    .story-headline { font-family: Georgia, serif; font-size: 20px; font-weight: normal; line-height: 1.3; }
+    .story-card.featured .story-headline { font-size: 28px; }
+    .story-dek { font-size: 13px; line-height: 1.6; opacity: 0.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .story-meta { font-size: 11px; opacity: 0.35; letter-spacing: 0.03em; }
+    .story-read-link { font-size: 12px; font-weight: 700; color: var(--color-ocean); text-decoration: none; letter-spacing: 0.04em; }
+
+    /* ── VIBE FINDER ── */
+    .vibe-finder {
+      background: var(--color-charcoal); color: var(--color-sand);
+      border-radius: 20px; padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    .vibe-finder h3 { font-family: Georgia, serif; font-size: 26px; font-weight: normal; margin-bottom: var(--space-2); }
+    .vibe-finder h3 em { font-style: normal; color: var(--color-gold); }
+    .vibe-finder p { font-size: 14px; opacity: 0.55; margin-bottom: var(--space-4); }
+    .vibe-options { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4); }
+    .vibe-option {
+      padding: 10px 20px; border-radius: 20px;
+      font-size: 13px; font-weight: 500;
+      border: 1.5px solid rgba(245,243,239,0.15);
+      background: none; color: rgba(245,243,239,0.65);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .vibe-option:hover { background: rgba(245,243,239,0.08); color: var(--color-sand); }
+    .vibe-option.selected { background: var(--color-gold); color: var(--color-charcoal); border-color: var(--color-gold); }
+    .vibe-result { display: none; padding: var(--space-4); background: rgba(245,243,239,0.05); border-radius: 12px; border: 1px solid rgba(245,243,239,0.08); }
+    .vibe-result.visible { display: block; }
+    .vibe-result-show { font-family: Georgia, serif; font-size: 22px; margin-bottom: var(--space-2); }
+    .vibe-result-show span { color: var(--color-gold); }
+    .vibe-result-desc { font-size: 13px; opacity: 0.6; line-height: 1.6; margin-bottom: var(--space-3); }
+    .vibe-result-links { display: flex; gap: var(--space-3); }
+    .vibe-result-link { font-size: 12px; font-weight: 700; color: var(--color-gold); text-decoration: none; letter-spacing: 0.04em; }
+
+    /* ── MEMBERSHIP STRIP ── */
+    .discover-membership {
+      background: linear-gradient(135deg, var(--color-ocean) 0%, #1e3e42 100%);
+      border-radius: 16px; padding: var(--space-5) var(--space-6);
+      margin: 0 0 var(--space-6);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap;
+    }
+    .strip-copy h3 { font-family: Georgia, serif; font-size: 22px; font-weight: normal; color: white; margin-bottom: var(--space-2); }
+    .strip-copy p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+    .btn-strip { background: white; color: var(--color-ocean); padding: 12px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: all 0.15s; flex-shrink: 0; }
+    .btn-strip:hover { background: var(--color-gold); color: white; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--color-charcoal); color: var(--color-sand); padding: var(--space-6) var(--space-5) var(--space-5); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: var(--space-6); }
+    @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: var(--space-5); } }
+    @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+    .footer-brand-name { font-family: Georgia, serif; font-size: 18px; font-weight: normal; }
+    .footer-brand p { font-size: 13px; opacity: 0.45; line-height: 1.6; margin-top: var(--space-2); }
+    .footer-col h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.4; margin-bottom: var(--space-3); }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+    .footer-col a { font-size: 14px; color: inherit; text-decoration: none; opacity: 0.65; transition: opacity 0.15s; }
+    .footer-col a:hover { opacity: 1; }
+    .footer-bottom { max-width: 1200px; margin: var(--space-5) auto 0; padding-top: var(--space-4); border-top: 1px solid rgba(245,243,239,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+    .footer-bottom p { font-size: 12px; opacity: 0.3; }
+
+    /* ── AUDIO PLAYER ── */
+    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); border-top: 1px solid rgba(201,166,107,0.2); padding: 0 var(--space-5); height: 64px; display: flex; align-items: center; gap: var(--space-4); }
+    .player-play { width: 40px; height: 40px; border-radius: 50%; background: var(--color-gold); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.15s; }
+    .player-play:hover { transform: scale(1.05); }
+    .player-play svg { width: 16px; height: 16px; fill: var(--color-charcoal); }
+    .player-info { flex: 1; min-width: 0; }
+    .player-show { font-size: 12px; font-weight: 600; color: var(--color-gold); letter-spacing: 0.06em; text-transform: uppercase; }
+    .player-track { font-size: 13px; color: rgba(245,243,239,0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-freq { font-family: Georgia, serif; font-size: 20px; color: var(--color-gold); letter-spacing: -0.02em; opacity: 0.6; flex-shrink: 0; }
+    @media (max-width: 640px) { .player-freq { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO PLAYER -->
+  <div class="audio-player">
+    <button class="player-play" onclick="krmlTrack('player_toggle',{source:'discover'})" aria-label="Play">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="player-info">
+      <div class="player-show">Coastal Mornings</div>
+      <div class="player-track">Norah Jones — "Don't Know Why"</div>
+    </div>
+    <div class="player-freq">94.7</div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="/" class="nav-logo">KRML <span>94.7</span></a>
+    <ul class="nav-links">
+      <li><a href="/listen/">Listen</a></li>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/go/">Go</a></li>
+      <li><a href="/discover/" class="active">Discover</a></li>
+      <li><a href="/membership/">Join</a></li>
+      <li><a href="/shop/">Shop</a></li>
+    </ul>
+    <a href="/membership/" class="nav-cta">Join Club</a>
+    <button class="nav-mobile-menu" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="discover-hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Cultural Discovery · KRML 94.7</div>
+      <h1>Artists, shows,<br>and the <em>music</em><br>being made here.</h1>
+      <p class="hero-sub">Not an algorithm. Not a playlist. People who live here, curating what they love — and what Monterey Bay is making right now.</p>
+      <div class="hero-nav-pills">
+        <button class="hero-pill active" onclick="switchTab('vibes')">Shows &amp; Vibes</button>
+        <button class="hero-pill" onclick="switchTab('artists')">Artists</button>
+        <button class="hero-pill" onclick="switchTab('djs')">DJs</button>
+        <button class="hero-pill" onclick="switchTab('editorial')">Editorial</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar">
+    <div class="tab-bar-inner">
+      <button class="tab-btn active" data-tab="vibes" onclick="switchTab('vibes')">Shows &amp; Vibes</button>
+      <button class="tab-btn" data-tab="artists" onclick="switchTab('artists')">Artists</button>
+      <button class="tab-btn" data-tab="djs" onclick="switchTab('djs')">DJs</button>
+      <button class="tab-btn" data-tab="editorial" onclick="switchTab('editorial')">Editorial</button>
+    </div>
+  </div>
+
+  <div class="discover-main">
+
+    <!-- ── TAB: VIBES ── -->
+    <div class="tab-panel visible" id="tab-vibes">
+
+      <!-- Vibe Finder -->
+      <div class="vibe-finder">
+        <h3>What do you need <em>right now?</em></h3>
+        <p>Pick a feeling. We'll find the show.</p>
+        <div class="vibe-options">
+          <button class="vibe-option" data-vibe="morning" onclick="selectVibe(this,'morning')">Morning ritual</button>
+          <button class="vibe-option" data-vibe="latework" onclick="selectVibe(this,'latework')">Late-night work</button>
+          <button class="vibe-option" data-vibe="drive" onclick="selectVibe(this,'drive')">Long drive</button>
+          <button class="vibe-option" data-vibe="discover" onclick="selectVibe(this,'discover')">Find something new</button>
+          <button class="vibe-option" data-vibe="local" onclick="selectVibe(this,'local')">Know the bay</button>
+          <button class="vibe-option" data-vibe="deep" onclick="selectVibe(this,'deep')">Go deep</button>
+        </div>
+        <div class="vibe-result" id="vibe-result"></div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-eyebrow">On KRML 94.7</div>
+        <h2>Shows</h2>
+        <p>Each show is a cultural entry point — not a demographic, not a format. A way of hearing the world.</p>
+      </div>
+      <div class="vibes-grid" id="vibes-grid"></div>
+    </div>
+
+    <!-- ── TAB: ARTISTS ── -->
+    <div class="tab-panel" id="tab-artists">
+      <div class="section-header">
+        <div class="section-eyebrow">On KRML</div>
+        <h2>Artists</h2>
+        <p>Artists we play, book for sessions, and follow on stage. Some local. All chosen by people, not playlists.</p>
+      </div>
+      <div class="artists-grid" id="artists-grid"></div>
+    </div>
+
+    <!-- ── TAB: DJS ── -->
+    <div class="tab-panel" id="tab-djs">
+      <div class="section-header">
+        <div class="section-eyebrow">The People Behind the Mic</div>
+        <h2>DJs</h2>
+        <p>They know this place. They know the music. They pick it because they mean it.</p>
+      </div>
+      <div class="dj-grid" id="dj-grid"></div>
+    </div>
+
+    <!-- ── TAB: EDITORIAL ── -->
+    <div class="tab-panel" id="tab-editorial">
+      <div class="section-header">
+        <div class="section-eyebrow">KRML Editorial</div>
+        <h2>Stories</h2>
+        <p>Long reads, DJ picks, scene reports, and notes from the peninsula. Culture as dispatch.</p>
+      </div>
+      <div class="editorial-grid" id="editorial-grid"></div>
+    </div>
+
+    <!-- MEMBERSHIP STRIP (shown on all tabs) -->
+    <div class="discover-membership">
+      <div class="strip-copy">
+        <h3>Get to know it better from inside.</h3>
+        <p>Soundtrack Club members get early session access, DJ newsletters, and a closer look at what's being made here.</p>
+      </div>
+      <a href="/membership/" class="btn-strip" onclick="krmlTrack('membership_join_click',{source:'discover_strip'})">Join for $9/mo</a>
+    </div>
+
+  </div><!-- /discover-main -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-name">KRML 94.7</div>
+        <p>The Cultural Operating System for Monterey Bay.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Listen</h4>
+        <ul>
+          <li><a href="/listen/">Live Stream</a></li>
+          <li><a href="/listen/">Shows</a></li>
+          <li><a href="/listen/">DJs</a></li>
+          <li><a href="/watch/">Sessions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="/go/">Events</a></li>
+          <li><a href="/membership/">Soundtrack Club</a></li>
+          <li><a href="/shop/">Shop</a></li>
+          <li><a href="/culture/">Archive</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More</h4>
+        <ul>
+          <li><a href="/partners/">Partners</a></li>
+          <li><a href="/stay/">Hotel Concierge</a></li>
+          <li><a href="mailto:hello@krml.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KRML · Monterey Bay, CA · 94.7 FM</p>
+      <p><a href="/culture/" style="color:inherit;opacity:0.5;">Culture Archive</a></p>
+    </div>
+  </footer>
+
+  <script src="/data.js"></script>
+  <script>
+    krmlTrack('page_view', { page: 'discover' });
+
+    // ── TAB SWITCHING ──
+    function switchTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('visible'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.hero-pill').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(name) || (name === 'vibes' && b.textContent.includes('Vibes'))));
+      document.getElementById('tab-' + name).classList.add('visible');
+      krmlTrack('discover_tab', { tab: name });
+    }
+
+    // ── VIBE FINDER ──
+    const VIBE_MAP = {
+      morning:  { show: 'coastal-mornings', label: 'Coastal Mornings', note: 'Two hours of not pretending you\'re in a hurry. Sam Tidewell, every weekday morning.' },
+      latework: { show: 'long-strange-trip', label: 'Long Strange Trip', note: 'Deep cuts and live recordings. Pete Holloway, Friday nights. The winding roads.' },
+      drive:    { show: 'coastal-mornings', label: 'Coastal Mornings', note: 'Highway 1, fog optional. The station that sounds like this place.' },
+      discover: { show: 'made-here', label: 'Made Here', note: 'Artists, chefs, farmers, makers. The culture being created right now. Rosa Nakamura, Wednesdays.' },
+      local:    { show: 'made-here', label: 'Made Here', note: 'Third-generation Monterey meets what\'s being built today. The show about this exact place.' },
+      deep:     { show: 'long-strange-trip', label: 'Long Strange Trip', note: 'Every live recording, every deep cut, every detour. Pete\'s been at this for 12 years.' },
+    };
+
+    function selectVibe(btn, vibe) {
+      document.querySelectorAll('.vibe-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const rec = VIBE_MAP[vibe];
+      const show = KRML_DATA.shows.find(s => s.id === rec.show);
+      const airtime = show ? show.airTimes[0] : null;
+      const el = document.getElementById('vibe-result');
+      el.innerHTML = `
+        <div class="vibe-result-show">Your show: <span>${rec.label}</span></div>
+        <div class="vibe-result-desc">${rec.note}</div>
+        <div class="vibe-result-links">
+          <a href="/listen/" class="vibe-result-link" onclick="krmlTrack('vibe_card_click',{vibe:'${vibe}',show:'${rec.show}'})">Listen Now →</a>
+          ${airtime ? `<span class="vibe-result-link" style="opacity:0.5;cursor:default;">${airtime.day} · ${airtime.start}</span>` : ''}
+        </div>
+      `;
+      el.classList.add('visible');
+      krmlTrack('discover_vibe_select', { vibe, show: rec.show });
+    }
+
+    // ── SHOW GRADIENTS ──
+    const SHOW_GRADIENTS = {
+      'sheroes':          'linear-gradient(135deg, #5a2d4a 0%, #3a1d30 100%)',
+      'long-strange-trip':'linear-gradient(135deg, #2d4a2d 0%, #1a2f1a 100%)',
+      'made-here':        'linear-gradient(135deg, #4a3d2a 0%, #2f2518 100%)',
+      'coastal-mornings': 'linear-gradient(135deg, #2a3f52 0%, #162532 100%)',
+    };
+
+    function renderVibes() {
+      document.getElementById('vibes-grid').innerHTML = KRML_DATA.shows.map(show => {
+        const gradient = SHOW_GRADIENTS[show.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
+        const airtime = show.airTimes[0];
+        return `
+          <div class="vibe-card" onclick="krmlTrack('vibe_card_click',{id:'${show.id}'})">
+            <div class="vibe-bg" style="background:${gradient}"></div>
+            <div class="vibe-overlay"></div>
+            <div class="vibe-content">
+              <div class="vibe-airtimes">${airtime.day} · ${airtime.start}–${airtime.end}</div>
+              <div class="vibe-name">${show.name}</div>
+              <div class="vibe-desc">${show.description}</div>
+              <div class="vibe-tags">
+                ${show.vibeTags.slice(0,3).map(t => `<span class="vibe-tag-pill">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── ARTIST GRADIENTS ──
+    const ARTIST_GRADIENTS = {
+      'sara-watkins':              'linear-gradient(135deg, #4a3d5a 0%, #2a2035 100%)',
+      'del-mccoury':               'linear-gradient(135deg, #3d4a2a 0%, #222a14 100%)',
+      'the-bird-and-the-bee':      'linear-gradient(135deg, #2a4a4a 0%, #152828 100%)',
+      'monterey-peninsula-orchestra':'linear-gradient(135deg, #4a3a2a 0%, #2a2015 100%)',
+    };
+
+    function renderArtists() {
+      document.getElementById('artists-grid').innerHTML = KRML_DATA.artists.map(artist => {
+        const gradient = ARTIST_GRADIENTS[artist.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
+        const initial = artist.name.charAt(0);
+        const hasEvents = artist.upcomingEventIds && artist.upcomingEventIds.length > 0;
+        const hasSessions = artist.sessionIds && artist.sessionIds.length > 0;
+        return `
+          <div class="artist-card" onclick="krmlTrack('artist_card_click',{id:'${artist.id}'})">
+            <div class="artist-thumb" style="background:${gradient}">
+              <span class="artist-initial">${initial}</span>
+              ${artist.localFlag ? '<span class="artist-local-badge">Local</span>' : ''}
+            </div>
+            <div class="artist-info">
+              <div class="artist-genres">
+                ${artist.genres.slice(0,2).map(g => `<span class="genre-tag">${g}</span>`).join('')}
+              </div>
+              <div class="artist-name">${artist.name}</div>
+              <div class="artist-bio">${artist.shortBio}</div>
+              <div class="artist-links">
+                ${hasEvents ? `<a href="/go/" class="artist-link">Upcoming →</a>` : ''}
+                ${hasSessions ? `<a href="/watch/" class="artist-link">Session →</a>` : ''}
+                ${artist.externalLinks && artist.externalLinks.website ? `<a href="${artist.externalLinks.website}" class="artist-link" target="_blank" rel="noopener">Website →</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── DJS ──
+    const DJ_GRADIENTS = {
+      'dj-lucia': 'linear-gradient(135deg, #5a2d4a 0%, #3a1d30 100%)',
+      'dj-pete':  'linear-gradient(135deg, #2d4a2d 0%, #1a2f1a 100%)',
+      'dj-rosa':  'linear-gradient(135deg, #4a3d2a 0%, #2f2518 100%)',
+      'dj-sam':   'linear-gradient(135deg, #2a3f52 0%, #162532 100%)',
+    };
+
+    const ON_AIR_DJS = ['dj-lucia'];
+
+    function renderDJs() {
+      document.getElementById('dj-grid').innerHTML = KRML_DATA.djs.map(dj => {
+        const gradient = DJ_GRADIENTS[dj.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
+        const show = KRML_DATA.shows.find(s => s.id === dj.showIds[0]);
+        const onAir = ON_AIR_DJS.includes(dj.id);
+        const initial = dj.name.split(' ').map(w => w[0]).join('');
+        return `
+          <div class="dj-card" onclick="krmlTrack('dj_card_click',{id:'${dj.id}'})">
+            <div class="dj-photo" style="background:${gradient}">
+              <span>${initial}</span>
+              ${onAir ? '<span class="dj-on-air">On Air</span>' : ''}
+            </div>
+            <div class="dj-info">
+              ${show ? `<div class="dj-show-tag">${show.name}</div>` : ''}
+              <div class="dj-name">${dj.name}</div>
+              <div class="dj-bio">${dj.bio}</div>
+              ${dj.socialLinks && dj.socialLinks.instagram ? `<div class="dj-ig">${dj.socialLinks.instagram}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── EDITORIAL STORIES (mock) ──
+    const STORIES = [
+      {
+        id: 'story-fog-acoustics',
+        kicker: 'Place',
+        headline: 'Why fog makes everything sound better',
+        dek: 'An investigation into Pacific Coast atmospheric density, the physics of sound over open water, and why KRML\'s signal feels different on grey mornings.',
+        date: 'May 9, 2026',
+        gradient: 'linear-gradient(135deg, #2a3f52 0%, #0f2233 100%)',
+        label: '◌',
+        featured: true,
+      },
+      {
+        id: 'story-lucia-picks',
+        kicker: 'DJ Picks',
+        headline: 'Lucía\'s 10 records every Sheroes listener needs to hear',
+        dek: 'From Soledad Bravo to Sharon Van Etten, the canonical starting point for anyone new to the show.',
+        date: 'May 6, 2026',
+        gradient: 'linear-gradient(135deg, #5a2d4a 0%, #3a1d30 100%)',
+        label: '♫',
+        featured: false,
+      },
+      {
+        id: 'story-big-sur-music',
+        kicker: 'Scene',
+        headline: 'The Henry Miller Library and 60 years of outdoor shows',
+        dek: 'How a converted garage in Big Sur became one of the most important small venues in California.',
+        date: 'Apr 28, 2026',
+        gradient: 'linear-gradient(135deg, #2d4a2d 0%, #1a2f1a 100%)',
+        label: '⌘',
+        featured: false,
+      },
+      {
+        id: 'story-monterey-sound',
+        kicker: 'History',
+        headline: '1967 and the Monterey sound that changed everything',
+        dek: 'Before Woodstock. Before Altamont. The festival that proved rock music mattered, staged at the county fairgrounds.',
+        date: 'Apr 20, 2026',
+        gradient: 'linear-gradient(135deg, #4a3d2a 0%, #2f2518 100%)',
+        label: '◉',
+        featured: false,
+      },
+    ];
+
+    function renderEditorial() {
+      document.getElementById('editorial-grid').innerHTML = STORIES.map((s, i) => {
+        const featuredClass = s.featured ? 'featured editorial-featured' : '';
+        return `
+          <div class="story-card ${featuredClass}" onclick="krmlTrack('editorial_click',{id:'${s.id}'})">
+            <div class="story-thumb" style="background:${s.gradient}">
+              <span class="story-thumb-label">${s.label}</span>
+            </div>
+            <div class="story-body">
+              <div class="story-kicker">${s.kicker}</div>
+              <div class="story-headline">${s.headline}</div>
+              <div class="story-dek">${s.dek}</div>
+              <div class="story-meta">${s.date}</div>
+              <a href="#" class="story-read-link" onclick="event.stopPropagation();krmlTrack('editorial_read',{id:'${s.id}'})">Read →</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Init
+    renderVibes();
+    renderArtists();
+    renderDJs();
+    renderEditorial();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>
