@@ -643,6 +643,19 @@ const KRML_DATA = {
     }
   ],
 
+  advertiserOfTheWeek: {
+    id: "carmel-valley-ranch-spotlight",
+    name: "Carmel Valley Ranch",
+    category: "resort",
+    tagline: "Farm-to-table dining above Carmel Valley. Vineyard views, wood-fired kitchen, spa.",
+    message: "This week on KRML, we're spotlighting Carmel Valley Ranch — an expansive resort hidden in the sun-drenched valley behind Carmel. Book a stay, visit the spa, or come for dinner at Lucia.",
+    week: "2026-05-11",
+    url: "https://carmelvalleyranch.com",
+    cta: "Explore the Ranch",
+    location: "Carmel Valley",
+    logo: null
+  },
+
   partners: [
     {
       id: "post-ranch",

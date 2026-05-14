@@ -50,6 +50,26 @@
     .stat-num { font-family: Georgia, serif; font-size: 40px; font-weight: normal; color: var(--color-gold); letter-spacing: -0.02em; line-height: 1; }
     .stat-label { font-size: 12px; opacity: 0.45; letter-spacing: 0.04em; margin-top: 4px; }
 
+    /* ── ADVERTISER SPOTLIGHT ── */
+    .advertiser-spotlight { background: var(--color-charcoal); color: var(--color-sand); }
+    .spotlight-inner { max-width: 1200px; margin: 0 auto; padding: var(--space-6) var(--space-5); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: center; }
+    @media (max-width: 768px) { .spotlight-inner { grid-template-columns: 1fr; gap: var(--space-4); } }
+    .spotlight-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: var(--space-3); }
+    .spotlight-kicker-star { color: var(--color-gold); font-size: 12px; letter-spacing: .06em; }
+    .spotlight-kicker-label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-gold); }
+    .spotlight-kicker-week { font-size: 11px; letter-spacing: .06em; opacity: .45; }
+    .spotlight-name { font-family: Georgia, serif; font-size: clamp(28px, 4vw, 44px); font-weight: normal; letter-spacing: -.02em; line-height: 1.1; margin-bottom: var(--space-2); }
+    .spotlight-tagline { font-size: 16px; line-height: 1.65; opacity: .65; margin-bottom: var(--space-4); max-width: 480px; }
+    .spotlight-cta-btn { display: inline-block; padding: 12px 24px; background: var(--color-gold); color: var(--color-charcoal); border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: background .2s; }
+    .spotlight-cta-btn:hover { background: #d4b47a; }
+    .spotlight-right { }
+    .spotlight-message { font-size: 15px; line-height: 1.75; opacity: .6; border-left: 2px solid rgba(201,166,107,.4); padding-left: var(--space-3); font-style: italic; }
+    .spotlight-meta { display: flex; gap: var(--space-4); margin-top: var(--space-4); }
+    .spotlight-meta-item { }
+    .spotlight-meta-label { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .35; margin-bottom: 3px; }
+    .spotlight-meta-value { font-size: 13px; opacity: .75; }
+    .no-spotlight { padding: var(--space-4) var(--space-5); max-width: 1200px; margin: 0 auto; display: none; }
+
     /* ── AUDIENCE SECTION ── */
     .audience-section { max-width: 1200px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
     .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-charcoal); opacity: 0.4; margin-bottom: var(--space-2); }
@@ -372,6 +392,35 @@
     </div>
   </header>
 
+  <!-- ADVERTISER OF THE WEEK -->
+  <section class="advertiser-spotlight" id="advertiser-spotlight">
+    <div class="spotlight-inner" id="spotlight-inner">
+      <div class="spotlight-left">
+        <div class="spotlight-kicker">
+          <span class="spotlight-kicker-star">★</span>
+          <span class="spotlight-kicker-label">Advertiser of the Week</span>
+          <span class="spotlight-kicker-week" id="spotlight-week-label"></span>
+        </div>
+        <div class="spotlight-name" id="spotlight-adv-name">—</div>
+        <div class="spotlight-tagline" id="spotlight-adv-tagline"></div>
+        <a href="#" class="spotlight-cta-btn" id="spotlight-adv-cta" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="spotlight-right">
+        <div class="spotlight-message" id="spotlight-adv-message"></div>
+        <div class="spotlight-meta">
+          <div class="spotlight-meta-item">
+            <div class="spotlight-meta-label">Category</div>
+            <div class="spotlight-meta-value" id="spotlight-adv-category"></div>
+          </div>
+          <div class="spotlight-meta-item">
+            <div class="spotlight-meta-label">Location</div>
+            <div class="spotlight-meta-value" id="spotlight-adv-location"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- AUDIENCE -->
   <section class="audience-section">
     <div class="section-header">
@@ -624,6 +673,25 @@
   <script src="/data.js"></script>
   <script>
     krmlTrack('page_view', { page: 'partners' });
+
+    // Advertiser of the Week
+    (function() {
+      const adv = KRML_DATA.advertiserOfTheWeek;
+      if (!adv) { document.getElementById('advertiser-spotlight').style.display = 'none'; return; }
+      document.getElementById('spotlight-adv-name').textContent = adv.name;
+      document.getElementById('spotlight-adv-tagline').textContent = adv.tagline;
+      document.getElementById('spotlight-adv-message').textContent = adv.message;
+      document.getElementById('spotlight-adv-category').textContent = adv.category;
+      document.getElementById('spotlight-adv-location').textContent = adv.location;
+      const ctaBtn = document.getElementById('spotlight-adv-cta');
+      ctaBtn.textContent = adv.cta || 'Learn More';
+      if (adv.url) ctaBtn.href = adv.url;
+      if (adv.week) {
+        const d = new Date(adv.week + 'T12:00:00');
+        document.getElementById('spotlight-week-label').textContent =
+          '· Week of ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+      }
+    })();
 
     const PARTNER_GRADIENTS = {
       'post-ranch':           'linear-gradient(135deg, #2a4a3e 0%, #152e26 100%)',

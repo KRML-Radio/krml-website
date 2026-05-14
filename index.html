@@ -1005,6 +1005,19 @@
     }
 
     /* ============================================================
+       ADVERTISER STRIP
+    ============================================================ */
+    .advertiser-strip { background: var(--color-fog); border-top: 1px solid rgba(31,31,31,.08); border-bottom: 1px solid rgba(31,31,31,.08); }
+    .advertiser-strip-inner { max-width: 1200px; margin: 0 auto; padding: var(--space-4) var(--space-5); display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+    .advertiser-strip-label { font-size: .625rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-gold); white-space: nowrap; flex-shrink: 0; }
+    .advertiser-strip-divider { width: 1px; height: 20px; background: rgba(31,31,31,.15); flex-shrink: 0; }
+    .advertiser-strip-name { font-family: Georgia, "Times New Roman", serif; font-size: 1rem; color: var(--color-charcoal); font-weight: normal; }
+    .advertiser-strip-tagline { font-size: .8125rem; color: rgba(31,31,31,.55); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .advertiser-strip-cta { font-size: .75rem; font-weight: 600; letter-spacing: .04em; color: var(--color-ocean); text-decoration: none; border: 1px solid var(--color-ocean); border-radius: 3px; padding: 5px 12px; white-space: nowrap; flex-shrink: 0; transition: background .15s, color .15s; }
+    .advertiser-strip-cta:hover { background: var(--color-ocean); color: #fff; }
+    @media (max-width: 640px) { .advertiser-strip-divider, .advertiser-strip-tagline { display: none; } .advertiser-strip-inner { gap: var(--space-3); } }
+
+    /* ============================================================
        MEMBERSHIP
     ============================================================ */
     .membership-section { background: var(--color-charcoal); color: var(--color-sand); }
@@ -1623,6 +1636,19 @@
   </section>
 
   <!-- ============================================================
+       ADVERTISER STRIP
+  ============================================================ -->
+  <div class="advertiser-strip" id="advertiser-strip" style="display:none">
+    <div class="advertiser-strip-inner">
+      <span class="advertiser-strip-label">★ This Week</span>
+      <div class="advertiser-strip-divider"></div>
+      <span class="advertiser-strip-name" id="strip-adv-name"></span>
+      <span class="advertiser-strip-tagline" id="strip-adv-tagline"></span>
+      <a href="#" class="advertiser-strip-cta" id="strip-adv-cta" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+
+  <!-- ============================================================
        MEMBERSHIP
   ============================================================ -->
   <section class="section membership-section" aria-labelledby="membership-title">
@@ -1979,6 +2005,19 @@
       renderEvents();
       renderVibes();
       renderMembership();
+
+      // Advertiser strip
+      (function() {
+        const adv = KRML_DATA.advertiserOfTheWeek;
+        if (!adv) return;
+        const strip = document.getElementById('advertiser-strip');
+        document.getElementById('strip-adv-name').textContent = adv.name;
+        document.getElementById('strip-adv-tagline').textContent = adv.tagline;
+        const cta = document.getElementById('strip-adv-cta');
+        cta.textContent = adv.cta || 'Learn More';
+        if (adv.url) cta.href = adv.url;
+        strip.style.display = '';
+      })();
 
       // Register service worker
       if ("serviceWorker" in navigator) {
