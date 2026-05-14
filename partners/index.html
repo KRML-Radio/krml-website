@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partners — KRML 94.7 Monterey Bay</title>
+  <meta name="description" content="Advertising, sponsorship, and hotel partnerships with KRML 94.7. Reach the cultural audience of Monterey Bay.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1F1F1F">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-sand:    #F5F3EF;
+      --color-fog:     #E8ECEB;
+      --color-charcoal:#1F1F1F;
+      --color-ocean:   #2F5D62;
+      --color-gold:    #C9A66B;
+      --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px;
+      --space-5:40px; --space-6:64px; --space-7:96px;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--color-sand); color: var(--color-charcoal); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; padding-bottom: 80px; }
+
+    /* ── NAV ── */
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(245,243,239,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(31,31,31,0.08); padding: 0 var(--space-5); height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: Georgia, serif; font-size: 18px; font-weight: normal; color: var(--color-charcoal); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-logo span { color: var(--color-ocean); }
+    .nav-links { display: flex; gap: var(--space-5); list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--color-charcoal); text-decoration: none; opacity: 0.6; letter-spacing: 0.02em; text-transform: uppercase; transition: opacity 0.15s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; }
+    .nav-links a.active { color: var(--color-ocean); }
+    .nav-cta { background: var(--color-charcoal); color: var(--color-sand); border: none; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background 0.15s; }
+    .nav-cta:hover { background: var(--color-ocean); }
+    .nav-mobile-menu { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    @media (max-width: 768px) { .nav-links { display: none; } .nav-mobile-menu { display: block; } }
+
+    /* ── HERO ── */
+    .partners-hero { background: var(--color-charcoal); color: var(--color-sand); padding: var(--space-7) var(--space-5) var(--space-6); position: relative; overflow: hidden; }
+    .partners-hero::before { content: "KRML"; position: absolute; right: -20px; bottom: -20px; font-family: Georgia, serif; font-size: clamp(120px, 22vw, 260px); font-weight: normal; color: rgba(255,255,255,0.025); pointer-events: none; line-height: 1; }
+    .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-3); }
+    .hero-inner h1 { font-family: Georgia, serif; font-size: clamp(36px, 6vw, 68px); font-weight: normal; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: var(--space-4); max-width: 640px; }
+    .hero-inner h1 em { font-style: normal; color: var(--color-gold); }
+    .hero-sub { font-size: 16px; line-height: 1.65; opacity: 0.65; max-width: 500px; margin-bottom: var(--space-5); }
+    .hero-stats { display: flex; gap: var(--space-6); flex-wrap: wrap; }
+    .hero-stat { }
+    .stat-num { font-family: Georgia, serif; font-size: 40px; font-weight: normal; color: var(--color-gold); letter-spacing: -0.02em; line-height: 1; }
+    .stat-label { font-size: 12px; opacity: 0.45; letter-spacing: 0.04em; margin-top: 4px; }
+
+    /* ── AUDIENCE SECTION ── */
+    .audience-section { max-width: 1200px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
+    .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-charcoal); opacity: 0.4; margin-bottom: var(--space-2); }
+    .section-header { margin-bottom: var(--space-6); }
+    .section-header h2 { font-family: Georgia, serif; font-size: 36px; font-weight: normal; letter-spacing: -0.01em; margin-bottom: var(--space-2); }
+    .section-header h2 em { font-style: normal; color: var(--color-ocean); }
+    .section-header p { font-size: 15px; opacity: 0.55; line-height: 1.65; max-width: 560px; }
+
+    .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    @media (max-width: 768px) { .audience-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .audience-grid { grid-template-columns: 1fr; } }
+    .audience-card { background: white; border-radius: 14px; padding: var(--space-4); border: 1px solid rgba(31,31,31,0.07); }
+    .audience-icon { font-size: 24px; margin-bottom: var(--space-2); }
+    .audience-num { font-family: Georgia, serif; font-size: 32px; font-weight: normal; color: var(--color-charcoal); letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+    .audience-label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .audience-desc { font-size: 12px; opacity: 0.5; line-height: 1.55; }
+
+    /* ── PARTNER TYPES ── */
+    .partner-types { background: var(--color-fog); padding: var(--space-7) var(--space-5); }
+    .types-inner { max-width: 1200px; margin: 0 auto; }
+    .types-inner .section-header { margin-bottom: var(--space-6); }
+    .types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    @media (max-width: 900px) { .types-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .types-grid { grid-template-columns: 1fr; } }
+
+    .type-card { background: white; border-radius: 16px; padding: var(--space-5); border: 1px solid rgba(31,31,31,0.07); position: relative; overflow: hidden; }
+    .type-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .type-card.advertising::before { background: var(--color-gold); }
+    .type-card.hotel::before { background: var(--color-ocean); }
+    .type-card.venue::before { background: #8e5b3e; }
+    .type-card.session::before { background: #5b3e8e; }
+    .type-card.event::before { background: #3e7e3e; }
+    .type-card.custom::before { background: var(--color-charcoal); }
+    .type-icon { font-size: 32px; margin-bottom: var(--space-3); }
+    .type-name { font-family: Georgia, serif; font-size: 20px; font-weight: normal; margin-bottom: var(--space-2); }
+    .type-desc { font-size: 13px; line-height: 1.65; opacity: 0.55; margin-bottom: var(--space-4); }
+    .type-features { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+    .type-features li { font-size: 12px; display: flex; align-items: flex-start; gap: 8px; }
+    .type-features li::before { content: "—"; color: var(--color-ocean); flex-shrink: 0; }
+
+    /* ── CURRENT PARTNERS ── */
+    .current-partners { max-width: 1200px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
+    .partners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
+    .partner-card { background: white; border-radius: 14px; overflow: hidden; border: 1px solid rgba(31,31,31,0.07); transition: transform 0.2s, box-shadow 0.2s; }
+    .partner-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(31,31,31,0.08); }
+    .partner-thumb { height: 120px; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 32px; color: rgba(255,255,255,0.2); }
+    .partner-info { padding: var(--space-3) var(--space-3) var(--space-4); }
+    .partner-category { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-2); }
+    .cat-hotel { color: var(--color-ocean); }
+    .cat-venue { color: #8e5b3e; }
+    .partner-name { font-family: Georgia, serif; font-size: 18px; font-weight: normal; margin-bottom: 4px; }
+    .partner-location { font-size: 12px; opacity: 0.45; margin-bottom: var(--space-2); }
+    .partner-desc { font-size: 13px; opacity: 0.55; line-height: 1.55; margin-bottom: var(--space-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .partner-perk { font-size: 11px; padding: 5px 10px; background: rgba(47,93,98,0.07); border-radius: 8px; color: var(--color-ocean); font-weight: 500; line-height: 1.4; }
+    .partner-link { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ocean); text-decoration: none; margin-top: var(--space-2); }
+    .partner-link:hover { opacity: 0.7; }
+
+    /* ── CONTACT / CTA ── */
+    .partner-cta { background: var(--color-charcoal); color: var(--color-sand); padding: var(--space-7) var(--space-5); }
+    .cta-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 480px; gap: var(--space-7); align-items: start; }
+    @media (max-width: 900px) { .cta-inner { grid-template-columns: 1fr; gap: var(--space-5); } }
+    .cta-copy h2 { font-family: Georgia, serif; font-size: clamp(28px, 4vw, 44px); font-weight: normal; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: var(--space-4); }
+    .cta-copy h2 em { font-style: normal; color: var(--color-gold); }
+    .cta-copy p { font-size: 15px; line-height: 1.7; opacity: 0.6; margin-bottom: var(--space-3); max-width: 480px; }
+    .cta-details { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+    .cta-detail { display: flex; align-items: center; gap: var(--space-3); }
+    .cta-detail-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(201,166,107,0.12); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .cta-detail-text { font-size: 13px; }
+    .cta-detail-text strong { display: block; margin-bottom: 2px; }
+    .cta-detail-text span { opacity: 0.5; font-size: 12px; }
+
+    /* CONTACT FORM */
+    .contact-form { background: rgba(245,243,239,0.04); border: 1px solid rgba(245,243,239,0.08); border-radius: 16px; padding: var(--space-5); }
+    .contact-form h3 { font-family: Georgia, serif; font-size: 20px; font-weight: normal; color: var(--color-sand); margin-bottom: var(--space-4); }
+    .cf-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-3); }
+    .cf-group label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,0.4); }
+    .cf-group input, .cf-group select, .cf-group textarea {
+      padding: 10px 14px; border-radius: 8px;
+      border: 1.5px solid rgba(245,243,239,0.12);
+      background: rgba(245,243,239,0.04); color: var(--color-sand);
+      font-family: inherit; font-size: 14px; outline: none;
+      transition: border-color 0.15s;
+    }
+    .cf-group input::placeholder, .cf-group textarea::placeholder { opacity: 0.35; }
+    .cf-group input:focus, .cf-group select:focus, .cf-group textarea:focus { border-color: var(--color-gold); }
+    .cf-group select option { background: var(--color-charcoal); }
+    .cf-group textarea { resize: vertical; min-height: 80px; }
+    .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    @media (max-width: 480px) { .cf-row { grid-template-columns: 1fr; } }
+    .btn-contact { width: 100%; padding: 14px; background: var(--color-gold); color: var(--color-charcoal); border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: 0.02em; transition: all 0.15s; margin-top: var(--space-2); }
+    .btn-contact:hover { background: #d4b078; transform: translateY(-1px); }
+    .contact-success { display: none; text-align: center; padding: var(--space-5) 0; }
+    .contact-success.visible { display: block; }
+    .contact-success h3 { font-family: Georgia, serif; font-size: 22px; font-weight: normal; color: var(--color-gold); margin-bottom: var(--space-2); }
+    .contact-success p { font-size: 13px; opacity: 0.55; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--color-charcoal); color: var(--color-sand); padding: var(--space-6) var(--space-5) var(--space-5); border-top: 1px solid rgba(245,243,239,0.06); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: var(--space-6); }
+    @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: var(--space-5); } }
+    @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+    .footer-brand-name { font-family: Georgia, serif; font-size: 18px; font-weight: normal; }
+    .footer-brand p { font-size: 13px; opacity: 0.45; line-height: 1.6; margin-top: var(--space-2); }
+    .footer-col h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.4; margin-bottom: var(--space-3); }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+    .footer-col a { font-size: 14px; color: inherit; text-decoration: none; opacity: 0.65; transition: opacity 0.15s; }
+    .footer-col a:hover { opacity: 1; }
+    .footer-bottom { max-width: 1200px; margin: var(--space-5) auto 0; padding-top: var(--space-4); border-top: 1px solid rgba(245,243,239,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+    .footer-bottom p { font-size: 12px; opacity: 0.3; }
+
+    /* ── AUDIO PLAYER ── */
+    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); border-top: 1px solid rgba(201,166,107,0.2); padding: 0 var(--space-5); height: 64px; display: flex; align-items: center; gap: var(--space-4); }
+    .player-play { width: 40px; height: 40px; border-radius: 50%; background: var(--color-gold); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.15s; }
+    .player-play:hover { transform: scale(1.05); }
+    .player-play svg { width: 16px; height: 16px; fill: var(--color-charcoal); }
+    .player-info { flex: 1; min-width: 0; }
+    .player-show { font-size: 12px; font-weight: 600; color: var(--color-gold); letter-spacing: 0.06em; text-transform: uppercase; }
+    .player-track { font-size: 13px; color: rgba(245,243,239,0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-freq { font-family: Georgia, serif; font-size: 20px; color: var(--color-gold); letter-spacing: -0.02em; opacity: 0.6; flex-shrink: 0; }
+    @media (max-width: 640px) { .player-freq { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO PLAYER -->
+  <div class="audio-player">
+    <button class="player-play" onclick="krmlTrack('player_toggle',{source:'partners'})" aria-label="Play">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="player-info">
+      <div class="player-show">Coastal Mornings</div>
+      <div class="player-track">Norah Jones — "Don't Know Why"</div>
+    </div>
+    <div class="player-freq">94.7</div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="/" class="nav-logo">KRML <span>94.7</span></a>
+    <ul class="nav-links">
+      <li><a href="/listen/">Listen</a></li>
+      <li><a href="/watch/">Watch</a></li>
+      <li><a href="/go/">Go</a></li>
+      <li><a href="/discover/">Discover</a></li>
+      <li><a href="/membership/">Join</a></li>
+      <li><a href="/partners/" class="active">Partners</a></li>
+    </ul>
+    <a href="#partner-contact" class="nav-cta">Get in Touch</a>
+    <button class="nav-mobile-menu" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="partners-hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Advertising · Sponsorship · Hotel Partnerships</div>
+      <h1>Reach the people<br>who <em>actually live here.</em></h1>
+      <p class="hero-sub">KRML is not mass media. We're the daily cultural interface for Monterey Bay — an audience that cares about place, culture, and doing it right.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="stat-num">47K</div>
+          <div class="stat-label">Monthly listeners</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">12K</div>
+          <div class="stat-label">App &amp; stream sessions / mo</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">3.2K</div>
+          <div class="stat-label">Soundtrack Club members</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">94.7</div>
+          <div class="stat-label">FM · Monterey Bay</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- AUDIENCE -->
+  <section class="audience-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Who's Listening</div>
+      <h2>An audience built on <em>trust.</em></h2>
+      <p>KRML listeners aren't passive. They seek the station out. They're local business owners, travelers staying at partner hotels, cultural regulars — people who spend money on experiences that mean something.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon">📍</div>
+        <div class="audience-num">78%</div>
+        <div class="audience-label">Monterey County residents</div>
+        <div class="audience-desc">Local listenership. Not commuters passing through. People who live here and buy here.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🏨</div>
+        <div class="audience-num">22%</div>
+        <div class="audience-label">Visitors &amp; travelers</div>
+        <div class="audience-desc">Hotel guests, weekend travelers, and seasonal visitors using KRML as their cultural guide.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">📱</div>
+        <div class="audience-num">58%</div>
+        <div class="audience-label">Listen on mobile or stream</div>
+        <div class="audience-desc">Not just FM. Web player, app, and smart speakers. The station travels with them.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🎟</div>
+        <div class="audience-num">4.2×</div>
+        <div class="audience-label">More likely to attend live events</div>
+        <div class="audience-desc">KRML listeners are active cultural consumers — they buy tickets, visit venues, eat locally.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">💳</div>
+        <div class="audience-num">68%</div>
+        <div class="audience-label">HHI over $75K</div>
+        <div class="audience-desc">Educated, intentional spenders with a strong preference for quality over quantity.</div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon">🌊</div>
+        <div class="audience-num">47</div>
+        <div class="audience-label">Cities reached worldwide</div>
+        <div class="audience-desc">Former residents, travelers who discovered KRML, and the Monterey Bay diaspora.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER TYPES -->
+  <section class="partner-types">
+    <div class="types-inner">
+      <div class="section-header">
+        <div class="section-eyebrow">Partnership Options</div>
+        <h2>How we work together</h2>
+        <p>Six ways to reach the KRML audience. All built to feel like the station — not advertising noise.</p>
+      </div>
+      <div class="types-grid">
+        <div class="type-card advertising">
+          <div class="type-icon">📻</div>
+          <div class="type-name">On-Air Advertising</div>
+          <div class="type-desc">Live reads by our DJs. Underwriting spots. Show sponsorships. Listeners notice ads that sound like KRML.</div>
+          <ul class="type-features">
+            <li>30 and 60-second spots</li>
+            <li>DJ live reads available</li>
+            <li>Show-specific targeting</li>
+            <li>Morning drive, afternoon, evenings</li>
+          </ul>
+        </div>
+        <div class="type-card hotel">
+          <div class="type-icon">🏨</div>
+          <div class="type-name">Hotel Partnership</div>
+          <div class="type-desc">White-label concierge pages for your property. KRML becomes the cultural layer of your guest experience.</div>
+          <ul class="type-features">
+            <li>Branded /stay/[your-slug] page</li>
+            <li>Weekly curated event feed</li>
+            <li>Complimentary membership for guests</li>
+            <li>Co-branded social content</li>
+          </ul>
+        </div>
+        <div class="type-card venue">
+          <div class="type-icon">🎭</div>
+          <div class="type-name">Venue Partnership</div>
+          <div class="type-desc">Your events featured prominently in the Right Now feed, /go calendar, and on-air event listings.</div>
+          <ul class="type-features">
+            <li>Priority placement in events feed</li>
+            <li>On-air mentions before shows</li>
+            <li>Member discount integration</li>
+            <li>Social media amplification</li>
+          </ul>
+        </div>
+        <div class="type-card session">
+          <div class="type-icon">🎙</div>
+          <div class="type-name">Session Sponsorship</div>
+          <div class="type-desc">Sponsor a KRML Session — the live one-take recordings that become part of the permanent archive.</div>
+          <ul class="type-features">
+            <li>Brand attribution on /watch page</li>
+            <li>On-air announcement at recording</li>
+            <li>Co-branded content cut</li>
+            <li>Permanent archive credit</li>
+          </ul>
+        </div>
+        <div class="type-card event">
+          <div class="type-icon">📅</div>
+          <div class="type-name">Event Sponsorship</div>
+          <div class="type-desc">Be the presenting sponsor of a KRML event, live remote broadcast, or cultural activation in the bay.</div>
+          <ul class="type-features">
+            <li>Presenting sponsor credit</li>
+            <li>On-site presence and activation</li>
+            <li>Broadcast segment coverage</li>
+            <li>Digital + social inclusion</li>
+          </ul>
+        </div>
+        <div class="type-card custom">
+          <div class="type-icon">✦</div>
+          <div class="type-name">Custom Partnerships</div>
+          <div class="type-desc">Not everything fits a template. Tell us what you're trying to do and we'll build it with you.</div>
+          <ul class="type-features">
+            <li>Editorial integrations</li>
+            <li>Branded content series</li>
+            <li>Multi-platform campaigns</li>
+            <li>Cultural activations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRENT PARTNERS -->
+  <section class="current-partners">
+    <div class="section-header">
+      <div class="section-eyebrow">Our Partners</div>
+      <h2>Who we work with</h2>
+    </div>
+    <div class="partners-grid" id="partners-grid"></div>
+  </section>
+
+  <!-- CTA / CONTACT FORM -->
+  <section class="partner-cta" id="partner-contact">
+    <div class="cta-inner">
+      <div class="cta-copy">
+        <h2>Let's figure out<br>what makes sense<br>for <em>your goals.</em></h2>
+        <p>We don't have rate cards and media kits. We have conversations. Tell us what you're trying to do and we'll tell you honestly whether KRML can help.</p>
+        <p>Most partnerships start with a short call and a proposal built around your actual goals — not packages pulled from a menu.</p>
+        <div class="cta-details">
+          <div class="cta-detail">
+            <div class="cta-detail-icon">✉️</div>
+            <div class="cta-detail-text">
+              <strong>partners@krml.com</strong>
+              <span>For general inquiries</span>
+            </div>
+          </div>
+          <div class="cta-detail">
+            <div class="cta-detail-icon">📞</div>
+            <div class="cta-detail-text">
+              <strong>Available for calls</strong>
+              <span>Mon–Fri, Pacific time</span>
+            </div>
+          </div>
+          <div class="cta-detail">
+            <div class="cta-detail-icon">⏱</div>
+            <div class="cta-detail-text">
+              <strong>We respond within 2 business days</strong>
+              <span>No auto-replies, no pitch decks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form" id="contact-form-card">
+        <h3>Start a conversation</h3>
+        <div class="cf-row">
+          <div class="cf-group">
+            <label for="p-name">Name *</label>
+            <input type="text" id="p-name" placeholder="Your name" required>
+          </div>
+          <div class="cf-group">
+            <label for="p-company">Company</label>
+            <input type="text" id="p-company" placeholder="Where you work">
+          </div>
+        </div>
+        <div class="cf-group">
+          <label for="p-email">Email *</label>
+          <input type="email" id="p-email" placeholder="you@example.com" required>
+        </div>
+        <div class="cf-group">
+          <label for="p-type">Partnership type</label>
+          <select id="p-type">
+            <option value="">What are you thinking about?</option>
+            <option>On-Air Advertising</option>
+            <option>Hotel Partnership</option>
+            <option>Venue Partnership</option>
+            <option>Session Sponsorship</option>
+            <option>Event Sponsorship</option>
+            <option>Custom / Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label for="p-note">What are you trying to do?</label>
+          <textarea id="p-note" placeholder="Tell us your goal — what you're trying to reach, what you're launching, what success looks like…" rows="4"></textarea>
+        </div>
+        <button class="btn-contact" onclick="submitPartnerForm()">Send →</button>
+      </div>
+
+      <div class="contact-success" id="contact-success">
+        <div style="font-size:48px;margin-bottom:16px;">✓</div>
+        <h3>We'll be in touch.</h3>
+        <p>Usually within 2 business days. No auto-replies. A real person will read this and respond.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-name">KRML 94.7</div>
+        <p>The Cultural Operating System for Monterey Bay.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Listen</h4>
+        <ul>
+          <li><a href="/listen/">Live Stream</a></li>
+          <li><a href="/watch/">Sessions</a></li>
+          <li><a href="/go/">Events</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="/membership/">Soundtrack Club</a></li>
+          <li><a href="/shop/">Shop</a></li>
+          <li><a href="/community/">Submit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Work with us</h4>
+        <ul>
+          <li><a href="/partners/">Advertising</a></li>
+          <li><a href="/stay/">Hotel Concierge</a></li>
+          <li><a href="mailto:partners@krml.com">partners@krml.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KRML · Monterey Bay, CA · 94.7 FM</p>
+      <p><a href="mailto:partners@krml.com" style="color:inherit;opacity:0.5;">partners@krml.com</a></p>
+    </div>
+  </footer>
+
+  <script src="/data.js"></script>
+  <script>
+    krmlTrack('page_view', { page: 'partners' });
+
+    const PARTNER_GRADIENTS = {
+      'post-ranch':           'linear-gradient(135deg, #2a4a3e 0%, #152e26 100%)',
+      'carmel-valley-ranch':  'linear-gradient(135deg, #4a3d2a 0%, #2f2518 100%)',
+      'sunset-center-partner':'linear-gradient(135deg, #2a3f52 0%, #162532 100%)',
+    };
+
+    const PARTNER_TYPE_LABELS = { hotel: 'Hotel', venue: 'Venue', sponsor: 'Sponsor' };
+
+    document.getElementById('partners-grid').innerHTML = KRML_DATA.partners.map(p => {
+      const gradient = PARTNER_GRADIENTS[p.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
+      const initial = p.name.charAt(0);
+      const catClass = 'cat-' + p.partnerType;
+      const catLabel = PARTNER_TYPE_LABELS[p.partnerType] || p.partnerType;
+      return `
+        <div class="partner-card">
+          <div class="partner-thumb" style="background:${gradient}">${initial}</div>
+          <div class="partner-info">
+            <div class="partner-category ${catClass}">${catLabel} · ${p.location}</div>
+            <div class="partner-name">${p.name}</div>
+            <div class="partner-desc">${p.description}</div>
+            ${p.memberPerks && p.memberPerks[0] ? `<div class="partner-perk">Members: ${p.memberPerks[0]}</div>` : ''}
+            ${p.website ? `<a href="${p.website}" class="partner-link" target="_blank" rel="noopener">Website →</a>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    function submitPartnerForm() {
+      document.getElementById('contact-form-card').style.display = 'none';
+      document.getElementById('contact-success').classList.add('visible');
+      krmlTrack('partner_contact_submit', {});
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>
