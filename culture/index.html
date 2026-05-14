@@ -33,6 +33,9 @@
     }
     .nav-logo { font-family: var(--font-serif); font-size: 1.25rem; letter-spacing: 0.08em; }
     .nav-logo span { color: var(--color-gold); }
+    .nav-logo-img { height: 32px; width: auto; display: block; object-fit: contain; }
+    .nav-logo-img--light { filter: brightness(0) invert(1); }
+    .nav-logo-text { display: none; }
     .nav-back { font-size: 0.8125rem; color: var(--color-text-muted); }
     .nav-back:hover { color: var(--color-charcoal); }
 
@@ -238,7 +241,7 @@
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="/" class="nav-logo">KRML <span>94.7</span></a>
+      <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
       <a href="/" class="nav-back">← Back to KRML</a>
     </div>
   </nav>
@@ -247,7 +250,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo">KRML <span>94.7</span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
