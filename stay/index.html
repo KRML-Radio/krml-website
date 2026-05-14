@@ -73,10 +73,16 @@
 
     /* HERO */
     .concierge-hero {
-      background: linear-gradient(160deg, #0f2830 0%, #2F5D62 100%);
+      background: url('/img/carmel-beach-2.jpg') center 60% / cover no-repeat;
       color: var(--color-sand);
       padding: var(--space-6) var(--space-3) var(--space-5);
+      position: relative;
     }
+    .concierge-hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(15,40,48,.75) 0%, rgba(47,93,98,.65) 100%);
+    }
+    .concierge-hero-inner { position: relative; z-index: 1; }
     .concierge-hero-inner { max-width: 900px; margin: 0 auto; }
     .concierge-partner-badge {
       display: inline-flex; align-items: center; gap: var(--space-2);
