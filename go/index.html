@@ -113,8 +113,11 @@
     }
     .page-hero-bg{
       position:absolute;inset:0;
-      background:url('/img/sunset-rocks.jpg') center center / cover no-repeat,
-        linear-gradient(160deg,#1a2830 0%,#0f2010 60%,#2f3820 100%);
+      background-image: url('/img/sunset-rocks.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: #1a2830;
     }
     .page-hero-bg::after{
       content:"";position:absolute;inset:0;
