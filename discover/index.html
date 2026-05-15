@@ -165,6 +165,7 @@
     }
     .dj-info { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); justify-content: center; }
     .dj-show-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold); }
+    .dj-role-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ocean); }
     .dj-name { font-family: Georgia, serif; font-size: 20px; font-weight: normal; line-height: 1.2; }
     .dj-bio { font-size: 12px; line-height: 1.55; opacity: 0.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .dj-ig { font-size: 11px; color: var(--color-gold); opacity: 0.7; }
@@ -779,34 +780,34 @@
 
     // ── DJS ──
     const DJ_GRADIENTS = {
-      'dj-lucia': 'linear-gradient(135deg, #5a2d4a 0%, #3a1d30 100%)',
-      'dj-pete':  'linear-gradient(135deg, #2d4a2d 0%, #1a2f1a 100%)',
-      'dj-rosa':  'linear-gradient(135deg, #4a3d2a 0%, #2f2518 100%)',
-      'dj-sam':   'linear-gradient(135deg, #2a3f52 0%, #162532 100%)',
+      'jeff-white':    'linear-gradient(135deg, #1a3a4a 0%, #0a1f2a 100%)',
+      'jasmine-jones': 'linear-gradient(135deg, #3d2a4a 0%, #221530 100%)',
+      'perri-chaney':  'linear-gradient(135deg, #2a4a3a 0%, #152a22 100%)',
+      'rhonda-howard': 'linear-gradient(135deg, #4a3a2a 0%, #2a2015 100%)',
+      'craig-vachon':  'linear-gradient(135deg, #2a3a4a 0%, #12202a 100%)',
     };
 
-    const ON_AIR_DJS = ['dj-lucia'];
+    const CORE_TEAM = ['jeff-white','jasmine-jones','perri-chaney','rhonda-howard','craig-vachon'];
 
     function renderDJs() {
-      document.getElementById('dj-grid').innerHTML = KRML_DATA.djs.map(dj => {
+      const sorted = [...KRML_DATA.djs].sort(function(a, b) {
+        const ai = CORE_TEAM.indexOf(a.id), bi = CORE_TEAM.indexOf(b.id);
+        if (ai >= 0 && bi < 0) return -1;
+        if (bi >= 0 && ai < 0) return 1;
+        if (ai >= 0 && bi >= 0) return ai - bi;
+        return 0;
+      });
+      document.getElementById('dj-grid').innerHTML = sorted.map(function(dj) {
         const gradient = DJ_GRADIENTS[dj.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
-        const show = KRML_DATA.shows.find(s => s.id === dj.showIds[0]);
-        const onAir = ON_AIR_DJS.includes(dj.id);
-        const initial = dj.name.split(' ').map(w => w[0]).join('');
-        return `
-          <div class="dj-card" onclick="krmlTrack('dj_card_click',{id:'${dj.id}'})">
-            <div class="dj-photo" style="background:${gradient}">
-              <span>${initial}</span>
-              ${onAir ? '<span class="dj-on-air">On Air</span>' : ''}
-            </div>
-            <div class="dj-info">
-              ${show ? `<div class="dj-show-tag">${show.name}</div>` : ''}
-              <div class="dj-name">${dj.name}</div>
-              <div class="dj-bio">${dj.bio}</div>
-              ${dj.socialLinks && dj.socialLinks.instagram ? `<div class="dj-ig">${dj.socialLinks.instagram}</div>` : ''}
-            </div>
-          </div>
-        `;
+        const show = KRML_DATA.shows.find(function(s) { return s.id === dj.showIds[0]; });
+        const initial = dj.name.split(' ').map(function(w) { return w[0]; }).join('');
+        const roleTag = dj.role ? '<div class="dj-role-tag">' + dj.role + '</div>' : (show ? '<div class="dj-show-tag">' + show.name + '</div>' : '');
+        const igLine = dj.socialLinks && dj.socialLinks.instagram ? '<div class="dj-ig">' + dj.socialLinks.instagram + '</div>' : '';
+        return '<div class="dj-card" onclick="krmlTrack(\'dj_card_click\',{id:\'' + dj.id + '\'})">'
+             + '<div class="dj-photo" style="background:' + gradient + '"><span>' + initial + '</span></div>'
+             + '<div class="dj-info">' + roleTag + '<div class="dj-name">' + dj.name + '</div>'
+             + '<div class="dj-bio">' + dj.bio + '</div>' + igLine + '</div>'
+             + '</div>';
       }).join('');
     }
 
