@@ -691,57 +691,52 @@
     function renderSchedule(typeFilter) {
       const shows = KRML_DATA.shows.filter(s => typeFilter === 'all' || s.type === typeFilter);
 
-      // Group by day
       const groups = {};
-      shows.forEach(show => {
+      shows.forEach(function(show) {
         if (show.comingSoon) {
           (groups['Coming Soon'] = groups['Coming Soon'] || []).push(show);
           return;
         }
-        const days = show.airTimes.length ? [...new Set(show.airTimes.map(a => a.day))] : ['TBD'];
-        days.forEach(day => {
+        const days = show.airTimes.length ? [...new Set(show.airTimes.map(function(a) { return a.day; }))] : ['TBD'];
+        days.forEach(function(day) {
           (groups[day] = groups[day] || []).push(show);
         });
       });
 
-      const orderedDays = [...DAY_ORDER.filter(d => groups[d]), ...Object.keys(groups).filter(d => !DAY_ORDER.includes(d))];
+      const orderedDays = [...DAY_ORDER.filter(function(d) { return groups[d]; }),
+                           ...Object.keys(groups).filter(function(d) { return !DAY_ORDER.includes(d) && d !== 'Coming Soon'; })];
       if (groups['Coming Soon']) orderedDays.push('Coming Soon');
 
-      document.getElementById('schedule-container').innerHTML = orderedDays.map(day => {
-        const dayShows = (groups[day] || []).filter((s,i,a) => a.indexOf(s) === i);
-        return \`
-          <div class="schedule-day-group" data-day="\${day}">
-            <div class="schedule-day-label">
-              \${day}
-              <span class="schedule-count">\${dayShows.length} \${dayShows.length === 1 ? 'program' : 'programs'}</span>
-            </div>
-            <div class="schedule-list">
-              \${dayShows.map(show => {
-                const times = show.airTimes.filter(a => a.day === day || !DAY_ORDER.includes(day));
-                const timeStr = times.map(t => fmt12(t.start) + (t.end ? '–' + fmt12(t.end) : '') + (t.note ? ' · ' + t.note : '')).join(', ') || '—';
-                const isSegment = show.type === 'segment';
-                const isComing = show.comingSoon;
-                return \`
-                  <div class="show-row \${isSegment ? 'show-row--segment' : ''} \${isComing ? 'show-row--coming' : ''}"
-                       onclick="krmlTrack('show_card_click',{id:'\${show.id}'})">
-                    <div class="show-time">\${timeStr}</div>
-                    <div class="show-body">
-                      <div class="show-name">\${show.name}</div>
-                      <div class="show-desc">\${show.description}</div>
-                      <div class="show-tags">
-                        \${show.vibeTags.slice(0,4).map(t => \`<span class="show-tag">\${t}</span>\`).join('')}
-                      </div>
-                    </div>
-                    <div class="show-sponsor">
-                      \${show.sponsor ? \`<div class="show-sponsor-label">Brought to you by</div><div class="show-sponsor-name">\${show.sponsor.name}</div>\` : ''}
-                      \${isComing ? '<span class="show-coming-badge">Coming Soon</span>' : ''}
-                    </div>
-                  </div>
-                \`;
-              }).join('')}
-            </div>
-          </div>
-        \`;
+      document.getElementById('schedule-container').innerHTML = orderedDays.map(function(day) {
+        const dayShows = (groups[day] || []).filter(function(s,i,a) { return a.indexOf(s) === i; });
+        const rowsHtml = dayShows.map(function(show) {
+          const times = show.airTimes.filter(function(a) { return a.day === day || !DAY_ORDER.includes(day); });
+          const timeStr = times.map(function(t) {
+            return fmt12(t.start) + (t.end ? '\u2013' + fmt12(t.end) : '') + (t.note ? ' \u00b7 ' + t.note : '');
+          }).join(', ') || '\u2014';
+          const rowClass = 'show-row' + (show.type === 'segment' ? ' show-row--segment' : '') + (show.comingSoon ? ' show-row--coming' : '');
+          const tagsHtml = show.vibeTags.slice(0,4).map(function(t) { return '<span class="show-tag">' + t + '</span>'; }).join('');
+          const sponsorHtml = show.sponsor
+            ? '<div class="show-sponsor-label">Brought to you by</div><div class="show-sponsor-name">' + show.sponsor.name + '</div>'
+            : '';
+          const comingHtml = show.comingSoon ? '<span class="show-coming-badge">Coming Soon</span>' : '';
+          return '<div class="' + rowClass + '" onclick="krmlTrack(\'show_card_click\',{id:\'' + show.id + '\'})">'
+               + '<div class="show-time">' + timeStr + '</div>'
+               + '<div class="show-body">'
+               + '<div class="show-name">' + show.name + '</div>'
+               + '<div class="show-desc">' + show.description + '</div>'
+               + '<div class="show-tags">' + tagsHtml + '</div>'
+               + '</div>'
+               + '<div class="show-sponsor">' + sponsorHtml + comingHtml + '</div>'
+               + '</div>';
+        }).join('');
+        const count = dayShows.length;
+        return '<div class="schedule-day-group" data-day="' + day + '">'
+             + '<div class="schedule-day-label">' + day
+             + '<span class="schedule-count">' + count + ' ' + (count === 1 ? 'program' : 'programs') + '</span>'
+             + '</div>'
+             + '<div class="schedule-list">' + rowsHtml + '</div>'
+             + '</div>';
       }).join('');
     }
 
