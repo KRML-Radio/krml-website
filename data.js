@@ -230,7 +230,6 @@ const KRML_DATA = {
   ],
 
   artists: [
-  artists: [
     {
       id: "sara-watkins",
       name: "Sara Watkins",
