@@ -169,25 +169,61 @@
     .dj-bio { font-size: 12px; line-height: 1.55; opacity: 0.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .dj-ig { font-size: 11px; color: var(--color-gold); opacity: 0.7; }
 
-    /* ── VIBES / SHOWS ── */
-    .vibes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
-    .vibe-card {
-      border-radius: 16px; overflow: hidden; cursor: pointer;
-      position: relative; aspect-ratio: 3/2;
-      transition: transform 0.2s;
+    /* ── SCHEDULE ── */
+    .schedule-filters { display: flex; gap: var(--space-2); margin-bottom: var(--space-5); flex-wrap: wrap; }
+    .sched-filter {
+      padding: 7px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.03em;
+      border: 1.5px solid rgba(31,31,31,0.12); background: none; color: rgba(31,31,31,0.55);
+      cursor: pointer; transition: all 0.15s;
     }
-    .vibe-card:hover { transform: scale(1.02); }
-    .vibe-bg { position: absolute; inset: 0; }
-    .vibe-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.75) 100%);
+    .sched-filter:hover { background: rgba(31,31,31,0.04); color: var(--color-charcoal); }
+    .sched-filter.active { background: var(--color-charcoal); color: var(--color-sand); border-color: var(--color-charcoal); }
+
+    .schedule-day-group { margin-bottom: var(--space-5); }
+    .schedule-day-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--color-ocean); margin-bottom: var(--space-3);
+      padding-bottom: 10px; border-bottom: 1px solid rgba(31,31,31,0.08);
+      display: flex; align-items: center; gap: 10px;
     }
-    .vibe-content { position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-4); color: white; }
-    .vibe-airtimes { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-bottom: 6px; }
-    .vibe-name { font-family: Georgia, serif; font-size: 22px; font-weight: normal; line-height: 1.2; margin-bottom: 6px; }
-    .vibe-desc { font-size: 12px; line-height: 1.5; opacity: 0.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .vibe-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .vibe-tag-pill { font-size: 10px; padding: 3px 8px; border-radius: 10px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); }
+    .schedule-count { font-weight: 400; opacity: 0.5; }
+    .schedule-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .show-row {
+      background: white; border: 1px solid rgba(31,31,31,0.07); border-radius: 12px;
+      padding: 18px 20px; display: grid; grid-template-columns: 100px 1fr auto;
+      gap: var(--space-3); align-items: start; transition: box-shadow 0.15s;
+    }
+    .show-row:hover { box-shadow: 0 4px 20px rgba(31,31,31,0.08); }
+    .show-row--segment { background: rgba(245,243,239,0.5); border-color: rgba(31,31,31,0.05); }
+    .show-row--coming { opacity: 0.65; }
+    @media (max-width: 640px) { .show-row { grid-template-columns: 1fr; gap: 10px; } }
+
+    .show-time {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--color-charcoal); opacity: 0.38; padding-top: 3px; line-height: 1.5;
+    }
+    .show-name { font-family: Georgia, serif; font-size: 18px; font-weight: normal; line-height: 1.2; margin-bottom: 5px; }
+    .show-row--segment .show-name { font-size: 15px; font-family: -apple-system, sans-serif; font-weight: 600; }
+    .show-desc {
+      font-size: 13px; line-height: 1.6; opacity: 0.55; margin-bottom: 8px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .show-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .show-tag {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 8px; background: rgba(31,31,31,0.05); color: rgba(31,31,31,0.45);
+    }
+    .show-sponsor { flex-shrink: 0; text-align: right; min-width: 110px; }
+    .show-sponsor-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.28; margin-bottom: 3px; }
+    .show-sponsor-name { font-size: 11px; color: var(--color-ocean); font-weight: 500; line-height: 1.4; }
+    .show-coming-badge {
+      display: inline-block; margin-top: 6px;
+      font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      background: rgba(201,166,107,0.15); color: var(--color-gold);
+      border: 1px solid rgba(201,166,107,0.3); padding: 2px 8px; border-radius: 10px;
+    }
+    @media (max-width: 640px) { .show-sponsor { text-align: left; } }
 
     /* ── EDITORIAL STORIES ── */
     .editorial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
@@ -498,10 +534,17 @@
 
       <div class="section-header">
         <div class="section-eyebrow">On KRML 94.7</div>
-        <h2>Shows</h2>
+        <h2>Shows &amp; Programming</h2>
         <p>Each show is a cultural entry point — not a demographic, not a format. A way of hearing the world.</p>
       </div>
-      <div class="vibes-grid" id="vibes-grid"></div>
+
+      <div class="schedule-filters">
+        <button class="sched-filter active" onclick="filterSchedule('all', this)">All Programming</button>
+        <button class="sched-filter" onclick="filterSchedule('show', this)">Weekly Shows</button>
+        <button class="sched-filter" onclick="filterSchedule('segment', this)">Daily Features</button>
+      </div>
+
+      <div id="schedule-container"></div>
     </div>
 
     <!-- ── TAB: ARTISTS ── -->
@@ -600,12 +643,12 @@
 
     // ── VIBE FINDER ──
     const VIBE_MAP = {
-      morning:  { show: 'coastal-mornings', label: 'Coastal Mornings', note: 'Two hours of not pretending you\'re in a hurry. Sam Tidewell, every weekday morning.' },
-      latework: { show: 'long-strange-trip', label: 'Long Strange Trip', note: 'Deep cuts and live recordings. Pete Holloway, Friday nights. The winding roads.' },
-      drive:    { show: 'coastal-mornings', label: 'Coastal Mornings', note: 'Highway 1, fog optional. The station that sounds like this place.' },
-      discover: { show: 'made-here', label: 'Made Here', note: 'Artists, chefs, farmers, makers. The culture being created right now. Rosa Nakamura, Wednesdays.' },
-      local:    { show: 'made-here', label: 'Made Here', note: 'Third-generation Monterey meets what\'s being built today. The show about this exact place.' },
-      deep:     { show: 'long-strange-trip', label: 'Long Strange Trip', note: 'Every live recording, every deep cut, every detour. Pete\'s been at this for 12 years.' },
+      morning:  { show: 'mornings-with-marley', label: 'Mornings with Marley & Friends', note: 'The official sounds of the Monterey Bay reggae scene. Good Vibez from 7–10am every Saturday.' },
+      latework: { show: 'modern-jetset',        label: 'Modern Jetset',                  note: 'Iris Berkeley flies you through eclectic new releases and vintage vibes. Friday nights at 11pm.' },
+      drive:    { show: 'acoustic-cafe',         label: 'Acoustic Cafe',                  note: 'Rob Reinhart\'s Sunday morning set. Highway 1 with Norah Jones and Jason Isbell. The station that sounds like this place.' },
+      discover: { show: 'passport-approved',     label: 'Passport Approved',              note: 'Global music flown into KRML. Breaking artists like Mon Rovia, Wet Leg, and IDLES. Saturday at 10pm.' },
+      local:    { show: 'live-in-the-vines',     label: 'Live in the Vines Music Hour',   note: 'The Pacific Groove Band and Sarah Ocean live from Folktale Winery. The Monterey Bay music scene, every Saturday.' },
+      deep:     { show: 'grateful-dead-hour',    label: 'Grateful Dead Hour',             note: 'Rare recordings, live performances, and the long, strange trip of the Dead\'s Bay Area legacy. Sundays at 7am and 8pm.' },
     };
 
     function selectVibe(btn, vibe) {
@@ -627,32 +670,78 @@
       krmlTrack('discover_vibe_select', { vibe, show: rec.show });
     }
 
-    // ── SHOW GRADIENTS ──
-    const SHOW_GRADIENTS = {
-      'sheroes':          'linear-gradient(135deg, #5a2d4a 0%, #3a1d30 100%)',
-      'long-strange-trip':'linear-gradient(135deg, #2d4a2d 0%, #1a2f1a 100%)',
-      'made-here':        'linear-gradient(135deg, #4a3d2a 0%, #2f2518 100%)',
-      'coastal-mornings': 'linear-gradient(135deg, #2a3f52 0%, #162532 100%)',
-    };
+    // ── SCHEDULE ──
+    const DAY_ORDER = ["Thursday","Friday","Saturday","Sunday","Monday","Tuesday","Wednesday","Weekdays","Daily"];
 
-    function renderVibes() {
-      document.getElementById('vibes-grid').innerHTML = KRML_DATA.shows.map(show => {
-        const gradient = SHOW_GRADIENTS[show.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
-        const airtime = show.airTimes[0];
-        return `
-          <div class="vibe-card" onclick="krmlTrack('vibe_card_click',{id:'${show.id}'})">
-            <div class="vibe-bg" style="background:${gradient}"></div>
-            <div class="vibe-overlay"></div>
-            <div class="vibe-content">
-              <div class="vibe-airtimes">${airtime.day} · ${airtime.start}–${airtime.end}</div>
-              <div class="vibe-name">${show.name}</div>
-              <div class="vibe-desc">${show.description}</div>
-              <div class="vibe-tags">
-                ${show.vibeTags.slice(0,3).map(t => `<span class="vibe-tag-pill">${t}</span>`).join('')}
-              </div>
+    function fmt12(t) {
+      if (!t) return '';
+      const [h, m] = t.split(':').map(Number);
+      const ampm = h >= 12 ? 'pm' : 'am';
+      return ((h % 12) || 12) + (m ? ':' + String(m).padStart(2,'0') : '') + ampm;
+    }
+
+    function renderVibes() { renderSchedule('all'); }
+
+    function filterSchedule(type, btn) {
+      document.querySelectorAll('.sched-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSchedule(type);
+    }
+
+    function renderSchedule(typeFilter) {
+      const shows = KRML_DATA.shows.filter(s => typeFilter === 'all' || s.type === typeFilter);
+
+      // Group by day
+      const groups = {};
+      shows.forEach(show => {
+        if (show.comingSoon) {
+          (groups['Coming Soon'] = groups['Coming Soon'] || []).push(show);
+          return;
+        }
+        const days = show.airTimes.length ? [...new Set(show.airTimes.map(a => a.day))] : ['TBD'];
+        days.forEach(day => {
+          (groups[day] = groups[day] || []).push(show);
+        });
+      });
+
+      const orderedDays = [...DAY_ORDER.filter(d => groups[d]), ...Object.keys(groups).filter(d => !DAY_ORDER.includes(d))];
+      if (groups['Coming Soon']) orderedDays.push('Coming Soon');
+
+      document.getElementById('schedule-container').innerHTML = orderedDays.map(day => {
+        const dayShows = (groups[day] || []).filter((s,i,a) => a.indexOf(s) === i);
+        return \`
+          <div class="schedule-day-group" data-day="\${day}">
+            <div class="schedule-day-label">
+              \${day}
+              <span class="schedule-count">\${dayShows.length} \${dayShows.length === 1 ? 'program' : 'programs'}</span>
+            </div>
+            <div class="schedule-list">
+              \${dayShows.map(show => {
+                const times = show.airTimes.filter(a => a.day === day || !DAY_ORDER.includes(day));
+                const timeStr = times.map(t => fmt12(t.start) + (t.end ? '–' + fmt12(t.end) : '') + (t.note ? ' · ' + t.note : '')).join(', ') || '—';
+                const isSegment = show.type === 'segment';
+                const isComing = show.comingSoon;
+                return \`
+                  <div class="show-row \${isSegment ? 'show-row--segment' : ''} \${isComing ? 'show-row--coming' : ''}"
+                       onclick="krmlTrack('show_card_click',{id:'\${show.id}'})">
+                    <div class="show-time">\${timeStr}</div>
+                    <div class="show-body">
+                      <div class="show-name">\${show.name}</div>
+                      <div class="show-desc">\${show.description}</div>
+                      <div class="show-tags">
+                        \${show.vibeTags.slice(0,4).map(t => \`<span class="show-tag">\${t}</span>\`).join('')}
+                      </div>
+                    </div>
+                    <div class="show-sponsor">
+                      \${show.sponsor ? \`<div class="show-sponsor-label">Brought to you by</div><div class="show-sponsor-name">\${show.sponsor.name}</div>\` : ''}
+                      \${isComing ? '<span class="show-coming-badge">Coming Soon</span>' : ''}
+                    </div>
+                  </div>
+                \`;
+              }).join('')}
             </div>
           </div>
-        `;
+        \`;
       }).join('');
     }
 
