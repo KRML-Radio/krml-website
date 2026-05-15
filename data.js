@@ -3,117 +3,233 @@
 const KRML_DATA = {
 
   shows: [
+
+    // ── THURSDAY ──
     {
-      id: "sheroes",
-      name: "Sheroes",
-      slug: "sheroes",
-      description: "Women who made the music, shaped the culture, and refused to wait for permission. Four hours every Saturday.",
-      hostIds: ["dj-lucia"],
-      airTimes: [{ day: "Saturday", start: "10:00", end: "14:00" }],
-      coverImage: null,
-      vibeTags: ["feminist", "soul", "rock", "classic", "discovery"],
-      featured: true,
-      relatedArtistIds: ["joni-mitchell", "pj-harvey", "lianne-la-havas"],
-      relatedEventIds: [],
-      relatedMerchIds: ["sheroes-tee"]
+      id: "pub-talk", name: "Pub Talk", slug: "pub-talk",
+      description: "The weekly community gathering spot where we host the Central Coast's essential voices—from local chefs and artists to civic leaders and cultural instigators—who are defining the Monterey Bay vibe. Pull up a stool, grab a pint, and engage in the kind of authentic conversation that turns neighbors into friends. Visit @krmlradio on Instagram for location and guest details.",
+      hostIds: [], airTimes: [{ day: "Thursday", start: "17:00", end: "18:00" }],
+      coverImage: null, vibeTags: ["community", "conversation", "local", "culture"],
+      featured: true, type: "show", sponsor: { name: "Alvarado Street Brewery" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+
+    // ── FRIDAY ──
+    {
+      id: "modern-jetset", name: "Modern Jetset", slug: "modern-jetset",
+      description: "Host Iris Berkeley is your pilot for this weekly hour-long flight of eclectic new and recent releases, plus the vintage vibes that inspire them—all guaranteed fresh and fabulous. Come fly the fancy skies over Monterey Bay!",
+      hostIds: ["iris-berkeley"], airTimes: [{ day: "Friday", start: "23:00", end: "00:00" }],
+      coverImage: null, vibeTags: ["new-music", "eclectic", "discovery", "late-night"],
+      featured: true, type: "show", sponsor: null, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+
+    // ── SATURDAY ──
+    {
+      id: "mornings-with-marley", name: "Mornings with Marley & Friends", slug: "mornings-with-marley",
+      description: "Kick off your weekend with the official sounds of the Monterey Bay's reggae scene. Delivers the essential 'Good Vibez' of the Central Coast, brought to you by the locally-grown California Roots Music & Arts Festival—anchoring itself every Memorial Day weekend at the historic Monterey County Fairgrounds.",
+      hostIds: [], airTimes: [{ day: "Saturday", start: "07:00", end: "10:00" }],
+      coverImage: null, vibeTags: ["reggae", "morning", "positive", "weekend", "community"],
+      featured: true, type: "show", sponsor: { name: "Cali Roots" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
     },
     {
-      id: "long-strange-trip",
-      name: "Long Strange Trip",
-      slug: "long-strange-trip",
-      description: "Deep cuts, live recordings, and the winding roads of psychedelic and jam music. Every Friday night.",
-      hostIds: ["dj-pete"],
-      airTimes: [{ day: "Friday", start: "20:00", end: "23:00" }],
-      coverImage: null,
-      vibeTags: ["psychedelic", "jam", "grateful-dead", "exploratory", "late-night"],
-      featured: true,
-      relatedArtistIds: ["grateful-dead", "tedeschi-trucks"],
-      relatedEventIds: ["dead-tribute-carmel"],
-      relatedMerchIds: ["long-strange-trip-patch"]
+      id: "sheroes-radio", name: "Sheroes Radio", slug: "sheroes-radio",
+      description: "Inspired by the spirit of community and empowerment found on the Central Coast, Carmel Holt's Sheroes Radio celebrates the womxn defining today's music landscape. A dedicated hour of diverse songs and conversations with 'SHEROES In The Spotlight,' championing new voices and celebrating those who paved the way for a more inclusive future.",
+      hostIds: ["carmel-holt"], airTimes: [{ day: "Saturday", start: "10:00", end: "11:00" }],
+      coverImage: null, vibeTags: ["womxn", "empowerment", "diverse", "discovery", "inclusion"],
+      featured: true, type: "show", sponsor: { name: "The Wahine Project" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: ["sheroes-tee"]
     },
     {
-      id: "made-here",
-      name: "Made Here",
-      slug: "made-here",
-      description: "Artists, chefs, farmers, and makers from the Monterey Bay region. The culture being created right now.",
-      hostIds: ["dj-rosa"],
-      airTimes: [{ day: "Wednesday", start: "18:00", end: "20:00" }],
-      coverImage: null,
-      vibeTags: ["local", "discovery", "makers", "food", "art"],
-      featured: true,
-      relatedArtistIds: ["sara-watkins", "del-mccoury"],
-      relatedEventIds: ["marina-market-live"],
-      relatedMerchIds: []
+      id: "live-in-the-vines", name: "Live in the Vines Music Hour", slug: "live-in-the-vines",
+      description: "A weekly spotlight on the best of the Monterey Bay music scene, featuring live performances from the 'Live in the Vines' concert series at Folktale Winery in Carmel Valley. Catch tracks from beloved acts like The Pacific Groove Band and Sarah Ocean, and hear who's slated for the upcoming season.",
+      hostIds: [], airTimes: [{ day: "Saturday", start: "11:00", end: "12:00" }, { day: "Saturday", start: "19:00", end: "20:00", note: "Encore" }],
+      coverImage: null, vibeTags: ["local-music", "live", "winery", "carmel-valley"],
+      featured: true, type: "show", sponsor: { name: "Folktale Winery" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
     },
     {
-      id: "coastal-mornings",
-      name: "Coastal Mornings",
-      slug: "coastal-mornings",
-      description: "Start slow. The fog, the kelp, the coffee. Music for mornings in Monterey Bay.",
-      hostIds: ["dj-sam"],
-      airTimes: [
-        { day: "Monday", start: "07:00", end: "10:00" },
-        { day: "Tuesday", start: "07:00", end: "10:00" },
-        { day: "Wednesday", start: "07:00", end: "10:00" },
-        { day: "Thursday", start: "07:00", end: "10:00" },
-        { day: "Friday", start: "07:00", end: "10:00" }
-      ],
-      coverImage: null,
-      vibeTags: ["morning", "ambient", "folk", "gentle", "fog"],
-      featured: false,
-      relatedArtistIds: ["nils-frahm", "sufjan-stevens"],
-      relatedEventIds: [],
-      relatedMerchIds: ["coastal-mornings-mug"]
+      id: "underground-garage", name: "Little Steven's Underground Garage", slug: "underground-garage",
+      description: "The Central Coast's essential Rock n' Roll dance party! Little Steven Van Zandt of the E Street Band curates a two-hour trip through all 60 years of Rock and Roll—from its deep roots to the best new rock bands in the world. History, anecdotes, fun facts, and occasional interviews.",
+      hostIds: ["little-steven"], airTimes: [{ day: "Saturday", start: "20:00", end: "22:00" }],
+      coverImage: null, vibeTags: ["rock", "classic", "e-street", "dance", "late-night"],
+      featured: false, type: "show", sponsor: null, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "passport-approved", name: "Passport Approved", slug: "passport-approved",
+      description: "Global Music Flown into KRML. This independent, tastemaker radio show acts as your worldwide cultural guide, showcasing a wide array of global music talents and breaking essential emerging artists like Mon Rovia, Wet Leg and IDLES—giving the Monterey Bay scene an exclusive pass to the world's freshest sounds.",
+      hostIds: [], airTimes: [{ day: "Saturday", start: "22:00", end: "00:00" }],
+      coverImage: null, vibeTags: ["global", "world-music", "eclectic", "discovery", "emerging"],
+      featured: false, type: "show", sponsor: null, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+
+    // ── SUNDAY ──
+    {
+      id: "grateful-dead-hour", name: "Grateful Dead Hour", slug: "grateful-dead-hour",
+      description: "Tune in for a long, strange trip into the musical world of the Grateful Dead, featuring live performances, rare recordings, and interviews. A weekly journey honoring the iconic band's enduring legacy and deep Bay Area roots—from their early gigs in the region to the thriving Deadhead community right here in the Monterey Bay.",
+      hostIds: [], airTimes: [{ day: "Sunday", start: "07:00", end: "08:00" }, { day: "Sunday", start: "20:00", end: "21:00" }],
+      coverImage: null, vibeTags: ["grateful-dead", "jam", "psychedelic", "legacy", "bay-area"],
+      featured: false, type: "show", sponsor: null, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: ["dead-tribute-carmel"], relatedMerchIds: []
+    },
+    {
+      id: "acoustic-cafe", name: "Acoustic Cafe", slug: "acoustic-cafe",
+      description: "Hosted by renowned radio veteran Rob Reinhart, Acoustic Cafe is your expertly curated soundtrack for a serene Sunday morning on the Monterey Coast. Featuring the best acoustic songwriting talents—from Jason Isbell and Norah Jones to The Lumineers—with intimate interviews alongside a melodic collection of music.",
+      hostIds: ["rob-reinhart"], airTimes: [{ day: "Sunday", start: "08:00", end: "10:00" }],
+      coverImage: null, vibeTags: ["acoustic", "folk", "soft-rock", "sunday", "morning"],
+      featured: true, type: "show", sponsor: null, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "putumayo", name: "Putumayo World Music Hour", slug: "putumayo",
+      description: "An immersive exploration of the world's rich musical tapestry, blending traditional and contemporary sounds from every corner of the globe. Guided by host Rosalie Howarth—beloved for her decades at KFOG—bringing that same spirit of curation and community to diverse international melodies.",
+      hostIds: ["rosalie-howarth"], airTimes: [{ day: "Sunday", start: "10:00", end: "11:00" }],
+      coverImage: null, vibeTags: ["world-music", "global", "traditional", "cultural"],
+      featured: false, type: "show", sponsor: null, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "etown", name: "eTown", slug: "etown",
+      description: "A classic variety show format blending live musical performances with insightful interviews. Backed by Coastal Roots Hospitality—featuring local institutions Montrio, Rio Grill, and Tarpys—a powerful voice for an artistically-rich, socially responsible, and environmentally sustainable world.",
+      hostIds: [], airTimes: [{ day: "Sunday", start: "11:00", end: "12:00" }, { day: "Sunday", start: "19:00", end: "20:00", note: "Encore" }],
+      coverImage: null, vibeTags: ["variety", "live-music", "sustainability", "community"],
+      featured: false, type: "show", sponsor: { name: "Coastal Roots Hospitality" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "just-jazz", name: "Just Jazz KRML", slug: "just-jazz",
+      description: "Join 'The Jazz Cat,' Leroy Downs, for a sonic exploration of the genre that is the historic backbone of KRML and the city of Monterey. From the station's roots—immortalized in Clint Eastwood's Play Misty for Me—to the world-class talent at the Monterey Jazz Festival.",
+      hostIds: ["leroy-downs"], airTimes: [{ day: "Sunday", start: "17:00", end: "18:00" }],
+      coverImage: null, vibeTags: ["jazz", "classic", "monterey", "history"],
+      featured: true, type: "show", sponsor: { name: "Wild Fish Restaurant" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "bixby-bridge-blues", name: "Bixby Bridge Blues Hour", slug: "bixby-bridge-blues",
+      description: "Your weekly journey through the soulful heart of the Monterey Bay. Deep into the essential roots of the genre, from the Delta foundations of Robert Johnson to modern innovators like Marcus King and Gary Clark Jr. Solid sets of classic and current tracks with plenty of unexpected turns.",
+      hostIds: [], airTimes: [{ day: "Sunday", start: "18:00", end: "19:00" }],
+      coverImage: null, vibeTags: ["blues", "roots", "classic", "soul"],
+      featured: false, type: "show", sponsor: { name: "Destination 831" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+
+    // ── DAILY FEATURES ──
+    {
+      id: "surf-report", name: "Surfrider Surf Report", slug: "surf-report",
+      description: "Your essential daily forecast for the open water. Latest swell direction, tide charts, and ocean conditions—ensuring our community of boaters and surfers knows when the Bay is firing. 100% focused on protecting the breaks and preserving the Monterey Bay.",
+      hostIds: [], airTimes: [{ day: "Weekdays", start: "08:45", end: "09:00" }],
+      coverImage: null, vibeTags: ["surf", "ocean", "conditions", "daily"],
+      featured: false, type: "segment", sponsor: { name: "Surfrider Foundation Monterey County" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "sports-fix", name: "Peter B's Sports Fix", slug: "sports-fix",
+      description: "Your essential dispatch for deep dives and high-stakes updates that define the Monterey Bay athletic scene—from high school rivalries and Hartnell, Cabrillo, and MPC to UCSC and CSUMB athletics. An informative, quintessentially KRML take on local sports.",
+      hostIds: [], airTimes: [{ day: "Weekdays", start: "09:45", end: "10:00" }],
+      coverImage: null, vibeTags: ["sports", "local", "athletics"],
+      featured: false, type: "segment", sponsor: { name: "Peter B's" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "concert-calendar", name: "KRML Concert Calendar", slug: "concert-calendar",
+      description: "Your backstage pass to the rhythm of the Central Coast. From Santa Cruz to Monterey, spotlighting the legendary sets you can't afford to miss at the Golden State Theatre, The Catalyst Club, and Felton Music Hall.",
+      hostIds: [], airTimes: [{ day: "Weekdays", start: "12:45", end: "13:00" }, { day: "Daily", start: "17:45", end: "18:00", note: "except Thursdays" }],
+      coverImage: null, vibeTags: ["events", "concerts", "local", "listings"],
+      featured: false, type: "segment", sponsor: { name: "Golden State Theatre, The Catalyst Club & Felton Music Hall" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "local-music-spotlight", name: "Local Music Spotlight", slug: "local-music-spotlight",
+      description: "A daily discovery of our awesome local music scene, featuring artists and bands from a multitude of genres—from breakout Santa Cruz hardcore bands like Scowl to the diverse melodic voices that define our region.",
+      hostIds: [], airTimes: [{ day: "Weekdays", start: "14:15", end: "14:30" }],
+      coverImage: null, vibeTags: ["local-music", "discovery", "emerging"],
+      featured: false, type: "segment", sponsor: { name: "Monterey Regional Airport" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "box-office-banter", name: "Box Office Banter", slug: "box-office-banter",
+      description: "An engaging look into the world of theater, arts, and cultural events. Honoring Carmel's storied legacy as a legendary artist colony, keeping you connected to the vibrant creative scene at the Sunset Cultural Center with exclusive previews and insights.",
+      hostIds: [], airTimes: [{ day: "Monday", start: "16:15", end: "16:30" }],
+      coverImage: null, vibeTags: ["arts", "theater", "culture", "carmel"],
+      featured: false, type: "segment", sponsor: { name: "Sunset Cultural Center" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "meals-and-feels", name: "Meals and Feels", slug: "meals-and-feels",
+      description: "Highlighting the stellar work of Meals on Wheels on the Monterey Peninsula. This amazing Pacific Grove team delivers a weekly serving of nutritious notes, deep community connection, and heartfelt compassion from the folks dedicated to nourishing our neighbors.",
+      hostIds: [], airTimes: [{ day: "Tuesday", start: "14:45", end: "15:00" }],
+      coverImage: null, vibeTags: ["community", "nonprofit", "local"],
+      featured: false, type: "segment", sponsor: { name: "Meals on Wheels Monterey Peninsula" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "new-music-tasting", name: "KRML New Music Tasting Flight", slug: "new-music-tasting",
+      description: "Discover fresh sounds and emerging artists. A blend of genres and styles, showcasing the latest tracks making waves in the music world and in rotation here on KRML.",
+      hostIds: [], airTimes: [{ day: "Tuesday", start: "16:00", end: "16:15" }],
+      coverImage: null, vibeTags: ["new-music", "discovery", "emerging"],
+      featured: false, type: "segment", sponsor: null, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "more-than-a-mouthful", name: "More Than a Mouthful", slug: "more-than-a-mouthful",
+      description: "Featuring renowned Chef Todd Fisher, we cut into the world of gastronomy—food trends, cooking tips, and what's fresh at The Meatery in Seaside. A delicious mix of entertainment, education, and mouth-watering conversation.",
+      hostIds: ["todd-fisher"], airTimes: [{ day: "Wednesday", start: "12:15", end: "12:30" }],
+      coverImage: null, vibeTags: ["food", "chefs", "local", "gastronomy"],
+      featured: false, type: "segment", sponsor: { name: "The Meatery" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "wine-down-wednesdays", name: "Wine Down Wednesdays", slug: "wine-down-wednesdays",
+      description: "With Kim Stemler of the Monterey County Vintners and Growers Association, exploring how the storied winemaking history of Santa Cruz and Monterey has evolved into a world-class scene featuring local wineries like Scheid, CRU, and Wrath.",
+      hostIds: ["kim-stemler"], airTimes: [{ day: "Wednesday", start: "16:15", end: "16:30" }],
+      coverImage: null, vibeTags: ["wine", "local", "food-drink", "culture"],
+      featured: false, type: "segment", sponsor: { name: "Monterey Beach Hotel" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "friday-found-treasures", name: "Friday Found Treasures", slug: "friday-found-treasures",
+      description: "Celebrating the Monterey Bay region's extraordinary culinary excellence alongside Mark C. Anderson of Edible Monterey Bay. Diving deep into the area's vibrant food scene, uncovering hidden gems and showcasing the bold trends that make our local gastronomy truly world-class.",
+      hostIds: ["mark-anderson"], airTimes: [{ day: "Friday", start: "12:15", end: "12:30" }],
+      coverImage: null, vibeTags: ["food", "local", "culinary", "discovery"],
+      featured: false, type: "segment", sponsor: { name: "Edible Monterey Bay" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+    {
+      id: "canna-conversation", name: "Canna Conversation", slug: "canna-conversation",
+      description: "Curious about cannabis? Tune in as we chat about the ever-changing cannabis industry and highlight the best in the biz—Big Sur Canna Botanicals. Latest trends, benefits, products, and specials in the evolving landscape of cannabis.",
+      hostIds: [], airTimes: [{ day: "Friday", start: "16:20", end: "16:35" }],
+      coverImage: null, vibeTags: ["cannabis", "local", "wellness"],
+      featured: false, type: "segment", sponsor: { name: "Big Sur Canna Botanicals" }, comingSoon: false,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
+    },
+
+    // ── COMING SOON ──
+    {
+      id: "innovation-on-the-edge", name: "Innovation on the Edge", slug: "innovation-on-the-edge",
+      description: "Plug into the electric pulse of the Monterey Bay's booming innovation economy. Craig and a rotating crew of visionaries dive into breakthrough trends and high-impact startups transforming the Central Coast—from AI to AgTech—spotlighting local dreamers and disruptors engineering a better world right here.",
+      hostIds: [], airTimes: [],
+      coverImage: null, vibeTags: ["tech", "startups", "innovation", "local", "future"],
+      featured: false, type: "show", sponsor: { name: "El Avance, Santa Cruz Works & Digital Nest" }, comingSoon: true,
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
     }
   ],
 
   djs: [
-    {
-      id: "dj-lucia",
-      name: "Lucía Reyes",
-      slug: "lucia-reyes",
-      bio: "Born in Salinas, raised on Fleetwood Mac and Los Tigres del Norte. Lucía's been on KRML for nine years and still finds records that make you pull over.",
-      photo: null,
-      showIds: ["sheroes"],
-      favoriteArtistIds: ["stevie-nicks", "chavela-vargas"],
-      socialLinks: { instagram: "@lucia.on.air" },
-      featured: true
-    },
-    {
-      id: "dj-pete",
-      name: "Pete Holloway",
-      slug: "pete-holloway",
-      bio: "Former sound engineer at the Henry Miller Library. Knows every note of every live Dead recording made in California.",
-      photo: null,
-      showIds: ["long-strange-trip"],
-      favoriteArtistIds: ["grateful-dead", "phil-lesh"],
-      socialLinks: { instagram: "@pete.longstrange" },
-      featured: true
-    },
-    {
-      id: "dj-rosa",
-      name: "Rosa Nakamura",
-      slug: "rosa-nakamura",
-      bio: "Third-generation Monterey. Surfs Point Pinos before her Wednesday show. Made Here is her love letter to this place.",
-      photo: null,
-      showIds: ["made-here"],
-      favoriteArtistIds: ["sara-watkins", "del-mccoury"],
-      socialLinks: { instagram: "@rosa.madehere" },
-      featured: true
-    },
-    {
-      id: "dj-sam",
-      name: "Sam Tidewell",
-      slug: "sam-tidewell",
-      bio: "Moved from Portland for the fog. Still surprised how good it is. Coastal Mornings is two hours of not pretending you're in a hurry.",
-      photo: null,
-      showIds: ["coastal-mornings"],
-      favoriteArtistIds: ["nils-frahm", "iron-and-wine"],
-      socialLinks: { instagram: "@sam.coastal" },
-      featured: false
-    }
+    { id: "iris-berkeley", name: "Iris Berkeley", slug: "iris-berkeley", bio: "Your pilot for Modern Jetset — a weekly hour-long flight of eclectic new and recent releases, plus the vintage vibes that inspire them. Fresh, fabulous, and always on time.", photo: null, showIds: ["modern-jetset"], favoriteArtistIds: [], socialLinks: {}, featured: true },
+    { id: "carmel-holt", name: "Carmel Holt", slug: "carmel-holt", bio: "Creator of Sheroes Radio. Carmel champions the womxn defining today's music landscape with a weekly hour of diverse songs and conversations — 'SHEROES In The Spotlight.' One of KRML's most beloved programs.", photo: null, showIds: ["sheroes-radio"], favoriteArtistIds: [], socialLinks: {}, featured: true },
+    { id: "rob-reinhart", name: "Rob Reinhart", slug: "rob-reinhart", bio: "Radio veteran and host of Acoustic Cafe. Rob brings decades of expertise to Sunday mornings on the Monterey Coast, curating sets from Jason Isbell to The Lumineers — the sound of a Central Coast Sunday.", photo: null, showIds: ["acoustic-cafe"], favoriteArtistIds: [], socialLinks: {}, featured: true },
+    { id: "rosalie-howarth", name: "Rosalie Howarth", slug: "rosalie-howarth", bio: "A seasoned voice beloved for her decades at the Bay Area's legendary KFOG. Rosalie brings that same spirit of curation and community to the Putumayo World Music Hour, connecting Monterey Bay to the world.", photo: null, showIds: ["putumayo"], favoriteArtistIds: [], socialLinks: {}, featured: true },
+    { id: "leroy-downs", name: "Leroy Downs", slug: "leroy-downs", bio: "'The Jazz Cat.' Committed to curating the best in jazz — both classic and new — honoring KRML's deep roots in the genre immortalized in Clint Eastwood's Play Misty for Me. He connects the Monterey Jazz Festival's legacy to what's happening now.", photo: null, showIds: ["just-jazz"], favoriteArtistIds: [], socialLinks: {}, featured: true },
+    { id: "little-steven", name: "Little Steven Van Zandt", slug: "little-steven", bio: "Of the E Street Band. Little Steven curates the Underground Garage — a two-hour trip through all 60 years of Rock and Roll, from its deep roots to the best new bands in the world.", photo: null, showIds: ["underground-garage"], favoriteArtistIds: [], socialLinks: { instagram: "@littlestevenug" }, featured: false },
+    { id: "todd-fisher", name: "Chef Todd Fisher", slug: "todd-fisher", bio: "Renowned Monterey chef and host of More Than a Mouthful. Todd brings deep knowledge of the Central Coast culinary scene to weekly conversations about food trends, cooking, and what's fresh at The Meatery in Seaside.", photo: null, showIds: ["more-than-a-mouthful"], favoriteArtistIds: [], socialLinks: {}, featured: false },
+    { id: "kim-stemler", name: "Kim Stemler", slug: "kim-stemler", bio: "Director of the Monterey County Vintners and Growers Association. Kim explores how the storied winemaking history of Santa Cruz and Monterey has evolved into a world-class scene on Wine Down Wednesdays.", photo: null, showIds: ["wine-down-wednesdays"], favoriteArtistIds: [], socialLinks: {}, featured: false },
+    { id: "mark-anderson", name: "Mark C. Anderson", slug: "mark-anderson", bio: "Edible Monterey Bay contributor and host of Friday Found Treasures. Mark uncovers hidden culinary gems and celebrates the extraordinary food culture of the Central Coast every Friday.", photo: null, showIds: ["friday-found-treasures"], favoriteArtistIds: [], socialLinks: {}, featured: false }
   ],
 
+  artists: [
   artists: [
     {
       id: "sara-watkins",
@@ -124,7 +240,7 @@ const KRML_DATA = {
       localFlag: false,
       upcomingEventIds: ["sara-watkins-golden-bough"],
       sessionIds: ["session-sara-watkins-2026"],
-      relatedShowIds: ["made-here"],
+      relatedShowIds: ["live-in-the-vines"],
       externalLinks: { website: "https://sarawatkins.com" },
       merchIds: []
     },
@@ -137,7 +253,7 @@ const KRML_DATA = {
       localFlag: false,
       upcomingEventIds: ["del-mccoury-sunset-center"],
       sessionIds: [],
-      relatedShowIds: ["made-here", "long-strange-trip"],
+      relatedShowIds: ["live-in-the-vines", "grateful-dead-hour"],
       externalLinks: {},
       merchIds: []
     },
@@ -150,7 +266,7 @@ const KRML_DATA = {
       localFlag: false,
       upcomingEventIds: ["bird-bee-carmel"],
       sessionIds: [],
-      relatedShowIds: ["sheroes"],
+      relatedShowIds: ["sheroes-radio"],
       externalLinks: {},
       merchIds: []
     },
@@ -369,7 +485,7 @@ const KRML_DATA = {
       shortClipUrls: [],
       description: "Sara came in the morning before her Golden Bough show. Three songs, one take each. The kind of session that makes this job feel like a privilege.",
       publishDate: "2026-05-13",
-      relatedShowId: "made-here",
+      relatedShowId: "live-in-the-vines",
       relatedEventId: "sara-watkins-golden-bough",
       merchDropId: null,
       featured: true,
@@ -384,7 +500,7 @@ const KRML_DATA = {
       shortClipUrls: [],
       description: "Del and the boys set up in Studio A. The crew came in for lunch and ended up staying until 6pm.",
       publishDate: "2025-11-08",
-      relatedShowId: "long-strange-trip",
+      relatedShowId: "grateful-dead-hour",
       relatedEventId: "del-mccoury-sunset-center",
       merchDropId: "del-mccoury-collab-patch",
       featured: false,
@@ -545,7 +661,7 @@ const KRML_DATA = {
       images: [],
       dropType: "show_based",
       relatedArtistId: null,
-      relatedShowId: "coastal-mornings",
+      relatedShowId: "mornings-with-marley",
       relatedSessionId: null,
       relatedEventId: null,
       availability: "ongoing",
@@ -563,7 +679,7 @@ const KRML_DATA = {
       images: [],
       dropType: "show_based",
       relatedArtistId: null,
-      relatedShowId: "sheroes",
+      relatedShowId: "sheroes-radio",
       relatedSessionId: null,
       relatedEventId: null,
       availability: "limited",
@@ -581,7 +697,7 @@ const KRML_DATA = {
       images: [],
       dropType: "show_based",
       relatedArtistId: null,
-      relatedShowId: "long-strange-trip",
+      relatedShowId: "grateful-dead-hour",
       relatedSessionId: null,
       relatedEventId: null,
       availability: "limited",

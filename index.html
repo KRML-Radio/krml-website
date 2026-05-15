@@ -1917,14 +1917,16 @@
     // ============================================================
     function renderVibes() {
       const grid = document.getElementById("vibesGrid");
+      const FEATURED_IDS = ["sheroes-radio", "mornings-with-marley", "live-in-the-vines", "bixby-bridge-blues"];
       const vibeMap = {
-        "sheroes": { modifier: "sheroes", tag: "Show" },
-        "long-strange-trip": { modifier: "long-strange-trip", tag: "Show" },
-        "made-here": { modifier: "made-here", tag: "Show" },
-        "coastal-mornings": { modifier: "coastal-mornings", tag: "Show" }
+        "sheroes-radio":        { modifier: "sheroes",          tag: "Show" },
+        "mornings-with-marley": { modifier: "coastal-mornings", tag: "Show" },
+        "live-in-the-vines":    { modifier: "made-here",        tag: "Show" },
+        "bixby-bridge-blues":   { modifier: "long-strange-trip",tag: "Show" }
       };
+      const shows = FEATURED_IDS.map(id => KRML_DATA.shows.find(s => s.id === id)).filter(Boolean);
 
-      grid.innerHTML = KRML_DATA.shows.slice(0, 4).map(show => {
+      grid.innerHTML = shows.map(show => {
         const vm = vibeMap[show.id] || {};
         const nextAir = show.airTimes[0];
         const timeStr = nextAir ? `${nextAir.day} · ${nextAir.start}` : "";
