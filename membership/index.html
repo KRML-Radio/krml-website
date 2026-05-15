@@ -108,8 +108,11 @@
     }
     .hero-bg{
       position:absolute;inset:0;
-      background:
-        url('/img/lighthouse.jpg') center 30% / cover no-repeat;
+      background-image: url('/img/lighthouse.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      background-color: #0a0a0a;
     }
     .hero-bg::after{
       content:"";position:absolute;inset:0;

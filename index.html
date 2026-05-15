@@ -359,17 +359,20 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: url('/img/sunset-bay.jpg') center center / cover no-repeat,
-        linear-gradient(160deg, #0f2830 0%, #1a3a40 40%, #2F5D62 100%);
+      background-image: url('/img/sunset-bay.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: #0f2830;
     }
     .hero-bg-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(15,40,48,0.45) 0%,
-        rgba(15,40,48,0.82) 55%,
-        rgba(15,40,48,0.97) 100%
+        rgba(15,40,48,0.20) 0%,
+        rgba(15,40,48,0.55) 55%,
+        rgba(15,40,48,0.88) 100%
       );
     }
     .hero-content {
@@ -710,20 +713,32 @@
     }
     .vibe-card:hover .vibe-card-bg { transform: scale(1.04); }
     .vibe-card--sheroes .vibe-card-bg {
-      background: url('/img/carmel-beach.jpg') center center / cover no-repeat,
-        linear-gradient(160deg, #3d1f3d 0%, #6b3f6b 100%);
+      background-image: url('/img/carmel-beach.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: #3d1f3d;
     }
     .vibe-card--long-strange-trip .vibe-card-bg {
-      background: url('/img/bixby-bridge.jpg') center center / cover no-repeat,
-        linear-gradient(160deg, #1a2f1a 0%, #4a6b3a 100%);
+      background-image: url('/img/bixby-bridge.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: #1a2f1a;
     }
     .vibe-card--made-here .vibe-card-bg {
-      background: url('/img/concours.jpg') center bottom / cover no-repeat,
-        linear-gradient(160deg, #2f2418 0%, #6b5030 100%);
+      background-image: url('/img/concours.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      background-color: #2f2418;
     }
     .vibe-card--coastal-mornings .vibe-card-bg {
-      background: url('/img/pebble-beach.jpg') center center / cover no-repeat,
-        linear-gradient(160deg, #0f2830 0%, #2F5D62 100%);
+      background-image: url('/img/pebble-beach.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: #0f2830;
     }
     .vibe-card-overlay {
       position: absolute;
