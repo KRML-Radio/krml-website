@@ -166,6 +166,8 @@
     .dj-info { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); justify-content: center; }
     .dj-show-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold); }
     .dj-role-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ocean); }
+    .people-section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-charcoal); opacity: 0.35; margin: var(--space-5) 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid rgba(31,31,31,0.1); }
+    .people-section-label:first-of-type { margin-top: 0; }
     .dj-name { font-family: Georgia, serif; font-size: 20px; font-weight: normal; line-height: 1.2; }
     .dj-bio { font-size: 12px; line-height: 1.55; opacity: 0.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .dj-ig { font-size: 11px; color: var(--color-gold); opacity: 0.7; }
@@ -561,11 +563,16 @@
     <!-- ── TAB: DJS ── -->
     <div class="tab-panel" id="tab-djs">
       <div class="section-header">
-        <div class="section-eyebrow">The People Behind the Mic</div>
-        <h2>DJs</h2>
+        <div class="section-eyebrow">The People Behind KRML</div>
+        <h2>Our Team</h2>
         <p>They know this place. They know the music. They pick it because they mean it.</p>
       </div>
-      <div class="dj-grid" id="dj-grid"></div>
+      <div class="people-section-label">On Air</div>
+      <div class="dj-grid" id="dj-grid-djs"></div>
+      <div class="people-section-label">Hosts</div>
+      <div class="dj-grid" id="dj-grid-hosts"></div>
+      <div class="people-section-label">Station Team</div>
+      <div class="dj-grid" id="dj-grid-team"></div>
     </div>
 
     <!-- ── TAB: EDITORIAL ── -->
@@ -787,28 +794,28 @@
       'craig-vachon':  'linear-gradient(135deg, #2a3a4a 0%, #12202a 100%)',
     };
 
-    const CORE_TEAM = ['jeff-white','jasmine-jones','perri-chaney','rhonda-howard','craig-vachon'];
+    function djCardHtml(dj) {
+      const gradient = DJ_GRADIENTS[dj.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
+      const show = KRML_DATA.shows.find(function(s) { return s.id === dj.showIds[0]; });
+      const initial = dj.name.split(' ').map(function(w) { return w[0]; }).join('');
+      const tag = dj.role
+        ? '<div class="dj-role-tag">' + dj.role + '</div>'
+        : (show ? '<div class="dj-show-tag">' + show.name + '</div>' : '');
+      const ig = dj.socialLinks && dj.socialLinks.instagram ? '<div class="dj-ig">' + dj.socialLinks.instagram + '</div>' : '';
+      return '<div class="dj-card" onclick="krmlTrack(\'dj_card_click\',{id:\'' + dj.id + '\'})">'
+           + '<div class="dj-photo" style="background:' + gradient + '"><span>' + initial + '</span></div>'
+           + '<div class="dj-info">' + tag + '<div class="dj-name">' + dj.name + '</div>'
+           + '<div class="dj-bio">' + dj.bio + '</div>' + ig + '</div>'
+           + '</div>';
+    }
 
     function renderDJs() {
-      const sorted = [...KRML_DATA.djs].sort(function(a, b) {
-        const ai = CORE_TEAM.indexOf(a.id), bi = CORE_TEAM.indexOf(b.id);
-        if (ai >= 0 && bi < 0) return -1;
-        if (bi >= 0 && ai < 0) return 1;
-        if (ai >= 0 && bi >= 0) return ai - bi;
-        return 0;
-      });
-      document.getElementById('dj-grid').innerHTML = sorted.map(function(dj) {
-        const gradient = DJ_GRADIENTS[dj.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
-        const show = KRML_DATA.shows.find(function(s) { return s.id === dj.showIds[0]; });
-        const initial = dj.name.split(' ').map(function(w) { return w[0]; }).join('');
-        const roleTag = dj.role ? '<div class="dj-role-tag">' + dj.role + '</div>' : (show ? '<div class="dj-show-tag">' + show.name + '</div>' : '');
-        const igLine = dj.socialLinks && dj.socialLinks.instagram ? '<div class="dj-ig">' + dj.socialLinks.instagram + '</div>' : '';
-        return '<div class="dj-card" onclick="krmlTrack(\'dj_card_click\',{id:\'' + dj.id + '\'})">'
-             + '<div class="dj-photo" style="background:' + gradient + '"><span>' + initial + '</span></div>'
-             + '<div class="dj-info">' + roleTag + '<div class="dj-name">' + dj.name + '</div>'
-             + '<div class="dj-bio">' + dj.bio + '</div>' + igLine + '</div>'
-             + '</div>';
-      }).join('');
+      var djs   = KRML_DATA.djs.filter(function(d) { return d.category === 'dj'; });
+      var hosts = KRML_DATA.djs.filter(function(d) { return d.category === 'host'; });
+      var team  = KRML_DATA.djs.filter(function(d) { return d.category === 'team'; });
+      document.getElementById('dj-grid-djs').innerHTML   = djs.map(djCardHtml).join('');
+      document.getElementById('dj-grid-hosts').innerHTML = hosts.map(djCardHtml).join('');
+      document.getElementById('dj-grid-team').innerHTML  = team.map(djCardHtml).join('');
     }
 
     // ── EDITORIAL STORIES (mock) ──
