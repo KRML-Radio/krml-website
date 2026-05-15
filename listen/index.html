@@ -138,11 +138,16 @@
     }
     .live-hero-bg {
       position: absolute; inset: 0;
-      background-image: url('/img/rocky-shore.jpg');
+      background-image: url('/img/carmel-beach.jpg');
       background-size: cover;
-      background-position: center 40%;
+      background-position: center 60%;
       background-repeat: no-repeat;
       background-color: #0f2830;
+    }
+    .live-hero-bg::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(10,25,30,0.72) 0%, rgba(10,25,30,0.60) 50%, rgba(10,25,30,0.78) 100%);
     }
     .live-hero-grain {
       position: absolute; inset: 0;
