@@ -247,9 +247,10 @@
     }
 
     .pricing-cards{
-      display:grid;gap:var(--space-3);max-width:780px;margin:0 auto;
+      display:grid;gap:var(--space-3);max-width:1060px;margin:0 auto;
     }
     @media(min-width:640px){.pricing-cards{grid-template-columns:1fr 1fr}}
+    @media(min-width:960px){.pricing-cards{grid-template-columns:1fr 1fr 1fr}}
 
     .pricing-card{
       border-radius:var(--radius-xl);padding:var(--space-4);
@@ -330,6 +331,108 @@
     }
     .pricing-card--featured .pricing-card-fine{color:rgba(245,243,239,.3)}
     .pricing-card:not(.pricing-card--featured) .pricing-card-fine{color:var(--color-text-muted)}
+
+    /* Curator card — special treatment */
+    .pricing-card--curator{
+      border-color:rgba(201,166,107,.3);
+      background:linear-gradient(160deg,#0f1a1c 0%,#1a2c2f 100%);
+      color:var(--color-sand);
+    }
+    .pricing-card--curator:hover{box-shadow:0 8px 32px rgba(201,166,107,.15)}
+    .pricing-card--curator .pricing-card-emotional{color:rgba(245,243,239,.55)}
+    .pricing-card--curator .pricing-card-price{color:var(--color-gold)}
+    .pricing-card--curator .pricing-card-interval{color:rgba(245,243,239,.4)}
+    .pricing-card--curator .pricing-divider{background:rgba(201,166,107,.15)}
+    .pricing-card--curator .pricing-benefit{color:rgba(245,243,239,.75)}
+    .pricing-card--curator .pricing-check{background:rgba(201,166,107,.15);color:var(--color-gold)}
+    .pricing-card--curator .pricing-card-cta{background:var(--color-gold);color:var(--color-charcoal)}
+    .pricing-card--curator .pricing-card-cta:hover{background:var(--color-gold-light)}
+    .pricing-card--curator .pricing-card-fine{color:rgba(245,243,239,.25)}
+    .pricing-card-requires{
+      font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+      color:var(--color-gold);opacity:.7;margin-bottom:var(--space-3);display:flex;align-items:center;gap:5px;
+    }
+    .pricing-card-requires::before{content:"◆";font-size:.5rem}
+
+    /* ── Product ladder strip ── */
+    .ladder-section{
+      background:var(--color-charcoal);color:var(--color-sand);
+      padding:var(--space-5) 0;border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .ladder-inner{
+      max-width:640px;margin:0 auto;text-align:center;
+    }
+    .ladder-eyebrow{
+      font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:rgba(245,243,239,.3);margin-bottom:var(--space-4);
+    }
+    .ladder-steps{
+      display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;
+    }
+    .ladder-step{
+      display:flex;flex-direction:column;align-items:center;gap:var(--space-1);
+      padding:0 var(--space-3);
+    }
+    .ladder-step-name{
+      font-family:var(--font-serif);font-size:1.125rem;color:var(--color-sand);
+    }
+    .ladder-step-job{
+      font-size:.6875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--color-gold);
+    }
+    .ladder-step-price{
+      font-size:.75rem;color:rgba(245,243,239,.3);margin-top:3px;
+    }
+    .ladder-arrow{
+      font-size:1rem;color:rgba(245,243,239,.15);flex-shrink:0;
+    }
+
+    /* ── Living archive section ── */
+    .archive-section{
+      background:var(--color-surface);
+      border-top:1px solid var(--color-border);
+      border-bottom:1px solid var(--color-border);
+      padding:var(--space-6) 0;
+    }
+    .archive-inner{max-width:820px;margin:0 auto;}
+    .archive-header{text-align:center;margin-bottom:var(--space-5)}
+    .archive-eyebrow{
+      font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--color-ocean);margin-bottom:var(--space-2);
+    }
+    .archive-title{
+      font-family:var(--font-serif);font-size:clamp(1.5rem,3.5vw,2.25rem);
+      line-height:1.2;letter-spacing:-.01em;margin-bottom:var(--space-3);
+    }
+    .archive-subtitle{
+      font-size:.9375rem;color:var(--color-text-muted);line-height:1.7;max-width:580px;margin:0 auto;
+    }
+    .archive-cards{
+      display:grid;gap:var(--space-3);margin-top:var(--space-5);
+    }
+    @media(min-width:640px){.archive-cards{grid-template-columns:1fr 1fr 1fr}}
+    .archive-card{
+      background:var(--color-sand);border:1px solid var(--color-border);
+      border-radius:var(--radius-lg);padding:var(--space-4);
+    }
+    .archive-card-icon{
+      width:40px;height:40px;border-radius:var(--radius-md);
+      background:var(--color-gold-pale);border:1px solid rgba(201,166,107,.2);
+      display:flex;align-items:center;justify-content:center;font-size:1.125rem;
+      margin-bottom:var(--space-3);
+    }
+    .archive-card-title{font-weight:600;margin-bottom:var(--space-2);font-size:.9375rem;}
+    .archive-card-body{font-size:.8125rem;color:var(--color-text-muted);line-height:1.6;}
+    .archive-quote{
+      background:var(--color-charcoal);color:var(--color-sand);
+      border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);
+      margin-top:var(--space-5);text-align:center;
+    }
+    .archive-quote-text{
+      font-family:var(--font-serif);font-size:clamp(1rem,2.5vw,1.375rem);
+      line-height:1.5;color:rgba(245,243,239,.85);
+    }
+    .archive-quote-text em{color:var(--color-gold);font-style:normal;}
 
     /* ============================================================
        WHAT MEMBERSHIP MEANS (editorial section)
@@ -684,7 +787,7 @@
       </nav>
       <div class="mobile-drawer-foot">
         <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
-          Join Soundtrack Club — $9/mo
+          Join KRML — from $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
           <div class="mobile-drawer-listen-dot"></div>
@@ -704,14 +807,14 @@
     <div class="hero-lines" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-content">
-        <div class="hero-eyebrow">Soundtrack Club</div>
+        <div class="hero-eyebrow">Membership</div>
         <h1 class="hero-title" id="hero-title">
-          Stay part of<br><em>Monterey Bay,</em><br>wherever you are.
+          Listen. Belong.<br><em>Leave your mark.</em>
         </h1>
-        <p class="hero-sub">KRML is the sound of this place. Membership keeps it going—and keeps you connected to it, no matter where you end up.</p>
+        <p class="hero-sub">KRML is the sound of this place. Membership keeps it going — and keeps you part of it, no matter where you end up.</p>
         <div class="hero-ctas">
-          <a href="#pricing" class="btn btn--gold btn--lg" onclick="krmlTrack('membership_hero_cta')">Join for $9 / month</a>
-          <a href="#what-it-means" class="btn btn--outline-light" onclick="krmlTrack('membership_hero_learn')">What it means</a>
+          <a href="#pricing" class="btn btn--gold btn--lg" onclick="krmlTrack('membership_hero_cta')">See membership options</a>
+          <a href="#archive" class="btn btn--outline-light" onclick="krmlTrack('membership_hero_archive')">About Curator Sessions</a>
         </div>
         <div class="hero-proof">
           <div class="proof-avatars" aria-hidden="true">
@@ -757,12 +860,40 @@
     </div>
   </div>
 
+  <!-- PRODUCT LADDER -->
+  <div class="ladder-section">
+    <div class="container">
+      <div class="ladder-inner">
+        <div class="ladder-eyebrow">The membership ladder</div>
+        <div class="ladder-steps">
+          <div class="ladder-step">
+            <div class="ladder-step-name">Soundtrack Club</div>
+            <div class="ladder-step-job">Listen</div>
+            <div class="ladder-step-price">$9 / mo</div>
+          </div>
+          <div class="ladder-arrow">→</div>
+          <div class="ladder-step">
+            <div class="ladder-step-name">Inner Circle</div>
+            <div class="ladder-step-job">Belong</div>
+            <div class="ladder-step-price">$20 / mo</div>
+          </div>
+          <div class="ladder-arrow">→</div>
+          <div class="ladder-step">
+            <div class="ladder-step-name">Curator Sessions</div>
+            <div class="ladder-step-job">Create</div>
+            <div class="ladder-step-price">$3,000 · once</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PRICING -->
   <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
     <div class="container">
       <div class="pricing-header">
         <div class="pricing-eyebrow">Choose your membership</div>
-        <h2 class="pricing-title" id="pricing-title">Two ways to belong.</h2>
+        <h2 class="pricing-title" id="pricing-title">Three ways to belong.</h2>
         <div class="pricing-toggle" role="group" aria-label="Billing period">
           <button class="toggle-btn active" id="monthlyToggle" onclick="setBilling('monthly',this)">Monthly</button>
           <button class="toggle-btn" id="annualToggle" onclick="setBilling('annual',this)">Annual</button>
@@ -772,6 +903,39 @@
       </div>
 
       <div class="pricing-cards" id="pricingCards"></div>
+    </div>
+  </section>
+
+  <!-- LIVING ARCHIVE -->
+  <section class="archive-section" id="archive" aria-labelledby="archive-title">
+    <div class="container">
+      <div class="archive-inner">
+        <div class="archive-header">
+          <div class="archive-eyebrow">Inner Circle Archive</div>
+          <h2 class="archive-title" id="archive-title">Your session lives here.<br>As long as you do.</h2>
+          <p class="archive-subtitle">The KRML archive is a living collection — shaped by the people who are part of KRML today. Curator Sessions aren't one-time purchases. They're a living relationship.</p>
+        </div>
+        <div class="archive-cards">
+          <div class="archive-card">
+            <div class="archive-card-icon">🎧</div>
+            <div class="archive-card-title">Published &amp; Discoverable</div>
+            <div class="archive-card-body">Your session is live in the KRML archive — shareable, findable, part of the station's cultural record — while your Inner Circle membership is active.</div>
+          </div>
+          <div class="archive-card">
+            <div class="archive-card-icon">💾</div>
+            <div class="archive-card-title">Yours to Keep, Always</div>
+            <div class="archive-card-body">The full recording, highlight reel, and social clips are yours forever. We're not taking away your content — only the platform amplification if membership lapses.</div>
+          </div>
+          <div class="archive-card">
+            <div class="archive-card-icon">🔄</div>
+            <div class="archive-card-title">Bring It Back Anytime</div>
+            <div class="archive-card-body">If membership lapses, your session moves to private/unlisted storage. Reactivate your Inner Circle membership and your session returns to the public archive.</div>
+          </div>
+        </div>
+        <div class="archive-quote">
+          <div class="archive-quote-text">"Your KRML session remains part of our <em>living archive</em> while you're an active Inner Circle member."</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -861,8 +1025,8 @@
       <div class="final-cta-content">
         <div class="final-cta-freq" aria-hidden="true">94.7</div>
         <h2 class="final-cta-title" id="final-cta-title">The fog, the kelp, the music.<br>It's worth keeping.</h2>
-        <p class="final-cta-desc">Join the KRML Soundtrack Club. $9 a month, cancel anytime, and you'll hear next month's sessions before everyone else.</p>
-        <a href="#pricing" class="btn btn--gold btn--lg" onclick="krmlTrack('final_cta_click')">Join for $9 / month</a>
+        <p class="final-cta-desc">Start with Soundtrack Club at $9/mo. Move to Inner Circle when you're ready to go deeper. Book a Curator Session when you're ready to leave your mark.</p>
+        <a href="#pricing" class="btn btn--gold btn--lg" onclick="krmlTrack('final_cta_click')">See membership options</a>
         <p class="final-cta-fine">No contracts. Cancel anytime. KRML will always stream free — membership is for people who want to go deeper.</p>
       </div>
     </div>
@@ -911,37 +1075,49 @@
     // ============================================================
     function renderPricingCards() {
       const container = document.getElementById("pricingCards");
-      container.innerHTML = KRML_DATA.membershipTiers.map(tier => {
-        const isMonthly = billing === "monthly";
-        const price = isMonthly ? tier.price : (tier.billingInterval === "month" ? tier.price * 10 : tier.price);
-        const interval = isMonthly ? "mo" : "yr";
-        const annualNote = tier.billingInterval === "month"
-          ? "Billed annually as $" + (tier.price * 10) + "/yr — 2 months free"
-          : "One payment. Best value.";
+      container.innerHTML = KRML_DATA.membershipTiers.map(function(tier) {
+        const isCurator = tier.billingInterval === "once";
         const isFeatured = tier.featured;
 
-        return `
-          <div class="pricing-card ${isFeatured ? "pricing-card--featured" : ""}">
-            ${isFeatured ? '<div class="pricing-card-badge">Most Popular</div>' : ""}
-            <div class="pricing-card-name">${tier.name}</div>
-            <div class="pricing-card-emotional">${tier.emotionalJob}</div>
-            <div class="pricing-card-price"><sup>$</sup>${price}</div>
-            <div class="pricing-card-interval">per ${interval}</div>
-            <div class="pricing-card-annual-note ${billing === "annual" ? "visible" : ""}">${annualNote}</div>
-            <div class="pricing-divider"></div>
-            <ul class="pricing-benefits">
-              ${tier.benefits.map(b => `
-                <li class="pricing-benefit">
-                  <span class="pricing-check">✓</span>
-                  ${b}
-                </li>`).join("")}
-            </ul>
-            <button class="pricing-card-cta"
-                    onclick="handleJoin('${tier.id}', '${billing}')">
-              Join ${tier.name}
-            </button>
-            <div class="pricing-card-fine">Cancel anytime · No contracts</div>
-          </div>`;
+        if (isCurator) {
+          return '<div class="pricing-card pricing-card--curator">'
+            + '<div class="pricing-card-name">' + tier.name + '</div>'
+            + '<div class="pricing-card-requires">Requires Inner Circle membership</div>'
+            + '<div class="pricing-card-emotional">' + tier.emotionalJob + '</div>'
+            + '<div class="pricing-card-price"><sup>$</sup>3,000</div>'
+            + '<div class="pricing-card-interval">one-time session fee</div>'
+            + '<div class="pricing-divider"></div>'
+            + '<ul class="pricing-benefits">'
+            + tier.benefits.map(function(b) {
+                return '<li class="pricing-benefit"><span class="pricing-check">✓</span>' + b + '</li>';
+              }).join('')
+            + '</ul>'
+            + '<button class="pricing-card-cta" onclick="handleJoin(\'' + tier.id + '\',\'once\')">Inquire About a Session</button>'
+            + '<div class="pricing-card-fine">Inner Circle membership required · Archive residency included</div>'
+            + '</div>';
+        }
+
+        const isMonthly = billing === "monthly";
+        const price = isMonthly ? tier.price : tier.price * 10;
+        const interval = isMonthly ? "mo" : "yr";
+        const annualNote = "Billed annually as $" + (tier.price * 10) + "/yr — 2 months free";
+
+        return '<div class="pricing-card' + (isFeatured ? ' pricing-card--featured' : '') + '">'
+          + (isFeatured ? '<div class="pricing-card-badge">Most Popular</div>' : '')
+          + '<div class="pricing-card-name">' + tier.name + '</div>'
+          + '<div class="pricing-card-emotional">' + tier.emotionalJob + '</div>'
+          + '<div class="pricing-card-price"><sup>$</sup>' + price + '</div>'
+          + '<div class="pricing-card-interval">per ' + interval + '</div>'
+          + '<div class="pricing-card-annual-note' + (billing === "annual" ? ' visible' : '') + '">' + annualNote + '</div>'
+          + '<div class="pricing-divider"></div>'
+          + '<ul class="pricing-benefits">'
+          + tier.benefits.map(function(b) {
+              return '<li class="pricing-benefit"><span class="pricing-check">✓</span>' + b + '</li>';
+            }).join('')
+          + '</ul>'
+          + '<button class="pricing-card-cta" onclick="handleJoin(\'' + tier.id + '\',\'' + billing + '\')">Join ' + tier.name + '</button>'
+          + '<div class="pricing-card-fine">Cancel anytime · No contracts</div>'
+          + '</div>';
       }).join("");
     }
 
@@ -981,15 +1157,16 @@
     // PERKS DETAIL
     // ============================================================
     const PERKS = [
-      { icon:"🎬", title:"Sessions 48h Early", desc:"Every KRML Session goes to members first, two days before public release. Always.", tier:"Both tiers" },
-      { icon:"🎵", title:"DJ Playlists", desc:"Monthly curated playlists from each KRML DJ — Lucía, Pete, Rosa, Sam. Updated and exclusive to members.", tier:"Both tiers" },
-      { icon:"✉️", title:"The Weekly Note", desc:"A short, personal note from the KRML team every week. What we played, what we're watching, what's worth your time.", tier:"Both tiers" },
-      { icon:"🎟", title:"Venue Discounts", desc:"15% off select Sunset Center tickets. Partner discounts at local restaurants and shops.", tier:"Both tiers" },
-      { icon:"🛍", title:"10% Off the Shop", desc:"All KRML merch, always. The discount applies automatically.", tier:"Both tiers" },
-      { icon:"🎪", title:"Guest Event Passes", desc:"Two guest passes to partner events per year — yours to use or give away.", tier:"Sustainer only" },
-      { icon:"📜", title:"Session Credits", desc:"Your name in the credits of every KRML Session we publish while you're a member.", tier:"Sustainer only" },
-      { icon:"🥂", title:"Annual Gathering", desc:"An invitation to the yearly Sustainer event in Monterey. Details vary — always worth it.", tier:"Sustainer only" },
-      { icon:"📦", title:"Collab Merch First Access", desc:"When we do a collaboration drop with an artist or venue, Sustainers get the first window.", tier:"Sustainer only" }
+      { icon:"🎬", title:"Sessions 48h Early", desc:"Every KRML Session goes to members first, two days before public release. Always.", tier:"Soundtrack Club +" },
+      { icon:"🎵", title:"DJ Playlists", desc:"Monthly curated playlists from Jeff, Jasmine, and KRML hosts. Updated and exclusive to members.", tier:"Soundtrack Club +" },
+      { icon:"✉️", title:"The Weekly Note", desc:"A short, personal note from the KRML team every week. What we played, what we're watching, what's worth your time.", tier:"Soundtrack Club +" },
+      { icon:"🎟", title:"Venue Discounts", desc:"15% off select Sunset Center tickets. Partner discounts at local restaurants and shops.", tier:"Soundtrack Club +" },
+      { icon:"🛍", title:"10% Off the Shop", desc:"All KRML merch, always. The discount applies automatically.", tier:"Soundtrack Club +" },
+      { icon:"🎪", title:"Guest Event Passes", desc:"Two guest passes to partner events per year — yours to use or give away.", tier:"Inner Circle +" },
+      { icon:"📜", title:"Session Credits", desc:"Your name in the credits of every KRML Session we publish while you're a member.", tier:"Inner Circle +" },
+      { icon:"🥂", title:"Annual Gathering", desc:"An invitation to the yearly Inner Circle event in Monterey. Details vary — always worth it.", tier:"Inner Circle +" },
+      { icon:"📦", title:"Collab Merch First Access", desc:"When we do a collaboration drop with an artist or venue, Inner Circle members get the first window.", tier:"Inner Circle +" },
+      { icon:"🎧", title:"Archive Residency", desc:"Your Curator Session is published in the KRML archive and remains live while your Inner Circle membership is active.", tier:"Curator Sessions" }
     ];
 
     function renderPerks() {
@@ -1010,11 +1187,12 @@
     const FAQ = [
       { q:"Is KRML free to listen to?", a:"Yes. KRML always streams free. Membership is for people who want early sessions, playlists, discounts, and a closer connection to what we do. You never have to pay to listen." },
       { q:"Can I cancel anytime?", a:"Yes, no questions asked. If you cancel, you keep access until the end of your billing period." },
-      { q:"What's the difference between Soundtrack Club and Sustainer?", a:"Soundtrack Club ($9/mo) covers early sessions, DJ playlists, the weekly note, venue discounts, and shop discount. Sustainer ($90/yr) includes all of that plus guest event passes, session credits, the annual gathering, and first access to collab merch drops." },
+      { q:"What's the difference between Soundtrack Club and Inner Circle?", a:"Soundtrack Club ($9/mo) covers early sessions, DJ playlists, the weekly note, venue discounts, and shop discount. Inner Circle ($20/mo) includes all of that plus guest event passes, session credits, the annual gathering, first access to collab merch drops, and archive residency for Curator Session members." },
+      { q:"What are Curator Sessions?", a:"A professionally produced 60-minute recording session at KRML, published in our public archive. Your session remains discoverable and shareable as long as your Inner Circle membership is active. If membership lapses, it moves to private/unlisted storage — you always keep the full recording, highlight reel, and social clips." },
+      { q:"What happens to my Curator Session if I cancel Inner Circle?", a:"Your session transitions to a private, unlisted link — accessible to you, not removed. The full recording, highlight reel, and social clips are always yours. When you're ready to come back, your session returns to the public archive. We're not taking away your content — only the platform amplification." },
       { q:"Do I have to be in Monterey to be a member?", a:"Absolutely not. About half our members are former Monterey Bay residents, people who visited and got hooked, or just listeners who found KRML online. The whole point is staying connected wherever you are." },
       { q:"How do I get early access to sessions?", a:"Sessions are published to members via email and on the Members page 48 hours before they go public. Make sure the email address on your account is one you check regularly." },
       { q:"What are the partner venue discounts?", a:"Currently: 15% off select Sunset Center tickets, discounts at Carmel Valley Ranch dining, and a rotating set of local partner offers. We update these regularly and announce them in the weekly note." },
-      { q:"Is this a recurring charge?", a:"Yes — monthly or annual, depending on what you choose. You'll get a reminder before your annual renewal." },
       { q:"What does my membership actually support?", a:"Direct costs of producing KRML Sessions, DJ compensation, the Right Now editorial feed, and keeping the stream running. KRML is independently owned. There's no corporate parent. Membership is how we keep it that way." }
     ];
 
