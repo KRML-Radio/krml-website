@@ -740,8 +740,9 @@ const KRML_DATA = {
 
   membershipTiers: [
     {
-      id: "soundtrack-club-monthly",
+      id: "soundtrack-club",
       name: "Soundtrack Club",
+      ladder: "Listen",
       price: 9,
       billingInterval: "month",
       benefits: [
@@ -751,23 +752,43 @@ const KRML_DATA = {
         "Monthly cultural note from the KRML team",
         "10% off the shop"
       ],
-      featured: true,
+      featured: false,
       emotionalJob: "Stay part of Monterey Bay, wherever you are."
     },
     {
-      id: "sustainer-annual",
-      name: "Sustainer",
-      price: 90,
-      billingInterval: "year",
+      id: "inner-circle",
+      name: "Inner Circle",
+      ladder: "Belong",
+      price: 20,
+      billingInterval: "month",
       benefits: [
         "Everything in Soundtrack Club",
         "Two guest passes to partner events per year",
         "Your name in the credits of KRML Sessions",
-        "Invitation to the annual Sustainer gathering",
-        "First access to collab merch drops"
+        "Invitation to the annual Inner Circle gathering",
+        "First access to collab merch drops",
+        "KRML archive residency — your Curator Session lives here"
+      ],
+      featured: true,
+      emotionalJob: "You're not just a listener. You're part of what keeps this place alive."
+    },
+    {
+      id: "curator-sessions",
+      name: "Curator Sessions",
+      ladder: "Create",
+      price: 3000,
+      billingInterval: "once",
+      requiresTier: "inner-circle",
+      benefits: [
+        "A professionally produced 60-minute KRML recording session",
+        "Published in the KRML archive — discoverable and shareable",
+        "Full recording, highlight reel, and social clips — yours to keep",
+        "Session remains public while Inner Circle membership is active",
+        "Private archive copy preserved if membership lapses"
       ],
       featured: false,
-      emotionalJob: "You're not just a listener. You're part of what keeps this place alive."
+      emotionalJob: "Your voice, your story — part of the KRML living archive.",
+      archiveNote: "Your KRML session remains part of our living archive while you're an active Inner Circle member."
     }
   ],
 
