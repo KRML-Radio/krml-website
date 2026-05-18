@@ -149,9 +149,19 @@
       background: var(--color-charcoal); color: var(--color-sand);
       border-radius: 16px; overflow: hidden;
       display: grid; grid-template-columns: 100px 1fr;
-      transition: transform 0.2s; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
     }
-    .dj-card:hover { transform: translateY(-2px); }
+    .dj-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
+    .dj-bio {
+      font-size: 12px; line-height: 1.55; opacity: 0.55;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      transition: all 0.3s ease;
+      max-height: calc(3 * 1.55 * 12px);
+    }
+    .dj-card:hover .dj-bio {
+      -webkit-line-clamp: unset; -webkit-box-orient: unset; display: block;
+      overflow: visible; max-height: 400px; opacity: 0.75;
+    }
     .dj-photo {
       aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center;
       font-family: Georgia, serif; font-size: 36px; color: rgba(245,243,239,0.2);
@@ -169,7 +179,6 @@
     .people-section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-charcoal); opacity: 0.35; margin: var(--space-5) 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid rgba(31,31,31,0.1); }
     .people-section-label:first-of-type { margin-top: 0; }
     .dj-name { font-family: Georgia, serif; font-size: 20px; font-weight: normal; line-height: 1.2; }
-    .dj-bio { font-size: 12px; line-height: 1.55; opacity: 0.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .dj-ig { font-size: 11px; color: var(--color-gold); opacity: 0.7; }
 
     /* ── SCHEDULE ── */
