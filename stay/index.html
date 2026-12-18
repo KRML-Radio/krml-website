@@ -442,11 +442,10 @@
 
   <script src="/data.js"></script>
   <script>
-    // Determine partner from URL path: stay/[slug]
+    // Determine partner from query string: /stay/?p=[slug]
+    // (static hosts like GitHub Pages can't serve /stay/[slug] paths)
     function getPartnerSlug() {
-      const parts = window.location.pathname.split("/").filter(Boolean);
-      const stayIdx = parts.indexOf("stay");
-      return stayIdx >= 0 ? parts[stayIdx + 1] : null;
+      return new URLSearchParams(window.location.search).get("p");
     }
 
     function init() {

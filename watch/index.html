@@ -816,7 +816,7 @@
               <a href="/discover#sara-watkins" class="related-link" onclick="krmlTrack('session_related_artist')">
                 <span class="related-link-icon">◎</span> Artist Page
               </a>
-              <a href="/culture/monterey/archives" class="related-link" onclick="krmlTrack('session_related_archive')">
+              <a href="/culture/?loc=monterey" class="related-link" onclick="krmlTrack('session_related_archive')">
                 <span class="related-link-icon">◫</span> Session Archive
               </a>
             </div>
@@ -944,7 +944,7 @@
           <a href="/go">Events</a>
           <a href="/membership">Membership</a>
           <a href="/shop">Shop</a>
-          <a href="/culture/monterey/archives">Archives</a>
+          <a href="/culture/?loc=monterey">Archives</a>
         </div>
         <span>© 2026 KRML · Monterey Bay</span>
       </div>
@@ -1090,7 +1090,7 @@
                 <div class="session-card-date">${dateStr}</div>
                 <div class="session-card-links">
                   ${event ? `<a href="/go#${event.id}" class="session-card-link" onclick="krmlTrack('session_event_link',{session:'${session.id}'})">Event</a>` : ""}
-                  <a href="/culture/monterey/archives" class="session-card-link" onclick="krmlTrack('session_archive_link')">Archive</a>
+                  <a href="/culture/?loc=monterey" class="session-card-link" onclick="krmlTrack('session_archive_link')">Archive</a>
                 </div>
               </div>
             </div>
