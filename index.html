@@ -1366,7 +1366,7 @@
       </div>
     </a>
     <div class="player-actions">
-      <a href="/membership/" class="player-action-btn" onclick="krmlTrack('player_save')">Join Club</a>
+      <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="player-action-btn" onclick="krmlTrack('player_save')">Join Club</a>
       <a href="/discover/" class="player-action-btn" onclick="krmlTrack('player_artist')">Discover</a>
       <a href="/go/" class="player-action-btn" onclick="krmlTrack('player_events')">Events</a>
     </div>
@@ -1392,7 +1392,7 @@
           <li><a href="/shop">Shop</a></li>
           <li><a href="/partners">Partners</a></li>
         </ul>
-        <a href="/membership" class="nav-listen-btn" onclick="krmlTrack('nav_membership_click')">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-listen-btn" onclick="krmlTrack('nav_membership_click')">
           <span class="dot"></span>
           Join
         </a>
@@ -1445,7 +1445,7 @@
         </a>
       </nav>
       <div class="mobile-drawer-foot">
-        <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Join Soundtrack Club — $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
@@ -1673,7 +1673,7 @@
         <h2 class="membership-title" id="membership-title">Stay part of Monterey Bay,<br>wherever you are.</h2>
         <p class="membership-desc">KRML is the sound of this place. Membership keeps it going—and keeps you connected to it.</p>
         <div class="membership-cards" id="membershipCards"></div>
-        <a href="/membership" class="btn btn--primary" onclick="krmlTrack('membership_join_click')">Join KRML</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--primary" onclick="krmlTrack('membership_join_click')">Join KRML</a>
       </div>
     </div>
   </section>
@@ -1960,7 +1960,7 @@
               ${tier.benefits.map(b => `<li>${b}</li>`).join("")}
             </ul>
             <p class="membership-emotional-job">"${tier.emotionalJob}"</p>
-            <a href="/membership" class="btn ${tier.featured ? "btn--primary" : "btn--outline-light"}"
+            <a href="${tier.id === "curator-sessions" ? "/membership" : "https://krml-94-7-shop.fourthwall.com/supporters"}" class="btn ${tier.featured ? "btn--primary" : "btn--outline-light"}"
                onclick="krmlTrack('membership_tier_click', {tier:'${tier.id}'})">
               Join for $${tier.price}/${tier.billingInterval}
             </a>

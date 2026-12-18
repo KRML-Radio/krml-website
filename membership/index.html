@@ -739,7 +739,7 @@
           <li><a href="/shop">Shop</a></li>
           <li><a href="/partners">Partners</a></li>
         </ul>
-        <a href="/membership" class="nav-join active">Join</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-join active">Join</a>
       </div>
     </div>
   </nav>
@@ -786,7 +786,7 @@
         </a>
       </nav>
       <div class="mobile-drawer-foot">
-        <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Join KRML — from $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
@@ -984,7 +984,7 @@
             <div class="meaning-graphic-city">Tokyo</div>
           </div>
         </div>
-        <a href="#pricing" class="btn btn--gold" onclick="krmlTrack('meaning_cta_click')">Join the Soundtrack Club</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--gold" onclick="krmlTrack('meaning_cta_click')">Join the Soundtrack Club</a>
       </div>
     </div>
   </section>
@@ -1124,8 +1124,10 @@
 
     function handleJoin(tierId, billing) {
       krmlTrack("membership_join_click", { tier: tierId, billing });
-      // TODO: wire to payment processor (Stripe, etc.)
-      alert("Membership sign-up coming soon. Thank you for your interest in supporting KRML.");
+      // Curator Sessions ("Inquire About a Session") has no destination yet; it only records the click.
+      if (tierId === "soundtrack-club" || tierId === "inner-circle") {
+        window.location.href = "https://krml-94-7-shop.fourthwall.com/supporters";
+      }
     }
 
     // ============================================================
