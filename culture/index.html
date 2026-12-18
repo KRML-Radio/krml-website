@@ -361,8 +361,8 @@
         <a href="/discover" class="seo-link">Discover Artists →</a>
         <a href="/watch" class="seo-link">All Sessions →</a>
         <a href="/go" class="seo-link">Upcoming Events →</a>
-        <a href="/culture/carmel/archives" class="seo-link">Carmel Archives →</a>
-        <a href="/culture/big-sur/archives" class="seo-link">Big Sur Archives →</a>
+        <a href="/culture/?loc=carmel" class="seo-link">Carmel Archives →</a>
+        <a href="/culture/?loc=big-sur" class="seo-link">Big Sur Archives →</a>
       </div>
     </div>
 
@@ -528,15 +528,14 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Check for location in URL: culture/[location]/archives
+    // Check for location in query string: /culture/?loc=[location]
+    // (static hosts like GitHub Pages can't serve /culture/[location]/archives paths)
     function initFromURL() {
-      const parts = window.location.pathname.split("/").filter(Boolean);
-      const cultureIdx = parts.indexOf("culture");
-      if (cultureIdx >= 0 && parts[cultureIdx + 1] && parts[cultureIdx + 1] !== "archives") {
-        const loc = parts[cultureIdx + 1];
-        const locTab = document.querySelector(`[data-location="${loc}"]`);
-        if (locTab) filterByLocation(loc, locTab);
-      }
+      const loc = new URLSearchParams(window.location.search).get("loc");
+      if (!loc) return;
+      const locTab = [...document.querySelectorAll(".location-tab")]
+        .find(b => b.dataset.location === loc);
+      if (locTab) filterByLocation(loc, locTab);
     }
 
     document.addEventListener("DOMContentLoaded", () => {

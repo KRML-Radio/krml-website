@@ -29,9 +29,9 @@ krml.com/
 ├── manifest.json            # PWA manifest
 ├── sw.js                    # Service worker — offline fallback for dead zones
 ├── stay/
-│   └── index.html           # Hotel concierge white-label page (/stay/[partnerSlug])
+│   └── index.html           # Hotel concierge white-label page (/stay/?p=[partnerSlug])
 ├── culture/
-│   └── index.html           # SEO archive (/culture/[location]/archives)
+│   └── index.html           # SEO archive (/culture/?loc=[location])
 └── CLAUDE.md                # This file
 ```
 
@@ -92,7 +92,7 @@ Key utilities exported to `window`:
 - `formatEventTime(isoString)` — "Fri May 15 · 7:30pm"
 
 ### `stay/index.html` — Hotel Concierge
-Reads partner slug from URL path (`/stay/post-ranch`). Renders:
+Reads partner slug from the query string (`/stay/?p=post-ranch`). Renders:
 - Partner-branded hero ("Curated by KRML")
 - Filtered Right Now feed
 - Nearby events grid
@@ -104,7 +104,7 @@ Reads partner slug from URL path (`/stay/post-ranch`). Renders:
 - Location tabs: All · Monterey · Carmel · Big Sur · Pacific Grove · Marina
 - Type filters: Events · Sessions · DJ Picks · Surf · Notes
 - Paginated archive grid
-- Reads location from URL: `/culture/carmel/archives`
+- Reads location from the query string: `/culture/?loc=carmel`
 
 ### `sw.js` — Service Worker
 - Caches shell (index.html, data.js, stay, culture)
@@ -125,7 +125,7 @@ Reads partner slug from URL path (`/stay/post-ranch`). Renders:
 - Banner: "Still happening around the Bay · Last updated Xh ago"
 - Should feel intentional, not stale.
 
-**Expired items** leave the homepage but persist in `/culture/[location]/archives`.
+**Expired items** leave the homepage but persist in `/culture/?loc=[location]`.
 
 ---
 
