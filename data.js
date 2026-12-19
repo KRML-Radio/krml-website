@@ -949,7 +949,9 @@ function slugify(value) {
 // One CSV row (as { header: value }) -> event, or null if it can't be shown
 function mapSheetRowToEvent(rec) {
   const get = key => String(rec[key] == null ? "" : rec[key]).trim();
-  if (get("status").toLowerCase() !== "published") return null;
+  // Published rows are shown; Cancelled rows are shown as cancelled; everything else is skipped
+  const status = get("status").toLowerCase();
+  if (status !== "published" && status !== "cancelled" && status !== "canceled") return null;
   const name = get("title");
   const date = parseSheetDate(get("start date"));
   if (!name || !date) return null;
@@ -1006,6 +1008,7 @@ function mapSheetRowToEvent(rec) {
     category: "",
     artistIds: [],
     featured: false,
+    cancelled: status !== "published",
     urgencyTier: "P3_FEATURED"
   };
 }
@@ -1097,6 +1100,113 @@ function getEventsInWindow(filter, now = new Date()) {
   return getUpcomingEvents(now).filter(e => new Date(e.startDateTime) < (e.allDay ? endDay : end));
 }
 
+// ============================================================
+// CANCELLED EVENTS + ADD TO CALENDAR
+// ============================================================
+// "Cancelled" pill for cards and calendar rows ("" for normal events)
+function getEventCancelledLabel(event, className = "event-cancelled") {
+  return event && event.cancelled ? `<span class="${className}">Cancelled</span>` : "";
+}
+
+// Title text, struck through (with a screen-reader note) when cancelled
+function getEventTitleHTML(event) {
+  const name = escapeHTML(event.name);
+  return event.cancelled ? `<s class="event-title-cancelled">${name}</s>` : name;
+}
+
+// End used for calendars: the sheet's End time, else 2 hours after the start
+function getEventCalendarEnd(event) {
+  return event.endDateTime ? new Date(event.endDateTime) : new Date(new Date(event.startDateTime).getTime() + 2 * 3600000);
+}
+
+function calendarUTCStamp(date) {
+  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+
+function calendarDayStamp(date, addDays = 0) {
+  const p = pacificParts(date);
+  const u = new Date(Date.UTC(p.y, p.mo - 1, p.d + addDays));
+  return u.getUTCFullYear() + String(u.getUTCMonth() + 1).padStart(2, "0") + String(u.getUTCDate()).padStart(2, "0");
+}
+
+function getEventLocationText(event) {
+  const label = getEventVenueLabel(event);
+  return [label === "Monterey Bay" ? "" : label, event.address].filter(Boolean).join(", ") || "Monterey Bay, CA";
+}
+
+function getEventPageUrl(event) {
+  return "https://krml.com/go/#event-" + event.id;
+}
+
+// Google Calendar "add event" link (times in UTC; all-day events as dates)
+function getGoogleCalendarUrl(event) {
+  const start = new Date(event.startDateTime);
+  const dates = event.allDay
+    ? calendarDayStamp(start) + "/" + calendarDayStamp(start, 1)
+    : calendarUTCStamp(start) + "/" + calendarUTCStamp(getEventCalendarEnd(event));
+  const details = [event.summary || event.description, "More: " + getEventPageUrl(event)].filter(Boolean).join("\n\n");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent(event.name)
+    + "&dates=" + dates
+    + "&ctz=" + encodeURIComponent(KRML_TZ)
+    + "&details=" + encodeURIComponent(details)
+    + "&location=" + encodeURIComponent(getEventLocationText(event));
+}
+
+function icsEscape(value) {
+  return String(value || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+}
+
+// Long .ics lines are folded at 75 characters
+function icsFold(line) {
+  const out = [];
+  while (line.length > 75) { out.push(line.slice(0, 75)); line = " " + line.slice(75); }
+  out.push(line);
+  return out.join("\r\n");
+}
+
+function getEventICS(event) {
+  const start = new Date(event.startDateTime);
+  const lines = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//KRML 94.7//krml.com//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:" + event.id + "@krml.com",
+    "DTSTAMP:" + calendarUTCStamp(new Date()),
+    event.allDay ? "DTSTART;VALUE=DATE:" + calendarDayStamp(start) : "DTSTART:" + calendarUTCStamp(start),
+    event.allDay ? "DTEND;VALUE=DATE:" + calendarDayStamp(start, 1) : "DTEND:" + calendarUTCStamp(getEventCalendarEnd(event)),
+    "SUMMARY:" + icsEscape(event.name),
+    "DESCRIPTION:" + icsEscape([event.summary || event.description, getEventPageUrl(event)].filter(Boolean).join("\n\n")),
+    "LOCATION:" + icsEscape(getEventLocationText(event)),
+    "URL:" + getEventPageUrl(event),
+    "STATUS:" + (event.cancelled ? "CANCELLED" : "CONFIRMED"),
+    "END:VEVENT", "END:VCALENDAR"
+  ];
+  return lines.map(icsFold).join("\r\n") + "\r\n";
+}
+
+// Builds the .ics file in the browser and downloads it
+function downloadEventICS(id) {
+  const event = getEvent(id);
+  if (!event) return;
+  const blob = new Blob([getEventICS(event)], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (event.slug || "krml-event") + ".ics";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  krmlTrack("event_add_to_calendar", { id, type: "ics" });
+}
+
+// "Add to calendar: Google · Apple/Outlook (.ics)" links; none for cancelled events
+function getAddToCalendarHTML(event, className = "event-addcal") {
+  if (!event || event.cancelled) return "";
+  const id = String(event.id).replace(/[^a-z0-9_-]/gi, "");
+  return `<p class="${className}" onclick="event.stopPropagation()">Add to calendar:
+    <a href="${escapeHTML(getGoogleCalendarUrl(event))}" target="_blank" rel="noopener" onclick="krmlTrack('event_add_to_calendar',{id:'${id}',type:'google'})">Google</a> ·
+    <a href="#" role="button" onclick="event.preventDefault(); downloadEventICS('${id}')">Apple / Outlook (.ics)</a></p>`;
+}
+
 // Friendly empty state used on /go/, the homepage and /stay/
 function getEventsEmptyStateHTML(className = "events-empty") {
   return `<div class="${className}" role="status">
@@ -1121,4 +1231,6 @@ if (typeof window !== "undefined") {
   window.getEventSourceCredit = getEventSourceCredit;
   window.getEventSeriesTag = getEventSeriesTag;
   window.loadEvents = loadEvents;
+  window.getAddToCalendarHTML = getAddToCalendarHTML;
+  window.downloadEventICS = downloadEventICS;
 }

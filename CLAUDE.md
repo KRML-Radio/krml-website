@@ -99,7 +99,10 @@ Key utilities exported to `window`:
 ### Events — Content-Sheet "Website" feed (not data.js)
 Events are **not** edited in `data.js`. Staff manage them in KRML's Content-Sheet; the
 "Website" tab is published as CSV (`KRML_EVENTS_FEED_URL` in `data.js`) and contains only
-the header row plus rows whose Status is **Published**. `loadEvents()` fetches it on page load.
+the header row plus rows whose Status is **Published** or **Cancelled** (cancelled events stay
+listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents()` fetches it on page load.
+- Every event card, the featured event and calendar rows offer "Add to calendar" (Google link + .ics built in the browser).
+- /go/ has a desktop month view next to the list, and adds schema.org Event JSON-LD for upcoming events.
 - Columns: Status, Title, Short summary (1 line, for cards), Description, Start date, Start time,
   End time, Venue, Address, Audience, RSVP link, Capacity, Series, Image link, Image rights OK,
   Source, Source link

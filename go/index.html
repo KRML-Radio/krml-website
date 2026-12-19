@@ -559,6 +559,43 @@
       opacity: 0.5; margin-left: auto;
     }
 
+
+    /* ── Cancelled events + add to calendar ── */
+    .event-title-cancelled{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+    .event-card--cancelled .event-card-image,.calendar-event-row--cancelled .calendar-event-time{opacity:.55}
+    .urgency-badge--cancelled{background:var(--color-flash);color:var(--color-sand)}
+    .featured-badge--cancelled{color:var(--color-flash);background:var(--color-flash-bg)}
+    .tag--cancelled{background:var(--color-flash);color:var(--color-sand)}
+    .calendar-event-dot--cancelled{background:var(--color-flash)}
+    .event-addcal{font-size:.75rem;color:var(--color-text-muted);margin:var(--space-1) 0 var(--space-2)}
+    .event-addcal a{color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+    .event-addcal--dark{color:rgba(245,243,239,.7)}
+    .event-addcal--dark a{color:var(--color-gold-light)}
+
+    /* ── Calendar: list / month toggle (month view is desktop only) ── */
+    .calendar-view-toggle{display:none;gap:var(--space-1);background:var(--color-fog);padding:3px;border-radius:999px}
+    .calendar-view-btn{font-size:.8125rem;font-weight:600;padding:6px 14px;border-radius:999px;color:var(--color-text-muted)}
+    .calendar-view-btn.active{background:var(--color-charcoal);color:var(--color-sand)}
+    .calendar-month{display:none}
+    @media(min-width:1024px){
+      .calendar-view-toggle{display:inline-flex}
+      .calendar--month .calendar-list{display:none}
+      .calendar--month .calendar-month{display:block}
+    }
+    .month-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)}
+    .month-title{font-family:var(--font-serif);font-size:1.25rem;font-weight:400}
+    .month-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--color-border);font-size:1rem;color:var(--color-charcoal)}
+    .month-nav:hover{border-color:var(--color-ocean);color:var(--color-ocean)}
+    .month-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--color-border);border-left:1px solid var(--color-border)}
+    .month-dow{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);padding:var(--space-2);border-right:1px solid var(--color-border);border-bottom:1px solid var(--color-border);background:var(--color-surface)}
+    .month-cell{min-height:110px;padding:var(--space-1) var(--space-2) var(--space-2);border-right:1px solid var(--color-border);border-bottom:1px solid var(--color-border);display:flex;flex-direction:column;gap:4px;min-width:0}
+    .month-cell--blank{background:var(--color-surface)}
+    .month-cell-date{font-size:.8125rem;font-weight:600;color:var(--color-text-muted)}
+    .month-cell--today .month-cell-date{color:var(--color-sand);background:var(--color-ocean);border-radius:999px;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+    .month-event{display:block;font-size:.75rem;line-height:1.3;padding:3px 6px;border-radius:var(--radius-sm);background:var(--color-fog);color:var(--color-charcoal);overflow:hidden;text-overflow:ellipsis}
+    .month-event:hover{background:var(--color-ocean);color:var(--color-sand)}
+    .month-event--cancelled{background:var(--color-flash-bg);color:var(--color-flash)}
+    .month-event-time{font-weight:700}
   </style>
 </head>
 <body>
@@ -726,12 +763,16 @@
 
   <!-- FULL CALENDAR (list view) -->
   <section class="section calendar-section" id="calendar" aria-labelledby="calendar-title">
-    <div class="container">
+    <div class="container" id="calendarSection">
       <div class="section-header">
         <h2 class="section-title" id="calendar-title">Full Calendar</h2>
-        <span style="font-size:.8125rem;color:var(--color-text-muted)">Upcoming</span>
+        <div class="calendar-view-toggle" role="group" aria-label="Calendar view">
+          <button type="button" class="calendar-view-btn active" data-calview="list" aria-pressed="true" onclick="setCalView('list')">List</button>
+          <button type="button" class="calendar-view-btn" data-calview="month" aria-pressed="false" onclick="setCalView('month')">Month</button>
+        </div>
       </div>
       <div class="calendar-list" id="calendarList" role="list"></div>
+      <div class="calendar-month" id="calendarMonth"></div>
     </div>
   </section>
 
@@ -881,10 +922,15 @@
     // ============================================================
     // RENDER FEATURED EVENT
     // ============================================================
+    // Featured slot: prefer an event that isn't cancelled
+    function pickFeatured(events) {
+      return events.find(e => e.featured && !e.cancelled) || events.find(e => !e.cancelled) || events[0];
+    }
+
     function renderFeatured(events) {
       const wrap = document.getElementById("featuredEventWrap");
       const container = document.getElementById("featuredEvent");
-      const featured = events.find(e => e.featured) || events[0];
+      const featured = pickFeatured(events);
 
       if (!featured) { wrap.classList.add("hidden"); container.innerHTML = ""; return; }
       wrap.classList.remove("hidden");
@@ -899,24 +945,25 @@
           ${featured.image ? "" : `<div class="featured-event-image-text">${escapeHTML(featured.name.split("—")[0].trim())}</div>`}
         </div>
         <div class="featured-event-body">
-          <div class="featured-badge">
+          <div class="featured-badge${featured.cancelled ? " featured-badge--cancelled" : ""}">
             <span class="dot" style="width:5px;height:5px"></span>
-            ${featured.urgencyTier === "P2_DAILY" ? "Today" : "Up next"}
+            ${featured.cancelled ? "Cancelled" : featured.urgencyTier === "P2_DAILY" ? "Today" : "Up next"}
           </div>
-          <h2 class="featured-event-title">${escapeHTML(featured.name)}</h2>
+          <h2 class="featured-event-title">${getEventTitleHTML(featured)}</h2>
           <div class="featured-event-venue">
             <strong>${escapeHTML(getEventVenueLabel(featured))}</strong>
             · ${formatEventWhen(featured)}
           </div>
           ${featured.address && !featured.venueId ? `<div class="featured-event-address">${escapeHTML(featured.address)}</div>` : ""}
           ${getEventSourceCredit(featured)}
+          ${getAddToCalendarHTML(featured, "event-addcal event-addcal--dark")}
           ${audience || getEventSeriesTag(featured) ? `<div class="event-card-tags featured-event-tags">
             ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
             ${getEventSeriesTag(featured) ? `<span class="tag">${escapeHTML(getEventSeriesTag(featured))}</span>` : ""}
           </div>` : ""}
           ${desc ? `<p class="featured-event-desc">${escapeHTML(desc)}</p>` : ""}
           <div class="featured-event-footer">
-            ${featured.ticketUrl
+            ${featured.ticketUrl && !featured.cancelled
               ? `<a href="${escapeHTML(featured.ticketUrl)}" class="btn btn--gold" target="_blank" rel="noopener"
                    onclick="krmlTrack('featured_ticket_click',{id:'${featured.id}'})">RSVP →</a>`
               : ""}
@@ -943,7 +990,7 @@
       }
 
       // Skip the featured event in the grid
-      const featured = events.find(e => e.featured) || events[0];
+      const featured = pickFeatured(events);
       const rest = featured ? events.filter(e => e.id !== featured.id) : events;
 
       if (rest.length === 0) {
@@ -962,26 +1009,27 @@
         const blurb = event.summary || event.description;
 
         return `
-          <div class="event-card" role="listitem"
+          <div class="event-card${event.cancelled ? " event-card--cancelled" : ""}" role="listitem"
                onclick="krmlTrack('event_card_click',{id:'${event.id}',page:'go'})">
             <div class="event-card-image">
               ${event.image
                 ? `<img class="event-img" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" loading="lazy">`
                 : `<div class="event-card-image-text">${escapeHTML(event.name.split("—")[0].trim().split(" ").slice(0,3).join(" "))}</div>`}
-              ${tierClass ? `<span class="urgency-badge urgency-badge--${tierClass}">Today</span>` : ""}
+              ${event.cancelled ? getEventCancelledLabel(event, "urgency-badge urgency-badge--cancelled") : tierClass ? `<span class="urgency-badge urgency-badge--${tierClass}">Today</span>` : ""}
             </div>
             <div class="event-card-body">
               <div class="event-card-venue">${escapeHTML(getEventVenueLabel(event))}</div>
-              <div class="event-card-title">${escapeHTML(event.name)}</div>
+              <div class="event-card-title">${getEventTitleHTML(event)}</div>
               <div class="event-card-time">${formatEventWhen(event)}</div>
               ${getEventSourceCredit(event)}
+              ${getAddToCalendarHTML(event)}
               ${blurb ? `<div class="event-card-desc">${escapeHTML(blurb)}</div>` : ""}
               <div class="event-card-footer">
                 <div class="event-card-tags">
                   ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
                   ${getEventSeriesTag(event) ? `<span class="tag">${escapeHTML(getEventSeriesTag(event))}</span>` : ""}
                 </div>
-                ${event.ticketUrl
+                ${event.ticketUrl && !event.cancelled
                   ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-ticket" target="_blank" rel="noopener"
                        onclick="event.stopPropagation(); krmlTrack('event_ticket_click',{id:'${event.id}'})">RSVP →</a>`
                   : ""}
@@ -1030,19 +1078,50 @@
     // ============================================================
     // RENDER CALENDAR (grouped by day)
     // ============================================================
-    function renderCalendar() {
-      const list = document.getElementById("calendarList");
-      const upcoming = getUpcomingEvents(NOW);
-      const dayLabel = d => d.toLocaleDateString("en-US", { timeZone: KRML_TZ, weekday: "long", month: "long", day: "numeric" });
+    // ============================================================
+    // CALENDAR — list (all widths) + month grid (desktop). Uses the same filters as the grid.
+    // ============================================================
+    let calView = "list";
+    let calMonth = null; // { y, mo } in Pacific time
+    const dayLabel = d => d.toLocaleDateString("en-US", { timeZone: KRML_TZ, weekday: "long", month: "long", day: "numeric" });
 
-      if (upcoming.length === 0) {
-        list.innerHTML = `<p class="calendar-empty">No upcoming events on the calendar yet.</p>`;
+    function setCalView(view) {
+      calView = view;
+      document.querySelectorAll("[data-calview]").forEach(b => {
+        b.classList.toggle("active", b.dataset.calview === view);
+        b.setAttribute("aria-pressed", b.dataset.calview === view ? "true" : "false");
+      });
+      document.getElementById("calendarSection").classList.toggle("calendar--month", view === "month");
+      renderCalendar();
+      krmlTrack("go_calendar_view", { view });
+    }
+
+    function shiftCalMonth(delta) {
+      const u = new Date(Date.UTC(calMonth.y, calMonth.mo - 1 + delta, 1));
+      calMonth = { y: u.getUTCFullYear(), mo: u.getUTCMonth() + 1 };
+      renderMonth(filterEvents());
+      krmlTrack("go_calendar_month", { month: calMonth.y + "-" + calMonth.mo });
+    }
+
+    function renderCalendar() {
+      const events = filterEvents();
+      renderCalendarList(events);
+      renderMonth(events);
+    }
+
+    function renderCalendarList(events) {
+      const list = document.getElementById("calendarList");
+
+      if (events.length === 0) {
+        list.innerHTML = getUpcomingEvents(NOW).length
+          ? `<p class="calendar-empty">Nothing on the calendar for these filters.</p>`
+          : `<p class="calendar-empty">No upcoming events on the calendar yet.</p>`;
         return;
       }
 
       // Group by Pacific calendar day
       const groups = {};
-      upcoming.forEach(e => {
+      events.forEach(e => {
         const key = dayLabel(new Date(e.startDateTime));
         if (!groups[key]) groups[key] = [];
         groups[key].push(e);
@@ -1050,26 +1129,28 @@
 
       const todayKey = dayLabel(NOW);
 
-      list.innerHTML = Object.entries(groups).map(([day, events]) => {
+      list.innerHTML = Object.entries(groups).map(([day, dayEvents]) => {
         const isToday = day === todayKey;
-        const rows = events.map(event => {
+        const rows = dayEvents.map(event => {
           const p = pacificParts(new Date(event.startDateTime));
           const h = p.h % 12 || 12, m = String(p.mi).padStart(2, "0"), ampm = p.h >= 12 ? "pm" : "am";
-          const dotClass = event.urgencyTier === "P2_DAILY" ? "p2" : "p3";
+          const dotClass = event.cancelled ? "cancelled" : event.urgencyTier === "P2_DAILY" ? "p2" : "p3";
           const audience = getEventAudienceLabel(event);
           return `
-            <div class="calendar-event-row" role="listitem"
+            <div class="calendar-event-row${event.cancelled ? " calendar-event-row--cancelled" : ""}" role="listitem" id="event-${event.id}"
                  onclick="krmlTrack('calendar_event_click',{id:'${event.id}'})">
               <div class="calendar-event-time">
                 ${event.allDay ? "All<small>day</small>" : `${h}:${m}<small>${ampm}</small>`}
               </div>
               <div class="calendar-event-dot calendar-event-dot--${dotClass}"></div>
               <div class="calendar-event-info">
-                <div class="calendar-event-title">${escapeHTML(event.name)}</div>
+                <div class="calendar-event-title">${getEventTitleHTML(event)}</div>
                 <div class="calendar-event-venue">${escapeHTML(getEventVenueLabel(event))}</div>
                 ${getEventSourceCredit(event)}
+                ${getAddToCalendarHTML(event)}
               </div>
               <div class="calendar-event-tag">
+                ${getEventCancelledLabel(event, "tag tag--cancelled")}
                 ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
               </div>
             </div>`;
@@ -1086,6 +1167,98 @@
       }).join("");
     }
 
+    // Month grid (shown on desktop when "Month" is selected)
+    function renderMonth(events) {
+      const wrap = document.getElementById("calendarMonth");
+      if (!calMonth) { const p = pacificParts(NOW); calMonth = { y: p.y, mo: p.mo }; }
+      const { y, mo } = calMonth;
+      const first = new Date(Date.UTC(y, mo - 1, 1));
+      const daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+      const lead = first.getUTCDay(); // 0 = Sunday
+      const monthName = first.toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" });
+      const today = pacificParts(NOW);
+
+      const byDay = {};
+      events.forEach(e => {
+        const p = pacificParts(new Date(e.startDateTime));
+        if (p.y === y && p.mo === mo) (byDay[p.d] = byDay[p.d] || []).push(e);
+      });
+      const inMonth = Object.values(byDay).reduce((n, list) => n + list.length, 0);
+
+      let cells = "";
+      for (let i = 0; i < lead; i++) cells += `<div class="month-cell month-cell--blank" aria-hidden="true"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const list = byDay[d] || [];
+        const isToday = today.y === y && today.mo === mo && today.d === d;
+        cells += `<div class="month-cell${isToday ? " month-cell--today" : ""}${list.length ? " month-cell--has" : ""}">
+          <div class="month-cell-date">${d}</div>
+          ${list.map(e => `<a class="month-event${e.cancelled ? " month-event--cancelled" : ""}" href="#event-${e.id}"
+              onclick="event.preventDefault(); showEventInList('${e.id}')">${e.allDay ? "" : `<span class="month-event-time">${formatEventTime(e.startDateTime).split(" · ")[1]}</span> `}${getEventTitleHTML(e)}${e.cancelled ? '<span class="sr-only"> (cancelled)</span>' : ""}</a>`).join("")}
+        </div>`;
+      }
+
+      wrap.innerHTML = `
+        <div class="month-head">
+          <button class="month-nav" type="button" onclick="shiftCalMonth(-1)" aria-label="Previous month">←</button>
+          <h3 class="month-title" aria-live="polite">${monthName}</h3>
+          <button class="month-nav" type="button" onclick="shiftCalMonth(1)" aria-label="Next month">→</button>
+        </div>
+        <div class="month-grid">
+          ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(n => `<div class="month-dow" aria-hidden="true">${n}</div>`).join("")}
+          ${cells}
+        </div>
+        ${inMonth ? "" : `<p class="calendar-empty">No events in ${monthName} for these filters.</p>`}`;
+    }
+
+    // From the month grid: switch to the list and scroll to the event
+    function showEventInList(id) {
+      setCalView("list");
+      const row = document.getElementById("event-" + id);
+      if (row) row.scrollIntoView({ block: "center" });
+    }
+
+    // ============================================================
+    // SEARCH-FRIENDLY EVENT DATA (schema.org Event JSON-LD)
+    // ============================================================
+    function renderEventJsonLd() {
+      const old = document.getElementById("eventsJsonLd");
+      if (old) old.remove();
+      const events = getUpcomingEvents(NOW);
+      if (!events.length) return;
+      const pad = n => String(n).padStart(2, "0");
+      // 2027-01-08T19:00:00-08:00 (Pacific wall time with its offset)
+      const pacificISO = iso => {
+        const d = new Date(iso), p = pacificParts(d);
+        const off = Math.round((Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi) - d.getTime()) / 60000);
+        const a = Math.abs(off);
+        return `${p.y}-${pad(p.mo)}-${pad(p.d)}T${pad(p.h)}:${pad(p.mi)}:00${off < 0 ? "-" : "+"}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+      };
+      const dateOnly = iso => { const p = pacificParts(new Date(iso)); return `${p.y}-${pad(p.mo)}-${pad(p.d)}`; };
+      const graph = events.map(e => {
+        const item = {
+          "@type": "Event",
+          name: e.name,
+          startDate: e.allDay ? dateOnly(e.startDateTime) : pacificISO(e.startDateTime),
+          eventStatus: "https://schema.org/" + (e.cancelled ? "EventCancelled" : "EventScheduled"),
+          eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+          location: { "@type": "Place", name: getEventVenueLabel(e), address: e.address || getEventLocationText(e) },
+          url: getEventPageUrl(e),
+          organizer: { "@type": "Organization", name: "KRML 94.7", url: "https://krml.com" }
+        };
+        if (e.endDateTime) item.endDate = pacificISO(e.endDateTime);
+        else if (e.allDay) item.endDate = dateOnly(e.startDateTime);
+        if (e.summary || e.description) item.description = e.summary || e.description;
+        if (e.image) item.image = [e.image];
+        return item;
+      });
+      const s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.id = "eventsJsonLd";
+      // "<" escaped so sheet text can never close the script tag
+      s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\" + "u003c");
+      document.head.appendChild(s);
+    }
+
     // ============================================================
     // RENDER ALL
     // ============================================================
@@ -1093,6 +1266,7 @@
       const filtered = filterEvents();
       renderFeatured(filtered);
       renderEventsGrid(filtered);
+      renderCalendar();
     }
 
     // ============================================================
@@ -1142,9 +1316,16 @@
       // Events come from the Content-Sheet feed; render once it has loaded (or failed)
       loadEvents().then(() => {
         NOW = new Date();
+        // A link to one event (#event-…) shows every upcoming event so that row exists
+        if (/^#event-/.test(location.hash)) {
+          dateFilter = "all";
+          document.querySelectorAll("[data-date]").forEach(b => b.classList.toggle("active", b.dataset.date === "all"));
+        }
         renderAll();
         renderVenues();
-        renderCalendar();
+        renderEventJsonLd();
+        const target = /^#event-/.test(location.hash) && document.getElementById(location.hash.slice(1));
+        if (target) setTimeout(() => target.scrollIntoView({ block: "center", behavior: "instant" }), 100);
       });
 
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
