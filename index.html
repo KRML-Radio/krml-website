@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KRML 94.7 — The Cultural OS of Monterey Bay</title>
   <meta name="description" content="KRML is the daily interface to Monterey Bay culture—where music, place, and people meet in real time.">
+  <!-- Search and sharing -->
+  <link rel="canonical" href="https://krml.com/">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KRML 94.7">
+  <meta property="og:title" content="KRML 94.7 — The Cultural OS of Monterey Bay">
+  <meta property="og:description" content="KRML is the daily interface to Monterey Bay culture—where music, place, and people meet in real time.">
+  <meta property="og:url" content="https://krml.com/">
+  <meta property="og:image" content="https://krml.com/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KRML 94.7 — The Cultural OS of Monterey Bay">
+  <meta name="twitter:description" content="KRML is the daily interface to Monterey Bay culture—where music, place, and people meet in real time.">
+  <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
   <style>
@@ -302,7 +319,7 @@
     }
     .player-meta {
       font-size: 0.75rem;
-      color: rgba(245,243,239,0.6);
+      color: rgba(245,243,239,.7);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -334,7 +351,7 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(245,243,239,0.5);
+      color: rgba(245,243,239,.7);
       flex-shrink: 0;
     }
     .player-live-badge .dot {
@@ -444,7 +461,7 @@
     }
     .feed-item-tier--p1 { color: #e88080; }
     .feed-item-tier--p2 { color: var(--color-gold); }
-    .feed-item-tier--p3 { color: rgba(245,243,239,0.45); }
+    .feed-item-tier--p3 { color: rgba(245,243,239,.7); }
     .feed-item-title {
       font-family: var(--font-serif);
       font-size: 0.9375rem;
@@ -454,7 +471,7 @@
     }
     .feed-item-desc {
       font-size: 0.8125rem;
-      color: rgba(245,243,239,0.6);
+      color: rgba(245,243,239,.7);
       line-height: 1.45;
     }
     .hero-ctas {
@@ -507,7 +524,7 @@
       padding: var(--space-2) var(--space-3);
       margin-bottom: var(--space-3);
       font-size: 0.8125rem;
-      color: rgba(245,243,239,0.5);
+      color: rgba(245,243,239,.7);
     }
     .low-energy-banner.visible { display: flex; }
     .low-energy-banner .icon { font-size: 1em; }
@@ -603,7 +620,7 @@
       font-weight: 500;
       padding: 6px 14px;
       border-radius: 999px;
-      color: var(--color-text-muted);
+      color: var(--color-charcoal);
       transition: all var(--transition);
     }
     .events-toggle-btn.active {
@@ -626,6 +643,39 @@
       aspect-ratio: 16/9;
       background: linear-gradient(135deg, var(--color-fog) 0%, var(--color-border) 100%);
       position: relative;
+      overflow: hidden;
+    }
+    .event-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .event-title-cancelled { text-decoration: line-through; text-decoration-thickness: 2px; opacity: 0.75; }
+    .event-card--cancelled .event-card-image { opacity: 0.55; }
+    .event-card-urgency--cancelled { background: var(--color-urgency-flash); color: var(--color-sand); }
+    .event-addcal { font-size: 0.75rem; color: var(--color-text-muted); margin: var(--space-1) 0 var(--space-2); }
+    .event-addcal a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .events-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: var(--space-5) var(--space-3);
+      color: var(--color-text-muted);
+      background: var(--color-fog);
+      border-radius: var(--radius-lg);
+    }
+    .events-empty-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--color-charcoal);
+      margin-bottom: var(--space-1);
+    }
+    .events-empty-desc a {
+      color: var(--color-ocean);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
     .event-card-urgency {
       position: absolute;
@@ -656,6 +706,17 @@
       font-size: 0.8125rem;
       color: var(--color-text-muted);
       margin-bottom: var(--space-3);
+    }
+    .event-source {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin: calc(-1 * var(--space-2)) 0 var(--space-3);
+    }
+    .event-source a {
+      color: var(--color-ocean);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
     .event-card-footer {
       display: flex;
@@ -769,7 +830,7 @@
     }
     .vibe-card-time {
       font-size: 0.75rem;
-      color: rgba(245,243,239,0.55);
+      color: rgba(245,243,239,.7);
     }
     .vibe-card-pattern {
       position: absolute;
@@ -811,7 +872,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(245,243,239,0.55);
+      color: rgba(245,243,239,.9);
       margin-bottom: var(--space-2);
     }
     .takewithyou-title {
@@ -822,7 +883,7 @@
     }
     .takewithyou-desc {
       font-size: 0.9375rem;
-      color: rgba(245,243,239,0.7);
+      color: rgba(245,243,239,.9);
       line-height: 1.65;
       margin-bottom: var(--space-4);
     }
@@ -857,15 +918,17 @@
       flex-shrink: 0;
       font-size: 1.125rem;
     }
+    .takewithyou-action-icon, .takewithyou-action-text { display: block; }
     .takewithyou-action-text strong {
       display: block;
       font-size: 0.875rem;
       font-weight: 600;
       margin-bottom: 1px;
+      color: var(--color-sand);
     }
     .takewithyou-action-text small {
       font-size: 0.75rem;
-      color: rgba(245,243,239,0.55);
+      color: rgba(245,243,239,.9);
     }
     .takewithyou-visual {
       display: none;
@@ -895,7 +958,7 @@
       margin-bottom: 6px;
     }
     .phone-mock-track { font-size: 0.75rem; font-weight: 600; color: var(--color-sand); }
-    .phone-mock-artist { font-size: 0.6875rem; color: rgba(245,243,239,0.5); margin-bottom: var(--space-2); }
+    .phone-mock-artist { font-size: 0.6875rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-2); }
     .phone-mock-bar {
       height: 2px;
       background: rgba(245,243,239,0.1);
@@ -924,7 +987,7 @@
       align-items: center;
       justify-content: center;
     }
-    .phone-mock-btn { font-size: 0.75rem; color: rgba(245,243,239,0.4); }
+    .phone-mock-btn { font-size: 0.75rem; color: rgba(245,243,239,.7); }
     .phone-mock-items {
       display: flex;
       flex-direction: column;
@@ -935,7 +998,7 @@
       border-radius: var(--radius-sm);
       padding: 8px;
       font-size: 0.6875rem;
-      color: rgba(245,243,239,0.6);
+      color: rgba(245,243,239,.7);
     }
     .phone-mock-item strong { display: block; color: var(--color-sand); font-size: 0.75rem; }
 
@@ -951,47 +1014,13 @@
     @media (min-width: 768px) {
       .merch-inner { grid-template-columns: 1fr 1fr; }
     }
-    .merch-image-placeholder {
+    .merch-image {
+      display: block;
+      width: 100%;
       aspect-ratio: 1;
-      background: linear-gradient(135deg, var(--color-sand) 0%, var(--color-border) 100%);
+      object-fit: cover;
+      background: var(--color-sand);
       border-radius: var(--radius-lg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .merch-image-placeholder::before {
-      content: "SHEROES / KRML";
-      font-family: var(--font-serif);
-      font-size: clamp(1rem, 4vw, 1.75rem);
-      letter-spacing: 0.2em;
-      color: var(--color-charcoal);
-      opacity: 0.15;
-      position: absolute;
-      text-align: center;
-      padding: var(--space-3);
-    }
-    .merch-image-placeholder::after {
-      content: "";
-      position: absolute;
-      inset: 20%;
-      border: 1.5px solid rgba(31,31,31,0.08);
-      border-radius: var(--radius-md);
-    }
-    .merch-drop-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--color-charcoal);
-      color: var(--color-gold);
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: var(--space-3);
     }
     .merch-title {
       font-family: var(--font-serif);
@@ -1024,10 +1053,10 @@
     ============================================================ */
     .advertiser-strip { background: var(--color-fog); border-top: 1px solid rgba(31,31,31,.08); border-bottom: 1px solid rgba(31,31,31,.08); }
     .advertiser-strip-inner { max-width: 1200px; margin: 0 auto; padding: var(--space-4) var(--space-5); display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
-    .advertiser-strip-label { font-size: .625rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-gold); white-space: nowrap; flex-shrink: 0; }
+    .advertiser-strip-label { font-size: .625rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ocean); white-space: nowrap; flex-shrink: 0; }
     .advertiser-strip-divider { width: 1px; height: 20px; background: rgba(31,31,31,.15); flex-shrink: 0; }
     .advertiser-strip-name { font-family: Georgia, "Times New Roman", serif; font-size: 1rem; color: var(--color-charcoal); font-weight: normal; }
-    .advertiser-strip-tagline { font-size: .8125rem; color: rgba(31,31,31,.55); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .advertiser-strip-tagline { font-size: .8125rem; color: rgba(31,31,31,.75); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .advertiser-strip-cta { font-size: .75rem; font-weight: 600; letter-spacing: .04em; color: var(--color-ocean); text-decoration: none; border: 1px solid var(--color-ocean); border-radius: 3px; padding: 5px 12px; white-space: nowrap; flex-shrink: 0; transition: background .15s, color .15s; }
     .advertiser-strip-cta:hover { background: var(--color-ocean); color: #fff; }
     @media (max-width: 640px) { .advertiser-strip-divider, .advertiser-strip-tagline { display: none; } .advertiser-strip-inner { gap: var(--space-3); } }
@@ -1053,7 +1082,7 @@
     }
     .membership-desc {
       font-size: 0.9375rem;
-      color: rgba(245,243,239,0.65);
+      color: rgba(245,243,239,.7);
       line-height: 1.65;
       margin-bottom: var(--space-5);
       max-width: 560px;
@@ -1096,7 +1125,7 @@
     .membership-card-price span {
       font-size: 0.875rem;
       font-weight: 400;
-      color: rgba(245,243,239,0.4);
+      color: rgba(245,243,239,.7);
     }
     .membership-card-benefits {
       list-style: none;
@@ -1121,7 +1150,7 @@
     .membership-emotional-job {
       font-size: 0.8125rem;
       font-style: italic;
-      color: rgba(245,243,239,0.4);
+      color: rgba(245,243,239,.7);
       margin-bottom: var(--space-4);
       line-height: 1.5;
     }
@@ -1200,7 +1229,7 @@
     ============================================================ */
     .footer {
       background: var(--color-charcoal);
-      color: rgba(245,243,239,0.55);
+      color: rgba(245,243,239,.7);
       padding: var(--space-6) 0 var(--space-4);
     }
     .footer-grid {
@@ -1226,13 +1255,13 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(245,243,239,0.35);
+      color: rgba(245,243,239,.7);
       margin-bottom: var(--space-2);
     }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-links a {
       font-size: 0.875rem;
-      color: rgba(245,243,239,0.55);
+      color: rgba(245,243,239,.7);
       transition: color var(--transition);
     }
     .footer-links a:hover { color: var(--color-sand); }
@@ -1249,7 +1278,7 @@
     .footer-bottom-freq {
       font-family: var(--font-serif);
       font-size: 1.5rem;
-      color: rgba(245,243,239,0.2);
+      color: rgba(245,243,239,.7);
       letter-spacing: 0.05em;
     }
 
@@ -1346,6 +1375,27 @@
       opacity: 0.5; margin-left: auto;
     }
 
+  
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+      .tag--series-link{text-decoration:underline;text-underline-offset:2px}
+    .tag--series-link:hover{background:var(--color-ocean);color:var(--color-sand)}
   </style>
 </head>
 <body>
@@ -1366,7 +1416,7 @@
       </div>
     </a>
     <div class="player-actions">
-      <a href="/membership/" class="player-action-btn" onclick="krmlTrack('player_save')">Join Club</a>
+      <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="player-action-btn" onclick="krmlTrack('player_save')">Join Club</a>
       <a href="/discover/" class="player-action-btn" onclick="krmlTrack('player_artist')">Discover</a>
       <a href="/go/" class="player-action-btn" onclick="krmlTrack('player_events')">Events</a>
     </div>
@@ -1382,17 +1432,18 @@
   <nav class="nav" role="navigation">
     <div class="container">
       <div class="nav-inner">
-        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <ul class="nav-links" role="list">
           <li><a href="/listen">Listen</a></li>
           <li><a href="/watch">Watch</a></li>
           <li><a href="/go">Go</a></li>
+          <li><a href="/grand-opener/">Grand Opener</a></li>
           <li><a href="/discover">Discover</a></li>
           <li><a href="/community">Community</a></li>
           <li><a href="/shop">Shop</a></li>
           <li><a href="/partners">Partners</a></li>
         </ul>
-        <a href="/membership" class="nav-listen-btn" onclick="krmlTrack('nav_membership_click')">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-listen-btn" onclick="krmlTrack('nav_membership_click')">
           <span class="dot"></span>
           Join
         </a>
@@ -1407,7 +1458,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -1425,6 +1476,10 @@
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Go
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Grand Opener
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -1445,7 +1500,7 @@
         </a>
       </nav>
       <div class="mobile-drawer-foot">
-        <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Join Soundtrack Club — $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
@@ -1468,7 +1523,7 @@
     <div class="hero-bg-overlay"></div>
     <div class="hero-content">
       <div class="container">
-        <div class="hero-eyebrow">
+        <div class="hero-eyebrow" id="heroEyebrow">
           <span class="dot"></span>
           <span>Right Now in Monterey Bay</span>
         </div>
@@ -1514,7 +1569,6 @@
           <p class="session-desc">She came in the morning before her Golden Bough show. Three songs, one take each. The kind of session that makes this job feel like a privilege.</p>
           <div class="session-ctas">
             <a href="/watch" class="btn btn--primary" onclick="krmlTrack('session_watch_click')">Watch Now</a>
-            <a href="/go#sara-watkins-golden-bough" class="btn btn--outline-light" onclick="krmlTrack('session_event_click')">Tonight's Show →</a>
           </div>
         </div>
       </div>
@@ -1564,32 +1618,25 @@
           <p class="takewithyou-desc">The fog, the kelp, the music—you can carry it. KRML streams live 24 hours a day. Add it to your home screen, follow the playlist, or just keep the tab open.</p>
           <div class="takewithyou-actions">
             <button class="takewithyou-action" onclick="krmlTrack('takewithyou_listen')">
-              <div class="takewithyou-action-icon">📻</div>
-              <div class="takewithyou-action-text">
+              <span class="takewithyou-action-icon" aria-hidden="true">📻</span>
+              <span class="takewithyou-action-text">
                 <strong>Listen Anywhere</strong>
                 <small>Stream KRML live on any device</small>
-              </div>
-            </button>
-            <button class="takewithyou-action" onclick="handleTextLink()">
-              <div class="takewithyou-action-icon">💬</div>
-              <div class="takewithyou-action-text">
-                <strong>Text Me the Link</strong>
-                <small>Get the streaming link on your phone</small>
-              </div>
+              </span>
             </button>
             <button class="takewithyou-action" onclick="krmlTrack('takewithyou_playlist')">
-              <div class="takewithyou-action-icon">🎵</div>
-              <div class="takewithyou-action-text">
+              <span class="takewithyou-action-icon" aria-hidden="true">🎵</span>
+              <span class="takewithyou-action-text">
                 <strong>Follow the Playlist</strong>
                 <small>Curated weekly by KRML DJs</small>
-              </div>
+              </span>
             </button>
             <button class="takewithyou-action" id="pwaInstallBtn" onclick="handlePWAInstall()" style="display:none">
-              <div class="takewithyou-action-icon">📲</div>
-              <div class="takewithyou-action-text">
+              <span class="takewithyou-action-icon" aria-hidden="true">📲</span>
+              <span class="takewithyou-action-text">
                 <strong>Add to Home Screen</strong>
                 <small>One tap to KRML, no app store needed</small>
-              </div>
+              </span>
             </button>
           </div>
         </div>
@@ -1632,17 +1679,14 @@
   <section class="section merch-section" aria-labelledby="merch-title">
     <div class="container">
       <div class="merch-inner">
-        <div class="merch-image-placeholder" role="img" aria-label="Sheroes Tee — Spring 2026"></div>
+        <img class="merch-image" src="https://imgproxy.fourthwall.dev/e815Y8gZERYppMw0AtoNK7sLLWuYg-r-4JBAbjlBTdE/w:1200/sm:1/enc/REtJvWx9OVAeR1ow/jftS2tyZaACL4qtS/Z6A3tYdVhrhFpyea/mxLigRUipX-JRHrO/NtK15k6aJqoeGU6A/qVwcvMW-Vl0uPS2i/_jcQZ3gHhQqmLebg/3ntlv6FZHD872doz/VMyrqo9DEfeEeSMa/fGIFnk5-4cXNBO1q/lYRVOPiUjRozkqyf/gYsB9ACeQPQ4Gu0D/tjsM9KeCM6YuGVJN/VHGtnJj2FORJWcF5/98xIq2Oset8.png" alt="KRML T's" loading="lazy">
         <div>
-          <div class="merch-drop-badge">
-            <span>◉</span> Limited Drop
-          </div>
-          <h2 class="merch-title" id="merch-title">Sheroes Tee — Spring 2026</h2>
-          <p class="merch-desc">Vintage wash. Wide cut. "Sheroes / KRML" in Lucía's handwriting. 100% organic cotton. Made in limited quantities—when they're gone, they're gone.</p>
+          <h2 class="merch-title" id="merch-title">KRML T's</h2>
+          <p class="merch-desc">Show your love for the Locals' Radio Station. Serving Monterey Bay and beyond.</p>
           <p class="merch-principle">Artifacts of place, moments, and belonging.</p>
-          <p class="merch-price">$42</p>
+          <p class="merch-price">$28</p>
           <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
-            <a href="https://krml.fourthwall.com/sheroes-tee" class="btn btn--primary" target="_blank" rel="noopener" onclick="krmlTrack('merch_shop_click', {itemId:'sheroes-tee'})">Shop Now</a>
+            <a href="https://krml-94-7-shop.fourthwall.com/products/krml-ts" class="btn btn--primary" target="_blank" rel="noopener" onclick="krmlTrack('merch_shop_click', {itemId:'krml-ts'})">Shop Now</a>
             <a href="/shop" class="btn btn--outline" onclick="krmlTrack('merch_alldrops_click')">All Drops →</a>
           </div>
         </div>
@@ -1673,7 +1717,7 @@
         <h2 class="membership-title" id="membership-title">Stay part of Monterey Bay,<br>wherever you are.</h2>
         <p class="membership-desc">KRML is the sound of this place. Membership keeps it going—and keeps you connected to it.</p>
         <div class="membership-cards" id="membershipCards"></div>
-        <a href="/membership" class="btn btn--primary" onclick="krmlTrack('membership_join_click')">Join KRML</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--primary" onclick="krmlTrack('membership_join_click')">Join KRML</a>
       </div>
     </div>
   </section>
@@ -1727,23 +1771,14 @@
   <!-- ============================================================
        EMAIL CAPTURE
   ============================================================ -->
-  <section class="section email-section" aria-labelledby="email-title">
+  <section class="section email-section" id="newsletter" aria-labelledby="email-title">
     <div class="container">
       <div class="email-inner">
         <h2 class="email-title" id="email-title">Monterey in your inbox.</h2>
         <p class="email-desc">A weekly note on what's worth your time. Music, events, sessions, and whatever's good right now. No noise.</p>
-        <form class="email-form" id="emailForm" onsubmit="handleEmailSubmit(event)">
-          <input
-            type="email"
-            class="email-input"
-            placeholder="your@email.com"
-            required
-            aria-label="Email address"
-            id="emailInput"
-          />
-          <button type="submit" class="btn btn--primary">Subscribe</button>
-        </form>
-        <p class="t-small text-muted mt-2" id="emailConfirm" style="display:none">You're in. Look for it next week.</p>
+        <!-- Bay Notes signup: Kit form mounted by data.js -->
+        <div class="email-kit" data-newsletter-slot></div>
+        <p class="newsletter-privacy">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a> · <a href="/newsletter/">About Bay Notes</a></p>
       </div>
     </div>
   </section>
@@ -1781,13 +1816,13 @@
           <ul class="footer-links" role="list">
             <li><a href="/partners">Partners</a></li>
             <li><a href="/community">Submit Music</a></li>
-            <li><a href="/stay/post-ranch">Hotel Concierge</a></li>
-            <li><a href="/culture/monterey/archives">Archives</a></li>
+            <li><a href="/stay/?partner=post-ranch">Hotel Concierge</a></li>
+            <li><a href="/culture/?location=monterey">Archives</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-bottom-copy">© 2026 KRML · Monterey Bay, California</p>
+        <p class="footer-bottom-copy">© 2026 KRML · Monterey Bay, California · <a href="/privacy/" class="footer-privacy-link">Privacy</a></p>
         <div class="footer-bottom-freq">94.7</div>
       </div>
     </div>
@@ -1824,6 +1859,14 @@
       const sorted = sortRightNow(items);
       const lowEnergy = isLowEnergyMode(KRML_DATA.rightNowItems);
 
+      // No current Right Now items: hide the Right Now label, banner and feed (headline and CTAs stay)
+      if (sorted.length === 0) {
+        document.getElementById("heroEyebrow").style.display = "none";
+        banner.classList.remove("visible");
+        feed.style.display = "none";
+        return;
+      }
+
       if (lowEnergy) {
         banner.classList.add("visible");
         document.getElementById("lastUpdatedTime").textContent = "Last updated 3h ago";
@@ -1849,7 +1892,6 @@
     // ============================================================
     // RENDER EVENTS GRID
     // ============================================================
-    const allEvents = KRML_DATA.events;
     let currentFilter = "tonight";
 
     function filterEvents(filter, btn) {
@@ -1860,50 +1902,47 @@
       krmlTrack("events_filter", { filter });
     }
 
+    // Events come from the Content-Sheet feed (see loadEvents in data.js)
     function renderEvents() {
       const grid = document.getElementById("eventsGrid");
-      const now = new Date("2026-05-13T14:00:00");
-      const todayEnd = new Date("2026-05-14T04:00:00");
-      const weekendEnd = new Date("2026-05-18T04:00:00");
-      const weekEnd = new Date("2026-05-21T04:00:00");
+      const upcoming = getUpcomingEvents();
 
-      let filtered = allEvents.filter(e => {
-        const start = new Date(e.startDateTime);
-        if (currentFilter === "tonight") return start >= now && start < todayEnd;
-        if (currentFilter === "weekend") return start >= now && start < weekendEnd;
-        return start >= now && start < weekEnd;
-      });
+      if (upcoming.length === 0) {
+        grid.removeAttribute("role"); // a status message, not a list
+        grid.innerHTML = getEventsEmptyStateHTML("events-empty");
+        return;
+      }
+      grid.setAttribute("role", "list");
 
+      let filtered = getEventsInWindow(currentFilter);
       if (filtered.length === 0) {
-        filtered = allEvents.slice(0, 3);
+        filtered = upcoming.slice(0, 3); // nothing in this window: show what's next
       }
 
-      const venues = KRML_DATA.venues;
       grid.innerHTML = filtered.slice(0, 6).map(event => {
-        const venue = venues.find(v => v.id === event.venueId);
-        const tierClass = event.urgencyTier === "P1_FLASH" ? "p1" :
-                          event.urgencyTier === "P2_DAILY" ? "p2" : "";
-        const tierLabel = event.urgencyTier === "P1_FLASH" ? "Tonight" :
-                          event.urgencyTier === "P2_DAILY" ? "Today" : "";
-        const isFree = event.tags.includes("free");
+        const tierClass = event.urgencyTier === "P2_DAILY" ? "p2" : "";
+        const audience = getEventAudienceLabel(event);
         return `
-          <div class="event-card" role="listitem"
+          <div class="event-card${event.cancelled ? " event-card--cancelled" : ""}" role="listitem"
                onclick="krmlTrack('event_card_click', {id:'${event.id}'})">
             <div class="event-card-image">
-              ${tierClass ? `<span class="event-card-urgency event-card-urgency--${tierClass}">${tierLabel}</span>` : ""}
+              ${event.image ? `<img class="event-img" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" loading="lazy">` : ""}
+              ${event.cancelled ? getEventCancelledLabel(event, "event-card-urgency event-card-urgency--cancelled") : tierClass ? `<span class="event-card-urgency event-card-urgency--${tierClass}">Today</span>` : ""}
             </div>
             <div class="event-card-body">
-              <div class="event-card-venue">${venue ? venue.name : "Monterey Bay"} · ${venue ? venue.city : ""}</div>
-              <div class="event-card-title">${event.name}</div>
-              <div class="event-card-time">${formatEventTime(event.startDateTime)}</div>
+              <div class="event-card-venue">${escapeHTML(getEventVenueLabel(event))}</div>
+              <div class="event-card-title">${getEventTitleHTML(event)}</div>
+              <div class="event-card-time">${formatEventWhen(event)}</div>
+              ${getEventSourceCredit(event)}
+              ${getAddToCalendarHTML(event)}
               <div class="event-card-footer">
                 <div class="event-card-tags">
-                  ${isFree ? '<span class="tag tag--ocean">Free</span>' : ""}
-                  ${event.tags.includes("krml-live") ? '<span class="tag tag--ocean">KRML Live</span>' : ""}
+                  ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
+                  ${getEventSeriesTagHTML(event)}
                 </div>
-                ${event.ticketUrl
-                  ? `<a href="${event.ticketUrl}" class="event-card-ticket" target="_blank" rel="noopener" onclick="krmlTrack('event_ticket_click', {id:'${event.id}'})">Tickets →</a>`
-                  : isFree ? '<span class="event-card-ticket">Free Entry</span>' : ""
+                ${event.ticketUrl && !event.cancelled
+                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-ticket" target="_blank" rel="noopener" data-rsvp onclick="event.stopPropagation(); krmlTrack('event_ticket_click', {id:'${event.id}'})">RSVP →</a>`
+                  : ""
                 }
               </div>
             </div>
@@ -1960,7 +1999,7 @@
               ${tier.benefits.map(b => `<li>${b}</li>`).join("")}
             </ul>
             <p class="membership-emotional-job">"${tier.emotionalJob}"</p>
-            <a href="/membership" class="btn ${tier.featured ? "btn--primary" : "btn--outline-light"}"
+            <a href="${tier.id === "curator-sessions" ? "/membership" : "https://krml-94-7-shop.fourthwall.com/supporters"}" class="btn ${tier.featured ? "btn--primary" : "btn--outline-light"}"
                onclick="krmlTrack('membership_tier_click', {tier:'${tier.id}'})">
               Join for $${tier.price}/${tier.billingInterval}
             </a>
@@ -1972,22 +2011,6 @@
     // ============================================================
     // EMAIL CAPTURE
     // ============================================================
-    function handleEmailSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById("emailInput").value;
-      krmlTrack("email_subscribe", { email });
-      document.getElementById("emailForm").style.display = "none";
-      document.getElementById("emailConfirm").style.display = "block";
-    }
-
-    // ============================================================
-    // TEXT LINK
-    // ============================================================
-    function handleTextLink() {
-      const phone = prompt("What's your phone number? We'll send the KRML streaming link.");
-      if (phone) krmlTrack("takewithyou_text_link", { phone_provided: true });
-    }
-
     // ============================================================
     // PWA INSTALL
     // ============================================================
@@ -2019,7 +2042,7 @@
     // ============================================================
     document.addEventListener("DOMContentLoaded", () => {
       renderHeroFeed();
-      renderEvents();
+      loadEvents().then(renderEvents);
       renderVibes();
       renderMembership();
 

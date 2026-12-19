@@ -25,13 +25,20 @@ Every homepage section drives one of: **Listen · Watch · Go · Join · Shop ·
 ```
 krml.com/
 ├── index.html               # Homepage — Cultural OS, Right Now feed, all major sections
-├── data.js                  # All mock data + utility functions (CMS-ready schemas)
+├── data.js                  # Mock data (except events) + utilities + events feed loader
 ├── manifest.json            # PWA manifest
 ├── sw.js                    # Service worker — offline fallback for dead zones
 ├── stay/
-│   └── index.html           # Hotel concierge white-label page (/stay/[partnerSlug])
+│   └── index.html           # Hotel concierge white-label page (/stay/?partner=[partnerSlug])
 ├── culture/
-│   └── index.html           # SEO archive (/culture/[location]/archives)
+│   └── index.html           # SEO archive (/culture/?location=[location])
+├── newsletter/index.html    # Bay Notes: what it is, Kit signup, archive link
+├── privacy/index.html       # Privacy policy (built from privacy-policy.md; [placeholders] highlighted)
+├── grand-opener/index.html  # Members-only grand opener, Jan 21 2027 + "Road to January 21" events
+├── 404.html                 # Not-found page (GitHub Pages serves it for unknown paths)
+├── privacy-policy.md        # Source text of the privacy policy
+├── content/events-backup.csv # Copy of the events feed (fallback; nightly copy lives on the events-backup branch)
+├── .github/                 # CI: PR checks + nightly events backup (tools run in CI only)
 └── CLAUDE.md                # This file
 ```
 
@@ -69,16 +76,16 @@ Sections (in order):
 4. **FeaturedSession** — video placeholder + artist/event CTAs
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
-7. **TakeKRMLWithYou** — Listen Anywhere, Text Me, Playlist, PWA install
+7. **TakeKRMLWithYou** — Listen Anywhere, Playlist, PWA install
 8. **MerchDrop** — Single featured drop, editorial framing
 9. **MembershipCards** — Two tiers, emotional framing first
 10. **CulturalPulseTeaser** — V2-ready, mock listening data
-11. **EmailCapture** — Soft, weekly newsletter
+11. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
 12. **Footer**
 
 ### `data.js` — Content Models + Utilities
-All mock data lives here. CMS-ready schemas for:
-- `shows` · `djs` · `artists` · `events` · `venues`
+All mock data lives here **except events**. CMS-ready schemas for:
+- `shows` · `djs` · `artists` · `venues`
 - `sessions` · `rightNowItems` · `merchDrops`
 - `membershipTiers` · `partners`
 
@@ -90,9 +97,54 @@ Key utilities exported to `window`:
 - `isLowEnergyMode(items)` — true if no editorial update in 3h
 - `getUrgencyLabel(tier)` — "Now" / "Today" / "This Week"
 - `formatEventTime(isoString)` — "Fri May 15 · 7:30pm"
+- `loadEvents()` — fetches the Content-Sheet events feed once per page; resolves to `KRML_DATA.events` (empty on failure, never sample events)
+- `getUpcomingEvents()` / `getEventsInWindow(filter)` — hides past events; Tonight / Weekend / This Week windows in Pacific time
+- `escapeHTML(value)` — use for every feed value put into HTML
+- `getEventsEmptyStateHTML()` — "New events are coming soon" state for /go/, the homepage and /stay/
+- `getEventSourceCredit(event)` — "Listing from [name] · View full listing" for events with an optional `source: { name, url }`; empty string otherwise
+
+### Events — Content-Sheet "Website" feed (not data.js)
+Events are **not** edited in `data.js`. Staff manage them in KRML's Content-Sheet; the
+"Website" tab is published as CSV (`KRML_EVENTS_FEED_URL` in `data.js`) and contains only
+the header row plus rows whose Status is **Published** or **Cancelled** (cancelled events stay
+listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents()` fetches it on page load.
+- Every event card, the featured event and calendar rows offer "Add to calendar" (Google link + .ics built in the browser).
+- /go/ has a desktop month view next to the list, and adds schema.org Event JSON-LD for upcoming events.
+- Columns: Status, Title, Short summary (1 line, for cards), Description, Start date, Start time,
+  End time, Venue, Address, Audience, RSVP link, Capacity, Series, Image link, Image rights OK,
+  Source, Source link
+- Dates: "Fri Jan 8, 2027", 2027-01-08 or 1/8/2027. Times are Pacific. Blank Start time = all-day.
+- Series becomes a tag (e.g. "Road to January 21"). Image is used only if Image rights OK is TRUE.
+- Source credit ("Listing from …") only for Good Times, Santa Cruz Works and Partner venue rows.
+- Only http/https links are used; every value is rendered as plain text.
+- Past events (end, or start if no end; all-day events after their day) are hidden.
+- To test with other data, a page may set `window.KRML_EVENTS_FEED_URL` before loading `data.js`.
+
+### Events backup and CI (`.github/`)
+- If the live feed can't be loaded, `loadEvents()` falls back to `KRML_EVENTS_BACKUP_URLS`: the nightly
+  copy on the `events-backup` branch, then `/content/events-backup.csv` in this repo.
+- `.github/workflows/events-backup.yml` (nightly, and on demand) fetches the feed, checks Status, Title
+  and Start date on every row (`.github/scripts/backup_events.py`), commits the CSV to the
+  `events-backup` branch only when it changed, and opens an issue when a check fails.
+- `.github/workflows/pr-checks.yml` runs on every PR: Nu HTML Checker (errors only), internal links
+  (`.github/scripts/check_links.py`), gitleaks, and axe on the main pages (`.github/scripts/a11y-check.mjs`).
+  These tools are installed on the CI runner only; the site itself stays dependency-free.
+- Links must be real files: GitHub Pages has no path routing, so use `/stay/?partner=slug` and
+  `/culture/?location=slug` (404.html forwards the old path-style links).
+
+### Newsletter (Bay Notes) and forms
+- The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
+  (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"
+  Google Form URL are constants at the top of the newsletter section in `data.js`.
+- Every page has the Bay Notes band above the footer (the homepage uses its `#newsletter` section) and a
+  Privacy link next to each signup and in the footer. RSVP links carry `data-rsvp`; clicking one offers
+  Bay Notes once per visit.
+- /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
+- Never add a form that "thanks" people without sending anything.
 
 ### `stay/index.html` — Hotel Concierge
-Reads partner slug from URL path (`/stay/post-ranch`). Renders:
+Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
+404.html forwards old `/stay/post-ranch` links there). Renders:
 - Partner-branded hero ("Curated by KRML")
 - Filtered Right Now feed
 - Nearby events grid
@@ -104,7 +156,7 @@ Reads partner slug from URL path (`/stay/post-ranch`). Renders:
 - Location tabs: All · Monterey · Carmel · Big Sur · Pacific Grove · Marina
 - Type filters: Events · Sessions · DJ Picks · Surf · Notes
 - Paginated archive grid
-- Reads location from URL: `/culture/carmel/archives`
+- Reads location from `/culture/?location=carmel` (404.html forwards old `/culture/carmel/archives` links)
 
 ### `sw.js` — Service Worker
 - Caches shell (index.html, data.js, stay, culture)
@@ -125,7 +177,7 @@ Reads partner slug from URL path (`/stay/post-ranch`). Renders:
 - Banner: "Still happening around the Bay · Last updated Xh ago"
 - Should feel intentional, not stale.
 
-**Expired items** leave the homepage but persist in `/culture/[location]/archives`.
+**Expired items** leave the homepage but persist in `/culture/?location=[location]`.
 
 ---
 
@@ -159,8 +211,8 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked:
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click`
-- `takewithyou_listen` · `takewithyou_text_link` · `takewithyou_playlist` · `pwa_install`
-- `email_subscribe` · `concierge_page_view` · `archive_page_view`
+- `takewithyou_listen` · `takewithyou_playlist` · `pwa_install`
+- `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
 Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
 
@@ -170,7 +222,7 @@ Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
 
 1. **All CSS in `<style>` blocks** at the top of each HTML file, organized by section
 2. **All JS in `<script>` blocks** at the bottom of each HTML file
-3. **Mock data in `data.js`** — this is the CMS layer, edit content here
+3. **Mock data in `data.js`** — this is the CMS layer, edit content here (events come from the Content-Sheet feed instead)
 4. **Images go in the repository root** alongside HTML files
 5. **Maintain the design system** — use CSS variables, do not hardcode colors
 6. **Responsive breakpoints:** 640px, 768px, 1024px (mobile-first)
@@ -183,5 +235,5 @@ Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
 
 - **Station:** KRML 94.7
 - **Location:** Monterey Bay, California
-- **Shop:** Fourthwall — `krml.fourthwall.com`
+- **Shop:** Fourthwall — `krml-94-7-shop.fourthwall.com`
 - **Copyright:** 2026 KRML

@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Listen — KRML 94.7 Monterey Bay</title>
   <meta name="description" content="Listen live to KRML 94.7 — Monterey Bay's cultural radio station. Shows, DJs, schedule, and playlists.">
+  <!-- Search and sharing -->
+  <link rel="canonical" href="https://krml.com/listen/">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KRML 94.7">
+  <meta property="og:title" content="Listen — KRML 94.7 Monterey Bay">
+  <meta property="og:description" content="Listen live to KRML 94.7 — Monterey Bay's cultural radio station. Shows, DJs, schedule, and playlists.">
+  <meta property="og:url" content="https://krml.com/listen/">
+  <meta property="og:image" content="https://krml.com/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Listen — KRML 94.7 Monterey Bay">
+  <meta name="twitter:description" content="Listen live to KRML 94.7 — Monterey Bay's cultural radio station. Shows, DJs, schedule, and playlists.">
+  <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
   <style>
@@ -78,7 +95,7 @@
     .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light); }
     .player-info { flex: 1; min-width: 0; }
     .player-track { font-size: .875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-meta { font-size: .75rem; color: rgba(245,243,239,.6); }
+    .player-meta { font-size: .75rem; color: rgba(245,243,239,.7); }
     .player-meta span { color: var(--color-gold); }
     .player-actions { display: none; gap: var(--space-2); }
     @media (min-width: 640px) { .player-actions { display: flex; } }
@@ -91,7 +108,7 @@
     .player-live-badge {
       display: flex; align-items: center; gap: 5px;
       font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-      color: rgba(245,243,239,.5); flex-shrink: 0;
+      color: rgba(245,243,239,.7); flex-shrink: 0;
     }
     @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: pulse 2s infinite; }
@@ -166,7 +183,7 @@
     .live-now-label {
       display: flex; align-items: center; gap: var(--space-2);
       font-size: .6875rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: rgba(245,243,239,.55);
+      text-transform: uppercase; color: rgba(245,243,239,.7);
       margin-bottom: var(--space-4);
     }
     .live-player-main {
@@ -202,7 +219,7 @@
       line-height: 1.15; margin-bottom: 4px;
     }
     .live-track-artist {
-      font-size: .9375rem; color: rgba(245,243,239,.6);
+      font-size: .9375rem; color: rgba(245,243,239,.7);
     }
 
     /* Waveform visualizer */
@@ -236,9 +253,9 @@
       background: var(--color-gold);
       transition: width .5s linear;
     }
-    .live-time { font-size: .75rem; color: rgba(245,243,239,.45); white-space: nowrap; }
+    .live-time { font-size: .75rem; color: rgba(245,243,239,.7); white-space: nowrap; }
     .volume-wrap { display: flex; align-items: center; gap: var(--space-2); }
-    .volume-icon { font-size: .875rem; color: rgba(245,243,239,.5); }
+    .volume-icon { font-size: .875rem; color: rgba(245,243,239,.7); }
     .volume-slider {
       -webkit-appearance: none; appearance: none;
       width: 80px; height: 3px; border-radius: 999px;
@@ -256,7 +273,7 @@
     .stream-btn {
       font-size: .75rem; font-weight: 600;
       padding: 5px 12px; border-radius: 999px;
-      border: 1.5px solid rgba(245,243,239,.2); color: rgba(245,243,239,.6);
+      border: 1.5px solid rgba(245,243,239,.2); color: rgba(245,243,239,.7);
       transition: all var(--transition);
     }
     .stream-btn.active {
@@ -273,7 +290,7 @@
     }
     .current-show-label {
       font-size: .625rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-      color: rgba(245,243,239,.4); margin-bottom: var(--space-3);
+      color: rgba(245,243,239,.7); margin-bottom: var(--space-3);
     }
     .current-show-cover {
       aspect-ratio: 1; border-radius: var(--radius-md);
@@ -283,17 +300,17 @@
     }
     .current-show-cover-text {
       font-family: var(--font-serif); font-size: 1.5rem; letter-spacing: .05em;
-      color: rgba(245,243,239,.2);
+      color: rgba(245,243,239,.7);
     }
     .current-show-name {
       font-family: var(--font-serif); font-size: 1.125rem;
       margin-bottom: 4px;
     }
-    .current-show-dj { font-size: .8125rem; color: rgba(245,243,239,.6); margin-bottom: var(--space-3); }
-    .current-show-desc { font-size: .8125rem; color: rgba(245,243,239,.55); line-height: 1.6; margin-bottom: var(--space-3); }
+    .current-show-dj { font-size: .8125rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-3); }
+    .current-show-desc { font-size: .8125rem; color: rgba(245,243,239,.7); line-height: 1.6; margin-bottom: var(--space-3); }
     .current-show-time {
       display: flex; align-items: center; gap: var(--space-2);
-      font-size: .8125rem; color: rgba(245,243,239,.45);
+      font-size: .8125rem; color: rgba(245,243,239,.7);
       padding-top: var(--space-3); border-top: 1px solid rgba(245,243,239,.1);
     }
     .current-show-time strong { color: var(--color-gold); }
@@ -369,7 +386,7 @@
       width: 48px; height: 48px; border-radius: var(--radius-sm); flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       font-family: var(--font-serif); font-size: .5rem; letter-spacing: .04em;
-      color: rgba(245,243,239,.6); text-align: center;
+      color: rgba(245,243,239,.7); text-align: center;
     }
     .schedule-show-cover--coastal { background: linear-gradient(135deg, #0f2830, #2F5D62); }
     .schedule-show-cover--sheroes { background: linear-gradient(135deg, #3d1f3d, #6b3f6b); }
@@ -417,7 +434,7 @@
     .dj-photo--sam    { background: linear-gradient(160deg, #0f2830 0%, #3a7a80 100%); }
     .dj-initials {
       font-family: var(--font-serif); font-size: 2.5rem; letter-spacing: .05em;
-      color: rgba(245,243,239,.25);
+      color: rgba(245,243,239,.7);
     }
     .dj-on-air-badge {
       position: absolute; top: var(--space-2); right: var(--space-2);
@@ -467,8 +484,8 @@
       font-family: var(--font-serif); font-size: 1.0625rem;
       color: var(--color-sand); line-height: 1.2; margin-bottom: 4px;
     }
-    .show-card-host { font-size: .75rem; color: rgba(245,243,239,.55); margin-bottom: var(--space-1); }
-    .show-card-time { font-size: .75rem; color: rgba(245,243,239,.4); }
+    .show-card-host { font-size: .75rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-1); }
+    .show-card-time { font-size: .75rem; color: rgba(245,243,239,.7); }
 
     /* ============================================================
        PLAYLISTS
@@ -538,7 +555,7 @@
        FOOTER
     ============================================================ */
     .footer {
-      background: var(--color-charcoal); color: rgba(245,243,239,.45);
+      background: var(--color-charcoal); color: rgba(245,243,239,.7);
       padding: var(--space-4) 0; font-size: .8125rem;
     }
     .footer-inner {
@@ -547,10 +564,10 @@
     @media (min-width: 640px) {
       .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
     }
-    .footer-logo { font-family: var(--font-serif); font-size: 1.25rem; color: rgba(245,243,239,.3); letter-spacing: .08em; }
-    .footer-logo span { color: var(--color-gold); opacity: .6; }
+    .footer-logo { font-family: var(--font-serif); font-size: 1.25rem; color: rgba(245,243,239,.7); letter-spacing: .08em; }
+    .footer-logo span { color: var(--color-gold); }
     .footer-links { display: flex; gap: var(--space-3); flex-wrap: wrap; }
-    .footer-links a { color: rgba(245,243,239,.45); transition: color var(--transition); }
+    .footer-links a { color: rgba(245,243,239,.7); transition: color var(--transition); }
     .footer-links a:hover { color: var(--color-sand); }
   
     /* ── MOBILE NAV OVERLAY ── */
@@ -635,6 +652,30 @@
       opacity: 0.5; margin-left: auto;
     }
 
+  
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  
+    /* ── Mobile menu button (opens the existing mobile nav drawer) ── */
+    .nav-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;border:0;background:transparent;color:var(--color-charcoal);cursor:pointer;border-radius:8px}
+    .nav-menu-btn svg{display:block}
+    @media(min-width:768px){.nav-menu-btn{display:none}}
   </style>
 </head>
 <body>
@@ -665,17 +706,19 @@
   <nav class="nav">
     <div class="container">
       <div class="nav-inner">
-        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <ul class="nav-links">
           <li><a href="/listen" class="active">Listen</a></li>
           <li><a href="/watch">Watch</a></li>
           <li><a href="/go">Go</a></li>
+          <li><a href="/grand-opener/">Grand Opener</a></li>
           <li><a href="/discover">Discover</a></li>
           <li><a href="/community">Community</a></li>
           <li><a href="/shop">Shop</a></li>
           <li><a href="/partners">Partners</a></li>
         </ul>
-        <a href="/membership" class="nav-join"><span class="dot"></span> Join</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-join"><span class="dot"></span> Join</a>
+        <button type="button" class="nav-menu-btn" aria-label="Open menu" onclick="openMobileNav()"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
       </div>
     </div>
   </nav>
@@ -684,7 +727,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -702,6 +745,10 @@
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Go
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Grand Opener
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -722,7 +769,7 @@
         </a>
       </nav>
       <div class="mobile-drawer-foot">
-        <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Join Soundtrack Club — $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
@@ -810,12 +857,11 @@
               </div>
               <div style="margin-left:auto">
                 <div class="next-up-label">Up next</div>
-                <strong style="color:rgba(245,243,239,.55)">Made Here · 10am</strong>
+                <strong style="color:rgba(245,243,239,.7)">Made Here · 10am</strong>
               </div>
             </div>
             <div class="share-strip">
               <button class="share-btn" onclick="krmlTrack('share_twitter')">𝕏 Share</button>
-              <button class="share-btn" onclick="handleTextLink()">Text Link</button>
               <button class="share-btn" onclick="krmlTrack('share_copy')">Copy URL</button>
             </div>
           </div>
@@ -885,7 +931,7 @@
         <div class="strip-title">Leaving Monterey?<br>Take KRML with you.</div>
         <div class="strip-actions">
           <button class="btn btn--gold" onclick="krmlTrack('takewithyou_listen')">Listen Anywhere</button>
-          <a href="/membership" class="btn btn--outline-light">Join the Soundtrack Club</a>
+          <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--outline-light">Join the Soundtrack Club</a>
         </div>
       </div>
     </div>
@@ -894,6 +940,21 @@
   <!-- ============================================================
        FOOTER
   ============================================================ -->
+  <!-- BAY NOTES NEWSLETTER (Kit form, mounted by data.js) -->
+  <section class="krml-newsletter-band" aria-labelledby="bayNotesBandTitle">
+    <div class="krml-newsletter-inner">
+      <div>
+        <p class="krml-newsletter-eyebrow">Bay Notes</p>
+        <h2 class="krml-newsletter-title" id="bayNotesBandTitle">The week around Monterey Bay, in your inbox.</h2>
+        <p class="krml-newsletter-desc">One email a week from KRML: shows worth catching, new sessions, and what's on around the Bay. <a href="/newsletter/">About Bay Notes</a></p>
+      </div>
+      <div>
+        <div data-newsletter-slot></div>
+        <p class="krml-newsletter-legal">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
@@ -905,6 +966,7 @@
           <a href="/membership">Membership</a>
           <a href="/shop">Shop</a>
           <a href="/partners">Partners</a>
+          <a href="/privacy/">Privacy</a>
         </div>
         <span>© 2026 KRML · Monterey Bay</span>
       </div>
@@ -1010,7 +1072,7 @@
               ${isNowish ? '<div class="schedule-live-pill"><span class="dot dot--gold" style="width:4px;height:4px"></span>LIVE</div>' : ""}
             </div>
             <div class="schedule-show-cover schedule-show-cover--${item.cover}">
-              <span style="font-family:var(--font-serif);font-size:.5rem;color:rgba(245,243,239,.4);text-align:center;padding:4px">${item.show.split(" ").slice(0,2).join(" ")}</span>
+              <span style="font-family:var(--font-serif);font-size:.5rem;color:rgba(245,243,239,.7);text-align:center;padding:4px">${item.show.split(" ").slice(0,2).join(" ")}</span>
             </div>
             <div class="schedule-show-info">
               <div class="schedule-show-name">${item.show}</div>
@@ -1100,7 +1162,7 @@
         <div class="playlist-card" role="listitem"
              onclick="krmlTrack('playlist_click', {id:'${pl.id}'})">
           <div class="playlist-cover playlist-cover--${pl.cover}"
-               style="color:rgba(245,243,239,.5);font-size:1.5rem;display:flex;align-items:center;justify-content:center">
+               style="color:rgba(245,243,239,.7);font-size:1.5rem;display:flex;align-items:center;justify-content:center">
             ${pl.emoji}
           </div>
           <div class="playlist-info">
@@ -1191,11 +1253,6 @@
     // ============================================================
     // SHARE
     // ============================================================
-    function handleTextLink() {
-      const phone = prompt("What's your phone number? We'll send the KRML streaming link.");
-      if (phone) krmlTrack("share_text_link", { phone_provided: true });
-    }
-
     // ============================================================
     // INIT
     // ============================================================
