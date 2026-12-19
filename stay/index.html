@@ -492,6 +492,10 @@
   <script>
     // Determine partner from URL path: stay/[slug]
     function getPartnerSlug() {
+      // /stay/?partner=post-ranch (GitHub Pages has no path routing; 404.html sends
+      // /stay/post-ranch links here)
+      const fromQuery = new URLSearchParams(window.location.search).get("partner");
+      if (fromQuery) return fromQuery;
       const parts = window.location.pathname.split("/").filter(Boolean);
       const stayIdx = parts.indexOf("stay");
       return stayIdx >= 0 ? parts[stayIdx + 1] : null;

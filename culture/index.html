@@ -384,8 +384,8 @@
         <a href="/discover" class="seo-link">Discover Artists →</a>
         <a href="/watch" class="seo-link">All Sessions →</a>
         <a href="/go" class="seo-link">Upcoming Events →</a>
-        <a href="/culture/carmel/archives" class="seo-link">Carmel Archives →</a>
-        <a href="/culture/big-sur/archives" class="seo-link">Big Sur Archives →</a>
+        <a href="/culture/?location=carmel" class="seo-link">Carmel Archives →</a>
+        <a href="/culture/?location=big-sur" class="seo-link">Big Sur Archives →</a>
       </div>
     </div>
 
@@ -568,10 +568,13 @@
 
     // Check for location in URL: culture/[location]/archives
     function initFromURL() {
+      // /culture/?location=carmel (GitHub Pages has no path routing; 404.html sends
+      // old /culture/?location=carmel links here)
       const parts = window.location.pathname.split("/").filter(Boolean);
       const cultureIdx = parts.indexOf("culture");
-      if (cultureIdx >= 0 && parts[cultureIdx + 1] && parts[cultureIdx + 1] !== "archives") {
-        const loc = parts[cultureIdx + 1];
+      const fromPath = cultureIdx >= 0 && parts[cultureIdx + 1] !== "archives" ? parts[cultureIdx + 1] : null;
+      const loc = new URLSearchParams(window.location.search).get("location") || fromPath;
+      if (loc) {
         const locTab = document.querySelector(`[data-location="${loc}"]`);
         if (locTab) filterByLocation(loc, locTab);
       }

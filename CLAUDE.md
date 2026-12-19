@@ -29,14 +29,16 @@ krml.com/
 ├── manifest.json            # PWA manifest
 ├── sw.js                    # Service worker — offline fallback for dead zones
 ├── stay/
-│   └── index.html           # Hotel concierge white-label page (/stay/[partnerSlug])
+│   └── index.html           # Hotel concierge white-label page (/stay/?partner=[partnerSlug])
 ├── culture/
-│   └── index.html           # SEO archive (/culture/[location]/archives)
+│   └── index.html           # SEO archive (/culture/?location=[location])
 ├── newsletter/index.html    # Bay Notes: what it is, Kit signup, archive link
 ├── privacy/index.html       # Privacy policy (built from privacy-policy.md; [placeholders] highlighted)
 ├── grand-opener/index.html  # Members-only grand opener, Jan 21 2027 + "Road to January 21" events
 ├── 404.html                 # Not-found page (GitHub Pages serves it for unknown paths)
 ├── privacy-policy.md        # Source text of the privacy policy
+├── content/events-backup.csv # Copy of the events feed (fallback; nightly copy lives on the events-backup branch)
+├── .github/                 # CI: PR checks + nightly events backup (tools run in CI only)
 └── CLAUDE.md                # This file
 ```
 
@@ -118,6 +120,18 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Past events (end, or start if no end; all-day events after their day) are hidden.
 - To test with other data, a page may set `window.KRML_EVENTS_FEED_URL` before loading `data.js`.
 
+### Events backup and CI (`.github/`)
+- If the live feed can't be loaded, `loadEvents()` falls back to `KRML_EVENTS_BACKUP_URLS`: the nightly
+  copy on the `events-backup` branch, then `/content/events-backup.csv` in this repo.
+- `.github/workflows/events-backup.yml` (nightly, and on demand) fetches the feed, checks Status, Title
+  and Start date on every row (`.github/scripts/backup_events.py`), commits the CSV to the
+  `events-backup` branch only when it changed, and opens an issue when a check fails.
+- `.github/workflows/pr-checks.yml` runs on every PR: Nu HTML Checker (errors only), internal links
+  (`.github/scripts/check_links.py`), gitleaks, and axe on the main pages (`.github/scripts/a11y-check.mjs`).
+  These tools are installed on the CI runner only; the site itself stays dependency-free.
+- Links must be real files: GitHub Pages has no path routing, so use `/stay/?partner=slug` and
+  `/culture/?location=slug` (404.html forwards the old path-style links).
+
 ### Newsletter (Bay Notes) and forms
 - The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
   (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"
@@ -129,7 +143,8 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Never add a form that "thanks" people without sending anything.
 
 ### `stay/index.html` — Hotel Concierge
-Reads partner slug from URL path (`/stay/post-ranch`). Renders:
+Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
+404.html forwards old `/stay/post-ranch` links there). Renders:
 - Partner-branded hero ("Curated by KRML")
 - Filtered Right Now feed
 - Nearby events grid
@@ -141,7 +156,7 @@ Reads partner slug from URL path (`/stay/post-ranch`). Renders:
 - Location tabs: All · Monterey · Carmel · Big Sur · Pacific Grove · Marina
 - Type filters: Events · Sessions · DJ Picks · Surf · Notes
 - Paginated archive grid
-- Reads location from URL: `/culture/carmel/archives`
+- Reads location from `/culture/?location=carmel` (404.html forwards old `/culture/carmel/archives` links)
 
 ### `sw.js` — Service Worker
 - Caches shell (index.html, data.js, stay, culture)
@@ -162,7 +177,7 @@ Reads partner slug from URL path (`/stay/post-ranch`). Renders:
 - Banner: "Still happening around the Bay · Last updated Xh ago"
 - Should feel intentional, not stale.
 
-**Expired items** leave the homepage but persist in `/culture/[location]/archives`.
+**Expired items** leave the homepage but persist in `/culture/?location=[location]`.
 
 ---
 

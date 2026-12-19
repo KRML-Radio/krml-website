@@ -765,6 +765,15 @@
     .nf .btn--ghost{border:1px solid rgba(245,243,239,.35);color:var(--color-sand)}
 
   </style>
+  <script>
+    // GitHub Pages serves this page for unknown paths. Old path-style links still work:
+    // /culture/carmel/archives -> /culture/?location=carmel, /stay/post-ranch -> /stay/?partner=post-ranch
+    (function () {
+      var p = window.location.pathname, m;
+      if ((m = p.match(/^\/culture\/([a-z-]+)(?:\/archives)?\/?$/))) window.location.replace("/culture/?location=" + m[1]);
+      else if ((m = p.match(/^\/stay\/([a-z0-9-]+)\/?$/))) window.location.replace("/stay/?partner=" + m[1]);
+    })();
+  </script>
 </head>
 <body>
 

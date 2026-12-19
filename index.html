@@ -901,6 +901,7 @@
       flex-shrink: 0;
       font-size: 1.125rem;
     }
+    .takewithyou-action-icon, .takewithyou-action-text { display: block; }
     .takewithyou-action-text strong {
       display: block;
       font-size: 0.875rem;
@@ -1600,25 +1601,25 @@
           <p class="takewithyou-desc">The fog, the kelp, the music—you can carry it. KRML streams live 24 hours a day. Add it to your home screen, follow the playlist, or just keep the tab open.</p>
           <div class="takewithyou-actions">
             <button class="takewithyou-action" onclick="krmlTrack('takewithyou_listen')">
-              <div class="takewithyou-action-icon">📻</div>
-              <div class="takewithyou-action-text">
+              <span class="takewithyou-action-icon" aria-hidden="true">📻</span>
+              <span class="takewithyou-action-text">
                 <strong>Listen Anywhere</strong>
                 <small>Stream KRML live on any device</small>
-              </div>
+              </span>
             </button>
             <button class="takewithyou-action" onclick="krmlTrack('takewithyou_playlist')">
-              <div class="takewithyou-action-icon">🎵</div>
-              <div class="takewithyou-action-text">
+              <span class="takewithyou-action-icon" aria-hidden="true">🎵</span>
+              <span class="takewithyou-action-text">
                 <strong>Follow the Playlist</strong>
                 <small>Curated weekly by KRML DJs</small>
-              </div>
+              </span>
             </button>
             <button class="takewithyou-action" id="pwaInstallBtn" onclick="handlePWAInstall()" style="display:none">
-              <div class="takewithyou-action-icon">📲</div>
-              <div class="takewithyou-action-text">
+              <span class="takewithyou-action-icon" aria-hidden="true">📲</span>
+              <span class="takewithyou-action-text">
                 <strong>Add to Home Screen</strong>
                 <small>One tap to KRML, no app store needed</small>
-              </div>
+              </span>
             </button>
           </div>
         </div>
@@ -1798,8 +1799,8 @@
           <ul class="footer-links" role="list">
             <li><a href="/partners">Partners</a></li>
             <li><a href="/community">Submit Music</a></li>
-            <li><a href="/stay/post-ranch">Hotel Concierge</a></li>
-            <li><a href="/culture/monterey/archives">Archives</a></li>
+            <li><a href="/stay/?partner=post-ranch">Hotel Concierge</a></li>
+            <li><a href="/culture/?location=monterey">Archives</a></li>
           </ul>
         </div>
       </div>

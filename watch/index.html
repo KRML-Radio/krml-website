@@ -630,6 +630,30 @@
       opacity: 0.5; margin-left: auto;
     }
 
+      .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  
+    /* ── Mobile menu button (opens the existing mobile nav drawer) ── */
+    .nav-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;border:0;background:transparent;color:var(--color-charcoal);cursor:pointer;border-radius:8px}
+    .nav-menu-btn svg{display:block}
+    @media(min-width:768px){.nav-menu-btn{display:none}}
   </style>
 </head>
 <body>
@@ -818,7 +842,7 @@
               <a href="/discover#sara-watkins" class="related-link" onclick="krmlTrack('session_related_artist')">
                 <span class="related-link-icon">◎</span> Artist Page
               </a>
-              <a href="/culture/monterey/archives" class="related-link" onclick="krmlTrack('session_related_archive')">
+              <a href="/culture/?location=monterey" class="related-link" onclick="krmlTrack('session_related_archive')">
                 <span class="related-link-icon">◫</span> Session Archive
               </a>
             </div>
@@ -829,7 +853,7 @@
   </section>
 
   <!-- FILTER BAR -->
-  <div class="filter-bar" aria-label="Session filters">
+  <div class="filter-bar" role="group" aria-label="Session filters">
     <div class="container">
       <div class="filter-bar-inner">
         <button class="filter-chip active" data-filter="all" onclick="setFilter('all',this)">All Sessions</button>
@@ -961,7 +985,7 @@
           <a href="/go">Events</a>
           <a href="/membership">Membership</a>
           <a href="/shop">Shop</a>
-          <a href="/culture/monterey/archives">Archives</a>
+          <a href="/culture/?location=monterey">Archives</a>
           <a href="/privacy/">Privacy</a>
         </div>
         <span>© 2026 KRML · Monterey Bay</span>
@@ -1108,7 +1132,7 @@
                 <div class="session-card-date">${dateStr}</div>
                 <div class="session-card-links">
                   ${event ? `<a href="/go#${event.id}" class="session-card-link" onclick="krmlTrack('session_event_link',{session:'${session.id}'})">Event</a>` : ""}
-                  <a href="/culture/monterey/archives" class="session-card-link" onclick="krmlTrack('session_archive_link')">Archive</a>
+                  <a href="/culture/?location=monterey" class="session-card-link" onclick="krmlTrack('session_archive_link')">Archive</a>
                 </div>
               </div>
             </div>
@@ -1230,30 +1254,5 @@
     });
 
   </script>
-  <style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
-    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
-    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
-    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
-    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
-    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
-    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
-    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
-    [data-newsletter-slot] { min-height: 48px; }
-    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
-    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
-    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
-    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
-    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
-    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
-    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
-    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-  
-    /* ── Mobile menu button (opens the existing mobile nav drawer) ── */
-    .nav-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;border:0;background:transparent;color:var(--color-charcoal);cursor:pointer;border-radius:8px}
-    .nav-menu-btn svg{display:block}
-    @media(min-width:768px){.nav-menu-btn{display:none}}
-  </style>
 </body>
 </html>

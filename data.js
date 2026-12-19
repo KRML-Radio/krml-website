@@ -1052,30 +1052,41 @@ function eventsFromCSV(text, now = new Date()) {
 
 // Fetch the feed once per page. Resolves to KRML_DATA.events (possibly empty) and never rejects.
 // A page may set window.KRML_EVENTS_FEED_URL before loading data.js to use another feed.
+// Backups, tried in order when the live feed fails: the nightly copy written by
+// .github/workflows/events-backup.yml (events-backup branch), then the copy in this repo.
+const KRML_EVENTS_BACKUP_URLS = [
+  "https://raw.githubusercontent.com/KRML-Radio/krml-website/events-backup/content/events-backup.csv",
+  "/content/events-backup.csv"
+];
 let krmlEventsPromise = null;
 function loadEvents() {
   if (krmlEventsPromise) return krmlEventsPromise;
   const url = (typeof window !== "undefined" && window.KRML_EVENTS_FEED_URL) || KRML_EVENTS_FEED_URL;
-  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), 10000) : null;
-  krmlEventsPromise = fetch(url, controller ? { signal: controller.signal } : undefined)
-    .then(res => {
-      if (!res.ok) throw new Error("Events feed returned HTTP " + res.status);
-      return res.text();
-    })
+  // Live feed first; if it fails, the nightly backup, then the copy deployed with the site
+  const sources = [url].concat(KRML_EVENTS_BACKUP_URLS);
+  const fetchCSV = src => {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 10000) : null;
+    return fetch(src, controller ? { signal: controller.signal } : undefined)
+      .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status + " from " + src);
+        return res.text();
+      })
+      .finally(() => { if (timer) clearTimeout(timer); });
+  };
+  const trySource = i => fetchCSV(sources[i])
     .then(text => {
       KRML_DATA.events = eventsFromCSV(text);
-      KRML_DATA.eventsStatus = "loaded";
+      KRML_DATA.eventsStatus = i === 0 ? "loaded" : "backup";
+      if (i > 0) console.warn("KRML: events feed unavailable, showing the backup from " + sources[i]);
     })
     .catch(err => {
+      if (i + 1 < sources.length) return trySource(i + 1);
       KRML_DATA.events = [];
       KRML_DATA.eventsStatus = "error";
-      console.warn("KRML: events feed unavailable —", err && err.message);
-    })
-    .then(() => {
-      if (timer) clearTimeout(timer);
-      return KRML_DATA.events;
+      console.warn("KRML: events feed and backups unavailable —", err && err.message);
     });
+  krmlEventsPromise = trySource(0).then(() => KRML_DATA.events);
   return krmlEventsPromise;
 }
 
