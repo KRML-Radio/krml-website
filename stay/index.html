@@ -150,7 +150,12 @@
       transition: border-color var(--transition), box-shadow var(--transition);
     }
     .event-card:hover { border-color: var(--color-ocean); box-shadow: 0 4px 16px rgba(47,93,98,0.12); }
-    .event-card-img { aspect-ratio: 16/9; background: linear-gradient(135deg,var(--color-fog),var(--color-border)); position: relative; }
+    .event-card-img { aspect-ratio: 16/9; background: linear-gradient(135deg,var(--color-fog),var(--color-border)); position: relative; overflow: hidden; }
+    .event-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .event-urgency-badge--p2 { background: var(--color-charcoal); color: var(--color-gold); }
+    .events-empty { grid-column: 1 / -1; text-align: center; padding: var(--space-5) var(--space-3); background: var(--color-fog); border-radius: var(--radius-md); color: var(--color-text-muted); }
+    .events-empty-title { font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-charcoal); margin-bottom: 4px; }
+    .events-empty-desc a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     .event-urgency-badge {
       position: absolute; top: 8px; left: 8px;
       font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
@@ -161,6 +166,8 @@
     .event-card-venue { font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 3px; }
     .event-card-title { font-family: var(--font-serif); font-size: 1rem; line-height: 1.3; margin-bottom: 4px; }
     .event-card-time { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+    .event-source { font-size: 0.75rem; color: var(--color-text-muted); margin: calc(-1 * var(--space-2)) 0 var(--space-3); }
+    .event-source a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     .event-card-cta {
       font-size: 0.8125rem; font-weight: 600; color: var(--color-ocean);
       display: inline-block; padding: 6px 14px; border: 1.5px solid var(--color-ocean);
@@ -401,7 +408,7 @@
   <div class="content-wrap">
 
     <!-- Right Now Feed -->
-    <p class="section-label">Right Now</p>
+    <p class="section-label" id="feedLabel">Right Now</p>
     <div class="feed-list" id="feedList"></div>
 
     <!-- Nearby Events -->
@@ -473,6 +480,9 @@
       const items = getActiveRightNowItems(KRML_DATA.rightNowItems);
       const sorted = sortRightNow(items);
       const feedList = document.getElementById("feedList");
+      // No current items: hide the whole Right Now block instead of an empty heading
+      document.getElementById("feedLabel").style.display = sorted.length ? "" : "none";
+      feedList.style.display = sorted.length ? "" : "none";
       feedList.innerHTML = sorted.slice(0, 5).map(item => {
         const tierClass = item.urgencyTier === "P1_FLASH" ? "p1" :
                           item.urgencyTier === "P2_DAILY" ? "p2" : "p3";
@@ -488,36 +498,38 @@
         `;
       }).join("");
 
-      // Render events
+      // Render events (from the Content-Sheet feed; see loadEvents in data.js)
       const grid = document.getElementById("eventsGrid");
-      const now = new Date("2026-05-13T14:00:00");
-      const upcomingEvents = KRML_DATA.events
-        .filter(e => new Date(e.startDateTime) >= now)
-        .slice(0, 4);
-
-      grid.innerHTML = upcomingEvents.map(event => {
-        const venue = KRML_DATA.venues.find(v => v.id === event.venueId);
-        const isP1 = event.urgencyTier === "P1_FLASH";
-        return `
-          <div class="event-card" onclick="krmlTrack('concierge_event_click', {id:'${event.id}'})">
-            <div class="event-card-img">
-              ${isP1 ? '<span class="event-urgency-badge event-urgency-badge--p1">Tonight</span>' : ""}
-            </div>
-            <div class="event-card-body">
-              <div class="event-card-venue">${venue ? venue.name + " · " + venue.city : "Monterey Bay"}</div>
-              <div class="event-card-title">${event.name}</div>
-              <div class="event-card-time">${formatEventTime(event.startDateTime)}</div>
-              ${event.ticketUrl
-                ? `<a href="${event.ticketUrl}" class="event-card-cta" target="_blank" rel="noopener"
-                     onclick="krmlTrack('concierge_ticket_click',{id:'${event.id}'})">Get Tickets</a>`
-                : event.tags.includes("free")
-                  ? '<span class="event-card-cta" style="cursor:default">Free Entry</span>'
+      loadEvents().then(() => {
+        const upcomingEvents = getUpcomingEvents().slice(0, 4);
+        if (upcomingEvents.length === 0) {
+          grid.innerHTML = getEventsEmptyStateHTML("events-empty");
+          return;
+        }
+        grid.innerHTML = upcomingEvents.map(event => {
+          const isToday = event.urgencyTier === "P2_DAILY";
+          const audience = getEventAudienceLabel(event);
+          return `
+            <div class="event-card" onclick="krmlTrack('concierge_event_click', {id:'${event.id}'})">
+              <div class="event-card-img">
+                ${event.image ? `<img class="event-img" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" loading="lazy">` : ""}
+                ${isToday ? '<span class="event-urgency-badge event-urgency-badge--p2">Today</span>' : ""}
+              </div>
+              <div class="event-card-body">
+                <div class="event-card-venue">${escapeHTML(getEventVenueLabel(event))}</div>
+                <div class="event-card-title">${escapeHTML(event.name)}</div>
+                <div class="event-card-time">${formatEventWhen(event)}${audience ? " · " + escapeHTML(audience) : ""}</div>
+                ${getEventSourceCredit(event)}
+                ${event.ticketUrl
+                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-cta" target="_blank" rel="noopener"
+                       onclick="event.stopPropagation(); krmlTrack('concierge_ticket_click',{id:'${event.id}'})">RSVP</a>`
                   : ""
-              }
+                }
+              </div>
             </div>
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("");
+      });
 
       // Player
       document.getElementById("playerTrack").textContent = "Coastal Mornings with Sam Tidewell";

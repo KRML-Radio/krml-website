@@ -288,8 +288,13 @@
     }
     .product-thumb {
       aspect-ratio: 1/1;
+      background: linear-gradient(135deg, #3a4a52 0%, #1d2a32 100%);
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
+    }
+    .drop-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
     }
     .product-thumb-label {
       font-family: Georgia, serif; font-size: 56px;
@@ -801,7 +806,7 @@
               <div class="principle-icon">🎨</div>
               <div class="principle-text">
                 <div class="principle-title">DJ designed</div>
-                <div class="principle-desc">Our DJs have input on every drop. Lucía hand-lettered the Sheroes text. Pete drew the Long Strange Trip road.</div>
+                <div class="principle-desc">Our DJs have input on every drop.</div>
               </div>
             </div>
             <div class="principle-item">
@@ -818,7 +823,7 @@
           <div class="fourthwall-badge">
             <div>
               <div class="fw-logo">Fourthwall</div>
-              <div class="fw-note">Fulfillment partner · krml.fourthwall.com</div>
+              <div class="fw-note">Fulfillment partner · krml-94-7-shop.fourthwall.com</div>
             </div>
           </div>
         </div>
@@ -880,7 +885,7 @@
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 KRML · Monterey Bay, CA · 94.7 FM</p>
-      <p>Merch fulfilled by <a href="https://krml.fourthwall.com" style="color:inherit;opacity:0.5;">Fourthwall</a></p>
+      <p>Merch fulfilled by <a href="https://krml-94-7-shop.fourthwall.com/" style="color:inherit;opacity:0.5;">Fourthwall</a></p>
     </div>
   </footer>
 
@@ -888,20 +893,12 @@
   <script>
     krmlTrack('page_view', { page: 'shop' });
 
-    // Gradient palettes for product thumbs
-    const THUMB_GRADIENTS = {
-      'coastal-mornings-mug':   'linear-gradient(135deg, #3a5f6e 0%, #1d3a45 100%)',
-      'sheroes-tee':            'linear-gradient(135deg, #6e3a5a 0%, #3d1f33 100%)',
-      'long-strange-trip-patch':'linear-gradient(135deg, #4a6e3a 0%, #253d1f 100%)',
-      'del-mccoury-collab-patch':'linear-gradient(135deg, #6e5a3a 0%, #3d3120 100%)',
-    };
-
-    const THUMB_LABELS = {
-      'coastal-mornings-mug':   '☕',
-      'sheroes-tee':            '♀',
-      'long-strange-trip-patch':'⚡',
-      'del-mccoury-collab-patch':'◈',
-    };
+    // Product image, or the ◈ placeholder when a product has none
+    function productVisual(drop, labelClass) {
+      const img = drop.images && drop.images[0];
+      if (img) return `<img class="drop-img" src="${img}" alt="${drop.name.replace(/"/g, '&quot;')}" loading="lazy">`;
+      return `<div class="${labelClass}">◈</div>`;
+    }
 
     const CATEGORY_LABELS = {
       'show_based':    'Show Merch',
@@ -936,21 +933,21 @@
       // Use the first limited drop, or fallback to first drop
       const drops = KRML_DATA.merchDrops;
       const featured = drops.find(d => d.availability === 'limited' && d.urgencyTier === 'P2_DAILY') || drops[0];
-      const gradient = THUMB_GRADIENTS[featured.id] || 'linear-gradient(135deg, #2a3f42 0%, #0d1a1c 100%)';
-      const label = THUMB_LABELS[featured.id] || '◈';
+      const category = CATEGORY_LABELS[featured.dropType] || '';
+      const isLimited = featured.availability === 'limited';
       const hasEndDate = !!featured.dropEnd;
       const endDate = hasEndDate ? formatDropDate(featured.dropEnd) : null;
 
       document.getElementById('featured-drop-container').innerHTML = `
         <div class="featured-drop-card">
-          <div class="featured-drop-visual" style="background:${gradient}">
-            <div class="drop-visual-label">${label}</div>
+          <div class="featured-drop-visual">
+            ${productVisual(featured, 'drop-visual-label')}
           </div>
           <div class="featured-drop-info">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <span class="drop-tag">${CATEGORY_LABELS[featured.dropType] || featured.dropType}</span>
-              ${featured.availability === 'limited' ? '<span class="drop-limited">Limited Run</span>' : ''}
-            </div>
+            ${category || isLimited ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${category ? `<span class="drop-tag">${category}</span>` : ''}
+              ${isLimited ? '<span class="drop-limited">Limited Run</span>' : ''}
+            </div>` : ''}
             <div>
               <div class="featured-drop-name">${featured.name}</div>
             </div>
@@ -974,14 +971,14 @@
     function getBadgeClass(drop) {
       if (drop.dropType === 'session_based') return 'badge-session';
       if (drop.availability === 'limited') return 'badge-limited';
-      if (drop.availability === 'ongoing') return 'badge-ongoing';
-      return 'badge-new';
+      return 'badge-ongoing';
     }
 
     function getBadgeLabel(drop) {
       if (drop.dropType === 'session_based') return 'Session Ed.';
       if (drop.availability === 'limited') return 'Limited';
-      return 'Ongoing';
+      if (drop.availability === 'ongoing') return 'Ongoing';
+      return '';
     }
 
     function renderProducts() {
@@ -999,8 +996,7 @@
       }
 
       grid.innerHTML = drops.map(drop => {
-        const gradient = THUMB_GRADIENTS[drop.id] || 'linear-gradient(135deg, #3a4a52 0%, #1d2a32 100%)';
-        const label = THUMB_LABELS[drop.id] || '◈';
+        const category = CATEGORY_LABELS[drop.dropType] || '';
         const badgeClass = getBadgeClass(drop);
         const badgeLabel = getBadgeLabel(drop);
 
@@ -1008,12 +1004,12 @@
           <a href="${drop.externalStoreUrl}" target="_blank" rel="noopener"
              class="product-card"
              onclick="krmlTrack('merch_shop_click',{id:'${drop.id}',source:'grid'})">
-            <div class="product-thumb" style="background:${gradient}">
-              <span class="product-thumb-label">${label}</span>
-              <span class="product-badge ${badgeClass}">${badgeLabel}</span>
+            <div class="product-thumb">
+              ${productVisual(drop, 'product-thumb-label')}
+              ${badgeLabel ? `<span class="product-badge ${badgeClass}">${badgeLabel}</span>` : ''}
             </div>
             <div class="product-info">
-              <div class="product-category">${CATEGORY_LABELS[drop.dropType] || drop.dropType}</div>
+              ${category ? `<div class="product-category">${category}</div>` : ''}
               <div class="product-name">${drop.name}</div>
               <div class="product-desc">${drop.description}</div>
               <div class="product-footer">
@@ -1027,7 +1023,10 @@
     }
 
     function renderDropSchedule() {
-      const drops = [...KRML_DATA.merchDrops].sort((a, b) => {
+      // Only real drops (with a start date) belong in the schedule; hide it when there are none
+      const scheduled = KRML_DATA.merchDrops.filter(d => d.dropStart);
+      document.getElementById('upcoming').hidden = scheduled.length === 0;
+      const drops = [...scheduled].sort((a, b) => {
         if (!a.dropEnd) return 1;
         if (!b.dropEnd) return -1;
         return new Date(a.dropEnd) - new Date(b.dropEnd);
@@ -1040,7 +1039,7 @@
             <div class="drop-date">${endStr}</div>
             <div class="drop-row-info">
               <h4>${drop.name}</h4>
-              <p>${CATEGORY_LABELS[drop.dropType]} · ${drop.availability === 'limited' ? 'Limited run' : 'Ongoing'}</p>
+              <p>${[CATEGORY_LABELS[drop.dropType], drop.availability === 'limited' ? 'Limited run' : 'Ongoing'].filter(Boolean).join(' · ')}</p>
             </div>
             <div class="drop-row-price">$${drop.price}</div>
           </div>
@@ -1048,7 +1047,23 @@
       }).join('');
     }
 
+    // Hide filters that would show no products (and the divider if nothing is left on one side of it)
+    function hideEmptyFilters() {
+      const all = KRML_DATA.merchDrops;
+      const counts = {
+        show_based: all.filter(d => d.dropType === 'show_based').length,
+        session_based: all.filter(d => d.dropType === 'session_based').length,
+        limited: all.filter(d => d.availability === 'limited').length,
+      };
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        if (c.dataset.filter !== 'all') c.hidden = !counts[c.dataset.filter];
+      });
+      const divider = document.querySelector('.filter-divider');
+      if (divider) divider.hidden = !counts.limited || !(counts.show_based || counts.session_based);
+    }
+
     // Init
+    hideEmptyFilters();
     renderFeaturedDrop();
     renderProducts();
     renderDropSchedule();

@@ -769,7 +769,7 @@
       document.getElementById('artists-grid').innerHTML = KRML_DATA.artists.map(artist => {
         const gradient = ARTIST_GRADIENTS[artist.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
         const initial = artist.name.charAt(0);
-        const hasEvents = artist.upcomingEventIds && artist.upcomingEventIds.length > 0;
+        const hasEvents = (artist.upcomingEventIds || []).some(id => getEvent(id)); // hide when nothing would be found
         const hasSessions = artist.sessionIds && artist.sessionIds.length > 0;
         return `
           <div class="artist-card" onclick="krmlTrack('artist_card_click',{id:'${artist.id}'})">
@@ -812,7 +812,7 @@
         : (show ? '<div class="dj-show-tag">' + show.name + '</div>' : '');
       const ig = dj.socialLinks && dj.socialLinks.instagram ? '<div class="dj-ig">' + dj.socialLinks.instagram + '</div>' : '';
       const photoSlot = dj.photo
-        ? '<div class="dj-photo"><img src="' + dj.photo + '" alt="' + dj.name + '" style="width:100%;height:100%;object-fit:cover;object-position:top;" onerror="this.parentElement.innerHTML=\'<span>' + initial + '</span>\';this.parentElement.style.background=\'' + gradient + '\'"></div>'
+        ? '<div class="dj-photo"><img src="' + dj.photo + '" alt="' + dj.name + '" style="width:100%;height:100%;object-fit:cover;object-position:top;" onerror="var p=this.parentElement;if(!p)return;p.style.background=\'' + gradient + '\';p.innerHTML=\'<span>' + initial + '</span>\'"></div>'
         : '<div class="dj-photo" style="background:' + gradient + '"><span>' + initial + '</span></div>';
       return '<div class="dj-card" onclick="krmlTrack(\'dj_card_click\',{id:\'' + dj.id + '\'})">'
            + photoSlot

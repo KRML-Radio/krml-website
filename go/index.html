@@ -306,6 +306,12 @@
       color:var(--color-text-muted);
     }
     .empty-state-title{font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-2)}
+    .empty-state-desc a{color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+    .calendar-empty{font-size:.875rem;color:var(--color-text-muted);padding:var(--space-3) 0}
+    .event-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .featured-event-image{overflow:hidden}
+    .featured-event-address{font-size:.8125rem;opacity:.7;margin:calc(-1 * var(--space-1)) 0 var(--space-2)}
+    .featured-event-tags{margin-bottom:var(--space-3)}
     .empty-state-desc{font-size:.875rem;line-height:1.65;max-width:360px;margin:0 auto var(--space-4)}
 
     /* ============================================================
@@ -385,6 +391,28 @@
     .calendar-event-info{flex:1;min-width:0}
     .calendar-event-title{font-size:.9375rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .calendar-event-venue{font-size:.75rem;color:var(--color-text-muted)}
+
+    /* Event credit (events listed by an outside organization) */
+    .event-source{font-size:.75rem;color:var(--color-text-muted);margin-bottom:var(--space-2)}
+    .event-source a{color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+    .featured-event .event-source{color:inherit;opacity:.75;margin:calc(-1 * var(--space-1)) 0 var(--space-3)}
+    .featured-event .event-source a{color:var(--color-gold)}
+    .calendar-event-info .event-source{margin:2px 0 0}
+
+    /* More local events */
+    .more-events-section{background:var(--color-sand)}
+    .more-events-intro{font-size:.875rem;color:var(--color-text-muted);margin-bottom:var(--space-3);max-width:560px}
+    .more-events-list{display:grid;gap:var(--space-2)}
+    @media(min-width:768px){.more-events-list{grid-template-columns:repeat(3,1fr)}}
+    .more-events-link{
+      display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);
+      padding:var(--space-3);background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md);
+      transition:border-color var(--transition),box-shadow var(--transition)
+    }
+    .more-events-link:hover{border-color:var(--color-ocean);box-shadow:0 2px 10px rgba(47,93,98,.1)}
+    .more-events-name{font-family:var(--font-serif);font-size:1rem;line-height:1.3}
+    .more-events-meta{font-size:.75rem;color:var(--color-text-muted);margin-top:2px}
+    .more-events-arrow{color:var(--color-ocean);font-weight:600;flex-shrink:0}
     .calendar-event-tag{flex-shrink:0}
 
     /* ============================================================
@@ -632,7 +660,7 @@
       <div class="container">
         <div class="page-hero-eyebrow">KRML Cultural Guide</div>
         <h1 class="page-hero-title">What's On in<br>Monterey Bay</h1>
-        <div class="page-hero-date" id="heroDate">Wednesday, May 13, 2026</div>
+        <div class="page-hero-date" id="heroDate">&nbsp;</div>
         <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
           <button class="btn btn--gold btn--sm" onclick="scrollToSection('events')">Tonight's Events</button>
           <button class="btn btn--outline-light btn--sm" onclick="scrollToSection('calendar')">Full Calendar</button>
@@ -701,9 +729,36 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title" id="calendar-title">Full Calendar</h2>
-        <span style="font-size:.8125rem;color:var(--color-text-muted)">May 2026</span>
+        <span style="font-size:.8125rem;color:var(--color-text-muted)">Upcoming</span>
       </div>
       <div class="calendar-list" id="calendarList" role="list"></div>
+    </div>
+  </section>
+
+  <!-- MORE LOCAL EVENTS (outside calendars) -->
+  <section class="section more-events-section" id="more-events" aria-labelledby="more-events-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="more-events-title">More local events</h2>
+      </div>
+      <p class="more-events-intro">Our calendar is hand-picked. For everything else happening around the Bay, these local calendars go deeper.</p>
+      <div class="more-events-list" role="list">
+        <a class="more-events-link" role="listitem" href="https://www.goodtimes.sc/events-calendar/" target="_blank" rel="noopener"
+           onclick="krmlTrack('more_events_click',{source:'good-times'})">
+          <div><div class="more-events-name">Good Times</div><div class="more-events-meta">Events calendar · Santa Cruz</div></div>
+          <span class="more-events-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="more-events-link" role="listitem" href="https://www.santacruzworks.org/eventscal" target="_blank" rel="noopener"
+           onclick="krmlTrack('more_events_click',{source:'santa-cruz-works'})">
+          <div><div class="more-events-name">Santa Cruz Works</div><div class="more-events-meta">Community Events Calendar</div></div>
+          <span class="more-events-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="more-events-link" role="listitem" href="https://www.montereycountynow.com/events/" target="_blank" rel="noopener"
+           onclick="krmlTrack('more_events_click',{source:'monterey-county-weekly'})">
+          <div><div class="more-events-name">Monterey County Weekly</div><div class="more-events-meta">Calendar of events</div></div>
+          <span class="more-events-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -788,22 +843,11 @@
     // ============================================================
     let dateFilter = "tonight";
     let locationFilter = "all";
-    const NOW = new Date("2026-05-13T14:00:00");
+    let NOW = new Date();
 
     // ============================================================
     // DATE HELPERS
     // ============================================================
-    function windowFor(filter) {
-      const start = NOW;
-      const ends = {
-        tonight: new Date("2026-05-14T04:00:00"),
-        weekend: new Date("2026-05-18T04:00:00"),
-        week:    new Date("2026-05-21T04:00:00"),
-        all:     new Date("2026-12-31T23:59:59")
-      };
-      return { start, end: ends[filter] || ends.all };
-    }
-
     function subtitleFor(filter) {
       return { tonight:"Tonight in Monterey Bay", weekend:"This Weekend", week:"This Week", all:"All Upcoming Events" }[filter] || "";
     }
@@ -812,10 +856,7 @@
     // FILTER LOGIC
     // ============================================================
     function filterEvents() {
-      const { start, end } = windowFor(dateFilter);
-      return KRML_DATA.events.filter(e => {
-        const t = new Date(e.startDateTime);
-        if (t < start || t > end) return false;
+      return getEventsInWindow(dateFilter, NOW).filter(e => {
         if (locationFilter === "all") return true;
         return e.locationTags && e.locationTags.some(tag =>
           tag.toLowerCase().replace(/\s+/g,"-") === locationFilter
@@ -843,41 +884,42 @@
     function renderFeatured(events) {
       const wrap = document.getElementById("featuredEventWrap");
       const container = document.getElementById("featuredEvent");
-      const featured = events.find(e => e.featured && e.urgencyTier === "P1_FLASH")
-                    || events.find(e => e.featured)
-                    || events[0];
+      const featured = events.find(e => e.featured) || events[0];
 
-      if (!featured) { wrap.classList.add("hidden"); return; }
+      if (!featured) { wrap.classList.add("hidden"); container.innerHTML = ""; return; }
       wrap.classList.remove("hidden");
 
-      const venue = KRML_DATA.venues.find(v => v.id === featured.venueId);
-      const isP1 = featured.urgencyTier === "P1_FLASH";
-      const isFree = featured.tags.includes("free");
+      const audience = getEventAudienceLabel(featured);
+      const desc = featured.description || featured.summary;
 
       container.innerHTML = `
         <div class="featured-event-image">
+          ${featured.image ? `<img class="event-img" src="${escapeHTML(featured.image)}" alt="${escapeHTML(featured.name)}" loading="lazy">` : ""}
           <div class="featured-event-image-overlay"></div>
-          <div class="featured-event-image-text">${featured.name.split("—")[0].trim()}</div>
+          ${featured.image ? "" : `<div class="featured-event-image-text">${escapeHTML(featured.name.split("—")[0].trim())}</div>`}
         </div>
         <div class="featured-event-body">
           <div class="featured-badge">
             <span class="dot" style="width:5px;height:5px"></span>
-            ${isP1 ? "Tonight · Selling Fast" : "Featured"}
+            ${featured.urgencyTier === "P2_DAILY" ? "Today" : "Up next"}
           </div>
-          <h2 class="featured-event-title">${featured.name}</h2>
+          <h2 class="featured-event-title">${escapeHTML(featured.name)}</h2>
           <div class="featured-event-venue">
-            <strong>${venue ? venue.name : "Monterey Bay"}</strong>
-            ${venue ? "· " + venue.city : ""}
-            · ${formatEventTime(featured.startDateTime)}
+            <strong>${escapeHTML(getEventVenueLabel(featured))}</strong>
+            · ${formatEventWhen(featured)}
           </div>
-          <p class="featured-event-desc">${featured.description}</p>
+          ${featured.address && !featured.venueId ? `<div class="featured-event-address">${escapeHTML(featured.address)}</div>` : ""}
+          ${getEventSourceCredit(featured)}
+          ${audience || getEventSeriesTag(featured) ? `<div class="event-card-tags featured-event-tags">
+            ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
+            ${getEventSeriesTag(featured) ? `<span class="tag">${escapeHTML(getEventSeriesTag(featured))}</span>` : ""}
+          </div>` : ""}
+          ${desc ? `<p class="featured-event-desc">${escapeHTML(desc)}</p>` : ""}
           <div class="featured-event-footer">
             ${featured.ticketUrl
-              ? `<a href="${featured.ticketUrl}" class="btn btn--gold" target="_blank" rel="noopener"
-                   onclick="krmlTrack('featured_ticket_click',{id:'${featured.id}'})">Get Tickets →</a>`
-              : isFree
-                ? `<span class="btn btn--gold">Free Entry</span>`
-                : `<span class="btn btn--outline-light">Check at Door</span>`}
+              ? `<a href="${escapeHTML(featured.ticketUrl)}" class="btn btn--gold" target="_blank" rel="noopener"
+                   onclick="krmlTrack('featured_ticket_click',{id:'${featured.id}'})">RSVP →</a>`
+              : ""}
             <button class="btn btn--outline-light" onclick="krmlTrack('featured_share',{id:'${featured.id}'})">Share</button>
           </div>
         </div>
@@ -892,16 +934,22 @@
       const subtitle = document.getElementById("eventsSubtitle");
       subtitle.textContent = subtitleFor(dateFilter);
 
-      // Skip the featured event in the grid
-      const featured = events.find(e => e.featured && e.urgencyTier === "P1_FLASH") || events.find(e => e.featured) || events[0];
-      const rest = featured ? events.filter(e => e.id !== featured.id) : events;
-
       document.getElementById("resultsCount").textContent = events.length + " event" + (events.length !== 1 ? "s" : "");
+
+      // Nothing upcoming at all: friendly "coming soon" state instead of filters that can't help
+      if (getUpcomingEvents(NOW).length === 0) {
+        grid.innerHTML = getEventsEmptyStateHTML("empty-state");
+        return;
+      }
+
+      // Skip the featured event in the grid
+      const featured = events.find(e => e.featured) || events[0];
+      const rest = featured ? events.filter(e => e.id !== featured.id) : events;
 
       if (rest.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
-            <div class="empty-state-title">Nothing in this window yet.</div>
+            <div class="empty-state-title">${events.length ? "That's everything in this window." : "Nothing in this window yet."}</div>
             <p class="empty-state-desc">Try a wider date range or check the full calendar below.</p>
             <button class="btn btn--ocean" onclick="setDateFilter('all', document.querySelector('[data-date=all]'))">Show All Events</button>
           </div>`;
@@ -909,35 +957,34 @@
       }
 
       grid.innerHTML = rest.map(event => {
-        const venue = KRML_DATA.venues.find(v => v.id === event.venueId);
-        const tierClass = event.urgencyTier === "P1_FLASH" ? "p1" : event.urgencyTier === "P2_DAILY" ? "p2" : "";
-        const tierLabel = event.urgencyTier === "P1_FLASH" ? "Tonight" : event.urgencyTier === "P2_DAILY" ? "Today" : "";
-        const isFree = event.tags.includes("free");
-        const isKrmlLive = event.tags.includes("krml-live");
+        const tierClass = event.urgencyTier === "P2_DAILY" ? "p2" : "";
+        const audience = getEventAudienceLabel(event);
+        const blurb = event.summary || event.description;
 
         return `
           <div class="event-card" role="listitem"
                onclick="krmlTrack('event_card_click',{id:'${event.id}',page:'go'})">
             <div class="event-card-image">
-              <div class="event-card-image-text">${event.name.split("—")[0].trim().split(" ").slice(0,3).join(" ")}</div>
-              ${tierClass ? `<span class="urgency-badge urgency-badge--${tierClass}">${tierLabel}</span>` : ""}
-              ${isKrmlLive ? `<div class="krml-live-badge"><span class="dot" style="width:4px;height:4px"></span>KRML Live</div>` : ""}
+              ${event.image
+                ? `<img class="event-img" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" loading="lazy">`
+                : `<div class="event-card-image-text">${escapeHTML(event.name.split("—")[0].trim().split(" ").slice(0,3).join(" "))}</div>`}
+              ${tierClass ? `<span class="urgency-badge urgency-badge--${tierClass}">Today</span>` : ""}
             </div>
             <div class="event-card-body">
-              <div class="event-card-venue">${venue ? venue.name + " · " + venue.city : "Monterey Bay"}</div>
-              <div class="event-card-title">${event.name}</div>
-              <div class="event-card-time">${formatEventTime(event.startDateTime)}</div>
-              <div class="event-card-desc">${event.description}</div>
+              <div class="event-card-venue">${escapeHTML(getEventVenueLabel(event))}</div>
+              <div class="event-card-title">${escapeHTML(event.name)}</div>
+              <div class="event-card-time">${formatEventWhen(event)}</div>
+              ${getEventSourceCredit(event)}
+              ${blurb ? `<div class="event-card-desc">${escapeHTML(blurb)}</div>` : ""}
               <div class="event-card-footer">
                 <div class="event-card-tags">
-                  ${isFree ? '<span class="tag tag--ocean">Free</span>' : ""}
-                  ${isKrmlLive ? '<span class="tag tag--ocean">KRML Live</span>' : ""}
-                  ${event.category === "classical" ? '<span class="tag">Classical</span>' : ""}
+                  ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
+                  ${getEventSeriesTag(event) ? `<span class="tag">${escapeHTML(getEventSeriesTag(event))}</span>` : ""}
                 </div>
                 ${event.ticketUrl
-                  ? `<a href="${event.ticketUrl}" class="event-card-ticket" target="_blank" rel="noopener"
-                       onclick="krmlTrack('event_ticket_click',{id:'${event.id}'})">Tickets →</a>`
-                  : isFree ? `<span class="event-card-ticket">Free Entry</span>` : ""}
+                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-ticket" target="_blank" rel="noopener"
+                       onclick="event.stopPropagation(); krmlTrack('event_ticket_click',{id:'${event.id}'})">RSVP →</a>`
+                  : ""}
               </div>
             </div>
           </div>`;
@@ -955,7 +1002,7 @@
       };
 
       grid.innerHTML = KRML_DATA.venues.map(venue => {
-        const eventCount = KRML_DATA.events.filter(e => e.venueId === venue.id).length;
+        const eventCount = getUpcomingEvents(NOW).filter(e => e.venueId === venue.id).length;
         const cls = imageClass[venue.id] || "sunset";
         return `
           <div class="venue-card" role="listitem"
@@ -985,44 +1032,45 @@
     // ============================================================
     function renderCalendar() {
       const list = document.getElementById("calendarList");
-      const sorted = [...KRML_DATA.events]
-        .filter(e => new Date(e.startDateTime) >= NOW)
-        .sort((a,b) => new Date(a.startDateTime) - new Date(b.startDateTime));
+      const upcoming = getUpcomingEvents(NOW);
+      const dayLabel = d => d.toLocaleDateString("en-US", { timeZone: KRML_TZ, weekday: "long", month: "long", day: "numeric" });
 
-      // Group by date string
+      if (upcoming.length === 0) {
+        list.innerHTML = `<p class="calendar-empty">No upcoming events on the calendar yet.</p>`;
+        return;
+      }
+
+      // Group by Pacific calendar day
       const groups = {};
-      sorted.forEach(e => {
-        const d = new Date(e.startDateTime);
-        const key = d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+      upcoming.forEach(e => {
+        const key = dayLabel(new Date(e.startDateTime));
         if (!groups[key]) groups[key] = [];
         groups[key].push(e);
       });
 
-      const todayKey = new Date(NOW).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+      const todayKey = dayLabel(NOW);
 
       list.innerHTML = Object.entries(groups).map(([day, events]) => {
         const isToday = day === todayKey;
         const rows = events.map(event => {
-          const venue = KRML_DATA.venues.find(v => v.id === event.venueId);
-          const d = new Date(event.startDateTime);
-          let h = d.getHours(), m = d.getMinutes().toString().padStart(2,"0");
-          const ampm = h >= 12 ? "pm" : "am"; h = h%12||12;
-          const dotClass = event.urgencyTier === "P1_FLASH" ? "p1" : event.urgencyTier === "P2_DAILY" ? "p2" : "p3";
-          const isFree = event.tags.includes("free");
+          const p = pacificParts(new Date(event.startDateTime));
+          const h = p.h % 12 || 12, m = String(p.mi).padStart(2, "0"), ampm = p.h >= 12 ? "pm" : "am";
+          const dotClass = event.urgencyTier === "P2_DAILY" ? "p2" : "p3";
+          const audience = getEventAudienceLabel(event);
           return `
             <div class="calendar-event-row" role="listitem"
                  onclick="krmlTrack('calendar_event_click',{id:'${event.id}'})">
               <div class="calendar-event-time">
-                ${h}:${m}<small>${ampm}</small>
+                ${event.allDay ? "All<small>day</small>" : `${h}:${m}<small>${ampm}</small>`}
               </div>
               <div class="calendar-event-dot calendar-event-dot--${dotClass}"></div>
               <div class="calendar-event-info">
-                <div class="calendar-event-title">${event.name}</div>
-                <div class="calendar-event-venue">${venue ? venue.name + " · " + venue.city : "Monterey Bay"}</div>
+                <div class="calendar-event-title">${escapeHTML(event.name)}</div>
+                <div class="calendar-event-venue">${escapeHTML(getEventVenueLabel(event))}</div>
+                ${getEventSourceCredit(event)}
               </div>
               <div class="calendar-event-tag">
-                ${isFree ? '<span class="tag tag--ocean">Free</span>' : ""}
-                ${event.tags.includes("krml-live") ? '<span class="tag tag--ocean">KRML Live</span>' : ""}
+                ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
               </div>
             </div>`;
         }).join("");
@@ -1030,7 +1078,7 @@
         return `
           <div class="calendar-day-group">
             <div class="calendar-day-header">
-              ${day}
+              ${escapeHTML(day)}
               ${isToday ? '<span class="today-pill">Today</span>' : ""}
             </div>
             ${rows}
@@ -1087,12 +1135,17 @@
     document.addEventListener("DOMContentLoaded", () => {
       // Set today's date in hero
       document.getElementById("heroDate").textContent = NOW.toLocaleDateString("en-US",{
-        weekday:"long", month:"long", day:"numeric", year:"numeric"
+        timeZone: KRML_TZ, weekday:"long", month:"long", day:"numeric", year:"numeric"
       });
 
-      renderAll();
       renderVenues();
-      renderCalendar();
+      // Events come from the Content-Sheet feed; render once it has loaded (or failed)
+      loadEvents().then(() => {
+        NOW = new Date();
+        renderAll();
+        renderVenues();
+        renderCalendar();
+      });
 
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
       krmlTrack("page_view", { page:"go" });

@@ -25,7 +25,7 @@ Every homepage section drives one of: **Listen · Watch · Go · Join · Shop ·
 ```
 krml.com/
 ├── index.html               # Homepage — Cultural OS, Right Now feed, all major sections
-├── data.js                  # All mock data + utility functions (CMS-ready schemas)
+├── data.js                  # Mock data (except events) + utilities + events feed loader
 ├── manifest.json            # PWA manifest
 ├── sw.js                    # Service worker — offline fallback for dead zones
 ├── stay/
@@ -77,8 +77,8 @@ Sections (in order):
 12. **Footer**
 
 ### `data.js` — Content Models + Utilities
-All mock data lives here. CMS-ready schemas for:
-- `shows` · `djs` · `artists` · `events` · `venues`
+All mock data lives here **except events**. CMS-ready schemas for:
+- `shows` · `djs` · `artists` · `venues`
 - `sessions` · `rightNowItems` · `merchDrops`
 - `membershipTiers` · `partners`
 
@@ -90,6 +90,25 @@ Key utilities exported to `window`:
 - `isLowEnergyMode(items)` — true if no editorial update in 3h
 - `getUrgencyLabel(tier)` — "Now" / "Today" / "This Week"
 - `formatEventTime(isoString)` — "Fri May 15 · 7:30pm"
+- `loadEvents()` — fetches the Content-Sheet events feed once per page; resolves to `KRML_DATA.events` (empty on failure, never sample events)
+- `getUpcomingEvents()` / `getEventsInWindow(filter)` — hides past events; Tonight / Weekend / This Week windows in Pacific time
+- `escapeHTML(value)` — use for every feed value put into HTML
+- `getEventsEmptyStateHTML()` — "New events are coming soon" state for /go/, the homepage and /stay/
+- `getEventSourceCredit(event)` — "Listing from [name] · View full listing" for events with an optional `source: { name, url }`; empty string otherwise
+
+### Events — Content-Sheet "Website" feed (not data.js)
+Events are **not** edited in `data.js`. Staff manage them in KRML's Content-Sheet; the
+"Website" tab is published as CSV (`KRML_EVENTS_FEED_URL` in `data.js`) and contains only
+the header row plus rows whose Status is **Published**. `loadEvents()` fetches it on page load.
+- Columns: Status, Title, Short summary (1 line, for cards), Description, Start date, Start time,
+  End time, Venue, Address, Audience, RSVP link, Capacity, Series, Image link, Image rights OK,
+  Source, Source link
+- Dates: "Fri Jan 8, 2027", 2027-01-08 or 1/8/2027. Times are Pacific. Blank Start time = all-day.
+- Series becomes a tag (e.g. "Road to January 21"). Image is used only if Image rights OK is TRUE.
+- Source credit ("Listing from …") only for Good Times, Santa Cruz Works and Partner venue rows.
+- Only http/https links are used; every value is rendered as plain text.
+- Past events (end, or start if no end; all-day events after their day) are hidden.
+- To test with other data, a page may set `window.KRML_EVENTS_FEED_URL` before loading `data.js`.
 
 ### `stay/index.html` — Hotel Concierge
 Reads partner slug from URL path (`/stay/post-ranch`). Renders:
@@ -170,7 +189,7 @@ Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
 
 1. **All CSS in `<style>` blocks** at the top of each HTML file, organized by section
 2. **All JS in `<script>` blocks** at the bottom of each HTML file
-3. **Mock data in `data.js`** — this is the CMS layer, edit content here
+3. **Mock data in `data.js`** — this is the CMS layer, edit content here (events come from the Content-Sheet feed instead)
 4. **Images go in the repository root** alongside HTML files
 5. **Maintain the design system** — use CSS variables, do not hardcode colors
 6. **Responsive breakpoints:** 640px, 768px, 1024px (mobile-first)
@@ -183,5 +202,5 @@ Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
 
 - **Station:** KRML 94.7
 - **Location:** Monterey Bay, California
-- **Shop:** Fourthwall — `krml.fourthwall.com`
+- **Shop:** Fourthwall — `krml-94-7-shop.fourthwall.com`
 - **Copyright:** 2026 KRML
