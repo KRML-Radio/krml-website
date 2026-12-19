@@ -310,6 +310,25 @@
       opacity: 0.5; margin-left: auto;
     }
 
+  
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -431,7 +450,6 @@
       <p class="takewithyou-desc">Heading back home? KRML streams 24/7. Carry a piece of Monterey Bay wherever you go.</p>
       <div class="takewithyou-actions">
         <button class="takewithyou-btn takewithyou-btn--primary" onclick="krmlTrack('concierge_listen_anywhere')">Listen Anywhere</button>
-        <button class="takewithyou-btn" onclick="handleTextLink()">Text Me the Link</button>
         <button class="takewithyou-btn" onclick="krmlTrack('concierge_follow_playlist')">Follow Playlist</button>
       </div>
     </div>
@@ -446,9 +464,24 @@
     </div>
 
   </div>
+  <!-- BAY NOTES NEWSLETTER (Kit form, mounted by data.js) -->
+  <section class="krml-newsletter-band" aria-labelledby="bayNotesBandTitle">
+    <div class="krml-newsletter-inner">
+      <div>
+        <p class="krml-newsletter-eyebrow">Bay Notes</p>
+        <h2 class="krml-newsletter-title" id="bayNotesBandTitle">The week around Monterey Bay, in your inbox.</h2>
+        <p class="krml-newsletter-desc">One email a week from KRML: shows worth catching, new sessions, and what's on around the Bay. <a href="/newsletter/">About Bay Notes</a></p>
+      </div>
+      <div>
+        <div data-newsletter-slot></div>
+        <p class="krml-newsletter-legal">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+      </div>
+    </div>
+  </section>
+
 
   <footer class="concierge-footer">
-    <a href="/">KRML 94.7</a> · Monterey Bay, California · <a href="/partners">Partner With KRML</a>
+    <a href="/">KRML 94.7</a> · Monterey Bay, California · <a href="/partners">Partner With KRML</a> · <a href="/privacy/">Privacy</a>
   </footer>
 
   <script src="/data.js"></script>
@@ -526,7 +559,7 @@
                 ${getEventSourceCredit(event)}
                 ${getAddToCalendarHTML(event)}
                 ${event.ticketUrl && !event.cancelled
-                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-cta" target="_blank" rel="noopener"
+                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-cta" target="_blank" rel="noopener" data-rsvp
                        onclick="event.stopPropagation(); krmlTrack('concierge_ticket_click',{id:'${event.id}'})">RSVP</a>`
                   : ""
                 }
@@ -557,11 +590,6 @@
         icon.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
       }
       krmlTrack("player_toggle", { playing: isPlaying });
-    }
-
-    function handleTextLink() {
-      const phone = prompt("What's your phone number? We'll send the KRML streaming link.");
-      if (phone) krmlTrack("takewithyou_text_link", { phone_provided: true });
     }
 
     document.addEventListener("DOMContentLoaded", init);

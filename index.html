@@ -1356,6 +1356,25 @@
       opacity: 0.5; margin-left: auto;
     }
 
+  
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1579,13 +1598,6 @@
                 <small>Stream KRML live on any device</small>
               </div>
             </button>
-            <button class="takewithyou-action" onclick="handleTextLink()">
-              <div class="takewithyou-action-icon">💬</div>
-              <div class="takewithyou-action-text">
-                <strong>Text Me the Link</strong>
-                <small>Get the streaming link on your phone</small>
-              </div>
-            </button>
             <button class="takewithyou-action" onclick="krmlTrack('takewithyou_playlist')">
               <div class="takewithyou-action-icon">🎵</div>
               <div class="takewithyou-action-text">
@@ -1738,18 +1750,9 @@
       <div class="email-inner">
         <h2 class="email-title" id="email-title">Monterey in your inbox.</h2>
         <p class="email-desc">A weekly note on what's worth your time. Music, events, sessions, and whatever's good right now. No noise.</p>
-        <form class="email-form" id="emailForm" onsubmit="handleEmailSubmit(event)">
-          <input
-            type="email"
-            class="email-input"
-            placeholder="your@email.com"
-            required
-            aria-label="Email address"
-            id="emailInput"
-          />
-          <button type="submit" class="btn btn--primary">Subscribe</button>
-        </form>
-        <p class="t-small text-muted mt-2" id="emailConfirm" style="display:none">You're in. Look for it next week.</p>
+        <!-- Bay Notes signup: Kit form mounted by data.js -->
+        <div class="email-kit" data-newsletter-slot></div>
+        <p class="newsletter-privacy">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a> · <a href="/newsletter/">About Bay Notes</a></p>
       </div>
     </div>
   </section>
@@ -1793,7 +1796,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-bottom-copy">© 2026 KRML · Monterey Bay, California</p>
+        <p class="footer-bottom-copy">© 2026 KRML · Monterey Bay, California · <a href="/privacy/" class="footer-privacy-link">Privacy</a></p>
         <div class="footer-bottom-freq">94.7</div>
       </div>
     </div>
@@ -1910,7 +1913,7 @@
                   ${getEventSeriesTag(event) ? `<span class="tag">${escapeHTML(getEventSeriesTag(event))}</span>` : ""}
                 </div>
                 ${event.ticketUrl && !event.cancelled
-                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-ticket" target="_blank" rel="noopener" onclick="event.stopPropagation(); krmlTrack('event_ticket_click', {id:'${event.id}'})">RSVP →</a>`
+                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-ticket" target="_blank" rel="noopener" data-rsvp onclick="event.stopPropagation(); krmlTrack('event_ticket_click', {id:'${event.id}'})">RSVP →</a>`
                   : ""
                 }
               </div>
@@ -1980,22 +1983,6 @@
     // ============================================================
     // EMAIL CAPTURE
     // ============================================================
-    function handleEmailSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById("emailInput").value;
-      krmlTrack("email_subscribe", { email });
-      document.getElementById("emailForm").style.display = "none";
-      document.getElementById("emailConfirm").style.display = "block";
-    }
-
-    // ============================================================
-    // TEXT LINK
-    // ============================================================
-    function handleTextLink() {
-      const phone = prompt("What's your phone number? We'll send the KRML streaming link.");
-      if (phone) krmlTrack("takewithyou_text_link", { phone_provided: true });
-    }
-
     // ============================================================
     // PWA INSTALL
     // ============================================================

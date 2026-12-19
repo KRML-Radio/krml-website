@@ -1207,6 +1207,64 @@ function getAddToCalendarHTML(event, className = "event-addcal") {
     <a href="#" role="button" onclick="event.preventDefault(); downloadEventICS('${id}')">Apple / Outlook (.ics)</a></p>`;
 }
 
+// ============================================================
+// NEWSLETTER (Bay Notes, via Kit) + EVENT SUBMISSIONS
+// ============================================================
+// Kit form embed: <script async data-uid="33fc4bf636" src="https://krml.kit.com/33fc4bf636/index.js">
+// Set KRML_KIT_FORM_UID to "" to show a TODO placeholder instead of the form.
+const KRML_KIT_FORM_UID = "33fc4bf636";
+const KRML_KIT_FORM_SRC = "https://krml.kit.com/" + KRML_KIT_FORM_UID + "/index.js";
+// Kit newsletter archive ("" = none yet; the /newsletter/ page hides the archive link)
+const KRML_NEWSLETTER_ARCHIVE_URL = "https://krml.kit.com/profile";
+// "Submit an event" Google Form (opens in a new tab)
+const KRML_SUBMIT_EVENT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform";
+
+// Fills every <div data-newsletter-slot> with the Kit signup form.
+// Kit's script replaces each <script data-uid="…"> it finds with the form.
+function mountNewsletterForms(root) {
+  (root || document).querySelectorAll("[data-newsletter-slot]:not([data-mounted])").forEach(slot => {
+    slot.setAttribute("data-mounted", "1");
+    if (!KRML_KIT_FORM_UID) {
+      slot.innerHTML = '<p class="newsletter-todo">TODO: newsletter signup goes here (Kit embed code not set in data.js)</p>';
+      return;
+    }
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-uid", KRML_KIT_FORM_UID);
+    s.src = KRML_KIT_FORM_SRC;
+    slot.appendChild(s);
+  });
+}
+
+// After an RSVP click (links marked data-rsvp), offer Bay Notes once per visit
+function showNewsletterPrompt(source) {
+  try { if (sessionStorage.getItem("krml_nl_prompt")) return; sessionStorage.setItem("krml_nl_prompt", "1"); } catch (e) {}
+  if (document.getElementById("nlPrompt")) return;
+  const box = document.createElement("div");
+  box.id = "nlPrompt";
+  box.className = "nl-prompt";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-labelledby", "nlPromptTitle");
+  box.innerHTML = `
+    <button type="button" class="nl-prompt-close" aria-label="Close" onclick="document.getElementById('nlPrompt').remove()">×</button>
+    <p class="nl-prompt-eyebrow">You're going? Nice.</p>
+    <p class="nl-prompt-title" id="nlPromptTitle">Get Bay Notes, KRML's weekly email about what's on around the Bay.</p>
+    <div data-newsletter-slot></div>
+    <p class="nl-prompt-legal">Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>`;
+  document.body.appendChild(box);
+  mountNewsletterForms(box);
+  krmlTrack("newsletter_prompt_shown", { source: source || "rsvp" });
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[data-rsvp]");
+    if (a) setTimeout(() => showNewsletterPrompt("rsvp"), 300);
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mountNewsletterForms());
+  else mountNewsletterForms();
+}
+
 // Friendly empty state used on /go/, the homepage and /stay/
 function getEventsEmptyStateHTML(className = "events-empty") {
   return `<div class="${className}" role="status">
@@ -1233,4 +1291,6 @@ if (typeof window !== "undefined") {
   window.loadEvents = loadEvents;
   window.getAddToCalendarHTML = getAddToCalendarHTML;
   window.downloadEventICS = downloadEventICS;
+  window.mountNewsletterForms = mountNewsletterForms;
+  window.showNewsletterPrompt = showNewsletterPrompt;
 }

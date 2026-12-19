@@ -69,11 +69,11 @@ Sections (in order):
 4. **FeaturedSession** — video placeholder + artist/event CTAs
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
-7. **TakeKRMLWithYou** — Listen Anywhere, Text Me, Playlist, PWA install
+7. **TakeKRMLWithYou** — Listen Anywhere, Playlist, PWA install
 8. **MerchDrop** — Single featured drop, editorial framing
 9. **MembershipCards** — Two tiers, emotional framing first
 10. **CulturalPulseTeaser** — V2-ready, mock listening data
-11. **EmailCapture** — Soft, weekly newsletter
+11. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
 12. **Footer**
 
 ### `data.js` — Content Models + Utilities
@@ -112,6 +112,16 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Only http/https links are used; every value is rendered as plain text.
 - Past events (end, or start if no end; all-day events after their day) are hidden.
 - To test with other data, a page may set `window.KRML_EVENTS_FEED_URL` before loading `data.js`.
+
+### Newsletter (Bay Notes) and forms
+- The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
+  (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"
+  Google Form URL are constants at the top of the newsletter section in `data.js`.
+- Every page has the Bay Notes band above the footer (the homepage uses its `#newsletter` section) and a
+  Privacy link next to each signup and in the footer. RSVP links carry `data-rsvp`; clicking one offers
+  Bay Notes once per visit.
+- /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
+- Never add a form that "thanks" people without sending anything.
 
 ### `stay/index.html` — Hotel Concierge
 Reads partner slug from URL path (`/stay/post-ranch`). Renders:
@@ -181,8 +191,8 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked:
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click`
-- `takewithyou_listen` · `takewithyou_text_link` · `takewithyou_playlist` · `pwa_install`
-- `email_subscribe` · `concierge_page_view` · `archive_page_view`
+- `takewithyou_listen` · `takewithyou_playlist` · `pwa_install`
+- `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
 Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
 
