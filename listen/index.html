@@ -78,7 +78,7 @@
     .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light); }
     .player-info { flex: 1; min-width: 0; }
     .player-track { font-size: .875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-meta { font-size: .75rem; color: rgba(245,243,239,.6); }
+    .player-meta { font-size: .75rem; color: rgba(245,243,239,.7); }
     .player-meta span { color: var(--color-gold); }
     .player-actions { display: none; gap: var(--space-2); }
     @media (min-width: 640px) { .player-actions { display: flex; } }
@@ -91,7 +91,7 @@
     .player-live-badge {
       display: flex; align-items: center; gap: 5px;
       font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-      color: rgba(245,243,239,.5); flex-shrink: 0;
+      color: rgba(245,243,239,.7); flex-shrink: 0;
     }
     @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: pulse 2s infinite; }
@@ -166,7 +166,7 @@
     .live-now-label {
       display: flex; align-items: center; gap: var(--space-2);
       font-size: .6875rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: rgba(245,243,239,.55);
+      text-transform: uppercase; color: rgba(245,243,239,.7);
       margin-bottom: var(--space-4);
     }
     .live-player-main {
@@ -202,7 +202,7 @@
       line-height: 1.15; margin-bottom: 4px;
     }
     .live-track-artist {
-      font-size: .9375rem; color: rgba(245,243,239,.6);
+      font-size: .9375rem; color: rgba(245,243,239,.7);
     }
 
     /* Waveform visualizer */
@@ -236,9 +236,9 @@
       background: var(--color-gold);
       transition: width .5s linear;
     }
-    .live-time { font-size: .75rem; color: rgba(245,243,239,.45); white-space: nowrap; }
+    .live-time { font-size: .75rem; color: rgba(245,243,239,.7); white-space: nowrap; }
     .volume-wrap { display: flex; align-items: center; gap: var(--space-2); }
-    .volume-icon { font-size: .875rem; color: rgba(245,243,239,.5); }
+    .volume-icon { font-size: .875rem; color: rgba(245,243,239,.7); }
     .volume-slider {
       -webkit-appearance: none; appearance: none;
       width: 80px; height: 3px; border-radius: 999px;
@@ -256,7 +256,7 @@
     .stream-btn {
       font-size: .75rem; font-weight: 600;
       padding: 5px 12px; border-radius: 999px;
-      border: 1.5px solid rgba(245,243,239,.2); color: rgba(245,243,239,.6);
+      border: 1.5px solid rgba(245,243,239,.2); color: rgba(245,243,239,.7);
       transition: all var(--transition);
     }
     .stream-btn.active {
@@ -273,7 +273,7 @@
     }
     .current-show-label {
       font-size: .625rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-      color: rgba(245,243,239,.4); margin-bottom: var(--space-3);
+      color: rgba(245,243,239,.7); margin-bottom: var(--space-3);
     }
     .current-show-cover {
       aspect-ratio: 1; border-radius: var(--radius-md);
@@ -283,17 +283,17 @@
     }
     .current-show-cover-text {
       font-family: var(--font-serif); font-size: 1.5rem; letter-spacing: .05em;
-      color: rgba(245,243,239,.2);
+      color: rgba(245,243,239,.7);
     }
     .current-show-name {
       font-family: var(--font-serif); font-size: 1.125rem;
       margin-bottom: 4px;
     }
-    .current-show-dj { font-size: .8125rem; color: rgba(245,243,239,.6); margin-bottom: var(--space-3); }
-    .current-show-desc { font-size: .8125rem; color: rgba(245,243,239,.55); line-height: 1.6; margin-bottom: var(--space-3); }
+    .current-show-dj { font-size: .8125rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-3); }
+    .current-show-desc { font-size: .8125rem; color: rgba(245,243,239,.7); line-height: 1.6; margin-bottom: var(--space-3); }
     .current-show-time {
       display: flex; align-items: center; gap: var(--space-2);
-      font-size: .8125rem; color: rgba(245,243,239,.45);
+      font-size: .8125rem; color: rgba(245,243,239,.7);
       padding-top: var(--space-3); border-top: 1px solid rgba(245,243,239,.1);
     }
     .current-show-time strong { color: var(--color-gold); }
@@ -369,7 +369,7 @@
       width: 48px; height: 48px; border-radius: var(--radius-sm); flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       font-family: var(--font-serif); font-size: .5rem; letter-spacing: .04em;
-      color: rgba(245,243,239,.6); text-align: center;
+      color: rgba(245,243,239,.7); text-align: center;
     }
     .schedule-show-cover--coastal { background: linear-gradient(135deg, #0f2830, #2F5D62); }
     .schedule-show-cover--sheroes { background: linear-gradient(135deg, #3d1f3d, #6b3f6b); }
@@ -417,7 +417,7 @@
     .dj-photo--sam    { background: linear-gradient(160deg, #0f2830 0%, #3a7a80 100%); }
     .dj-initials {
       font-family: var(--font-serif); font-size: 2.5rem; letter-spacing: .05em;
-      color: rgba(245,243,239,.25);
+      color: rgba(245,243,239,.7);
     }
     .dj-on-air-badge {
       position: absolute; top: var(--space-2); right: var(--space-2);
@@ -467,8 +467,8 @@
       font-family: var(--font-serif); font-size: 1.0625rem;
       color: var(--color-sand); line-height: 1.2; margin-bottom: 4px;
     }
-    .show-card-host { font-size: .75rem; color: rgba(245,243,239,.55); margin-bottom: var(--space-1); }
-    .show-card-time { font-size: .75rem; color: rgba(245,243,239,.4); }
+    .show-card-host { font-size: .75rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-1); }
+    .show-card-time { font-size: .75rem; color: rgba(245,243,239,.7); }
 
     /* ============================================================
        PLAYLISTS
@@ -538,7 +538,7 @@
        FOOTER
     ============================================================ */
     .footer {
-      background: var(--color-charcoal); color: rgba(245,243,239,.45);
+      background: var(--color-charcoal); color: rgba(245,243,239,.7);
       padding: var(--space-4) 0; font-size: .8125rem;
     }
     .footer-inner {
@@ -547,10 +547,10 @@
     @media (min-width: 640px) {
       .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
     }
-    .footer-logo { font-family: var(--font-serif); font-size: 1.25rem; color: rgba(245,243,239,.3); letter-spacing: .08em; }
-    .footer-logo span { color: var(--color-gold); opacity: .6; }
+    .footer-logo { font-family: var(--font-serif); font-size: 1.25rem; color: rgba(245,243,239,.7); letter-spacing: .08em; }
+    .footer-logo span { color: var(--color-gold); }
     .footer-links { display: flex; gap: var(--space-3); flex-wrap: wrap; }
-    .footer-links a { color: rgba(245,243,239,.45); transition: color var(--transition); }
+    .footer-links a { color: rgba(245,243,239,.7); transition: color var(--transition); }
     .footer-links a:hover { color: var(--color-sand); }
   
     /* ── MOBILE NAV OVERLAY ── */
@@ -689,7 +689,7 @@
   <nav class="nav">
     <div class="container">
       <div class="nav-inner">
-        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <ul class="nav-links">
           <li><a href="/listen" class="active">Listen</a></li>
           <li><a href="/watch">Watch</a></li>
@@ -710,7 +710,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -840,7 +840,7 @@
               </div>
               <div style="margin-left:auto">
                 <div class="next-up-label">Up next</div>
-                <strong style="color:rgba(245,243,239,.55)">Made Here · 10am</strong>
+                <strong style="color:rgba(245,243,239,.7)">Made Here · 10am</strong>
               </div>
             </div>
             <div class="share-strip">
@@ -1055,7 +1055,7 @@
               ${isNowish ? '<div class="schedule-live-pill"><span class="dot dot--gold" style="width:4px;height:4px"></span>LIVE</div>' : ""}
             </div>
             <div class="schedule-show-cover schedule-show-cover--${item.cover}">
-              <span style="font-family:var(--font-serif);font-size:.5rem;color:rgba(245,243,239,.4);text-align:center;padding:4px">${item.show.split(" ").slice(0,2).join(" ")}</span>
+              <span style="font-family:var(--font-serif);font-size:.5rem;color:rgba(245,243,239,.7);text-align:center;padding:4px">${item.show.split(" ").slice(0,2).join(" ")}</span>
             </div>
             <div class="schedule-show-info">
               <div class="schedule-show-name">${item.show}</div>
@@ -1145,7 +1145,7 @@
         <div class="playlist-card" role="listitem"
              onclick="krmlTrack('playlist_click', {id:'${pl.id}'})">
           <div class="playlist-cover playlist-cover--${pl.cover}"
-               style="color:rgba(245,243,239,.5);font-size:1.5rem;display:flex;align-items:center;justify-content:center">
+               style="color:rgba(245,243,239,.7);font-size:1.5rem;display:flex;align-items:center;justify-content:center">
             ${pl.emoji}
           </div>
           <div class="playlist-info">

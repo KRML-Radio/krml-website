@@ -55,7 +55,7 @@
     }
     .archive-header-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
     .archive-breadcrumb {
-      font-size: 0.75rem; color: rgba(245,243,239,0.4);
+      font-size: 0.75rem; color: rgba(245,243,239,.7);
       margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);
     }
     .archive-breadcrumb a:hover { color: rgba(245,243,239,0.8); }
@@ -63,7 +63,7 @@
       font-family: var(--font-serif);
       font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.1; margin-bottom: var(--space-2);
     }
-    .archive-desc { font-size: 0.9375rem; color: rgba(245,243,239,0.65); max-width: 560px; line-height: 1.65; }
+    .archive-desc { font-size: 0.9375rem; color: rgba(245,243,239,.7); max-width: 560px; line-height: 1.65; }
 
     .archive-content { max-width: 1000px; margin: 0 auto; padding: var(--space-5) var(--space-3); }
 
@@ -151,10 +151,10 @@
     .seo-link:hover { text-decoration: underline; }
 
     .footer {
-      background: var(--color-charcoal); color: rgba(245,243,239,0.45);
+      background: var(--color-charcoal); color: rgba(245,243,239,.7);
       padding: var(--space-4) var(--space-3); text-align: center; font-size: 0.8125rem; margin-top: var(--space-6);
     }
-    .footer a { color: rgba(245,243,239,0.6); }
+    .footer a { color: rgba(245,243,239,.7); }
     .footer a:hover { color: var(--color-sand); }
   
     /* ── MOBILE NAV OVERLAY ── */
@@ -264,7 +264,7 @@
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+      <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
       <a href="/" class="nav-back">← Back to KRML</a>
     </div>
   </nav>
@@ -273,7 +273,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>

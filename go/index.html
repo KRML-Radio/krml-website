@@ -75,9 +75,9 @@
     .player-play-btn:hover{transform:scale(1.08);background:var(--color-gold-light)}
     .player-info{flex:1;min-width:0}
     .player-track{font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .player-meta{font-size:.75rem;color:rgba(245,243,239,.6)}
+    .player-meta{font-size:.75rem;color:rgba(245,243,239,.7)}
     .player-meta span{color:var(--color-gold)}
-    .player-live{display:flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.5);flex-shrink:0}
+    .player-live{display:flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.7);flex-shrink:0}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
     .dot{width:6px;height:6px;border-radius:50%;background:#e74c3c;animation:pulse 2s infinite}
 
@@ -126,7 +126,7 @@
     .page-hero-content{position:relative;z-index:1}
     .page-hero-eyebrow{
       font-size:.6875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-      color:rgba(245,243,239,.45);margin-bottom:var(--space-2);
+      color:rgba(245,243,239,.7);margin-bottom:var(--space-2);
     }
     .page-hero-title{
       font-family:var(--font-serif);
@@ -195,7 +195,7 @@
     }
     .featured-event-image-text{
       font-family:var(--font-serif);font-size:clamp(3rem,8vw,6rem);
-      letter-spacing:.02em;color:rgba(245,243,239,.08);
+      letter-spacing:.02em;color:rgba(245,243,239,.7);
       position:absolute;bottom:var(--space-3);left:var(--space-4);
       line-height:1;
     }
@@ -211,11 +211,11 @@
       font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin-bottom:var(--space-2);
     }
     .featured-event-venue{
-      font-size:.875rem;color:rgba(245,243,239,.6);margin-bottom:var(--space-2);
+      font-size:.875rem;color:rgba(245,243,239,.7);margin-bottom:var(--space-2);
     }
     .featured-event-venue strong{color:var(--color-gold)}
     .featured-event-desc{
-      font-size:.875rem;color:rgba(245,243,239,.65);line-height:1.65;margin-bottom:var(--space-4);
+      font-size:.875rem;color:rgba(245,243,239,.7);line-height:1.65;margin-bottom:var(--space-4);
     }
     .featured-event-footer{
       display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center;
@@ -338,7 +338,7 @@
     .venue-card-image--cannery{background:linear-gradient(135deg,#1a2028 0%,#2a3a5a 100%)}
     .venue-image-name{
       font-family:var(--font-serif);font-size:.75rem;letter-spacing:.08em;
-      color:rgba(245,243,239,.2);text-align:center;padding:var(--space-3);
+      color:rgba(245,243,239,.7);text-align:center;padding:var(--space-3);
     }
     .venue-partner-badge{
       position:absolute;top:var(--space-2);right:var(--space-2);
@@ -402,7 +402,7 @@
     /* More local events */
     .more-events-section{background:var(--color-sand)}
     .more-events-intro{font-size:.875rem;color:var(--color-text-muted);margin-bottom:var(--space-3);max-width:560px}
-    .more-events-list{display:grid;gap:var(--space-2)}
+    .more-events-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-2)}
     @media(min-width:768px){.more-events-list{grid-template-columns:repeat(3,1fr)}}
     .more-events-link{
       display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);
@@ -423,7 +423,7 @@
       display:grid;gap:var(--space-5);align-items:center;max-width:800px;margin:0 auto;text-align:center;
     }
     .submit-title{font-family:var(--font-serif);font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.15;margin-bottom:var(--space-2)}
-    .submit-desc{font-size:.9375rem;color:rgba(245,243,239,.65);line-height:1.65;margin-bottom:var(--space-4);max-width:480px;margin-left:auto;margin-right:auto}
+    .submit-desc{font-size:.9375rem;color:rgba(245,243,239,.7);line-height:1.65;margin-bottom:var(--space-4);max-width:480px;margin-left:auto;margin-right:auto}
 
     /* Submit form */
     .submit-form{
@@ -438,7 +438,7 @@
     }
     .form-field{display:flex;flex-direction:column;gap:var(--space-1)}
     .form-field--full{grid-column:1/-1}
-    .form-label{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.45)}
+    .form-label{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.7)}
     .form-input,.form-textarea,.form-select{
       font-size:.875rem;font-family:var(--font-sans);
       padding:10px 14px;border-radius:var(--radius-md);
@@ -448,7 +448,7 @@
       width:100%;
     }
     .form-textarea{resize:vertical;min-height:80px}
-    .form-input::placeholder,.form-textarea::placeholder{color:rgba(245,243,239,.3)}
+    .form-input::placeholder,.form-textarea::placeholder{color:rgba(245,243,239,.7)}
     .form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--color-gold)}
     .form-select{appearance:none;cursor:pointer;color:rgba(245,243,239,.7)}
     .form-select option{background:var(--color-charcoal);color:var(--color-sand)}
@@ -458,17 +458,17 @@
        FOOTER
     ============================================================ */
     .footer{
-      background:var(--color-charcoal);color:rgba(245,243,239,.45);
+      background:var(--color-charcoal);color:rgba(245,243,239,.7);
       padding:var(--space-4) 0;font-size:.8125rem;
     }
     .footer-inner{
       display:flex;flex-direction:column;gap:var(--space-3);
     }
     @media(min-width:640px){.footer-inner{flex-direction:row;align-items:center;justify-content:space-between}}
-    .footer-logo{font-family:var(--font-serif);font-size:1.25rem;color:rgba(245,243,239,.3);letter-spacing:.08em}
-    .footer-logo span{color:rgba(201,166,107,.6)}
+    .footer-logo{font-family:var(--font-serif);font-size:1.25rem;color:rgba(245,243,239,.7);letter-spacing:.08em}
+    .footer-logo span{color:var(--color-gold)}
     .footer-links{display:flex;gap:var(--space-3);flex-wrap:wrap}
-    .footer-links a{color:rgba(245,243,239,.45);transition:color var(--transition)}
+    .footer-links a{color:rgba(245,243,239,.7);transition:color var(--transition)}
     .footer-links a:hover{color:var(--color-sand)}
 
     /* ============================================================
@@ -645,7 +645,7 @@
   <nav class="nav">
     <div class="container">
       <div class="nav-inner">
-        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <ul class="nav-links">
           <li><a href="/listen">Listen</a></li>
           <li><a href="/watch">Watch</a></li>
@@ -666,7 +666,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -816,23 +816,23 @@
         <h2 class="section-title" id="more-events-title">More local events</h2>
       </div>
       <p class="more-events-intro">Our calendar is hand-picked. For everything else happening around the Bay, these local calendars go deeper.</p>
-      <div class="more-events-list" role="list">
-        <a class="more-events-link" role="listitem" href="https://www.goodtimes.sc/events-calendar/" target="_blank" rel="noopener"
+      <ul class="more-events-list" role="list">
+        <li><a class="more-events-link" href="https://www.goodtimes.sc/events-calendar/" target="_blank" rel="noopener"
            onclick="krmlTrack('more_events_click',{source:'good-times'})">
           <div><div class="more-events-name">Good Times</div><div class="more-events-meta">Events calendar · Santa Cruz</div></div>
           <span class="more-events-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="more-events-link" role="listitem" href="https://www.santacruzworks.org/eventscal" target="_blank" rel="noopener"
+        </a></li>
+        <li><a class="more-events-link" href="https://www.santacruzworks.org/eventscal" target="_blank" rel="noopener"
            onclick="krmlTrack('more_events_click',{source:'santa-cruz-works'})">
           <div><div class="more-events-name">Santa Cruz Works</div><div class="more-events-meta">Community Events Calendar</div></div>
           <span class="more-events-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="more-events-link" role="listitem" href="https://www.montereycountynow.com/events/" target="_blank" rel="noopener"
+        </a></li>
+        <li><a class="more-events-link" href="https://www.montereycountynow.com/events/" target="_blank" rel="noopener"
            onclick="krmlTrack('more_events_click',{source:'monterey-county-weekly'})">
           <div><div class="more-events-name">Monterey County Weekly</div><div class="more-events-meta">Calendar of events</div></div>
           <span class="more-events-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
+        </a></li>
+      </ul>
     </div>
   </section>
 
@@ -996,9 +996,11 @@
 
       // Nothing upcoming at all: friendly "coming soon" state instead of filters that can't help
       if (getUpcomingEvents(NOW).length === 0) {
+        grid.removeAttribute("role"); // a status message, not a list
         grid.innerHTML = getEventsEmptyStateHTML("empty-state");
         return;
       }
+      grid.setAttribute("role", "list");
 
       // Skip the featured event in the grid
       const featured = pickFeatured(events);
@@ -1127,8 +1129,10 @@
         list.innerHTML = getUpcomingEvents(NOW).length
           ? `<p class="calendar-empty">Nothing on the calendar for these filters.</p>`
           : `<p class="calendar-empty">No upcoming events on the calendar yet.</p>`;
+        list.removeAttribute("role");
         return;
       }
+      list.setAttribute("role", "list");
 
       // Group by Pacific calendar day
       const groups = {};

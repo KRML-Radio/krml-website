@@ -54,9 +54,9 @@
     .player-play-btn:hover { transform: scale(1.08); }
     .player-info { flex: 1; min-width: 0; }
     .player-track { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-meta { font-size: 0.75rem; color: rgba(245,243,239,0.6); }
+    .player-meta { font-size: 0.75rem; color: rgba(245,243,239,.7); }
     .player-meta span { color: var(--color-gold); }
-    .player-live { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,0.5); display: flex; align-items: center; gap: 5px; }
+    .player-live { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,.7); display: flex; align-items: center; gap: 5px; }
     .dot-live { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
 
@@ -71,7 +71,7 @@
     .nav-logo-img { height: 32px; width: auto; display: block; object-fit: contain; }
     .nav-logo-img--light { filter: brightness(0) invert(1); }
     .nav-logo-text { display: none; }
-    .nav-back { font-size: 0.8125rem; color: rgba(245,243,239,0.55); display: flex; align-items: center; gap: 4px; }
+    .nav-back { font-size: 0.8125rem; color: rgba(245,243,239,.7); display: flex; align-items: center; gap: 4px; }
     .nav-back:hover { color: var(--color-sand); }
 
     /* HERO */
@@ -101,7 +101,7 @@
       background: rgba(245,243,239,0.2);
     }
     .concierge-partner-name { font-size: 0.8125rem; font-weight: 600; }
-    .concierge-curated { font-size: 0.75rem; color: rgba(245,243,239,0.5); margin-left: var(--space-1); }
+    .concierge-curated { font-size: 0.75rem; color: rgba(245,243,239,.7); margin-left: var(--space-1); }
     .concierge-title {
       font-family: var(--font-serif);
       font-size: clamp(1.75rem, 5vw, 3rem);
@@ -222,10 +222,10 @@
 
     /* FOOTER */
     .concierge-footer {
-      background: var(--color-charcoal); color: rgba(245,243,239,0.4);
+      background: var(--color-charcoal); color: rgba(245,243,239,.7);
       padding: var(--space-4) var(--space-3); text-align: center; font-size: 0.8125rem;
     }
-    .concierge-footer a { color: rgba(245,243,239,0.55); }
+    .concierge-footer a { color: rgba(245,243,239,.7); }
     .concierge-footer a:hover { color: var(--color-sand); }
   
     /* ── MOBILE NAV OVERLAY ── */
@@ -359,7 +359,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -544,9 +544,11 @@
       loadEvents().then(() => {
         const upcomingEvents = getUpcomingEvents().slice(0, 4);
         if (upcomingEvents.length === 0) {
+          grid.removeAttribute("role"); // a status message, not a list
           grid.innerHTML = getEventsEmptyStateHTML("events-empty");
           return;
         }
+        grid.setAttribute("role", "list");
         grid.innerHTML = upcomingEvents.map(event => {
           const isToday = event.urgencyTier === "P2_DAILY";
           const audience = getEventAudienceLabel(event);

@@ -191,7 +191,7 @@
     .drop-visual-label {
       font-family: Georgia, serif;
       font-size: clamp(48px, 8vw, 96px);
-      color: rgba(201,166,107,0.15);
+      color: var(--color-gold);
       line-height: 1; user-select: none;
       position: relative; z-index: 1;
     }
@@ -245,7 +245,7 @@
     .btn-primary:hover { background: #d4b078; transform: translateY(-1px); }
     .btn-ghost-light {
       display: inline-flex; align-items: center; gap: 8px;
-      background: none; color: rgba(245,243,239,0.6);
+      background: none; color: rgba(245,243,239,.7);
       padding: 14px 20px; border-radius: 8px;
       font-size: 14px; font-weight: 500;
       text-decoration: none; border: 1.5px solid rgba(245,243,239,0.2); cursor: pointer;
@@ -681,7 +681,7 @@
 
   <!-- NAV -->
   <nav class="nav">
-    <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+    <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
     <ul class="nav-links">
       <li><a href="/listen/">Listen</a></li>
       <li><a href="/watch/">Watch</a></li>
@@ -702,7 +702,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
