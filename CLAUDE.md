@@ -32,6 +32,11 @@ krml.com/
 │   └── index.html           # Hotel concierge white-label page (/stay/[partnerSlug])
 ├── culture/
 │   └── index.html           # SEO archive (/culture/[location]/archives)
+├── newsletter/index.html    # Bay Notes: what it is, Kit signup, archive link
+├── privacy/index.html       # Privacy policy (built from privacy-policy.md; [placeholders] highlighted)
+├── grand-opener/index.html  # Members-only grand opener, Jan 21 2027 + "Road to January 21" events
+├── 404.html                 # Not-found page (GitHub Pages serves it for unknown paths)
+├── privacy-policy.md        # Source text of the privacy policy
 └── CLAUDE.md                # This file
 ```
 

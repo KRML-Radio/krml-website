@@ -804,6 +804,16 @@ function getEventSeriesTag(event) {
   return EVENT_TAG_SERIES.find(x => x.toLowerCase() === s) || "";
 }
 
+// Series tag for cards; "Road to January 21" links to the grand opener page
+function getEventSeriesTagHTML(event, className = "tag") {
+  const label = getEventSeriesTag(event);
+  if (!label) return "";
+  if (label === "Road to January 21") {
+    return `<a class="${className} tag--series-link" href="/grand-opener/" onclick="event.stopPropagation(); krmlTrack('series_tag_click',{series:'road-to-january-21'})">${escapeHTML(label)}</a>`;
+  }
+  return `<span class="${className}">${escapeHTML(label)}</span>`;
+}
+
 // Short audience note for cards, or "" for public events
 function getEventAudienceLabel(event) {
   if (!event.audience || event.audience === "Public") return "";
@@ -1288,6 +1298,7 @@ if (typeof window !== "undefined") {
   window.krmlTrack = krmlTrack;
   window.getEventSourceCredit = getEventSourceCredit;
   window.getEventSeriesTag = getEventSeriesTag;
+  window.getEventSeriesTagHTML = getEventSeriesTagHTML;
   window.loadEvents = loadEvents;
   window.getAddToCalendarHTML = getAddToCalendarHTML;
   window.downloadEventICS = downloadEventICS;

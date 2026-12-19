@@ -726,6 +726,11 @@
     .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
     .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
     .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  
+    /* ── Mobile menu button (opens the existing mobile nav drawer) ── */
+    .nav-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;border:0;background:transparent;color:var(--color-charcoal);cursor:pointer;border-radius:8px}
+    .nav-menu-btn svg{display:block}
+    @media(min-width:768px){.nav-menu-btn{display:none}}
   </style>
 </head>
 <body>
@@ -753,12 +758,14 @@
           <li><a href="/listen">Listen</a></li>
           <li><a href="/watch">Watch</a></li>
           <li><a href="/go">Go</a></li>
+          <li><a href="/grand-opener/">Grand Opener</a></li>
           <li><a href="/discover">Discover</a></li>
           <li><a href="/community">Community</a></li>
           <li><a href="/shop">Shop</a></li>
           <li><a href="/partners">Partners</a></li>
         </ul>
         <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-join active">Join</a>
+        <button type="button" class="nav-menu-btn" aria-label="Open menu" onclick="openMobileNav()"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
       </div>
     </div>
   </nav>
@@ -785,6 +792,10 @@
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Go
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Grand Opener
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
