@@ -33,12 +33,20 @@ krml.com/
 ├── culture/
 │   └── index.html           # SEO archive (/culture/?location=[location])
 ├── newsletter/index.html    # Bay Notes: what it is, Kit signup, archive link
-├── privacy/index.html       # Privacy policy (built from privacy-policy.md; [placeholders] highlighted)
+├── privacy/index.html       # Privacy policy ([Effective date] and [Analytics service] still highlighted)
+├── accessibility-statement/index.html # Accessibility statement (copied from the WordPress page)
+├── fcc-applications/index.html        # FCC public notice (regulatory: copy wording exactly)
+├── blog/index.html          # All WordPress posts, newest first, ?category= filter (generated)
+├── <post-slug>/index.html   # One folder per WordPress post, at its old address (generated)
+├── category/                # Redirects from old WordPress category pages to /blog/?category= (generated)
+├── img/blog/                # Post images (generated)
+├── scripts/                 # Hand-run tools: WordPress import + verify, page compare, photo crop
+├── docs/apps-script/forms.gs # Google Apps Script that emails the website forms
 ├── grand-opener/index.html  # Members-only grand opener, Jan 21 2027 + "Road to January 21" events
 ├── 404.html                 # Not-found page (GitHub Pages serves it for unknown paths)
-├── privacy-policy.md        # Source text of the privacy policy
 ├── content/events-backup.csv # Copy of the events feed (fallback; nightly copy lives on the events-backup branch)
-├── .github/                 # CI: PR checks + nightly events backup (tools run in CI only)
+├── .github/                 # CI: PR checks + nightly events backup (tools run in CI only);
+│                            # main needs a PR with all 4 checks green, no approval; auto-merge on
 └── CLAUDE.md                # This file
 ```
 
@@ -137,10 +145,32 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"
   Google Form URL are constants at the top of the newsletter section in `data.js`.
 - Every page has the Bay Notes band above the footer (the homepage uses its `#newsletter` section) and a
-  Privacy link next to each signup and in the footer. RSVP links carry `data-rsvp`; clicking one offers
+  Privacy link next to each signup. Every footer links Blog, Privacy, Accessibility and FCC Applications. RSVP links carry `data-rsvp`; clicking one offers
   Bay Notes once per visit.
 - /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
 - Never add a form that "thanks" people without sending anything.
+- The session pitch and news tip (/community/), session inquiry (/watch/) and partner contact (/partners/)
+  forms send through one Google Apps Script web app (`docs/apps-script/forms.gs`, URL in `FORM_ENDPOINT`
+  in `data.js`). Use `submitSiteForm(form, type, onSuccess)`: it posts text/plain JSON, shows the
+  thank-you only on success, and otherwise keeps the input and shows the right email address. The script,
+  not the page, picks the recipient. Each form has a hidden `website` trap field and a Privacy line.
+  Never put names, emails or messages in `krmlTrack`.
+
+### Blog (generated from WordPress)
+- `scripts/import_wordpress.py` (run by hand, Python + Pillow) writes `/<post-slug>/index.html`,
+  `/blog/index.html`, `category/…` redirects, `img/blog/` and the blog block of `sitemap.xml`, using
+  `scripts/wordpress/page.html.tmpl`. It is safe to re-run and only touches files listed in
+  `scripts/wordpress/import-state.json`. `--wp-url` sets where WordPress lives.
+- Don't hand-edit generated pages; change the template or the importer and re-run. Page-wide changes
+  (nav, footer, CSS) must also go into the template.
+- `scripts/verify_wordpress_import.py` checks count, old addresses, wp-content and images.
+- Missing alt text is reported, never invented. Only YouTube, Vimeo, Spotify and SoundCloud embeds.
+- Blog is linked from every footer, not from the top menu.
+
+### Legal and regulatory pages
+- /privacy/, /accessibility-statement/ and /fcc-applications/ are linked from every footer.
+- /fcc-applications/ and /accessibility-statement/ copy the WordPress text exactly; check with
+  `scripts/compare_wordpress_page.py`. Don't rewrite their wording.
 
 ### `stay/index.html` — Hotel Concierge
 Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
@@ -212,6 +242,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked:
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click`
 - `takewithyou_listen` · `takewithyou_playlist` · `pwa_install`
+- `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
 Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.

@@ -1,8 +1,14 @@
 // KRML Service Worker — Monterey Bay Cultural OS
 
-const CACHE_VERSION = "krml-v1";
-const SHELL_CACHE = "krml-shell-v1";
-const DATA_CACHE = "krml-data-v1";
+const CACHE_VERSION = "krml-v2";
+// v2: only successful responses are cached (v1 could keep a failed image); old caches are deleted on activate
+const SHELL_CACHE = "krml-shell-" + CACHE_VERSION;
+const DATA_CACHE = "krml-data-" + CACHE_VERSION;
+
+// Save only complete, successful same-origin responses (never 404s, errors or partial content)
+function cacheable(response) {
+  return response && response.ok && response.status === 200 && response.type === "basic";
+}
 
 const SHELL_ASSETS = [
   "/",
@@ -52,8 +58,10 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(request)
         .then(response => {
-          const clone = response.clone();
-          caches.open(SHELL_CACHE).then(cache => cache.put(request, clone));
+          if (cacheable(response)) {
+            const clone = response.clone();
+            caches.open(SHELL_CACHE).then(cache => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() =>
@@ -74,8 +82,10 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(request)
         .then(response => {
-          const clone = response.clone();
-          caches.open(DATA_CACHE).then(cache => cache.put(request, clone));
+          if (cacheable(response)) {
+            const clone = response.clone();
+            caches.open(DATA_CACHE).then(cache => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() => caches.match(request))
@@ -88,8 +98,10 @@ self.addEventListener("fetch", event => {
     caches.match(request).then(cached => {
       if (cached) return cached;
       return fetch(request).then(response => {
-        const clone = response.clone();
-        caches.open(SHELL_CACHE).then(cache => cache.put(request, clone));
+        if (cacheable(response)) {
+          const clone = response.clone();
+          caches.open(SHELL_CACHE).then(cache => cache.put(request, clone));
+        }
         return response;
       });
     })

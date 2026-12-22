@@ -1294,6 +1294,64 @@ function getEventsEmptyStateHTML(className = "events-empty") {
   </div>`;
 }
 
+// ── WEBSITE FORMS (session pitch, news tip, session inquiry, partner contact) ──
+// One Google Apps Script web app sends them by email (source: docs/apps-script/forms.gs).
+// The script picks the recipient itself; the addresses below are only shown to visitors
+// when sending fails. FORM_ENDPOINT "" = not deployed yet: forms show the email fallback.
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwyktLfL7KRVk1nVlRzZtgsgUPYxizWPvi5rRgM80EWmvGySEE1TxczeqSnsOtdDWCJ/exec";
+const KRML_FORM_FALLBACK_EMAIL = {
+  session_pitch: "craig@krml.com",
+  news_tip: "craig@krml.com",
+  session_inquiry: "craig@krml.com",
+  partner_contact: "salesteam@krml.com",
+};
+
+// Sends a <form> to FORM_ENDPOINT. Calls onSuccess() only after the script answers {ok:true};
+// otherwise keeps what the visitor typed and shows an error in the form's [data-form-status].
+// Never pass form contents to krmlTrack.
+async function submitSiteForm(form, type, onSuccess) {
+  if (!form.reportValidity()) return;
+  const button = form.querySelector('[type="submit"]');
+  const status = form.querySelector("[data-form-status]");
+  const email = KRML_FORM_FALLBACK_EMAIL[type] || "hello@krml.com";
+  const showError = (lead, next) => {
+    if (!status) return;
+    status.innerHTML = escapeHTML(lead) + " What you typed is still here. " + escapeHTML(next) +
+      ' <a href="mailto:' + email + '">' + email + "</a>.";
+    status.hidden = false;
+  };
+  if (status) { status.hidden = true; status.textContent = ""; }
+  if (!FORM_ENDPOINT) {
+    showError("Sorry, this form can't send messages yet.", "Please email it to");
+    krmlTrack("form_submit_error", { form: type, reason: "no_endpoint" });
+    return;
+  }
+  const fields = {};
+  new FormData(form).forEach((value, key) => { fields[key] = String(value); });
+  const label = button ? button.textContent : "";
+  if (button) { button.disabled = true; button.textContent = "Sending…"; }
+  form.setAttribute("aria-busy", "true");
+  try {
+    // text/plain keeps this a "simple" request, so the browser sends no CORS preflight
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ form: type, fields }),
+    });
+    const result = await res.json();
+    if (!result || result.ok !== true) throw new Error("not sent");
+    form.reset();
+    krmlTrack("form_submit_success", { form: type });
+    onSuccess();
+  } catch (err) {
+    showError("Sorry, your message didn't send.", "Please try again, or email");
+    krmlTrack("form_submit_error", { form: type, reason: "send_failed" });
+  } finally {
+    if (button) { button.disabled = false; button.textContent = label; }
+    form.removeAttribute("aria-busy");
+  }
+}
+
 // Analytics hook (stub for Cultural Pulse)
 function krmlTrack(event, props = {}) {
   const payload = { event, timestamp: new Date().toISOString(), ...props };
@@ -1315,4 +1373,5 @@ if (typeof window !== "undefined") {
   window.downloadEventICS = downloadEventICS;
   window.mountNewsletterForms = mountNewsletterForms;
   window.showNewsletterPrompt = showNewsletterPrompt;
+  window.submitSiteForm = submitSiteForm;
 }

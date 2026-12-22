@@ -1,0 +1,957 @@
+{
+  "categories": {
+    "ai-by-the-bay": {
+      "name": "AI by the Bay",
+      "path": "/category/community-newsletters/ai-by-the-bay/"
+    },
+    "behind-the-counter": {
+      "name": "Behind the Counter",
+      "path": "/category/community-newsletters/behind-the-counter/"
+    },
+    "common-ground": {
+      "name": "Common Ground",
+      "path": "/category/community-newsletters/common-ground/"
+    },
+    "community-newsletters": {
+      "name": "Community Newsletters",
+      "path": "/category/community-newsletters/"
+    },
+    "fog-and-fork": {
+      "name": "Fog and Fork",
+      "path": "/category/community-newsletters/fog-and-fork/"
+    },
+    "gardening": {
+      "name": "Gardening",
+      "path": "/category/community-newsletters/gardening/"
+    },
+    "new-artists": {
+      "name": "New Artists",
+      "path": "/category/community-newsletters/new-artists/"
+    },
+    "paws-on-the-bay": {
+      "name": "Paws on the Bay",
+      "path": "/category/community-newsletters/paws-on-the-bay/"
+    },
+    "the-bay-book-shelf": {
+      "name": "The Bay Book Shelf",
+      "path": "/category/community-newsletters/the-bay-book-shelf/"
+    },
+    "the-bay-studio": {
+      "name": "The Bay Studio",
+      "path": "/category/community-newsletters/the-bay-studio/"
+    },
+    "the-coastal-shift": {
+      "name": "The Coastal Shift",
+      "path": "/category/community-newsletters/the-coastal-shift/"
+    },
+    "the-curious-knucklehead": {
+      "name": "The Curious Knucklehead",
+      "path": "/category/community-newsletters/the-curious-knucklehead/"
+    },
+    "through-someone-elses-eyes": {
+      "name": "Through Someone Else’s Eyes",
+      "path": "/category/community-newsletters/through-someone-elses-eyes/"
+    },
+    "uncategorized": {
+      "name": "Uncategorized",
+      "path": "/category/uncategorized/"
+    },
+    "wings-over-the-slough": {
+      "name": "Wings Over the Slough",
+      "path": "/category/community-newsletters/wings-over-the-slough/"
+    }
+  },
+  "files": {},
+  "images": {
+    "https://krml.com/wp-content/uploads/2023/12/1005_Kaleo-ByAlexandraValenti.jpg": {
+      "file": "/img/blog/1005-kaleo-byalexandravalenti.jpg",
+      "height": 1001,
+      "width": 1500
+    },
+    "https://krml.com/wp-content/uploads/2023/12/LarkinPoe004911.cx_.jpg": {
+      "file": "/img/blog/larkinpoe004911-cx.jpg",
+      "height": 560,
+      "width": 840
+    },
+    "https://krml.com/wp-content/uploads/2023/12/uploadedimage_620bf41337f6a.jpg": {
+      "file": "/img/blog/uploadedimage-620bf41337f6a.jpg",
+      "height": 628,
+      "width": 1200
+    },
+    "https://krml.com/wp-content/uploads/2026/10/64810671-480px.jpg": {
+      "file": "/img/blog/64810671-480px.jpg",
+      "height": 360,
+      "width": 480
+    },
+    "https://krml.com/wp-content/uploads/2026/10/IMG_0816-scaled-1.jpeg": {
+      "file": "/img/blog/img-0816-scaled-1.jpg",
+      "height": 2133,
+      "width": 1600
+    },
+    "https://krml.com/wp-content/uploads/2026/10/IMG_3831.jpeg": {
+      "file": "/img/blog/img-3831.jpg",
+      "height": 2133,
+      "width": 1600
+    },
+    "https://krml.com/wp-content/uploads/2026/10/Image.jpeg": {
+      "file": "/img/blog/image.jpg",
+      "height": 1536,
+      "width": 861
+    },
+    "https://krml.com/wp-content/uploads/2026/11/IMG_6711.jpeg": {
+      "file": "/img/blog/img-6711.jpg",
+      "height": 2133,
+      "width": 1600
+    },
+    "https://krml.com/wp-content/uploads/2026/11/images-3.jpeg": {
+      "file": "/img/blog/images-3.jpg",
+      "height": 452,
+      "width": 679
+    },
+    "https://krml.com/wp-content/uploads/2026/11/images-4.jpeg": {
+      "file": "/img/blog/images-4.jpg",
+      "height": 516,
+      "width": 387
+    },
+    "https://krml.com/wp-content/uploads/2026/11/milky-way-lighthouse-zachary-moneypenny-unsplash.jpg": {
+      "file": "/img/blog/milky-way-lighthouse-zachary-moneypenny-unsplash.jpg",
+      "height": 1257,
+      "width": 1600
+    },
+    "https://krml.com/wp-content/uploads/2026/11/wahine-sunset.jpg": {
+      "file": "/img/blog/wahine-sunset.jpg",
+      "height": 1200,
+      "width": 1600
+    },
+    "https://krml.com/wp-content/uploads/2026/12/IMG_0015.jpeg": {
+      "file": "/img/blog/img-0015.jpg",
+      "height": 2133,
+      "width": 1600
+    },
+    "https://krml.com/wp-content/uploads/2026/12/IMG_0058.jpeg": {
+      "file": "/img/blog/img-0058.jpg",
+      "height": 2133,
+      "width": 1600
+    },
+    "https://krml.com/wp-content/uploads/2026/12/images-5.jpeg": {
+      "file": "/img/blog/images-5.jpg",
+      "height": 482,
+      "width": 636
+    },
+    "https://krml.com/wp-content/uploads/2026/12/maxresdefault.jpg": {
+      "file": "/img/blog/maxresdefault.jpg",
+      "height": 720,
+      "width": 1280
+    },
+    "https://krml.com/wp-content/uploads/2026/12/medium-build-madrid26-icarus7.jpg": {
+      "file": "/img/blog/medium-build-madrid26-icarus7.jpg",
+      "height": 1600,
+      "width": 1200
+    }
+  },
+  "owned": [
+    "a-cape-codder-visits-monterey-bay-same-coast-different-planet/index.html",
+    "a-grinch-with-a-heart-and-a-rather-excellent-old-ford/index.html",
+    "allterra-solar-the-sunny-side-of-doing-business/index.html",
+    "blog/index.html",
+    "castroville-gets-a-new-plant-this-one-grows-beer/index.html",
+    "category/community-newsletters/ai-by-the-bay/index.html",
+    "category/community-newsletters/behind-the-counter/index.html",
+    "category/community-newsletters/common-ground/index.html",
+    "category/community-newsletters/fog-and-fork/index.html",
+    "category/community-newsletters/gardening/index.html",
+    "category/community-newsletters/index.html",
+    "category/community-newsletters/new-artists/index.html",
+    "category/community-newsletters/paws-on-the-bay/index.html",
+    "category/community-newsletters/the-bay-book-shelf/index.html",
+    "category/community-newsletters/the-bay-studio/index.html",
+    "category/community-newsletters/the-coastal-shift/index.html",
+    "category/community-newsletters/the-curious-knucklehead/index.html",
+    "category/community-newsletters/through-someone-elses-eyes/index.html",
+    "category/community-newsletters/wings-over-the-slough/index.html",
+    "category/uncategorized/index.html",
+    "curious-knucklehead-tea-bag-string/index.html",
+    "frank-mastra-an-old-soul-in-a-very-young-body/index.html",
+    "frankie-laney-painting-a-life-in-full-color/index.html",
+    "fresh-food-good-neighbors-and-the-occasional-ridiculously-expensive-tomato/index.html",
+    "good-wood-good-people-good-fire/index.html",
+    "kaleo-from-iceland-with-groove/index.html",
+    "knowledge-is-transactional-wisdom-is-relational/index.html",
+    "krmls-mystery-gardener-2-the-secret-society-beneath-your-garden/index.html",
+    "krmls-mystery-gardener-fall-happens-eventually/index.html",
+    "krmls-mystery-gardener-in-praise-of-the-slightly-overgrown-garden/index.html",
+    "krmls-mystery-gardener-sharpen-your-blades-the-rain-is-coming/index.html",
+    "larkin-poe/index.html",
+    "leave-the-fret-noise-in/index.html",
+    "my-sister-is-going-to-kill-me-nina-simon-review/index.html",
+    "november-in-monterey-bay-the-birds-have-apparently-missed-their-connecting-flights/index.html",
+    "one-hello-at-a-time/index.html",
+    "paws-on-the-bay-208-listings-83-departures-and-a-turtle-named-marty-mcfly/index.html",
+    "paws-on-the-bay-225-listings-61-departures-and-three-flemish-giants/index.html",
+    "paws-on-the-bay-228-listings-65-departures-and-twenty-roosters/index.html",
+    "paws-on-the-bay-233-listings-64-departures-and-zero-turkeys/index.html",
+    "paws-on-the-bay-237-listings-and-gerta-the-tortoise-finally-made-her-move/index.html",
+    "paws-on-the-bay-240-listings-and-lucy-the-macaw-has-left-the-listings/index.html",
+    "paws-on-the-bay-257-listings-minus-one-ball-python/index.html",
+    "paws-on-the-bay-260-pets-looking-for-a-couch-this-week/index.html",
+    "paws-on-the-bay-89-pets-left-the-listings-including-teddy-and-bruno/index.html",
+    "rustic-pear-blueberry-galette/index.html",
+    "santa-cruz-restaurant-week-eight-nights-three-courses-and-absolutely-no-reason-to-cook/index.html",
+    "spinning-a-yarn-how-ann-patterson-keeps-pacific-grove-in-stitches/index.html",
+    "thanksgiving-a-chance-to-be-useful-for-a-change/index.html",
+    "the-curious-knucklehead-how-to-make-yourself-miserable-this-holiday-season/index.html",
+    "the-curious-knucklehead-mariah-carey-is-living-rent-free-in-your-brain/index.html",
+    "the-curious-knucklehead-the-biggest-skeleton-in-santa-cruz-is-back-and-shes-not-here-for-halloween/index.html",
+    "the-curious-knucklehead-we-have-too-much-time-on-our-hands-and-apparently-were-philosophers-now/index.html",
+    "the-curious-knucklehead-weve-never-been-here-before/index.html",
+    "the-great-monterey-bay-clam-conspiracy/index.html",
+    "the-knucklehead-grand-tour/index.html",
+    "the-krml-listening-room-six-songs-worth-your-ears/index.html",
+    "the-ocean-is-for-everyone-somebody-has-to-make-that-true/index.html",
+    "the-teskey-brothers-vintage-soul-meets-modern-melodies/index.html",
+    "the-war-on-drugs-the-best-road-trip-youve-never-taken/index.html",
+    "where-wood-finds-its-rhythm-carmel-sculptor-craig-lauterbach/index.html",
+    "wings-over-the-bay-our-other-winter-tourists/index.html",
+    "wings-over-the-slough/index.html",
+    "your-year-end-giving-now-with-fewer-open-tabs/index.html"
+  ],
+  "posts": {
+    "1467": {
+      "author": "Matt McKay",
+      "category": {
+        "name": "Uncategorized",
+        "slug": "uncategorized"
+      },
+      "date": "2023-12-04T16:40:59",
+      "date_gmt": "2023-12-05T00:40:59",
+      "excerpt": "Hey there, Monterey Bay music lovers! It’s [Author Name] from your very own KRML, where we breathe and live the local vibe. Today, I’m super excited to share our amazing experience with a band that’s stirring up the roots rock scene – Larkin Poe. Meet Larkin Poe: Our Kind of Sound Hailing from the rich",
+      "image": {
+        "file": "/img/blog/larkinpoe004911-cx.jpg",
+        "height": 560,
+        "width": 840
+      },
+      "image_alt": "Image of Larkin Poe band members",
+      "modified_gmt": "2023-12-05T19:33:22",
+      "slug": "larkin-poe",
+      "title": "Larkin Poe"
+    },
+    "1490": {
+      "author": "Matt McKay",
+      "category": {
+        "name": "Uncategorized",
+        "slug": "uncategorized"
+      },
+      "date": "2023-12-05T11:41:06",
+      "date_gmt": "2023-12-05T19:41:06",
+      "excerpt": "So, Kaleo. These guys hail from Mosfellsbær, a little spot near Reykjavik, Iceland. They’ve got JJ Julius Son leading with his killer vocals, David Antonsson on the drums, Daniel Kristjansson handling the bass, and Rubin Pollock shredding the guitar. They started out back in 2012, just a bunch of friends making tunes that somehow capture",
+      "image": {
+        "file": "/img/blog/1005-kaleo-byalexandravalenti.jpg",
+        "height": 1001,
+        "width": 1500
+      },
+      "image_alt": "Image of Kaleo band members",
+      "modified_gmt": "2023-12-05T19:41:07",
+      "slug": "kaleo-from-iceland-with-groove",
+      "title": "Kaleo: From Iceland with Groove"
+    },
+    "1493": {
+      "author": "Matt McKay",
+      "category": {
+        "name": "Uncategorized",
+        "slug": "uncategorized"
+      },
+      "date": "2023-12-05T11:47:59",
+      "date_gmt": "2023-12-05T19:47:59",
+      "excerpt": "Hey folks, it’s time to tune in to something a little different, a little soulful, and a whole lot of amazing. Today, we’re diving into the world of The Teskey Brothers, an Australian band that’s been turning heads and capturing hearts with their blend of soul, blues, and a touch of good ol’ rock n’",
+      "image": {
+        "file": "/img/blog/uploadedimage-620bf41337f6a.jpg",
+        "height": 628,
+        "width": 1200
+      },
+      "image_alt": "Image of band members",
+      "modified_gmt": "2023-12-05T19:48:00",
+      "slug": "the-teskey-brothers-vintage-soul-meets-modern-melodies",
+      "title": "The Teskey Brothers: Vintage Soul Meets Modern Melodies"
+    },
+    "4848": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Gardening",
+        "slug": "gardening"
+      },
+      "date": "2026-10-02T18:09:33",
+      "date_gmt": "2026-10-03T01:09:33",
+      "excerpt": "October around Monterey Bay: what to trim, what to leave alone, and what to do with all that zucchini.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-03T01:19:37",
+      "slug": "krmls-mystery-gardener-fall-happens-eventually",
+      "title": "KRML’s Mystery Gardener: Fall Happens. Eventually."
+    },
+    "4859": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Fog and Fork",
+        "slug": "fog-and-fork"
+      },
+      "date": "2026-10-16T16:34:27",
+      "date_gmt": "2026-10-16T23:34:27",
+      "excerpt": "Pears, blueberries, a generous amount of brown sugar, and a cooling pizza oven: a galette that rewards the underqualified.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-16T23:34:28",
+      "slug": "rustic-pear-blueberry-galette",
+      "title": "Rustic Pear & Blueberry Galette"
+    },
+    "4864": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Coastal Shift",
+        "slug": "the-coastal-shift"
+      },
+      "date": "2026-10-16T17:05:08",
+      "date_gmt": "2026-10-17T00:05:08",
+      "excerpt": "Three cars, twenty-four cylinders, zero interstates: from Placerville to Billings by way of the Loneliest Road and a very unimpressed bison.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-17T00:14:34",
+      "slug": "the-knucklehead-grand-tour",
+      "title": "The Knucklehead Grand Tour"
+    },
+    "4868": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Wings Over the Slough",
+        "slug": "wings-over-the-slough"
+      },
+      "date": "2026-10-16T17:22:45",
+      "date_gmt": "2026-10-17T00:22:45",
+      "excerpt": "October at Elkhorn Slough: herons, curlews, pelicans, and thousands of winter visitors arriving right in our backyard.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-17T00:22:46",
+      "slug": "wings-over-the-slough",
+      "title": "Wings Over the Slough"
+    },
+    "4872": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "AI by the Bay",
+        "slug": "ai-by-the-bay"
+      },
+      "date": "2026-10-16T17:26:39",
+      "date_gmt": "2026-10-17T00:26:39",
+      "excerpt": "Knowledge tells us what we can do. Wisdom helps us understand what we should do. Can we teach AI the difference?",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-17T00:26:39",
+      "slug": "knowledge-is-transactional-wisdom-is-relational",
+      "title": "Knowledge Is Transactional. Wisdom Is Relational."
+    },
+    "4876": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "New Artists",
+        "slug": "new-artists"
+      },
+      "date": "2026-10-16T17:38:24",
+      "date_gmt": "2026-10-17T00:38:24",
+      "excerpt": "Twenty-one years old, a voice that sounds 60, and a debut EP that mixes Americana, soul, and blues. Meet Frank Mastra.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-17T00:38:25",
+      "slug": "frank-mastra-an-old-soul-in-a-very-young-body",
+      "title": "Frank Mastra: An Old Soul in a Very Young Body"
+    },
+    "4879": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Bay Studio",
+        "slug": "the-bay-studio"
+      },
+      "date": "2026-10-17T08:48:30",
+      "date_gmt": "2026-10-17T15:48:30",
+      "excerpt": "From San Francisco to Carmel, a watercolor artist who knows that some things are worth slowing down for.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-17T15:48:32",
+      "slug": "frankie-laney-painting-a-life-in-full-color",
+      "title": "Frankie Laney: Painting a Life in Full Color"
+    },
+    "4882": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Bay Book Shelf",
+        "slug": "the-bay-book-shelf"
+      },
+      "date": "2026-10-17T14:07:47",
+      "date_gmt": "2026-10-17T21:07:47",
+      "excerpt": "Two sisters, a Grand Canyon rafting trip, and a murderer: KRML reviews the new mystery from Santa Cruz Mountains author Nina Simon.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-17T21:07:48",
+      "slug": "my-sister-is-going-to-kill-me-nina-simon-review",
+      "title": "My Sister Is Going to Kill Me: Murder, Mayhem, and the Joys of Family Vacations"
+    },
+    "4884": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Behind the Counter",
+        "slug": "behind-the-counter"
+      },
+      "date": "2026-10-17T14:41:20",
+      "date_gmt": "2026-10-17T21:41:20",
+      "excerpt": "Meet the Santa Cruz company that decided to put a little more sunshine to work.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-17T21:41:21",
+      "slug": "allterra-solar-the-sunny-side-of-doing-business",
+      "title": "Allterra Solar — The Sunny Side of Doing Business"
+    },
+    "4886": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Curious Knucklehead",
+        "slug": "the-curious-knucklehead"
+      },
+      "date": "2026-10-17T14:53:38",
+      "date_gmt": "2026-10-17T21:53:38",
+      "excerpt": "An investigation nobody requested: how much tea-bag string does the world use each year? Plus five Monterey Bay tea merchants worth a visit.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-17T21:53:38",
+      "slug": "curious-knucklehead-tea-bag-string",
+      "title": "The Curious Knucklehead: How Much String Does Humanity Use in Tea Bags Every Year?"
+    },
+    "4892": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-10-19T14:51:19",
+      "date_gmt": "2026-10-19T21:51:19",
+      "excerpt": "260 dogs, cats, roosters and one 14-year-old macaw are waiting for homes around the Monterey Bay this week. Meet a few of them.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-19T21:51:20",
+      "slug": "paws-on-the-bay-260-pets-looking-for-a-couch-this-week",
+      "title": "Paws on the Bay: 260 Pets Looking for a Couch This Week"
+    },
+    "4900": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Fog and Fork",
+        "slug": "fog-and-fork"
+      },
+      "date": "2026-10-21T13:25:21",
+      "date_gmt": "2026-10-21T20:25:21",
+      "excerpt": "Eight nights, more than two dozen restaurants, and three-course dinners at $45, $55, or $65: KRML’s guide to Santa Cruz Restaurant Week, October 21–28.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-21T20:25:22",
+      "slug": "santa-cruz-restaurant-week-eight-nights-three-courses-and-absolutely-no-reason-to-cook",
+      "title": "Santa Cruz Restaurant Week: Eight Nights, Three Courses, and Absolutely No Reason to Cook"
+    },
+    "4903": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-10-26T16:53:18",
+      "date_gmt": "2026-10-26T23:53:18",
+      "excerpt": "243 animals are up for adoption around the Monterey Bay this week, and 89 from last week’s list have left the listings, including Teddy and Bruno.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-27T00:09:03",
+      "slug": "paws-on-the-bay-89-pets-left-the-listings-including-teddy-and-bruno",
+      "title": "Paws on the Bay: 243 Listings, Not Including Teddy and Bruno"
+    },
+    "4909": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Fog and Fork",
+        "slug": "fog-and-fork"
+      },
+      "date": "2026-10-29T18:09:21",
+      "date_gmt": "2026-10-30T01:09:21",
+      "excerpt": "From Salinas to Santa Cruz, KRML’s guide to the Monterey Bay farmers’ markets running seven days a week, with a day-by-day cheat sheet of 14 markets.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-30T01:09:22",
+      "slug": "fresh-food-good-neighbors-and-the-occasional-ridiculously-expensive-tomato",
+      "title": "Fresh Food, Good Neighbors, and the Occasional Ridiculously Expensive Tomato"
+    },
+    "4911": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Curious Knucklehead",
+        "slug": "the-curious-knucklehead"
+      },
+      "date": "2026-10-30T11:04:19",
+      "date_gmt": "2026-10-30T18:04:19",
+      "excerpt": "Ms. Blue, the 87-foot blue whale skeleton at UC Santa Cruz’s Seymour Center, returns after a shrimp-shell-and-recycled-plastic restoration. Ms. Blue Day is Nov. 8.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-10-30T18:08:11",
+      "slug": "the-curious-knucklehead-the-biggest-skeleton-in-santa-cruz-is-back-and-shes-not-here-for-halloween",
+      "title": "The Curious Knucklehead: The Biggest Skeleton in Santa Cruz Is Back. And She’s Not Here for Halloween."
+    },
+    "4914": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-11-02T10:42:57",
+      "date_gmt": "2026-11-02T18:42:57",
+      "excerpt": "This week 257 animals are up for adoption around the Monterey Bay, and 73 of last week’s have left the listings, Peso the python among them.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-02T18:42:58",
+      "slug": "paws-on-the-bay-257-listings-minus-one-ball-python",
+      "title": "Paws on the Bay: 257 Listings, Minus One Ball Python"
+    },
+    "4916": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Curious Knucklehead",
+        "slug": "the-curious-knucklehead"
+      },
+      "date": "2026-11-03T10:19:15",
+      "date_gmt": "2026-11-03T18:19:15",
+      "excerpt": "You’re hurtling through the galaxy at 828,000 km/h — even in Highway 1 traffic. An astronomical reminder that no moment on Monterey Bay ever repeats.",
+      "image": {
+        "file": "/img/blog/milky-way-lighthouse-zachary-moneypenny-unsplash.jpg",
+        "height": 1257,
+        "width": 1600
+      },
+      "image_alt": "A lighthouse on a coastal bluff under a star-filled night sky",
+      "modified_gmt": "2026-11-03T18:19:18",
+      "slug": "the-curious-knucklehead-weve-never-been-here-before",
+      "title": "The Curious Knucklehead: We’ve Never Been Here Before"
+    },
+    "4921": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Behind the Counter",
+        "slug": "behind-the-counter"
+      },
+      "date": "2026-11-05T08:48:28",
+      "date_gmt": "2026-11-05T16:48:28",
+      "excerpt": "Artichokes, industrial-strength brewing, and a very good reason to take the Castroville exit.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-05T16:48:29",
+      "slug": "castroville-gets-a-new-plant-this-one-grows-beer",
+      "title": "Castroville Gets a New Plant. This One Grows Beer."
+    },
+    "4923": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Wings Over the Slough",
+        "slug": "wings-over-the-slough"
+      },
+      "date": "2026-11-05T16:03:49",
+      "date_gmt": "2026-11-06T00:03:49",
+      "excerpt": "Rare visitors, tropical wanderers, and dozens of people staring very intently.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-06T00:06:28",
+      "slug": "november-in-monterey-bay-the-birds-have-apparently-missed-their-connecting-flights",
+      "title": "November in Monterey Bay: The Birds Have Apparently Missed Their Connecting Flights"
+    },
+    "4929": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Gardening",
+        "slug": "gardening"
+      },
+      "date": "2026-11-06T18:42:45",
+      "date_gmt": "2026-11-07T02:42:45",
+      "excerpt": "November around Monterey Bay: sharpen the tools, rake the diseased leaves, spare the hummingbirds, and get ready for a possible Super El Niño.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-07T02:42:46",
+      "slug": "krmls-mystery-gardener-sharpen-your-blades-the-rain-is-coming",
+      "title": "KRML’s Mystery Gardener: Sharpen Your Blades. The Rain Is Coming."
+    },
+    "4931": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Through Someone Else’s Eyes",
+        "slug": "through-someone-elses-eyes"
+      },
+      "date": "2026-11-08T08:02:18",
+      "date_gmt": "2026-11-08T16:02:18",
+      "excerpt": "A visitor from Cape Cod sizes up Monterey Bay: the missing green, the tiny roads, the bluer ocean, the friendlier people, and the scandalous lack of whole-belly fried clams.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-08T16:02:19",
+      "slug": "a-cape-codder-visits-monterey-bay-same-coast-different-planet",
+      "title": "A Cape Codder Visits Monterey Bay: Same Coast, Different Planet"
+    },
+    "4934": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-11-09T09:02:32",
+      "date_gmt": "2026-11-09T17:02:32",
+      "excerpt": "This week 240 animals are up for adoption around the Monterey Bay, and 83 of last week’s have left the listings, Lucy the macaw among them.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-09T17:04:14",
+      "slug": "paws-on-the-bay-240-listings-and-lucy-the-macaw-has-left-the-listings",
+      "title": "Paws on the Bay: 240 Listings, and Lucy the Macaw Has Flown to Her New Home"
+    },
+    "4937": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "New Artists",
+        "slug": "new-artists"
+      },
+      "date": "2026-11-09T12:20:14",
+      "date_gmt": "2026-11-09T20:20:14",
+      "excerpt": "Springsteen’s ambition, Dylan’s introspection, Dire Straits’ guitars, and a synth from 1985. Meet The War on Drugs — the perfect Monterey Bay drive soundtrack.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-09T20:20:15",
+      "slug": "the-war-on-drugs-the-best-road-trip-youve-never-taken",
+      "title": "The War on Drugs: The Best Road Trip You’ve Never Taken"
+    },
+    "4941": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Common Ground",
+        "slug": "common-ground"
+      },
+      "date": "2026-11-12T09:22:37",
+      "date_gmt": "2026-11-12T17:22:37",
+      "excerpt": "The person who knows the regulars’ names is doing important community work.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-12T17:22:39",
+      "slug": "one-hello-at-a-time",
+      "title": "One Hello at a Time"
+    },
+    "4945": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Common Ground",
+        "slug": "common-ground"
+      },
+      "date": "2026-11-14T12:41:05",
+      "date_gmt": "2026-11-14T20:41:05",
+      "excerpt": "An imperfect week at KRML. And perhaps a little wisdom from the ancient Greeks.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-14T20:41:28",
+      "slug": "leave-the-fret-noise-in",
+      "title": "Leave the Fret Noise In"
+    },
+    "4951": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-11-16T12:39:30",
+      "date_gmt": "2026-11-16T20:39:30",
+      "excerpt": "This week 237 animals are up for adoption around the Monterey Bay, and 71 of last week’s have left the listings, Gerta the tortoise among them.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-16T20:39:39",
+      "slug": "paws-on-the-bay-237-listings-and-gerta-the-tortoise-finally-made-her-move",
+      "title": "Paws on the Bay: 237 Listings, and Gerta the Tortoise Finally Made Her Move"
+    },
+    "4956": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Common Ground",
+        "slug": "common-ground"
+      },
+      "date": "2026-11-16T13:00:35",
+      "date_gmt": "2026-11-16T21:00:35",
+      "excerpt": "A KRML guide to doing some good (and possibly avoiding your relatives) this Thanksgiving.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-16T21:02:09",
+      "slug": "thanksgiving-a-chance-to-be-useful-for-a-change",
+      "title": "Thanksgiving: A Chance to Be Useful for a Change"
+    },
+    "4959": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Behind the Counter",
+        "slug": "behind-the-counter"
+      },
+      "date": "2026-11-17T16:20:33",
+      "date_gmt": "2026-11-18T00:20:33",
+      "excerpt": "Pacific Grove has its famous monarch butterflies. It also has Ann Patterson.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-18T00:20:35",
+      "slug": "spinning-a-yarn-how-ann-patterson-keeps-pacific-grove-in-stitches",
+      "title": "Spinning a Yarn: How Ann Patterson Keeps Pacific Grove in Stitches"
+    },
+    "4962": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Bay Studio",
+        "slug": "the-bay-studio"
+      },
+      "date": "2026-11-19T15:25:11",
+      "date_gmt": "2026-11-19T23:25:11",
+      "excerpt": "KRML’s Local Artist Spotlight celebrates the makers who give Monterey Bay its creative pulse. This week, we meet an artist who makes wood dance.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-19T23:27:55",
+      "slug": "where-wood-finds-its-rhythm-carmel-sculptor-craig-lauterbach",
+      "title": "Where Wood Finds Its Rhythm: Carmel Sculptor Craig Lauterbach"
+    },
+    "4973": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Common Ground",
+        "slug": "common-ground"
+      },
+      "date": "2026-11-20T10:18:53",
+      "date_gmt": "2026-11-20T18:18:53",
+      "excerpt": "Meet The Wahine Project, the Monterey Bay nonprofit helping kids discover that the ocean belongs to them, too.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-20T18:27:42",
+      "slug": "the-ocean-is-for-everyone-somebody-has-to-make-that-true",
+      "title": "The Ocean Is for Everyone. Somebody Has to Make That True."
+    },
+    "4983": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Common Ground",
+        "slug": "common-ground"
+      },
+      "date": "2026-11-21T14:08:19",
+      "date_gmt": "2026-11-21T22:08:19",
+      "excerpt": "Two Counties. Lots of Good. One Less Excuse to Say “I’ll Look Later.”",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-21T22:18:30",
+      "slug": "your-year-end-giving-now-with-fewer-open-tabs",
+      "title": "Your Year-End Giving, Now With Fewer Open Tabs"
+    },
+    "4990": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-11-23T09:05:11",
+      "date_gmt": "2026-11-23T17:05:11",
+      "excerpt": "This week 233 animals are up for adoption around the Monterey Bay, 64 of last week’s have left the listings, and not one of them is a turkey.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-23T17:05:11",
+      "slug": "paws-on-the-bay-233-listings-64-departures-and-zero-turkeys",
+      "title": "Paws on the Bay: 233 Listings, 64 Departures and Zero Turkeys"
+    },
+    "4993": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Fog and Fork",
+        "slug": "fog-and-fork"
+      },
+      "date": "2026-11-23T11:33:11",
+      "date_gmt": "2026-11-23T19:33:11",
+      "excerpt": "The 1870s stowaways beneath our feet, a missing fried-clam empire, and the chowder wars nobody asked us to investigate.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-11-23T19:35:42",
+      "slug": "the-great-monterey-bay-clam-conspiracy",
+      "title": "The Great Monterey Bay Clam Conspiracy"
+    },
+    "5010": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-12-01T13:56:25",
+      "date_gmt": "2026-12-01T21:56:25",
+      "excerpt": "This week 208 animals are up for adoption around the Monterey Bay, 83 of last week’s have left the listings, and one of the newcomers is a turtle named Marty McFly.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-01T21:56:26",
+      "slug": "paws-on-the-bay-208-listings-83-departures-and-a-turtle-named-marty-mcfly",
+      "title": "Paws on the Bay: 208 Listings, 83 Departures and a Turtle Named Marty McFly"
+    },
+    "5013": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Curious Knucklehead",
+        "slug": "the-curious-knucklehead"
+      },
+      "date": "2026-12-04T10:58:04",
+      "date_gmt": "2026-12-04T18:58:04",
+      "excerpt": "Why leave holiday unhappiness to chance when you can manufacture it yourself?",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-04T18:58:05",
+      "slug": "the-curious-knucklehead-how-to-make-yourself-miserable-this-holiday-season",
+      "title": "The Curious Knucklehead: How to Make Yourself Miserable This Holiday Season"
+    },
+    "5016": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Behind the Counter",
+        "slug": "behind-the-counter"
+      },
+      "date": "2026-12-06T07:12:39",
+      "date_gmt": "2026-12-06T15:12:39",
+      "excerpt": "Jen Young of Watsonville’s Goodwood Products looked at a pile of wood waste and apparently saw a lovely evening by the fireplace.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-06T15:12:40",
+      "slug": "good-wood-good-people-good-fire",
+      "title": "Good Wood, Good People, Good Fire"
+    },
+    "5019": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Common Ground",
+        "slug": "common-ground"
+      },
+      "date": "2026-12-06T08:04:25",
+      "date_gmt": "2026-12-06T16:04:25",
+      "excerpt": "For someone who makes his living spreading island hospitality, Ian McRae has a rather peculiar way of celebrating the holidays.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-06T16:08:03",
+      "slug": "a-grinch-with-a-heart-and-a-rather-excellent-old-ford",
+      "title": "A Grinch with a Heart (and a Rather Excellent Old Ford)"
+    },
+    "5025": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-12-07T08:57:01",
+      "date_gmt": "2026-12-07T16:57:01",
+      "excerpt": "This week 225 animals are up for adoption around the Monterey Bay, 61 of last week’s have left the listings, and three of the newcomers are rabbits named the Flemish Giant.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-07T16:57:02",
+      "slug": "paws-on-the-bay-225-listings-61-departures-and-three-flemish-giants",
+      "title": "Paws on the Bay: 225 Listings, 61 Departures and Three Flemish Giants"
+    },
+    "5028": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Gardening",
+        "slug": "gardening"
+      },
+      "date": "2026-12-08T10:36:52",
+      "date_gmt": "2026-12-08T18:36:52",
+      "excerpt": "December rains bring the mushrooms, and a glimpse of the fungal network quietly running your garden from below.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-08T18:36:52",
+      "slug": "krmls-mystery-gardener-2-the-secret-society-beneath-your-garden",
+      "title": "KRML’s Mystery Gardener #2: The Secret Society Beneath Your Garden"
+    },
+    "5029": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Gardening",
+        "slug": "gardening"
+      },
+      "date": "2026-12-08T10:31:02",
+      "date_gmt": "2026-12-08T18:31:02",
+      "excerpt": "A New Year’s resolution to accomplish considerably less, and why a slightly unruly garden is good for wildlife and the soul.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-08T18:31:02",
+      "slug": "krmls-mystery-gardener-in-praise-of-the-slightly-overgrown-garden",
+      "title": "KRML’s Mystery Gardener: In Praise of the Slightly Overgrown Garden"
+    },
+    "5034": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Paws on the Bay",
+        "slug": "paws-on-the-bay"
+      },
+      "date": "2026-12-14T10:45:14",
+      "date_gmt": "2026-12-14T18:45:14",
+      "excerpt": "This week 228 animals are up for adoption around the Monterey Bay, 65 of last week’s have left the listings, and SPCA Monterey County is home to 20 roosters.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-14T18:45:15",
+      "slug": "paws-on-the-bay-228-listings-65-departures-and-twenty-roosters",
+      "title": "Paws on the Bay: 228 Listings, 65 Departures and Twenty Roosters"
+    },
+    "5037": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Curious Knucklehead",
+        "slug": "the-curious-knucklehead"
+      },
+      "date": "2026-12-14T13:34:53",
+      "date_gmt": "2026-12-14T21:34:53",
+      "excerpt": "Why you know every word of Mariah Carey’s Christmas hit but can’t remember last year’s Christmas dinner.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-14T21:34:54",
+      "slug": "the-curious-knucklehead-mariah-carey-is-living-rent-free-in-your-brain",
+      "title": "The Curious Knucklehead: Mariah Carey Is Living Rent-Free in Your Brain"
+    },
+    "5041": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "Wings Over the Slough",
+        "slug": "wings-over-the-slough"
+      },
+      "date": "2026-12-16T08:46:36",
+      "date_gmt": "2026-12-16T16:46:36",
+      "excerpt": "December on Monterey Bay: shearwaters, loons, scoters and godwits, four places to go birding, and the local Christmas Bird Count dates.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-16T16:46:45",
+      "slug": "wings-over-the-bay-our-other-winter-tourists",
+      "title": "Wings Over the Bay: Our Other Winter Tourists"
+    },
+    "5045": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "The Curious Knucklehead",
+        "slug": "the-curious-knucklehead"
+      },
+      "date": "2026-12-21T09:19:20",
+      "date_gmt": "2026-12-21T17:19:20",
+      "excerpt": "500 internet philosophers nominated the most philosophical songs of all time. We have notes, and we want your pick.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-21T17:19:21",
+      "slug": "the-curious-knucklehead-we-have-too-much-time-on-our-hands-and-apparently-were-philosophers-now",
+      "title": "The Curious Knucklehead: We Have Too Much Time on Our Hands (And Apparently We’re Philosophers Now)"
+    },
+    "5048": {
+      "author": "Craig Vachon",
+      "category": {
+        "name": "New Artists",
+        "slug": "new-artists"
+      },
+      "date": "2026-12-21T09:52:09",
+      "date_gmt": "2026-12-21T17:52:09",
+      "excerpt": "Two artists, two records, six songs: Medium Build’s glorious untidiness meets Stella Cole’s Christmas elegance.",
+      "image": null,
+      "image_alt": "",
+      "modified_gmt": "2026-12-21T17:52:10",
+      "slug": "the-krml-listening-room-six-songs-worth-your-ears",
+      "title": "The KRML Listening Room — Six Songs Worth Your Ears"
+    }
+  },
+  "redirects": []
+}

@@ -522,6 +522,13 @@
     .about-form-input::placeholder{color:rgba(245,243,239,.7)}
     .about-form-input:focus{border-color:var(--color-gold)}
     .about-form-textarea{resize:vertical;min-height:80px}
+    .about-form-label{font-size:.75rem;font-weight:600;letter-spacing:.04em;color:rgba(245,243,239,.85);margin-top:var(--space-1)}
+    /* Website forms: hidden trap field for bots, send status, privacy line */
+    .about-cta-form{position:relative}
+    .form-trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .form-status{font-size:.875rem;line-height:1.5;color:var(--color-sand);border-left:4px solid var(--color-gold);padding:var(--space-1) var(--space-2);margin:0}
+    .form-status a,.form-privacy a{color:var(--color-gold-light);font-weight:600;text-decoration:underline}
+    .form-privacy{font-size:.75rem;color:rgba(245,243,239,.75);margin:0}
 
     /* ============================================================
        MEMBERSHIP STRIP
@@ -944,14 +951,24 @@
         <div class="about-cta-block">
           <h3 class="about-cta-title">Want to do a session?</h3>
           <p class="about-cta-desc">We book sessions 4–6 weeks out. We prioritize artists who are playing Monterey Bay, but we'll consider anyone if the music is right.</p>
-          <form class="about-cta-form" onsubmit="handleSessionSubmit(event)">
-            <input class="about-form-input" type="text" placeholder="Artist or band name" id="sessionArtist" required>
-            <input class="about-form-input" type="url" placeholder="Music URL (Spotify, Bandcamp, etc.)" id="sessionMusic">
-            <textarea class="about-form-input about-form-textarea" placeholder="Tell us about the project and any upcoming Monterey Bay shows…" id="sessionNote"></textarea>
-            <input class="about-form-input" type="email" placeholder="Your email" id="sessionEmail" required>
+          <form class="about-cta-form" id="sessionInquiryForm" onsubmit="handleSessionSubmit(event)">
+            <label class="about-form-label" for="sessionArtist">Artist or band name *</label>
+            <input class="about-form-input" type="text" placeholder="Artist or band name" id="sessionArtist" name="artist" maxlength="200" required>
+            <label class="about-form-label" for="sessionMusic">Music link</label>
+            <input class="about-form-input" type="url" placeholder="Music URL (Spotify, Bandcamp, etc.)" id="sessionMusic" name="music_link" maxlength="500">
+            <label class="about-form-label" for="sessionNote">About the project</label>
+            <textarea class="about-form-input about-form-textarea" placeholder="Tell us about the project and any upcoming Monterey Bay shows…" id="sessionNote" name="message" maxlength="5000"></textarea>
+            <label class="about-form-label" for="sessionEmail">Your email *</label>
+            <input class="about-form-input" type="email" placeholder="you@example.com" id="sessionEmail" name="email" maxlength="254" autocomplete="email" required>
+            <div class="form-trap" aria-hidden="true">
+              <label for="sessionWebsite">Leave this field empty</label>
+              <input type="text" id="sessionWebsite" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <button type="submit" class="btn btn--gold" style="align-self:flex-start">Send Inquiry</button>
+            <p class="form-status" data-form-status role="alert" hidden></p>
+            <p class="form-privacy">We only use what you send to reply and follow up. <a href="/privacy/">Privacy</a></p>
           </form>
-          <p id="sessionConfirm" style="display:none;font-size:.875rem;color:rgba(245,243,239,.7);margin-top:var(--space-3)">
+          <p id="sessionConfirm" role="status" style="display:none;font-size:.875rem;color:rgba(245,243,239,.7);margin-top:var(--space-3)">
             Got it. We'll be in touch if it's a good fit.
           </p>
         </div>
@@ -1003,7 +1020,10 @@
           <a href="/membership">Membership</a>
           <a href="/shop">Shop</a>
           <a href="/culture/?location=monterey">Archives</a>
+          <a href="/blog/">Blog</a>
           <a href="/privacy/">Privacy</a>
+          <a href="/accessibility-statement/">Accessibility</a>
+          <a href="/fcc-applications/">FCC Applications</a>
         </div>
         <span>© 2026 KRML · Monterey Bay</span>
       </div>
@@ -1205,13 +1225,15 @@
     // ============================================================
     // SESSION SUBMIT
     // ============================================================
+    // Sends through the forms web app (data.js); the confirmation shows only after it succeeds
     function handleSessionSubmit(e) {
       e.preventDefault();
-      krmlTrack("session_inquiry_submit", {
-        artist: document.getElementById("sessionArtist").value
+      const form = e.target;
+      submitSiteForm(form, "session_inquiry", () => {
+        form.style.display = "none";
+        document.getElementById("sessionConfirm").style.display = "block";
+        krmlTrack("session_inquiry_submit", {});
       });
-      e.target.style.display = "none";
-      document.getElementById("sessionConfirm").style.display = "block";
     }
 
     // ============================================================
