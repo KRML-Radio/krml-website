@@ -71,6 +71,14 @@ KEEP = {
     "td": ("colspan", "rowspan"), "caption": (), "dl": (), "dt": (), "dd": (),
 }
 VOID = {"br", "hr", "img"}
+
+# Em dashes (and spaced en dashes used like them) are not used on the site. Fixes for posts are kept in
+# DASH_FIXES as {"post-slug": [["exact text with the dash", "same words, new punctuation"], ...]} and
+# re-applied on every import; whatever is left is listed in the report for review.
+DASH_FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wordpress", "dash-fixes.json")
+DASHES = re.compile(r"—|&mdash;|&#8212;|&#x2014;|\s–\s|&ndash;|\s&#8211;\s")
+# Template leftovers such as "[Author Name]" or "[Insert link]"
+PLACEHOLDER = re.compile(r"\[(?:[A-Z][A-Za-z]*\s?){1,4}(?:Name|Here|Link|URL|Date|Title|Photo|Image|Caption|TBD|TK|Insert[^\]]*)\]|\bTK\b|\bTBD\b|\blorem ipsum\b", re.I)
 TRACKING_PARAMS = re.compile(r"^(utm_[a-z]+|fbclid|gclid|mc_cid|mc_eid|_hs[a-z]+|mkt_tok)$", re.I)
 
 # The "Get the Mystery Gardener by email" heading and intro that sat above the WPForms signup.
@@ -432,6 +440,12 @@ class Importer:
         with open(TEMPLATE, encoding="utf-8") as fh:
             self.template = fh.read()
         self.written = {"new": 0, "updated": 0, "unchanged": 0}
+        self.dash_fixes = {}
+        if os.path.exists(DASH_FIXES):
+            with open(DASH_FIXES, encoding="utf-8") as fh:
+                self.dash_fixes = json.load(fh)
+        self.dash_fixes_used = set()
+        self.dash_left = []
 
     def load_state(self):
         if os.path.exists(STATE_FILE):
@@ -540,6 +554,13 @@ class Importer:
             c["slug"]: {"name": html.unescape(c["name"]),
                         "path": urllib.parse.urlparse(c["link"]).path}
             for c in sorted(categories, key=lambda c: c["slug"])}
+        for slug, fixes in self.dash_fixes.items():
+            for old, _ in fixes:
+                if (slug, old) not in self.dash_fixes_used:
+                    self.report.add("Dash fixes that no longer match (the post changed; check by hand)", f"/{slug}/: {old[:80]}")
+        if self.args.dash_report:
+            with open(self.args.dash_report, "w", encoding="utf-8") as fh:
+                json.dump(self.dash_left, fh, indent=1, ensure_ascii=False)
         self.build_blog_index()
         self.build_category_redirects()
         self.update_sitemap()
@@ -555,6 +576,19 @@ class Importer:
         print(f"\nPosts on WordPress: {len(posts)}. Files: {self.written['new']} new, "
               f"{self.written['updated']} updated, {self.written['unchanged']} unchanged."
               + (" (dry run: nothing written)" if self.args.dry_run else ""))
+
+    def fix_dashes(self, slug, text, field):
+        """Apply the saved dash fixes for this post (scripts/wordpress/dash-fixes.json), then report
+        any dash still left so it can be reviewed and added to the file."""
+        for old, new in self.dash_fixes.get(slug, []):
+            if old in text:
+                text = text.replace(old, new)
+                self.dash_fixes_used.add((slug, old))
+        for m in DASHES.finditer(text):
+            snippet = plain(text[max(0, m.start() - 60):m.end() + 60]).replace("\n", " ")
+            self.report.add("Dashes to review (add a fix to scripts/wordpress/dash-fixes.json)", f"/{slug}/ {field}: …{snippet}…")
+            self.dash_left.append({"slug": slug, "field": field, "html": text[max(0, m.start() - 200):m.end() + 200]})
+        return text
 
     def import_post(self, post, cat_by_id):
         slug = post["slug"]
@@ -575,7 +609,9 @@ class Importer:
         cleaner = Cleaner(ctx)
         cleaner.feed(raw)
         cleaner.close()
-        body = cleaner.result()
+        body = self.fix_dashes(slug, cleaner.result(), "text")
+        for m in PLACEHOLDER.finditer(plain(body)):
+            self.report.add("Leftover placeholders (fix in WordPress)", f"/{slug}/: {m.group(0)}")
         if "wp-content" in body:
             self.report.add("Still references wp-content (check by hand)", f"/{slug}/")
         if ctx.removed_counts:
@@ -585,20 +621,22 @@ class Importer:
         embedded = post.get("_embedded", {})
         author = (embedded.get("author") or [{}])[0].get("name") or "KRML"
         terms = [t for group in embedded.get("wp:term", []) for t in group if t.get("taxonomy") == "category"]
-        cats = [t for t in terms if t["slug"] != "uncategorized"] or terms
+        # "Uncategorized" is WordPress's default, not a real category: no label for it
+        cats = [t for t in terms if t["slug"] != "uncategorized"]
         cat = {"slug": cats[0]["slug"], "name": html.unescape(cats[0]["name"])} if cats else None
 
         featured = None
         media = (embedded.get("wp:featuredmedia") or [None])[0]
         if media and media.get("source_url"):
             featured = self.images.fetch(media["source_url"])
-            featured_alt = media.get("alt_text", "")
+            featured_alt = self.fix_dashes(slug, media.get("alt_text", ""), "featured image alt text")
             if featured and not featured_alt.strip():
                 self.report.add("Images without alt text (left empty, not invented)", f"{featured['file']} (featured) in /{slug}/")
-        title = plain(post["title"]["rendered"])
+        title = self.fix_dashes(slug, plain(post["title"]["rendered"]), "title")
         yoast = post.get("yoast_head_json") or {}
         description = yoast.get("description") or plain(post["excerpt"]["rendered"])
         description = re.sub(r"\s*\[(…|&hellip;|\.\.\.)\]\s*$", "…", description)
+        description = self.fix_dashes(slug, description, "description")
         published = post["date_gmt"] + "Z"
         modified = post["modified_gmt"] + "Z"
         day = datetime.fromisoformat(post["date"])
@@ -625,21 +663,24 @@ class Importer:
                  f'  <meta property="article:modified_time" content="{modified}">\n'
                  + (f'  <meta property="article:section" content="{esc(cat["name"])}">\n' if cat else "")
                  + f'  <script type="application/ld+json">\n{ld_json}\n  </script>\n')
-        head = self.head(f"{title} — KRML 94.7", description, path, "article", share_image, share_alt, extra)
+        head = self.head(f"{title} | KRML 94.7 Monterey Bay", description, path, "article", share_image, share_alt, extra)
 
         kicker = (f'      <p class="post-kicker"><a href="/blog/?category={esc(cat["slug"])}">{esc(cat["name"])}</a></p>\n'
                   if cat else "")
         feat_html = ""
-        if featured:
+        # Show the featured image once: skip it when the post already opens with the same picture
+        if featured and featured["file"] in body:
+            self.report.add("Featured image already in the post (shown once)", f"/{slug}/")
+        elif featured:
             feat_html = (f'    <figure class="post-featured"><img src="{esc(featured["file"])}" alt="{esc(featured_alt)}" '
                          f'width="{featured["width"]}" height="{featured["height"]}"></figure>\n')
         main = (f'  <article class="post">\n'
                 f'    <header class="post-hero">\n      <div class="container">\n{kicker}'
-                f'      <h1>{esc(title)}</h1>\n'
+                f'      <h1 class="page-title">{esc(title)}</h1>\n'
                 f'      <p class="post-meta">By {esc(author)} · <time datetime="{published}">{date_label}</time></p>\n'
                 f'      </div>\n    </header>\n{feat_html}'
                 f'    <div class="post-body">\n{body}\n    </div>\n'
-                f'    <p class="post-back"><a href="/blog/">← All Bay posts</a></p>\n'
+                f'    <p class="post-back"><a href="/blog/">← All blog posts</a></p>\n'
                 f'  </article>')
         content = self.page(head, main, json.dumps({"page": "blog_post", "slug": slug}))
         self.write(f"{slug}/index.html", content, "Post pages")
@@ -647,7 +688,7 @@ class Importer:
         self.state["posts"][str(post["id"])] = {
             "slug": slug, "title": title, "date": post["date"], "date_gmt": post["date_gmt"],
             "modified_gmt": post["modified_gmt"], "author": author, "category": cat,
-            "excerpt": plain(post["excerpt"]["rendered"]).removesuffix("[…]").strip(),
+            "excerpt": self.fix_dashes(slug, plain(post["excerpt"]["rendered"]).removesuffix("[…]").strip(), "excerpt"),
             "image": featured, "image_alt": featured_alt if featured else "",
         }
 
@@ -678,8 +719,9 @@ class Importer:
                 f'            <p class="blog-card-excerpt">{esc(excerpt)}</p>\n'
                 f'          </div>\n        </li>')
         main = ('  <header class="blog-hero">\n    <div class="container">\n'
-                '      <h1>Bay Notes from KRML</h1>\n'
-                '      <p>Columns, listening notes and local stories from Monterey Bay, newest first.</p>\n'
+                '      <p class="blog-hero-label">Blog</p>\n'
+                '      <h1 class="page-title">Stories from around the bay.</h1>\n'
+                '      <p>Music, neighbors, gardens, dogs and the occasional otter.</p>\n'
                 '    </div>\n  </header>\n'
                 '  <div class="blog-wrap">\n'
                 '    <nav aria-label="Filter posts by category">\n'
@@ -713,7 +755,7 @@ class Importer:
       window.addEventListener("popstate", () => apply(new URLSearchParams(location.search).get("category") || "", false));
       apply(new URLSearchParams(location.search).get("category") || "", false);
     })();"""
-        head = self.head("Blog — KRML 94.7", "Columns, listening notes and local stories from KRML 94.7 and Monterey Bay.",
+        head = self.head("Blog | KRML 94.7 Monterey Bay", "Stories from around Monterey Bay: music, neighbors, gardens, dogs and the occasional otter.",
                          "/blog/", "website", None, "")
         self.write("blog/index.html", self.page(head, main, '{ page: "blog" }', script), "Blog index")
 
@@ -769,6 +811,7 @@ def main():
     parser.add_argument("--wp-url", default="https://krml.com", help="where WordPress runs now (default https://krml.com)")
     parser.add_argument("--site-url", default="https://krml.com", help="address of the new site, for canonical links")
     parser.add_argument("--dry-run", action="store_true", help="report only; write nothing")
+    parser.add_argument("--dash-report", metavar="FILE", help="also write the dashes still in posts to FILE (JSON), for review")
     args = parser.parse_args()
     os.makedirs(os.path.join(ROOT, IMG_DIR), exist_ok=True)
     Importer(args).run()
