@@ -42,6 +42,9 @@ WordPress keeps publishing until the switch, so bring the latest posts and pages
    python3 scripts/verify_wordpress_import.py --serve http://127.0.0.1:8000
    ```
    It adds new posts, updates changed ones and reports posts deleted on WordPress (they stay here).
+   If it lists "Dashes to review", add a fix for each one to `scripts/wordpress/dash-fixes.json`
+   (read the sentence: comma, period, parentheses or a colon in a title), run the import again, and
+   check with `python3 .github/scripts/check_dashes.py`.
 2. Compare the FCC page with the live one, then do the same for the accessibility statement:
    ```
    python3 scripts/compare_wordpress_page.py https://krml.com/fcc-applications/ fcc-applications/index.html
