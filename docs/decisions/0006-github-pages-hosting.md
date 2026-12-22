@@ -14,7 +14,9 @@ come from a separate preview host (Cloudflare Pages recommended). Steps, DNS val
 rollback are in [docs/launch-plan.md](../launch-plan.md).
 
 ## Consequences
-- Free hosting with HTTPS; a merge to `main` is a deploy, and `main` requires a reviewed PR.
+- Free hosting with HTTPS; a merge to `main` is a deploy. Since 2026-12-21 `main` requires a pull
+  request with all four CI checks passing and the branch up to date, but no approving review
+  (Craig approved the automated pipeline); auto-merge is on.
 - No server code: no path rewriting (pages use `?partner=` / `?location=` and 404.html forwards
   old paths), no server-side redirects (old WordPress URLs get small redirect pages), and no
   custom response headers.
