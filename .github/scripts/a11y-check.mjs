@@ -6,7 +6,8 @@ import puppeteer from "puppeteer";
 import { createRequire } from "module";
 import fs from "fs";
 
-const PAGES = ["/", "/go/", "/grand-opener/", "/membership/", "/newsletter/", "/privacy/", "/listen/", "/404.html"];
+const PAGES = ["/", "/go/", "/grand-opener/", "/membership/", "/newsletter/", "/privacy/", "/accessibility-statement/", "/fcc-applications/", "/listen/", "/404.html",
+  "/blog/", "/krmls-mystery-gardener-2-the-secret-society-beneath-your-garden/", "/the-krml-listening-room-six-songs-worth-your-ears/"];
 const WIDTHS = [390, 1280];
 const base = process.argv[2] || "http://127.0.0.1:8000";
 const axeSource = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
