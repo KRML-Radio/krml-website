@@ -47,6 +47,7 @@ krml.com/
 ├── content/events-backup.csv # Copy of the events feed (fallback; nightly copy lives on the events-backup branch)
 ├── .github/                 # CI: PR checks + nightly events backup (tools run in CI only);
 │                            # main needs a PR with all 4 checks green, no approval; auto-merge on
+├── COPYRIGHT                # All rights reserved (no open license)
 └── CLAUDE.md                # This file
 ```
 
@@ -134,7 +135,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - `.github/workflows/events-backup.yml` (nightly, and on demand) fetches the feed, checks Status, Title
   and Start date on every row (`.github/scripts/backup_events.py`), commits the CSV to the
   `events-backup` branch only when it changed, and opens an issue when a check fails.
-- `.github/workflows/pr-checks.yml` runs on every PR: Nu HTML Checker (errors only), internal links
+- `.github/workflows/pr-checks.yml` runs on every PR: Nu HTML Checker (errors only) plus the em dash check, internal links
   (`.github/scripts/check_links.py`), gitleaks, and axe on the main pages (`.github/scripts/a11y-check.mjs`).
   These tools are installed on the CI runner only; the site itself stays dependency-free.
 - Links must be real files: GitHub Pages has no path routing, so use `/stay/?partner=slug` and
@@ -155,6 +156,26 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   thank-you only on success, and otherwise keeps the input and shows the right email address. The script,
   not the page, picks the recipient. Each form has a hidden `website` trap field and a Privacy line.
   Never put names, emails or messages in `krmlTrack`.
+
+### Navigation and naming (keep these consistent)
+- **Menu**, the same on every page and on phone and desktop: Listen Live (`/listen/`) · Events (`/go/`) ·
+  Sessions (`/watch/`) · Shows & DJs (`/discover/`) · Grand Opener (`/grand-opener/`) · Shop (`/shop/`) ·
+  Membership (`/membership/`, the gold button). The menu markup (`nav.site-nav`) is identical on every page; the current page's link gets `aria-current="page"`
+  (the mobile drawer uses `aria-current` only). /stay/ and /culture/ keep their simple back link instead.
+- **Footer**: one `<footer class="site-footer">` on every page, in the homepage footer's design. Columns:
+  Listen (Listen Live, Shows & DJs, Sessions) · Around the Bay (Events, Blog, Bay Notes Newsletter, Archive) ·
+  KRML (Membership, Shop, Get Involved, Partner With Us, Hotel Concierge); bottom line: Privacy, Accessibility,
+  FCC Applications. Hotel Concierge is there because nothing else links to /stay/.
+- Menu or footer changes go into every page **and** `scripts/wordpress/page.html.tmpl` (then re-run the importer).
+- **The naming rule:** menus and buttons say plainly what you'll get ("See all events", "Watch the session",
+  "Become a member"). The personality goes in the headline and the line under it.
+- **One name for each thing:** Events, Sessions, Membership, Bay Notes (the newsletter only; the posts are the
+  Blog), Shows & DJs, Get Involved (/community/), Partner With Us (/partners/). "Soundtrack Club" is used only as
+  the name of the $9 membership tier. Don't use "Cultural OS", "daily interface", "cultural interface" or
+  "memory objects" in site text.
+- **Titles:** browser titles follow "Page name | KRML 94.7 Monterey Bay". Each page has one h1, a small plain
+  label above it and one short line below it. Keep Monterey touches light (about one per page) and never
+  invent facts, events, numbers, quotes or people.
 
 ### Blog (generated from WordPress)
 - `scripts/import_wordpress.py` (run by hand, Python + Pillow) writes `/<post-slug>/index.html`,
@@ -259,6 +280,49 @@ Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
 6. **Responsive breakpoints:** 640px, 768px, 1024px (mobile-first)
 7. **Keep it vanilla** — no npm, no build tools, no external dependencies
 8. **Every section must drive one of:** Listen · Watch · Go · Join · Shop · Submit
+
+---
+
+## Before you finish any change
+
+Follow this from now on, on every change.
+
+### Punctuation
+- No em dashes anywhere visitors, search engines or share previews can see: pages, titles,
+  descriptions, alt text, `data.js`, `manifest.json` and the blog posts. That includes `&mdash;` and
+  spaced en dashes ( – ). En dashes in ranges with no spaces (7–10am) are fine.
+- Fix each dash by reading the sentence: a comma, a period, parentheses or a small rewrite. Never
+  swap in one character for all of them, and never a hyphen or a semicolon.
+- Site copy: no semicolons. Colons only for times, labels and real lists.
+- Blog posts: change only the dashes, keep every word, leave quotes as they are. In a post title, use a colon.
+- Blog dash fixes live in `scripts/wordpress/dash-fixes.json` (pairs of old and new text per post);
+  the importer reapplies them and lists any dash in a new post under "Dashes to review".
+- Event text from the Content-Sheet is cleaned when it loads (`cleanEventDashes` in `data.js`).
+- Don't change the wording of /privacy/, /fcc-applications/ or /accessibility-statement/.
+- CI: the "HTML validation" job runs `python3 .github/scripts/check_dashes.py`; run it locally too.
+
+### The theme is locked
+Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or
+the body font; photos, hero backgrounds, gradients, watermarks, logo, icons, the player bar, card
+style, corner radius or shadows; or section order. No redesign, decoration, animation or framework.
+
+### The homepage is the standard
+- Every page has the same block between `/* SITE STANDARD START */` and `/* SITE STANDARD END */` at
+  the end of its `<style>` (and `scripts/wordpress/page.html.tmpl`): content width 1200px, side
+  padding 16px (24px from 768px), the menu (`.site-nav`, 60px), page title (`h1.page-title`), section
+  title (`h2.section-title-std`), button sizes and the 12px minimum. Change it in every page at once.
+- Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
+- Same content width and left edge for menu, hero, sections and footer; same headline sizes and
+  weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`).
+- Same button height, padding and shape for each button type; labels stay on one line.
+- Cards in a row have equal heights, with titles, text and links aligned.
+- No text under 12px; text meets WCAG AA contrast using the existing colors.
+- The player bar never covers the end of a page. No sideways scroll at any width down to 320px.
+
+### Check before showing anything
+After any visible change, screenshot every affected page at 1440, 1280, 768 and 390px, compare with
+before, and fix anything misaligned, overlapping, cut off, wrapped badly or inconsistent before
+showing it.
 
 ---
 
