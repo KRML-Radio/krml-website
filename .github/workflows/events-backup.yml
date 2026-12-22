@@ -32,17 +32,26 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          new_branch=false
           if git ls-remote --exit-code --heads origin events-backup >/dev/null; then
             git fetch --depth=1 origin events-backup
             git switch -C events-backup FETCH_HEAD
           else
+            # First run: start the branch from main, even if the feed matches main's copy or is empty
             git switch -C events-backup
+            new_branch=true
           fi
           mkdir -p content
           cp "$RUNNER_TEMP/events-backup.csv" content/events-backup.csv
           git add content/events-backup.csv
           if git diff --cached --quiet; then
-            echo "Feed unchanged; nothing to commit."
+            if [ "$new_branch" = true ]; then
+              git commit --allow-empty -m "Start events backup $(date -u +%Y-%m-%d)"
+              git push origin events-backup
+              echo "Created the events-backup branch (feed matches main's copy)."
+            else
+              echo "Feed unchanged; nothing to commit."
+            fi
           else
             git commit -m "Events backup $(date -u +%Y-%m-%d)"
             git push origin events-backup
