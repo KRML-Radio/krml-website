@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Community — KRML 94.7 Monterey Bay</title>
   <meta name="description" content="Submit your event, pitch a session, share what's happening. KRML is how Monterey Bay finds out.">
+  <!-- Search and sharing -->
+  <link rel="canonical" href="https://krml.com/community/">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KRML 94.7">
+  <meta property="og:title" content="Community — KRML 94.7 Monterey Bay">
+  <meta property="og:description" content="Submit your event, pitch a session, share what's happening. KRML is how Monterey Bay finds out.">
+  <meta property="og:url" content="https://krml.com/community/">
+  <meta property="og:image" content="https://krml.com/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Community — KRML 94.7 Monterey Bay">
+  <meta name="twitter:description" content="Submit your event, pitch a session, share what's happening. KRML is how Monterey Bay finds out.">
+  <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
   <style>
@@ -163,7 +180,7 @@
     @media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
     .footer-brand-name { font-family: Georgia, serif; font-size: 18px; font-weight: normal; }
     .footer-brand p { font-size: 13px; opacity: 0.45; line-height: 1.6; margin-top: var(--space-2); }
-    .footer-col h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.4; margin-bottom: var(--space-3); }
+    .footer-col h3 { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.4; margin-bottom: var(--space-3); }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
     .footer-col a { font-size: 14px; color: inherit; text-decoration: none; opacity: 0.65; transition: opacity 0.15s; }
     .footer-col a:hover { opacity: 1; }
@@ -263,6 +280,25 @@
       opacity: 0.5; margin-left: auto;
     }
 
+  
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -281,16 +317,17 @@
 
   <!-- NAV -->
   <nav class="nav">
-    <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+    <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
     <ul class="nav-links">
       <li><a href="/listen/">Listen</a></li>
       <li><a href="/watch/">Watch</a></li>
       <li><a href="/go/">Go</a></li>
+      <li><a href="/grand-opener/">Grand Opener</a></li>
       <li><a href="/discover/">Discover</a></li>
       <li><a href="/community/" class="active">Community</a></li>
-      <li><a href="/membership/">Join</a></li>
+      <li><a href="https://krml-94-7-shop.fourthwall.com/supporters">Join</a></li>
     </ul>
-    <a href="/membership/" class="nav-cta">Join Club</a>
+    <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-cta">Join Club</a>
     <button class="nav-mobile-menu" aria-label="Open menu" onclick="openMobileNav()">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -302,7 +339,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -320,6 +357,10 @@
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Go
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Grand Opener
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -340,7 +381,7 @@
         </a>
       </nav>
       <div class="mobile-drawer-foot">
-        <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Join Soundtrack Club — $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
@@ -396,73 +437,6 @@
   <section class="form-section">
 
     <!-- Event Form -->
-    <div class="form-panel" id="form-events">
-      <button class="form-back" onclick="closeForm()">← Back</button>
-      <div class="form-header">
-        <h2>Submit an Event</h2>
-        <p>We review every submission. Events that fit the KRML editorial voice get added to the Right Now feed and /go calendar. Deadline: 48 hours before the event.</p>
-      </div>
-      <div class="form-card" id="event-form-card">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="e-name">Event Name *</label>
-            <input type="text" id="e-name" placeholder="e.g. Sara Watkins at Golden Bough" required>
-          </div>
-          <div class="form-group">
-            <label for="e-venue">Venue *</label>
-            <input type="text" id="e-venue" placeholder="e.g. Golden Bough Playhouse, Carmel">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="e-date">Date &amp; Time *</label>
-            <input type="datetime-local" id="e-date">
-          </div>
-          <div class="form-group">
-            <label for="e-category">Category</label>
-            <select id="e-category">
-              <option value="">Select…</option>
-              <option>Live Music</option>
-              <option>Classical / Orchestra</option>
-              <option>Jazz</option>
-              <option>Folk / Americana</option>
-              <option>Art / Gallery</option>
-              <option>Film</option>
-              <option>Food / Market</option>
-              <option>Surf / Ocean</option>
-              <option>Community</option>
-              <option>Other</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="e-desc">Description</label>
-          <textarea id="e-desc" placeholder="Tell us about the event — who's performing, what makes it worth attending, any context that helps our editors…" rows="4"></textarea>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="e-tickets">Ticket URL</label>
-            <input type="url" id="e-tickets" placeholder="https://…">
-          </div>
-          <div class="form-group">
-            <label for="e-contact">Your Email *</label>
-            <input type="email" id="e-contact" placeholder="you@example.com" required>
-          </div>
-        </div>
-        <div class="form-submit">
-          <p class="form-disclaimer">We review every submission and reach out if we have questions. No guarantees of placement, but we read everything.</p>
-          <button class="btn-submit" onclick="submitForm('events')">Submit Event</button>
-        </div>
-      </div>
-      <div class="form-success" id="events-success">
-        <div class="success-icon">✓</div>
-        <h3>Got it. We'll take a look.</h3>
-        <p>Your event submission is in. If it fits, it'll show up on the Right Now feed and /go calendar. We'll reach out if we have questions.</p>
-        <button class="btn-hero-primary" onclick="closeForm()" style="margin:0 auto;">← Back to Community</button>
-      </div>
-    </div>
-
-    <!-- Session Pitch Form -->
     <div class="form-panel" id="form-sessions">
       <button class="form-back" onclick="closeForm()">← Back</button>
       <div class="form-header">
@@ -599,11 +573,26 @@
         <h3>Members submit, the community decides what sticks.</h3>
         <p>Soundtrack Club members get priority review and access to the private newsletter from our DJs. $9/month.</p>
       </div>
-      <a href="/membership/" class="btn-strip" onclick="krmlTrack('membership_join_click',{source:'community_strip'})">Join the Club</a>
+      <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn-strip" onclick="krmlTrack('membership_join_click',{source:'community_strip'})">Join the Club</a>
     </div>
   </div>
 
   <!-- FOOTER -->
+  <!-- BAY NOTES NEWSLETTER (Kit form, mounted by data.js) -->
+  <section class="krml-newsletter-band" aria-labelledby="bayNotesBandTitle">
+    <div class="krml-newsletter-inner">
+      <div>
+        <p class="krml-newsletter-eyebrow">Bay Notes</p>
+        <h2 class="krml-newsletter-title" id="bayNotesBandTitle">The week around Monterey Bay, in your inbox.</h2>
+        <p class="krml-newsletter-desc">One email a week from KRML: shows worth catching, new sessions, and what's on around the Bay. <a href="/newsletter/">About Bay Notes</a></p>
+      </div>
+      <div>
+        <div data-newsletter-slot></div>
+        <p class="krml-newsletter-legal">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -611,7 +600,7 @@
         <p>The Cultural Operating System for Monterey Bay.</p>
       </div>
       <div class="footer-col">
-        <h4>Listen</h4>
+        <h3>Listen</h3>
         <ul>
           <li><a href="/listen/">Live Stream</a></li>
           <li><a href="/listen/">Shows</a></li>
@@ -619,7 +608,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Community</h4>
+        <h3>Community</h3>
         <ul>
           <li><a href="/go/">Events</a></li>
           <li><a href="/membership/">Soundtrack Club</a></li>
@@ -628,7 +617,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>More</h4>
+        <h3>More</h3>
         <ul>
           <li><a href="/partners/">Partners</a></li>
           <li><a href="/stay/">Hotel Concierge</a></li>
@@ -637,7 +626,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 KRML · Monterey Bay, CA · 94.7 FM</p>
+      <p>&copy; 2026 KRML · Monterey Bay, CA · 94.7 FM · <a href="/privacy/" class="footer-privacy-link">Privacy</a></p>
       <p><a href="/culture/" style="color:inherit;opacity:0.5;">Culture Archive</a></p>
     </div>
   </footer>
@@ -650,6 +639,12 @@
     let activeForm = null;
 
     function openForm(type) {
+      // Event submissions go through KRML's Google Form
+      if (type === 'events') {
+        window.open(KRML_SUBMIT_EVENT_FORM_URL, '_blank', 'noopener');
+        krmlTrack('event_submit_form_open', { from: 'community' });
+        return;
+      }
       activeForm = type;
       document.getElementById('submit-top').style.display = 'none';
       document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('visible'));

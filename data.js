@@ -39,7 +39,7 @@ const KRML_DATA = {
       hostIds: ["carmel-holt"], airTimes: [{ day: "Saturday", start: "10:00", end: "11:00" }],
       coverImage: null, vibeTags: ["womxn", "empowerment", "diverse", "discovery", "inclusion"],
       featured: true, type: "show", sponsor: { name: "The Wahine Project" }, comingSoon: false,
-      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: ["sheroes-tee"]
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
     },
     {
       id: "live-in-the-vines", name: "Live in the Vines Music Hour", slug: "live-in-the-vines",
@@ -73,7 +73,7 @@ const KRML_DATA = {
       hostIds: [], airTimes: [{ day: "Sunday", start: "07:00", end: "08:00" }, { day: "Sunday", start: "20:00", end: "21:00" }],
       coverImage: null, vibeTags: ["grateful-dead", "jam", "psychedelic", "legacy", "bay-area"],
       featured: false, type: "show", sponsor: null, comingSoon: false,
-      relatedArtistIds: [], relatedEventIds: ["dead-tribute-carmel"], relatedMerchIds: []
+      relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
     },
     {
       id: "acoustic-cafe", name: "Acoustic Cafe", slug: "acoustic-cafe",
@@ -250,7 +250,7 @@ const KRML_DATA = {
       genres: ["folk", "bluegrass", "americana"],
       shortBio: "Fiddle player, singer, Nickel Creek co-founder. Roots deep enough to reach water.",
       localFlag: false,
-      upcomingEventIds: ["sara-watkins-golden-bough"],
+      upcomingEventIds: [],
       sessionIds: ["session-sara-watkins-2026"],
       relatedShowIds: ["live-in-the-vines"],
       externalLinks: { website: "https://sarawatkins.com" },
@@ -263,7 +263,7 @@ const KRML_DATA = {
       genres: ["bluegrass", "americana"],
       shortBio: "The gold standard. Del's voice is older than most of the trees on Highway 1.",
       localFlag: false,
-      upcomingEventIds: ["del-mccoury-sunset-center"],
+      upcomingEventIds: [],
       sessionIds: [],
       relatedShowIds: ["live-in-the-vines", "grateful-dead-hour"],
       externalLinks: {},
@@ -276,7 +276,7 @@ const KRML_DATA = {
       genres: ["indie-pop", "bossa-nova", "electronic"],
       shortBio: "Inara George and Greg Kurstin. Precision and warmth.",
       localFlag: false,
-      upcomingEventIds: ["bird-bee-carmel"],
+      upcomingEventIds: [],
       sessionIds: [],
       relatedShowIds: ["sheroes-radio"],
       externalLinks: {},
@@ -289,7 +289,7 @@ const KRML_DATA = {
       genres: ["classical", "orchestral"],
       shortBio: "The resident orchestra of the Monterey Peninsula. Filling Sunset Center since 1947.",
       localFlag: true,
-      upcomingEventIds: ["symphony-spring-2026"],
+      upcomingEventIds: [],
       sessionIds: [],
       relatedShowIds: [],
       externalLinks: { website: "https://montereysymphony.org" },
@@ -307,7 +307,7 @@ const KRML_DATA = {
       description: "The peninsula's premier venue. 718 seats, world-class acoustics, Carmel's cultural anchor.",
       image: null,
       website: "https://sunsetcenter.org",
-      eventIds: ["del-mccoury-sunset-center", "symphony-spring-2026"],
+      eventIds: [],
       partnerFlag: true
     },
     {
@@ -319,7 +319,7 @@ const KRML_DATA = {
       description: "A bookstore, art space, and outdoor stage in the redwoods south of Carmel. Where KRML and Big Sur meet.",
       image: null,
       website: "https://henrymiller.org",
-      eventIds: ["miller-library-summer-series"],
+      eventIds: [],
       partnerFlag: true
     },
     {
@@ -331,7 +331,7 @@ const KRML_DATA = {
       description: "Historic theater turned versatile performance space. The neighborhood feeling of a real music room.",
       image: null,
       website: "https://pacificreptheatre.org",
-      eventIds: ["sara-watkins-golden-bough", "bird-bee-carmel"],
+      eventIds: [],
       partnerFlag: false
     },
     {
@@ -343,149 +343,19 @@ const KRML_DATA = {
       description: "Outdoor stage on the Row. Free shows, fog optional.",
       image: null,
       website: null,
-      eventIds: ["cannery-row-free-friday"],
+      eventIds: [],
       partnerFlag: false
     }
   ],
 
-  events: [
-    {
-      id: "del-mccoury-sunset-center",
-      name: "Del McCoury Band",
-      slug: "del-mccoury-sunset-center",
-      startDateTime: "2026-05-16T20:00:00",
-      endDateTime: "2026-05-16T22:30:00",
-      venueId: "sunset-center",
-      artistIds: ["del-mccoury"],
-      description: "Two hours of bluegrass perfection. Del's been at this longer than you've been alive and he still sounds like he's got something to prove.",
-      category: "music",
-      image: null,
-      ticketUrl: "https://sunsetcenter.org/del-mccoury",
-      featured: true,
-      urgencyTier: "P2_DAILY",
-      tags: ["bluegrass", "americana", "headline"],
-      locationTags: ["carmel"]
-    },
-    {
-      id: "sara-watkins-golden-bough",
-      name: "Sara Watkins — Solo Evening",
-      slug: "sara-watkins-golden-bough",
-      startDateTime: "2026-05-15T19:30:00",
-      endDateTime: "2026-05-15T21:30:00",
-      venueId: "golden-bough-playhouse",
-      artistIds: ["sara-watkins"],
-      description: "Intimate solo show. Just Sara, a fiddle, and a room that won't want it to end.",
-      category: "music",
-      image: null,
-      ticketUrl: "https://goldenboug.org/sara-watkins",
-      featured: true,
-      urgencyTier: "P1_FLASH",
-      tags: ["folk", "intimate", "sold-out-risk"],
-      locationTags: ["carmel"]
-    },
-    {
-      id: "bird-bee-carmel",
-      name: "The Bird and The Bee",
-      slug: "bird-bee-carmel",
-      startDateTime: "2026-05-17T20:00:00",
-      endDateTime: "2026-05-17T22:00:00",
-      venueId: "golden-bough-playhouse",
-      artistIds: ["the-bird-and-the-bee"],
-      description: "Indie-pop precision in one of Carmel's most comfortable rooms.",
-      category: "music",
-      image: null,
-      ticketUrl: null,
-      featured: false,
-      urgencyTier: "P2_DAILY",
-      tags: ["indie-pop", "evening"],
-      locationTags: ["carmel"]
-    },
-    {
-      id: "cannery-row-free-friday",
-      name: "Free Friday on the Row",
-      slug: "cannery-row-free-friday",
-      startDateTime: "2026-05-15T17:00:00",
-      endDateTime: "2026-05-15T20:00:00",
-      venueId: "cannery-row-bandstand",
-      artistIds: [],
-      description: "Local artists, free entry, bring a jacket. KRML is broadcasting live.",
-      category: "free",
-      image: null,
-      ticketUrl: null,
-      featured: false,
-      urgencyTier: "P1_FLASH",
-      tags: ["free", "outdoor", "local", "krml-live"],
-      locationTags: ["monterey"]
-    },
-    {
-      id: "miller-library-summer-series",
-      name: "Big Sur Summer Series Kickoff",
-      slug: "miller-library-summer-series",
-      startDateTime: "2026-05-23T16:00:00",
-      endDateTime: "2026-05-23T21:00:00",
-      venueId: "henry-miller-library",
-      artistIds: [],
-      description: "The redwoods stage reopens for summer. First show of the season — lineup TBA but it's always worth the drive.",
-      category: "festival",
-      image: null,
-      ticketUrl: "https://henrymiller.org/summer",
-      featured: true,
-      urgencyTier: "P3_FEATURED",
-      tags: ["big-sur", "outdoor", "summer", "redwoods"],
-      locationTags: ["big-sur"]
-    },
-    {
-      id: "symphony-spring-2026",
-      name: "Monterey Symphony — Spring Program",
-      slug: "symphony-spring-2026",
-      startDateTime: "2026-05-17T19:00:00",
-      endDateTime: "2026-05-17T21:30:00",
-      venueId: "sunset-center",
-      artistIds: ["monterey-peninsula-orchestra"],
-      description: "Beethoven 7 and a world premiere by a local composer. Two reasons to be there.",
-      category: "classical",
-      image: null,
-      ticketUrl: "https://montereysymphony.org/spring",
-      featured: false,
-      urgencyTier: "P2_DAILY",
-      tags: ["classical", "symphony", "premiere"],
-      locationTags: ["carmel", "monterey"]
-    },
-    {
-      id: "dead-tribute-carmel",
-      name: "Ripple: Grateful Dead Tribute",
-      slug: "dead-tribute-carmel",
-      startDateTime: "2026-05-22T20:00:00",
-      endDateTime: "2026-05-22T23:30:00",
-      venueId: "golden-bough-playhouse",
-      artistIds: [],
-      description: "They get it right. Three sets, no curfew, bring your dancing shoes.",
-      category: "music",
-      image: null,
-      ticketUrl: null,
-      featured: false,
-      urgencyTier: "P3_FEATURED",
-      tags: ["grateful-dead", "tribute", "dance"],
-      locationTags: ["carmel"]
-    },
-    {
-      id: "marina-market-live",
-      name: "Marina Certified Farmers Market — Live Music",
-      slug: "marina-market-live",
-      startDateTime: "2026-05-16T08:00:00",
-      endDateTime: "2026-05-16T12:00:00",
-      venueId: null,
-      artistIds: [],
-      description: "KRML DJs spinning outside the market. Coffee, produce, and good morning music.",
-      category: "community",
-      image: null,
-      ticketUrl: null,
-      featured: false,
-      urgencyTier: "P2_DAILY",
-      tags: ["free", "morning", "market", "community"],
-      locationTags: ["marina"]
-    }
-  ],
+  // Events are NOT edited here. They load at page time from the Content-Sheet's
+  // "Website" feed (published CSV, Published rows only) — see loadEvents() below.
+  // Each event: { id, name, slug, summary, description, startDateTime, endDateTime,
+  //   allDay, venueId, venueName, address, locationTags, audience, ticketUrl,
+  //   capacity, series, tags, image, source: { name, url } | null, featured,
+  //   urgencyTier }. source is set only for Good Times, Santa Cruz Works and
+  //   Partner venue listings and drives the "Listing from …" credit line.
+  events: [],
 
   sessions: [
     {
@@ -498,7 +368,7 @@ const KRML_DATA = {
       description: "Sara came in the morning before her Golden Bough show. Three songs, one take each. The kind of session that makes this job feel like a privilege.",
       publishDate: "2026-05-13",
       relatedShowId: "live-in-the-vines",
-      relatedEventId: "sara-watkins-golden-bough",
+      relatedEventId: null,
       merchDropId: null,
       featured: true,
       urgencyTier: "P2_DAILY"
@@ -513,8 +383,8 @@ const KRML_DATA = {
       description: "Del and the boys set up in Studio A. The crew came in for lunch and ended up staying until 6pm.",
       publishDate: "2025-11-08",
       relatedShowId: "grateful-dead-hour",
-      relatedEventId: "del-mccoury-sunset-center",
-      merchDropId: "del-mccoury-collab-patch",
+      relatedEventId: null,
+      merchDropId: null,
       featured: false,
       urgencyTier: "P3_FEATURED"
     }
@@ -533,7 +403,7 @@ const KRML_DATA = {
       priority: "now",
       autoGenerated: false,
       editorialOverride: true,
-      relatedEventId: "sara-watkins-golden-bough",
+      relatedEventId: null,
       relatedArtistId: "sara-watkins",
       relatedVenueId: "golden-bough-playhouse",
       relatedSessionId: null,
@@ -553,7 +423,7 @@ const KRML_DATA = {
       priority: "now",
       autoGenerated: false,
       editorialOverride: false,
-      relatedEventId: "cannery-row-free-friday",
+      relatedEventId: null,
       relatedArtistId: null,
       relatedVenueId: "cannery-row-bandstand",
       relatedSessionId: null,
@@ -593,7 +463,7 @@ const KRML_DATA = {
       priority: "today",
       autoGenerated: false,
       editorialOverride: true,
-      relatedEventId: "sara-watkins-golden-bough",
+      relatedEventId: null,
       relatedArtistId: "sara-watkins",
       relatedVenueId: null,
       relatedSessionId: "session-sara-watkins-2026",
@@ -613,7 +483,7 @@ const KRML_DATA = {
       priority: "today",
       autoGenerated: false,
       editorialOverride: false,
-      relatedEventId: "del-mccoury-sunset-center",
+      relatedEventId: null,
       relatedArtistId: "del-mccoury",
       relatedVenueId: "sunset-center",
       relatedSessionId: null,
@@ -633,7 +503,7 @@ const KRML_DATA = {
       priority: "this_week",
       autoGenerated: false,
       editorialOverride: false,
-      relatedEventId: "miller-library-summer-series",
+      relatedEventId: null,
       relatedArtistId: null,
       relatedVenueId: "henry-miller-library",
       relatedSessionId: null,
@@ -665,76 +535,76 @@ const KRML_DATA = {
 
   merchDrops: [
     {
-      id: "coastal-mornings-mug",
-      name: "Coastal Mornings Mug",
-      slug: "coastal-mornings-mug",
-      description: "Fog blue. Heavy ceramic. The kind of mug you take a photo of and never caption. \"Coastal Mornings / KRML 94.7\"",
+      id: "krml-ts",
+      name: "KRML T's",
+      slug: "krml-ts",
+      description: "Show your love for the Locals' Radio Station. Serving Monterey Bay and beyond.",
       price: 28,
-      images: [],
-      dropType: "show_based",
+      images: ["https://imgproxy.fourthwall.dev/e815Y8gZERYppMw0AtoNK7sLLWuYg-r-4JBAbjlBTdE/w:1200/sm:1/enc/REtJvWx9OVAeR1ow/jftS2tyZaACL4qtS/Z6A3tYdVhrhFpyea/mxLigRUipX-JRHrO/NtK15k6aJqoeGU6A/qVwcvMW-Vl0uPS2i/_jcQZ3gHhQqmLebg/3ntlv6FZHD872doz/VMyrqo9DEfeEeSMa/fGIFnk5-4cXNBO1q/lYRVOPiUjRozkqyf/gYsB9ACeQPQ4Gu0D/tjsM9KeCM6YuGVJN/VHGtnJj2FORJWcF5/98xIq2Oset8.png"],
+      dropType: "",
       relatedArtistId: null,
-      relatedShowId: "mornings-with-marley",
-      relatedSessionId: null,
-      relatedEventId: null,
-      availability: "ongoing",
-      dropStart: "2026-03-01",
-      dropEnd: null,
-      urgencyTier: "P3_FEATURED",
-      externalStoreUrl: "https://krml.fourthwall.com/coastal-mornings-mug"
-    },
-    {
-      id: "sheroes-tee",
-      name: "Sheroes Tee — Spring 2026",
-      slug: "sheroes-tee-spring-2026",
-      description: "Vintage wash. Wide cut. \"Sheroes / KRML\" in Lucía's handwriting. 100% organic cotton.",
-      price: 42,
-      images: [],
-      dropType: "show_based",
-      relatedArtistId: null,
-      relatedShowId: "sheroes-radio",
-      relatedSessionId: null,
-      relatedEventId: null,
-      availability: "limited",
-      dropStart: "2026-05-01",
-      dropEnd: "2026-06-15",
-      urgencyTier: "P2_DAILY",
-      externalStoreUrl: "https://krml.fourthwall.com/sheroes-tee"
-    },
-    {
-      id: "long-strange-trip-patch",
-      name: "Long Strange Trip Embroidered Patch",
-      slug: "long-strange-trip-patch",
-      description: "Iron-on embroidered patch. Winding road, fog, a bolt of lightning. Hand-finished.",
-      price: 14,
-      images: [],
-      dropType: "show_based",
-      relatedArtistId: null,
-      relatedShowId: "grateful-dead-hour",
-      relatedSessionId: null,
-      relatedEventId: null,
-      availability: "limited",
-      dropStart: "2026-04-15",
-      dropEnd: "2026-05-30",
-      urgencyTier: "P2_DAILY",
-      externalStoreUrl: "https://krml.fourthwall.com/long-strange-trip-patch"
-    },
-    {
-      id: "del-mccoury-collab-patch",
-      name: "Del McCoury × KRML Session Patch",
-      slug: "del-mccoury-krml-patch",
-      description: "Made to mark the session. 2\" embroidered patch. Limited to 150 units.",
-      price: 18,
-      images: [],
-      dropType: "session_based",
-      relatedArtistId: "del-mccoury",
       relatedShowId: null,
-      relatedSessionId: "session-del-mccoury-2025",
-      relatedEventId: "del-mccoury-sunset-center",
-      availability: "limited",
-      dropStart: "2025-11-08",
-      dropEnd: "2026-06-01",
-      urgencyTier: "P3_FEATURED",
-      externalStoreUrl: "https://krml.fourthwall.com/del-mccoury-patch"
+      relatedSessionId: null,
+      relatedEventId: null,
+      availability: "",
+      dropStart: null,
+      dropEnd: null,
+      urgencyTier: "",
+      externalStoreUrl: "https://krml-94-7-shop.fourthwall.com/products/krml-ts"
+    },
+    {
+      id: "warm-krml-hoodie",
+      name: "Warm KRML Hoodie",
+      slug: "warm-krml-hoodie",
+      description: "Show your love for the Locals' Radio Station. Serving Monterey Bay and beyond.",
+      price: 39.95,
+      images: ["https://imgproxy.fourthwall.dev/MXu4x02mffP0PzYBW6z-RcGEVXnqIM_SDEaqpQmiuHI/w:1200/sm:1/enc/ytIYwWzmQGsnsjL4/0qEs9l9LKrON5HgT/IqpU0UlNHoSwcsco/gy6H9S5tgk_EHcC7/dDztKbdHyM5XA7AI/K-1G-Xnu5fHLxS_S/qT9phxNap5FE9g1J/iApu2H_D0h7u1ZWb/gTc7tNJaem6CLo32/eFViXqRRYCEcxAgt/AoNJdSUHJBkg6piA/GDyKxiGXLrfR7ZhY/K-3Seqq84OyKY_6R/ByNkJMOCZ0zb3scI/Wl0MhU0RQWE.png"],
+      dropType: "",
+      relatedArtistId: null,
+      relatedShowId: null,
+      relatedSessionId: null,
+      relatedEventId: null,
+      availability: "",
+      dropStart: null,
+      dropEnd: null,
+      urgencyTier: "",
+      externalStoreUrl: "https://krml-94-7-shop.fourthwall.com/products/warm-krml-hoodie"
+    },
+    {
+      id: "krml-tote-bag",
+      name: "KRML Tote Bag",
+      slug: "krml-tote-bag",
+      description: "Show your love for the Locals' Radio Station. Serving Monterey Bay and beyond.",
+      price: 24.35,
+      images: ["https://imgproxy.fourthwall.dev/7Xb1-KD6EeR2lp-3O0XbuNiVd15IBh03XiqfaJmw5xo/w:1200/sm:1/enc/vzeJgaWcGjrwjyAz/cb4Wblqni9_SZpf8/4BtxHocO620dgSLX/4lNlz2wFFAnLkh0C/ub0FVKka7SnaGWMq/INbIbZb0ZxKr9xWn/fNEJjwTUav2MTCg5/l_RqlzOJp0v8lalE/VVyXwS0DvbSKYfAm/znNNAKhvo6aEmk7s/QFSye4UwGbE3rrHp/x_issInP47_bqeeZ/wrmdlDrpjA6nAAeg/ihGLFK3-AvYdHNZg/RS1DMv9qXkU.png"],
+      dropType: "",
+      relatedArtistId: null,
+      relatedShowId: null,
+      relatedSessionId: null,
+      relatedEventId: null,
+      availability: "",
+      dropStart: null,
+      dropEnd: null,
+      urgencyTier: "",
+      externalStoreUrl: "https://krml-94-7-shop.fourthwall.com/products/krml-tote-bag"
+    },
+    {
+      id: "krml-94-7-stainless-steel-tumbler",
+      name: "KRML 94.7 Stainless Steel Tumbler",
+      slug: "krml-94-7-stainless-steel-tumbler",
+      description: "Eco-friendly 20 oz stainless steel tumbler with KRML 94.7 logo and tree graphic. Includes reusable straw and lid for sustainable beverage enjoyment. Show your love for the Locals' Radio Station. Serving Monterey Bay communities and beyond.",
+      price: 26.99,
+      images: ["https://imgproxy.fourthwall.dev/fWxHsNDUPtOk8YXHUVlfWjjyb8ISTwofhPmurzhzv0c/w:1200/sm:1/enc/IAUlE9iN5rXOABdB/wYFFcc27_CDsGsAB/zOuEttuIkYJ3Slci/FdV-3Z--MjTZAKeD/89XFGtN7UWFBMRYo/0EziuWYMVNY9J-RX/iA_SRTteJdngSnTs/LOReOUuusyqR7_eQ/OxjFWvNSRn_Jtd9w/7fncBc2sCfEaKjDx/tkkZ2HGC956k8H_2/xm9-psKrofgy4HsH/q5BtWJBE76yaVQPK/bbgMW2QyamyZySCd/Php4i0k87wY.png"],
+      dropType: "",
+      relatedArtistId: null,
+      relatedShowId: null,
+      relatedSessionId: null,
+      relatedEventId: null,
+      availability: "",
+      dropStart: null,
+      dropEnd: null,
+      urgencyTier: "",
+      externalStoreUrl: "https://krml-94-7-shop.fourthwall.com/products/krml-94-7-stainless-steel-tumbler"
     }
   ],
 
@@ -897,19 +767,531 @@ function getArtist(id) {
   return KRML_DATA.artists.find(a => a.id === id) || null;
 }
 
-// Utility: format date/time
-function formatEventTime(isoString) {
-  const d = new Date(isoString);
-  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+// Utility: format date/time (always shown in Pacific time, wherever the reader is)
+function formatEventTime(isoString, allDay = false) {
+  const p = pacificParts(new Date(isoString));
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const day = days[d.getDay()];
-  const month = months[d.getMonth()];
-  const date = d.getDate();
-  let hours = d.getHours();
-  const mins = d.getMinutes().toString().padStart(2, "0");
-  const ampm = hours >= 12 ? "pm" : "am";
-  hours = hours % 12 || 12;
-  return `${day} ${month} ${date} · ${hours}:${mins}${ampm}`;
+  const dateStr = `${p.weekday} ${months[p.mo - 1]} ${p.d}`;
+  if (allDay) return dateStr;
+  const ampm = p.h >= 12 ? "pm" : "am";
+  const hours = p.h % 12 || 12;
+  return `${dateStr} · ${hours}:${String(p.mi).padStart(2, "0")}${ampm}`;
+}
+
+// "Fri Jan 8 · 7:00pm" for an event (date only for all-day events)
+function formatEventWhen(event) {
+  return formatEventTime(event.startDateTime, event.allDay);
+}
+
+// Escape any text before putting it into HTML. Sheet values are always plain text.
+function escapeHTML(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+// "Venue · City" (or the sheet's venue name / address) as plain text
+function getEventVenueLabel(event) {
+  const venue = event.venueId ? getVenue(event.venueId) : null;
+  if (venue) return venue.name + (venue.city ? " · " + venue.city : "");
+  return event.venueName || event.address || "Monterey Bay";
+}
+
+// Only these Series values show as a tag on cards ("Community", "None" etc. are hidden)
+const EVENT_TAG_SERIES = ["Road to January 21", "KRML Sessions"];
+function getEventSeriesTag(event) {
+  const s = String((event && event.series) || "").trim().toLowerCase();
+  return EVENT_TAG_SERIES.find(x => x.toLowerCase() === s) || "";
+}
+
+// Series tag for cards; "Road to January 21" links to the grand opener page
+function getEventSeriesTagHTML(event, className = "tag") {
+  const label = getEventSeriesTag(event);
+  if (!label) return "";
+  if (label === "Road to January 21") {
+    return `<a class="${className} tag--series-link" href="/grand-opener/" onclick="event.stopPropagation(); krmlTrack('series_tag_click',{series:'road-to-january-21'})">${escapeHTML(label)}</a>`;
+  }
+  return `<span class="${className}">${escapeHTML(label)}</span>`;
+}
+
+// Short audience note for cards, or "" for public events
+function getEventAudienceLabel(event) {
+  if (!event.audience || event.audience === "Public") return "";
+  if (event.audience === "Public with member early access") return "Member early access";
+  return event.audience;
+}
+
+/**
+ * Credit line for events listed by an outside organization.
+ * Returns "" when the event has no source, so those events render unchanged.
+ */
+function getEventSourceCredit(event, className = "event-source") {
+  const src = event && event.source;
+  if (!src || !src.name) return "";
+  const id = String(event.id || "").replace(/[^a-z0-9_-]/gi, "");
+  const link = /^https?:\/\//i.test(src.url || "")
+    ? ` · <a href="${escapeHTML(src.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); krmlTrack('event_source_click', {id:'${id}'})">View full listing</a>`
+    : "";
+  return `<p class="${className}">Listing from ${escapeHTML(src.name)}${link}</p>`;
+}
+
+// ============================================================
+// EVENTS FEED — Content-Sheet "Website" tab, published as CSV
+// ============================================================
+const KRML_EVENTS_FEED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSCpu6ehLVf5VuQAIXTzrY_MAXSc8uljLm6n6Z_D6Aqb3iJhS_xVabKtKV-1N62Jeq_kMESNhwJxmwP/pub?gid=2&single=true&output=csv";
+const KRML_TZ = "America/Los_Angeles";
+const EVENT_CREDIT_SOURCES = ["Good Times", "Santa Cruz Works", "Partner venue"];
+const EVENT_AUDIENCES = ["Public", "Members only", "Public with member early access"];
+// Place names matched in an event's venue/address for the /go/ location filter (most specific first)
+const EVENT_PLACES = ["Carmel Valley", "Carmel", "Big Sur", "Pacific Grove", "Monterey", "Marina", "Seaside", "Salinas", "Santa Cruz"];
+
+// RFC 4180-style CSV parser: quoted fields, "" escapes, commas and line breaks inside quotes
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  let s = String(text || "");
+  if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1); // byte-order mark
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (s[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; }
+      } else {
+        field += c;
+      }
+    } else if (c === '"') {
+      inQuotes = true;
+    } else if (c === ",") {
+      row.push(field); field = "";
+    } else if (c === "\n" || c === "\r") {
+      if (c === "\r" && s[i + 1] === "\n") i++;
+      row.push(field); rows.push(row);
+      row = []; field = "";
+    } else {
+      field += c;
+    }
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(v => v.trim() !== ""));
+}
+
+// Pacific-time helpers
+const pacificFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: KRML_TZ, hourCycle: "h23", weekday: "short",
+  year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
+});
+function pacificParts(date) {
+  const p = {};
+  pacificFormatter.formatToParts(date).forEach(x => { p[x.type] = x.value; });
+  return { y: +p.year, mo: +p.month, d: +p.day, h: (+p.hour) % 24, mi: +p.minute, weekday: p.weekday };
+}
+// Pacific wall-clock time -> Date (handles PST/PDT)
+function pacificToDate(y, mo, d, h = 0, mi = 0) {
+  const wanted = Date.UTC(y, mo - 1, d, h, mi);
+  let t = wanted;
+  for (let i = 0; i < 3; i++) {
+    const p = pacificParts(new Date(t));
+    const shown = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi);
+    if (shown === wanted) break;
+    t += wanted - shown;
+  }
+  return new Date(t);
+}
+// A Pacific calendar day, offset by addDays, at the given hour
+function pacificDayAt(date, addDays = 0, hour = 0) {
+  const p = pacificParts(date);
+  const u = new Date(Date.UTC(p.y, p.mo - 1, p.d + addDays));
+  return pacificToDate(u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate(), hour, 0);
+}
+function pacificDayKey(date) {
+  const p = pacificParts(date);
+  return p.y + "-" + p.mo + "-" + p.d;
+}
+
+// Dates: "Fri Jan 8, 2027", "Jan 8, 2027", "January 8 2027", "2027-01-08", "1/8/2027"
+function parseSheetDate(value) {
+  const s = String(value || "").trim();
+  const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  let m, y, mo, d;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) { y = +m[3]; mo = +m[1]; d = +m[2]; }
+  else if ((m = s.match(/^(?:[A-Za-z]+\.?,?\s+)?([A-Za-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/))) {
+    mo = months[m[1].slice(0, 3).toLowerCase()]; d = +m[2]; y = +m[3];
+  }
+  if (!y || !mo || !d) return null;
+  const check = new Date(Date.UTC(y, mo - 1, d));
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) return null;
+  return { y, mo, d };
+}
+
+// Times: "7:00 PM", "7pm", "7:30 p.m.", "19:00", "noon"
+function parseSheetTime(value) {
+  const s = String(value || "").trim().toLowerCase().replace(/\./g, "").replace(/\s+/g, " ");
+  if (!s) return null;
+  if (s === "noon") return { h: 12, mi: 0 };
+  if (s === "midnight") return { h: 0, mi: 0 };
+  const m = s.match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(am|pm|a|p)?$/);
+  if (!m) return null;
+  let h = +m[1];
+  const mi = +(m[2] || 0);
+  if (m[3]) {
+    if (h < 1 || h > 12) return null;
+    if (m[3][0] === "p" && h !== 12) h += 12;
+    if (m[3][0] === "a" && h === 12) h = 0;
+  } else if (m[2] === undefined) {
+    return null; // a bare "7" is ambiguous
+  }
+  if (h > 23 || mi > 59) return null;
+  return { h, mi };
+}
+
+// Only http(s) links are ever used
+function safeHttpUrl(value) {
+  const s = String(value || "").trim();
+  return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : null;
+}
+
+function slugify(value) {
+  return String(value || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "").slice(0, 60) || "event";
+}
+
+// One CSV row (as { header: value }) -> event, or null if it can't be shown
+function mapSheetRowToEvent(rec) {
+  const get = key => String(rec[key] == null ? "" : rec[key]).trim();
+  // Published rows are shown; Cancelled rows are shown as cancelled; everything else is skipped
+  const status = get("status").toLowerCase();
+  if (status !== "published" && status !== "cancelled" && status !== "canceled") return null;
+  const name = get("title");
+  const date = parseSheetDate(get("start date"));
+  if (!name || !date) return null;
+
+  const startTime = parseSheetTime(get("start time"));
+  const endTime = parseSheetTime(get("end time"));
+  const start = pacificToDate(date.y, date.mo, date.d, startTime ? startTime.h : 0, startTime ? startTime.mi : 0);
+  let end = null;
+  if (startTime && endTime) {
+    end = pacificToDate(date.y, date.mo, date.d, endTime.h, endTime.mi);
+    if (end <= start) end = pacificToDate(date.y, date.mo, date.d + 1, endTime.h, endTime.mi); // runs past midnight
+  }
+
+  const venueName = get("venue");
+  const address = get("address");
+  const venue = venueName
+    ? KRML_DATA.venues.find(v => v.name.toLowerCase() === venueName.toLowerCase()) || null
+    : null;
+  const placeText = [venueName, address, venue ? venue.city : ""].join(" ").toLowerCase();
+  const place = EVENT_PLACES.find(p => placeText.includes(p.toLowerCase()));
+
+  const audienceRaw = get("audience");
+  const audience = EVENT_AUDIENCES.find(a => a.toLowerCase() === audienceRaw.toLowerCase()) || audienceRaw || "Public";
+
+  const capacityNum = parseInt(get("capacity").replace(/[^0-9]/g, ""), 10);
+  const series = get("series");
+
+  const sourceRaw = get("source");
+  const creditName = EVENT_CREDIT_SOURCES.find(s => s.toLowerCase() === sourceRaw.toLowerCase());
+  const source = creditName
+    ? { name: creditName === "Partner venue" ? (venueName || "Partner venue") : creditName, url: safeHttpUrl(get("source link")) }
+    : null;
+
+  return {
+    id: slugify(name) + "-" + date.y + "-" + String(date.mo).padStart(2, "0") + "-" + String(date.d).padStart(2, "0"),
+    name,
+    slug: slugify(name),
+    summary: get("short summary"),
+    description: get("description"),
+    startDateTime: start.toISOString(),
+    endDateTime: end ? end.toISOString() : null,
+    allDay: !startTime,
+    venueId: venue ? venue.id : null,
+    venueName,
+    address,
+    locationTags: place ? [place] : [],
+    audience,
+    ticketUrl: safeHttpUrl(get("rsvp link")),
+    capacity: Number.isFinite(capacityNum) ? capacityNum : null,
+    series,
+    tags: series ? [series] : [],
+    image: get("image rights ok").toUpperCase() === "TRUE" ? safeHttpUrl(get("image link")) : null,
+    source,
+    category: "",
+    artistIds: [],
+    featured: false,
+    cancelled: status !== "published",
+    urgencyTier: "P3_FEATURED"
+  };
+}
+
+// Whole CSV -> sorted events (Published rows only)
+function eventsFromCSV(text, now = new Date()) {
+  const rows = parseCSV(text);
+  if (!rows.length) return [];
+  // "Short summary (1 line, for cards)" -> "short summary"
+  const headers = rows[0].map(h => h.trim().toLowerCase().replace(/\s*\(.*\)\s*$/, ""));
+  if (!headers.includes("status") || !headers.includes("title") || !headers.includes("start date")) {
+    throw new Error("Events feed is missing the Status, Title or Start date column");
+  }
+  const seen = {};
+  const todayKey = pacificDayKey(now);
+  return rows.slice(1)
+    .map(cells => {
+      const rec = {};
+      headers.forEach((h, i) => { rec[h] = cells[i]; });
+      return mapSheetRowToEvent(rec);
+    })
+    .filter(Boolean)
+    .map(e => {
+      seen[e.id] = (seen[e.id] || 0) + 1;
+      if (seen[e.id] > 1) e.id += "-" + seen[e.id];
+      e.urgencyTier = pacificDayKey(new Date(e.startDateTime)) === todayKey ? "P2_DAILY" : "P3_FEATURED";
+      return e;
+    })
+    .sort((a, b) => new Date(a.startDateTime) - new Date(b.startDateTime));
+}
+
+// Fetch the feed once per page. Resolves to KRML_DATA.events (possibly empty) and never rejects.
+// A page may set window.KRML_EVENTS_FEED_URL before loading data.js to use another feed.
+// Backups, tried in order when the live feed fails: the nightly copy written by
+// .github/workflows/events-backup.yml (events-backup branch), then the copy in this repo.
+const KRML_EVENTS_BACKUP_URLS = [
+  "https://raw.githubusercontent.com/KRML-Radio/krml-website/events-backup/content/events-backup.csv",
+  "/content/events-backup.csv"
+];
+let krmlEventsPromise = null;
+function loadEvents() {
+  if (krmlEventsPromise) return krmlEventsPromise;
+  const url = (typeof window !== "undefined" && window.KRML_EVENTS_FEED_URL) || KRML_EVENTS_FEED_URL;
+  // Live feed first; if it fails, the nightly backup, then the copy deployed with the site
+  const sources = [url].concat(KRML_EVENTS_BACKUP_URLS);
+  const fetchCSV = src => {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 10000) : null;
+    return fetch(src, controller ? { signal: controller.signal } : undefined)
+      .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status + " from " + src);
+        return res.text();
+      })
+      .finally(() => { if (timer) clearTimeout(timer); });
+  };
+  const trySource = i => fetchCSV(sources[i])
+    .then(text => {
+      KRML_DATA.events = eventsFromCSV(text);
+      KRML_DATA.eventsStatus = i === 0 ? "loaded" : "backup";
+      if (i > 0) console.warn("KRML: events feed unavailable, showing the backup from " + sources[i]);
+    })
+    .catch(err => {
+      if (i + 1 < sources.length) return trySource(i + 1);
+      KRML_DATA.events = [];
+      KRML_DATA.eventsStatus = "error";
+      console.warn("KRML: events feed and backups unavailable —", err && err.message);
+    });
+  krmlEventsPromise = trySource(0).then(() => KRML_DATA.events);
+  return krmlEventsPromise;
+}
+
+// When an event stops being shown: its end, else its start; all-day events last the whole day
+function getEventCutoff(event) {
+  if (event.endDateTime) return new Date(event.endDateTime);
+  if (event.allDay) return pacificDayAt(new Date(event.startDateTime), 1, 0);
+  return new Date(event.startDateTime);
+}
+
+// Events that aren't over yet, soonest first
+function getUpcomingEvents(now = new Date()) {
+  return KRML_DATA.events.filter(e => getEventCutoff(e) >= now);
+}
+
+// Date windows used by the Tonight / Weekend / This Week filters (Pacific time)
+function getEventWindowEnd(filter, now = new Date()) {
+  if (filter === "tonight") return pacificDayAt(now, 1, 4); // until 4am tomorrow
+  if (filter === "weekend") {
+    const order = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const wd = order.indexOf(pacificParts(now).weekday);
+    const toMonday = ((8 - wd) % 7) || 7;
+    return pacificDayAt(now, toMonday, 4); // through Sunday night
+  }
+  if (filter === "week") return pacificDayAt(now, 7, 4);
+  return null;
+}
+function getEventsInWindow(filter, now = new Date()) {
+  const end = getEventWindowEnd(filter, now);
+  if (!end) return getUpcomingEvents(now);
+  const endDay = pacificDayAt(end, 0, 0); // all-day events only count for days fully inside the window
+  return getUpcomingEvents(now).filter(e => new Date(e.startDateTime) < (e.allDay ? endDay : end));
+}
+
+// ============================================================
+// CANCELLED EVENTS + ADD TO CALENDAR
+// ============================================================
+// "Cancelled" pill for cards and calendar rows ("" for normal events)
+function getEventCancelledLabel(event, className = "event-cancelled") {
+  return event && event.cancelled ? `<span class="${className}">Cancelled</span>` : "";
+}
+
+// Title text, struck through (with a screen-reader note) when cancelled
+function getEventTitleHTML(event) {
+  const name = escapeHTML(event.name);
+  return event.cancelled ? `<s class="event-title-cancelled">${name}</s>` : name;
+}
+
+// End used for calendars: the sheet's End time, else 2 hours after the start
+function getEventCalendarEnd(event) {
+  return event.endDateTime ? new Date(event.endDateTime) : new Date(new Date(event.startDateTime).getTime() + 2 * 3600000);
+}
+
+function calendarUTCStamp(date) {
+  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+
+function calendarDayStamp(date, addDays = 0) {
+  const p = pacificParts(date);
+  const u = new Date(Date.UTC(p.y, p.mo - 1, p.d + addDays));
+  return u.getUTCFullYear() + String(u.getUTCMonth() + 1).padStart(2, "0") + String(u.getUTCDate()).padStart(2, "0");
+}
+
+function getEventLocationText(event) {
+  const label = getEventVenueLabel(event);
+  return [label === "Monterey Bay" ? "" : label, event.address].filter(Boolean).join(", ") || "Monterey Bay, CA";
+}
+
+function getEventPageUrl(event) {
+  return "https://krml.com/go/#event-" + event.id;
+}
+
+// Google Calendar "add event" link (times in UTC; all-day events as dates)
+function getGoogleCalendarUrl(event) {
+  const start = new Date(event.startDateTime);
+  const dates = event.allDay
+    ? calendarDayStamp(start) + "/" + calendarDayStamp(start, 1)
+    : calendarUTCStamp(start) + "/" + calendarUTCStamp(getEventCalendarEnd(event));
+  const details = [event.summary || event.description, "More: " + getEventPageUrl(event)].filter(Boolean).join("\n\n");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent(event.name)
+    + "&dates=" + dates
+    + "&ctz=" + encodeURIComponent(KRML_TZ)
+    + "&details=" + encodeURIComponent(details)
+    + "&location=" + encodeURIComponent(getEventLocationText(event));
+}
+
+function icsEscape(value) {
+  return String(value || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+}
+
+// Long .ics lines are folded at 75 characters
+function icsFold(line) {
+  const out = [];
+  while (line.length > 75) { out.push(line.slice(0, 75)); line = " " + line.slice(75); }
+  out.push(line);
+  return out.join("\r\n");
+}
+
+function getEventICS(event) {
+  const start = new Date(event.startDateTime);
+  const lines = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//KRML 94.7//krml.com//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:" + event.id + "@krml.com",
+    "DTSTAMP:" + calendarUTCStamp(new Date()),
+    event.allDay ? "DTSTART;VALUE=DATE:" + calendarDayStamp(start) : "DTSTART:" + calendarUTCStamp(start),
+    event.allDay ? "DTEND;VALUE=DATE:" + calendarDayStamp(start, 1) : "DTEND:" + calendarUTCStamp(getEventCalendarEnd(event)),
+    "SUMMARY:" + icsEscape(event.name),
+    "DESCRIPTION:" + icsEscape([event.summary || event.description, getEventPageUrl(event)].filter(Boolean).join("\n\n")),
+    "LOCATION:" + icsEscape(getEventLocationText(event)),
+    "URL:" + getEventPageUrl(event),
+    "STATUS:" + (event.cancelled ? "CANCELLED" : "CONFIRMED"),
+    "END:VEVENT", "END:VCALENDAR"
+  ];
+  return lines.map(icsFold).join("\r\n") + "\r\n";
+}
+
+// Builds the .ics file in the browser and downloads it
+function downloadEventICS(id) {
+  const event = getEvent(id);
+  if (!event) return;
+  const blob = new Blob([getEventICS(event)], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (event.slug || "krml-event") + ".ics";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  krmlTrack("event_add_to_calendar", { id, type: "ics" });
+}
+
+// "Add to calendar: Google · Apple/Outlook (.ics)" links; none for cancelled events
+function getAddToCalendarHTML(event, className = "event-addcal") {
+  if (!event || event.cancelled) return "";
+  const id = String(event.id).replace(/[^a-z0-9_-]/gi, "");
+  return `<p class="${className}" onclick="event.stopPropagation()">Add to calendar:
+    <a href="${escapeHTML(getGoogleCalendarUrl(event))}" target="_blank" rel="noopener" onclick="krmlTrack('event_add_to_calendar',{id:'${id}',type:'google'})">Google</a> ·
+    <a href="#" role="button" onclick="event.preventDefault(); downloadEventICS('${id}')">Apple / Outlook (.ics)</a></p>`;
+}
+
+// ============================================================
+// NEWSLETTER (Bay Notes, via Kit) + EVENT SUBMISSIONS
+// ============================================================
+// Kit form embed: <script async data-uid="33fc4bf636" src="https://krml.kit.com/33fc4bf636/index.js">
+// Set KRML_KIT_FORM_UID to "" to show a TODO placeholder instead of the form.
+const KRML_KIT_FORM_UID = "33fc4bf636";
+const KRML_KIT_FORM_SRC = "https://krml.kit.com/" + KRML_KIT_FORM_UID + "/index.js";
+// Kit newsletter archive ("" = none yet; the /newsletter/ page hides the archive link)
+const KRML_NEWSLETTER_ARCHIVE_URL = "https://krml.kit.com/profile";
+// "Submit an event" Google Form (opens in a new tab)
+const KRML_SUBMIT_EVENT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform";
+
+// Fills every <div data-newsletter-slot> with the Kit signup form.
+// Kit's script replaces each <script data-uid="…"> it finds with the form.
+function mountNewsletterForms(root) {
+  (root || document).querySelectorAll("[data-newsletter-slot]:not([data-mounted])").forEach(slot => {
+    slot.setAttribute("data-mounted", "1");
+    if (!KRML_KIT_FORM_UID) {
+      slot.innerHTML = '<p class="newsletter-todo">TODO: newsletter signup goes here (Kit embed code not set in data.js)</p>';
+      return;
+    }
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-uid", KRML_KIT_FORM_UID);
+    s.src = KRML_KIT_FORM_SRC;
+    slot.appendChild(s);
+  });
+}
+
+// After an RSVP click (links marked data-rsvp), offer Bay Notes once per visit
+function showNewsletterPrompt(source) {
+  try { if (sessionStorage.getItem("krml_nl_prompt")) return; sessionStorage.setItem("krml_nl_prompt", "1"); } catch (e) {}
+  if (document.getElementById("nlPrompt")) return;
+  const box = document.createElement("div");
+  box.id = "nlPrompt";
+  box.className = "nl-prompt";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-labelledby", "nlPromptTitle");
+  box.innerHTML = `
+    <button type="button" class="nl-prompt-close" aria-label="Close" onclick="document.getElementById('nlPrompt').remove()">×</button>
+    <p class="nl-prompt-eyebrow">You're going? Nice.</p>
+    <p class="nl-prompt-title" id="nlPromptTitle">Get Bay Notes, KRML's weekly email about what's on around the Bay.</p>
+    <div data-newsletter-slot></div>
+    <p class="nl-prompt-legal">Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>`;
+  document.body.appendChild(box);
+  mountNewsletterForms(box);
+  krmlTrack("newsletter_prompt_shown", { source: source || "rsvp" });
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[data-rsvp]");
+    if (a) setTimeout(() => showNewsletterPrompt("rsvp"), 300);
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mountNewsletterForms());
+  else mountNewsletterForms();
+}
+
+// Friendly empty state used on /go/, the homepage and /stay/
+function getEventsEmptyStateHTML(className = "events-empty") {
+  return `<div class="${className}" role="status">
+    <p class="${className}-title">New events are coming soon.</p>
+    <p class="${className}-desc"><a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Join the newsletter</a> to hear first.</p>
+  </div>`;
 }
 
 // Analytics hook (stub for Cultural Pulse)
@@ -925,4 +1307,12 @@ if (typeof window !== "undefined") {
   window.__krml_analytics = [];
   window.KRML_DATA = KRML_DATA;
   window.krmlTrack = krmlTrack;
+  window.getEventSourceCredit = getEventSourceCredit;
+  window.getEventSeriesTag = getEventSeriesTag;
+  window.getEventSeriesTagHTML = getEventSeriesTagHTML;
+  window.loadEvents = loadEvents;
+  window.getAddToCalendarHTML = getAddToCalendarHTML;
+  window.downloadEventICS = downloadEventICS;
+  window.mountNewsletterForms = mountNewsletterForms;
+  window.showNewsletterPrompt = showNewsletterPrompt;
 }

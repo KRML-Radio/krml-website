@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Join KRML — Soundtrack Club · Monterey Bay</title>
   <meta name="description" content="Join the KRML Soundtrack Club. Stay part of Monterey Bay, wherever you are. Early sessions, member playlists, local perks.">
+  <!-- Search and sharing -->
+  <link rel="canonical" href="https://krml.com/membership/">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KRML 94.7">
+  <meta property="og:title" content="Join KRML — Soundtrack Club · Monterey Bay">
+  <meta property="og:description" content="Join the KRML Soundtrack Club. Stay part of Monterey Bay, wherever you are. Early sessions, member playlists, local perks.">
+  <meta property="og:url" content="https://krml.com/membership/">
+  <meta property="og:image" content="https://krml.com/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Join KRML — Soundtrack Club · Monterey Bay">
+  <meta name="twitter:description" content="Join the KRML Soundtrack Club. Stay part of Monterey Bay, wherever you are. Early sessions, member playlists, local perks.">
+  <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
   <style>
@@ -70,9 +87,9 @@
     .player-play-btn:hover{transform:scale(1.08);background:var(--color-gold-light)}
     .player-info{flex:1;min-width:0}
     .player-track{font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .player-meta{font-size:.75rem;color:rgba(245,243,239,.6)}
+    .player-meta{font-size:.75rem;color:rgba(245,243,239,.7)}
     .player-meta span{color:var(--color-gold)}
-    .player-live{display:flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.5);flex-shrink:0}
+    .player-live{display:flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.7);flex-shrink:0}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
     .dot{width:6px;height:6px;border-radius:50%;background:#e74c3c;animation:pulse 2s infinite}
 
@@ -150,7 +167,7 @@
     }
     .hero-sub{
       font-size:clamp(1rem,2vw,1.1875rem);
-      color:rgba(245,243,239,.6);line-height:1.65;
+      color:rgba(245,243,239,.7);line-height:1.65;
       margin-bottom:var(--space-5);max-width:520px;margin-left:auto;margin-right:auto;
     }
     .hero-ctas{display:flex;gap:var(--space-2);justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-5)}
@@ -181,7 +198,7 @@
       background:linear-gradient(135deg,#2F5D62,#1a3a40);
     }
     .proof-avatar:first-child{margin-left:0}
-    .proof-text{font-size:.8125rem;color:rgba(245,243,239,.5)}
+    .proof-text{font-size:.8125rem;color:rgba(245,243,239,.7)}
     .proof-text strong{color:rgba(245,243,239,.8)}
 
     /* ============================================================
@@ -277,7 +294,7 @@
       font-size:.875rem;margin-bottom:var(--space-3);
       font-style:italic;
     }
-    .pricing-card--featured .pricing-card-emotional{color:rgba(245,243,239,.6)}
+    .pricing-card--featured .pricing-card-emotional{color:rgba(245,243,239,.7)}
     .pricing-card:not(.pricing-card--featured) .pricing-card-emotional{color:var(--color-text-muted)}
 
     .pricing-card-price{
@@ -290,14 +307,14 @@
     .pricing-card-interval{
       font-size:.8125rem;margin-bottom:var(--space-3);
     }
-    .pricing-card--featured .pricing-card-interval{color:rgba(245,243,239,.45)}
+    .pricing-card--featured .pricing-card-interval{color:rgba(245,243,239,.7)}
     .pricing-card:not(.pricing-card--featured) .pricing-card-interval{color:var(--color-text-muted)}
     .pricing-card-annual-note{
       font-size:.75rem;margin-bottom:var(--space-4);
       display:none;
     }
     .pricing-card-annual-note.visible{display:block}
-    .pricing-card--featured .pricing-card-annual-note{color:rgba(245,243,239,.5)}
+    .pricing-card--featured .pricing-card-annual-note{color:rgba(245,243,239,.7)}
     .pricing-card:not(.pricing-card--featured) .pricing-card-annual-note{color:var(--color-text-muted)}
 
     .pricing-divider{
@@ -329,7 +346,7 @@
     .pricing-card-fine{
       font-size:.75rem;text-align:center;margin-top:var(--space-2);
     }
-    .pricing-card--featured .pricing-card-fine{color:rgba(245,243,239,.3)}
+    .pricing-card--featured .pricing-card-fine{color:rgba(245,243,239,.7)}
     .pricing-card:not(.pricing-card--featured) .pricing-card-fine{color:var(--color-text-muted)}
 
     /* Curator card — special treatment */
@@ -339,15 +356,15 @@
       color:var(--color-sand);
     }
     .pricing-card--curator:hover{box-shadow:0 8px 32px rgba(201,166,107,.15)}
-    .pricing-card--curator .pricing-card-emotional{color:rgba(245,243,239,.55)}
+    .pricing-card--curator .pricing-card-emotional{color:rgba(245,243,239,.7)}
     .pricing-card--curator .pricing-card-price{color:var(--color-gold)}
-    .pricing-card--curator .pricing-card-interval{color:rgba(245,243,239,.4)}
+    .pricing-card--curator .pricing-card-interval{color:rgba(245,243,239,.7)}
     .pricing-card--curator .pricing-divider{background:rgba(201,166,107,.15)}
     .pricing-card--curator .pricing-benefit{color:rgba(245,243,239,.75)}
     .pricing-card--curator .pricing-check{background:rgba(201,166,107,.15);color:var(--color-gold)}
     .pricing-card--curator .pricing-card-cta{background:var(--color-gold);color:var(--color-charcoal)}
     .pricing-card--curator .pricing-card-cta:hover{background:var(--color-gold-light)}
-    .pricing-card--curator .pricing-card-fine{color:rgba(245,243,239,.25)}
+    .pricing-card--curator .pricing-card-fine{color:rgba(245,243,239,.7)}
     .pricing-card-requires{
       font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
       color:var(--color-gold);opacity:.7;margin-bottom:var(--space-3);display:flex;align-items:center;gap:5px;
@@ -364,7 +381,7 @@
     }
     .ladder-eyebrow{
       font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-      color:rgba(245,243,239,.3);margin-bottom:var(--space-4);
+      color:rgba(245,243,239,.7);margin-bottom:var(--space-4);
     }
     .ladder-steps{
       display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;
@@ -381,10 +398,10 @@
       color:var(--color-gold);
     }
     .ladder-step-price{
-      font-size:.75rem;color:rgba(245,243,239,.3);margin-top:3px;
+      font-size:.75rem;color:rgba(245,243,239,.7);margin-top:3px;
     }
     .ladder-arrow{
-      font-size:1rem;color:rgba(245,243,239,.15);flex-shrink:0;
+      font-size:1rem;color:rgba(245,243,239,.7);flex-shrink:0;
     }
 
     /* ── Living archive section ── */
@@ -444,7 +461,7 @@
     .meaning-inner{max-width:800px;margin:0 auto;text-align:center}
     .meaning-label{
       font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-      color:rgba(245,243,239,.35);margin-bottom:var(--space-4);
+      color:rgba(245,243,239,.7);margin-bottom:var(--space-4);
     }
     .meaning-pullquote{
       font-family:var(--font-serif);
@@ -454,7 +471,7 @@
     }
     .meaning-pullquote em{color:var(--color-gold);font-style:normal}
     .meaning-body{
-      font-size:.9375rem;color:rgba(245,243,239,.55);line-height:1.8;
+      font-size:.9375rem;color:rgba(245,243,239,.7);line-height:1.8;
       margin-bottom:var(--space-5);max-width:600px;margin-left:auto;margin-right:auto;
     }
     /* Radio stations graphic — decorative */
@@ -479,7 +496,7 @@
       50%{height:100%;top:0}
       100%{height:0%;top:100%}
     }
-    .meaning-graphic-city{font-size:.6875rem;color:rgba(245,243,239,.3);letter-spacing:.06em}
+    .meaning-graphic-city{font-size:.6875rem;color:rgba(245,243,239,.7);letter-spacing:.06em}
 
     /* ============================================================
        MEMBER VOICES (testimonials)
@@ -595,7 +612,7 @@
     .final-cta-content{position:relative;z-index:1;max-width:600px;margin:0 auto}
     .final-cta-freq{
       font-family:var(--font-serif);font-size:clamp(4rem,10vw,8rem);
-      letter-spacing:.05em;color:rgba(245,243,239,.06);
+      letter-spacing:.05em;color:rgba(245,243,239,.7);
       line-height:1;margin-bottom:var(--space-4);
       user-select:none;
     }
@@ -605,9 +622,9 @@
       line-height:1.15;margin-bottom:var(--space-3);
     }
     .final-cta-desc{
-      font-size:.9375rem;color:rgba(245,243,239,.55);line-height:1.7;margin-bottom:var(--space-5);
+      font-size:.9375rem;color:rgba(245,243,239,.7);line-height:1.7;margin-bottom:var(--space-5);
     }
-    .final-cta-fine{font-size:.75rem;color:rgba(245,243,239,.25);margin-top:var(--space-3)}
+    .final-cta-fine{font-size:.75rem;color:rgba(245,243,239,.7);margin-top:var(--space-3)}
 
     /* ============================================================
        FOOTER
@@ -615,14 +632,14 @@
     .footer{
       background:var(--color-charcoal);
       border-top:1px solid rgba(255,255,255,.07);
-      padding:var(--space-4) 0;font-size:.8125rem;color:rgba(245,243,239,.35);
+      padding:var(--space-4) 0;font-size:.8125rem;color:rgba(245,243,239,.7);
     }
     .footer-inner{display:flex;flex-direction:column;gap:var(--space-3)}
     @media(min-width:640px){.footer-inner{flex-direction:row;align-items:center;justify-content:space-between}}
-    .footer-logo{font-family:var(--font-serif);font-size:1.25rem;letter-spacing:.08em;color:rgba(245,243,239,.25)}
-    .footer-logo span{color:rgba(201,166,107,.5)}
+    .footer-logo{font-family:var(--font-serif);font-size:1.25rem;letter-spacing:.08em;color:rgba(245,243,239,.7)}
+    .footer-logo span{color:var(--color-gold)}
     .footer-links{display:flex;gap:var(--space-3);flex-wrap:wrap}
-    .footer-links a{color:rgba(245,243,239,.35);transition:color var(--transition)}
+    .footer-links a{color:rgba(245,243,239,.7);transition:color var(--transition)}
     .footer-links a:hover{color:var(--color-sand)}
   
     /* ── MOBILE NAV OVERLAY ── */
@@ -707,6 +724,30 @@
       opacity: 0.5; margin-left: auto;
     }
 
+  
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  
+    /* ── Mobile menu button (opens the existing mobile nav drawer) ── */
+    .nav-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;border:0;background:transparent;color:var(--color-charcoal);cursor:pointer;border-radius:8px}
+    .nav-menu-btn svg{display:block}
+    @media(min-width:768px){.nav-menu-btn{display:none}}
   </style>
 </head>
 <body>
@@ -729,17 +770,19 @@
   <nav class="nav">
     <div class="container">
       <div class="nav-inner">
-        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <ul class="nav-links">
           <li><a href="/listen">Listen</a></li>
           <li><a href="/watch">Watch</a></li>
           <li><a href="/go">Go</a></li>
+          <li><a href="/grand-opener/">Grand Opener</a></li>
           <li><a href="/discover">Discover</a></li>
           <li><a href="/community">Community</a></li>
           <li><a href="/shop">Shop</a></li>
           <li><a href="/partners">Partners</a></li>
         </ul>
-        <a href="/membership" class="nav-join active">Join</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-join active">Join</a>
+        <button type="button" class="nav-menu-btn" aria-label="Open menu" onclick="openMobileNav()"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
       </div>
     </div>
   </nav>
@@ -748,7 +791,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -766,6 +809,10 @@
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Go
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Grand Opener
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -786,7 +833,7 @@
         </a>
       </nav>
       <div class="mobile-drawer-foot">
-        <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Join KRML — from $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
@@ -831,7 +878,7 @@
   </section>
 
   <!-- BENEFITS STRIP -->
-  <div class="benefits-strip" aria-label="Member benefits at a glance">
+  <div class="benefits-strip" role="region" tabindex="0" aria-label="Member benefits at a glance">
     <div class="benefits-strip-inner">
       <div class="benefit-item">
         <div class="benefit-icon">🎬</div>
@@ -984,7 +1031,7 @@
             <div class="meaning-graphic-city">Tokyo</div>
           </div>
         </div>
-        <a href="#pricing" class="btn btn--gold" onclick="krmlTrack('meaning_cta_click')">Join the Soundtrack Club</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--gold" onclick="krmlTrack('meaning_cta_click')">Join the Soundtrack Club</a>
       </div>
     </div>
   </section>
@@ -1034,6 +1081,21 @@
   </section>
 
   <!-- FOOTER -->
+  <!-- BAY NOTES NEWSLETTER (Kit form, mounted by data.js) -->
+  <section class="krml-newsletter-band" aria-labelledby="bayNotesBandTitle">
+    <div class="krml-newsletter-inner">
+      <div>
+        <p class="krml-newsletter-eyebrow">Bay Notes</p>
+        <h2 class="krml-newsletter-title" id="bayNotesBandTitle">The week around Monterey Bay, in your inbox.</h2>
+        <p class="krml-newsletter-desc">One email a week from KRML: shows worth catching, new sessions, and what's on around the Bay. <a href="/newsletter/">About Bay Notes</a></p>
+      </div>
+      <div>
+        <div data-newsletter-slot></div>
+        <p class="krml-newsletter-legal">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
@@ -1045,6 +1107,7 @@
           <a href="/go">Events</a>
           <a href="/shop">Shop</a>
           <a href="/partners">Partners</a>
+          <a href="/privacy/">Privacy</a>
         </div>
         <span>© 2026 KRML · Monterey Bay</span>
       </div>
@@ -1124,8 +1187,10 @@
 
     function handleJoin(tierId, billing) {
       krmlTrack("membership_join_click", { tier: tierId, billing });
-      // TODO: wire to payment processor (Stripe, etc.)
-      alert("Membership sign-up coming soon. Thank you for your interest in supporting KRML.");
+      // Curator Sessions ("Inquire About a Session") has no destination yet; it only records the click.
+      if (tierId === "soundtrack-club" || tierId === "inner-circle") {
+        window.location.href = "https://krml-94-7-shop.fourthwall.com/supporters";
+      }
     }
 
     // ============================================================

@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop — KRML 94.7 Monterey Bay</title>
   <meta name="description" content="KRML merch. Show-based drops, session limited editions, and everyday station wear. Ships from Monterey Bay.">
+  <!-- Search and sharing -->
+  <link rel="canonical" href="https://krml.com/shop/">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KRML 94.7">
+  <meta property="og:title" content="Shop — KRML 94.7 Monterey Bay">
+  <meta property="og:description" content="KRML merch. Show-based drops, session limited editions, and everyday station wear. Ships from Monterey Bay.">
+  <meta property="og:url" content="https://krml.com/shop/">
+  <meta property="og:image" content="https://krml.com/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shop — KRML 94.7 Monterey Bay">
+  <meta name="twitter:description" content="KRML merch. Show-based drops, session limited editions, and everyday station wear. Ships from Monterey Bay.">
+  <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
   <style>
@@ -191,7 +208,7 @@
     .drop-visual-label {
       font-family: Georgia, serif;
       font-size: clamp(48px, 8vw, 96px);
-      color: rgba(201,166,107,0.15);
+      color: var(--color-gold);
       line-height: 1; user-select: none;
       position: relative; z-index: 1;
     }
@@ -245,7 +262,7 @@
     .btn-primary:hover { background: #d4b078; transform: translateY(-1px); }
     .btn-ghost-light {
       display: inline-flex; align-items: center; gap: 8px;
-      background: none; color: rgba(245,243,239,0.6);
+      background: none; color: rgba(245,243,239,.7);
       padding: 14px 20px; border-radius: 8px;
       font-size: 14px; font-weight: 500;
       text-decoration: none; border: 1.5px solid rgba(245,243,239,0.2); cursor: pointer;
@@ -288,8 +305,13 @@
     }
     .product-thumb {
       aspect-ratio: 1/1;
+      background: linear-gradient(135deg, #3a4a52 0%, #1d2a32 100%);
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
+    }
+    .drop-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
     }
     .product-thumb-label {
       font-family: Georgia, serif; font-size: 56px;
@@ -500,7 +522,7 @@
     .footer-brand-name {
       font-family: Georgia, serif; font-size: 18px; font-weight: normal;
     }
-    .footer-col h4 {
+    .footer-col h3 {
       font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
       text-transform: uppercase; opacity: 0.4; margin-bottom: var(--space-3);
     }
@@ -639,6 +661,25 @@
       opacity: 0.5; margin-left: auto;
     }
 
+  
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -657,15 +698,16 @@
 
   <!-- NAV -->
   <nav class="nav">
-    <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+    <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
     <ul class="nav-links">
       <li><a href="/listen/">Listen</a></li>
       <li><a href="/watch/">Watch</a></li>
       <li><a href="/go/">Go</a></li>
-      <li><a href="/membership/">Join</a></li>
+      <li><a href="/grand-opener/">Grand Opener</a></li>
+      <li><a href="https://krml-94-7-shop.fourthwall.com/supporters">Join</a></li>
       <li><a href="/shop/" class="active">Shop</a></li>
     </ul>
-    <a href="/membership/" class="nav-cta">Join Club</a>
+    <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-cta">Join Club</a>
     <button class="nav-mobile-menu" aria-label="Open menu" onclick="openMobileNav()">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -677,7 +719,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -695,6 +737,10 @@
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Go
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Grand Opener
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -715,7 +761,7 @@
         </a>
       </nav>
       <div class="mobile-drawer-foot">
-        <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Join Soundtrack Club — $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
@@ -801,7 +847,7 @@
               <div class="principle-icon">🎨</div>
               <div class="principle-text">
                 <div class="principle-title">DJ designed</div>
-                <div class="principle-desc">Our DJs have input on every drop. Lucía hand-lettered the Sheroes text. Pete drew the Long Strange Trip road.</div>
+                <div class="principle-desc">Our DJs have input on every drop.</div>
               </div>
             </div>
             <div class="principle-item">
@@ -818,7 +864,7 @@
           <div class="fourthwall-badge">
             <div>
               <div class="fw-logo">Fourthwall</div>
-              <div class="fw-note">Fulfillment partner · krml.fourthwall.com</div>
+              <div class="fw-note">Fulfillment partner · krml-94-7-shop.fourthwall.com</div>
             </div>
           </div>
         </div>
@@ -839,12 +885,27 @@
         <h3>Soundtrack Club members get early access to every drop.</h3>
         <p>48 hours before it hits the public store. Plus a member discount on limited editions.</p>
       </div>
-      <a href="/membership/" class="btn-strip" onclick="krmlTrack('membership_join_click',{source:'shop_strip'})">Join for $9/mo</a>
+      <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn-strip" onclick="krmlTrack('membership_join_click',{source:'shop_strip'})">Join for $9/mo</a>
     </div>
 
   </div><!-- /shop-main -->
 
   <!-- FOOTER -->
+  <!-- BAY NOTES NEWSLETTER (Kit form, mounted by data.js) -->
+  <section class="krml-newsletter-band" aria-labelledby="bayNotesBandTitle">
+    <div class="krml-newsletter-inner">
+      <div>
+        <p class="krml-newsletter-eyebrow">Bay Notes</p>
+        <h2 class="krml-newsletter-title" id="bayNotesBandTitle">The week around Monterey Bay, in your inbox.</h2>
+        <p class="krml-newsletter-desc">One email a week from KRML: shows worth catching, new sessions, and what's on around the Bay. <a href="/newsletter/">About Bay Notes</a></p>
+      </div>
+      <div>
+        <div data-newsletter-slot></div>
+        <p class="krml-newsletter-legal">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
@@ -852,7 +913,7 @@
         <p>The Cultural Operating System for Monterey Bay.</p>
       </div>
       <div class="footer-col">
-        <h4>Listen</h4>
+        <h3>Listen</h3>
         <ul>
           <li><a href="/listen/">Live Stream</a></li>
           <li><a href="/listen/">Shows</a></li>
@@ -861,7 +922,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Community</h4>
+        <h3>Community</h3>
         <ul>
           <li><a href="/go/">Events</a></li>
           <li><a href="/membership/">Soundtrack Club</a></li>
@@ -870,7 +931,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>More</h4>
+        <h3>More</h3>
         <ul>
           <li><a href="/partners/">Partners</a></li>
           <li><a href="/stay/">Hotel Concierge</a></li>
@@ -879,8 +940,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 KRML · Monterey Bay, CA · 94.7 FM</p>
-      <p>Merch fulfilled by <a href="https://krml.fourthwall.com" style="color:inherit;opacity:0.5;">Fourthwall</a></p>
+      <p>&copy; 2026 KRML · Monterey Bay, CA · 94.7 FM · <a href="/privacy/" class="footer-privacy-link">Privacy</a></p>
+      <p>Merch fulfilled by <a href="https://krml-94-7-shop.fourthwall.com/" style="color:inherit;opacity:0.5;">Fourthwall</a></p>
     </div>
   </footer>
 
@@ -888,20 +949,12 @@
   <script>
     krmlTrack('page_view', { page: 'shop' });
 
-    // Gradient palettes for product thumbs
-    const THUMB_GRADIENTS = {
-      'coastal-mornings-mug':   'linear-gradient(135deg, #3a5f6e 0%, #1d3a45 100%)',
-      'sheroes-tee':            'linear-gradient(135deg, #6e3a5a 0%, #3d1f33 100%)',
-      'long-strange-trip-patch':'linear-gradient(135deg, #4a6e3a 0%, #253d1f 100%)',
-      'del-mccoury-collab-patch':'linear-gradient(135deg, #6e5a3a 0%, #3d3120 100%)',
-    };
-
-    const THUMB_LABELS = {
-      'coastal-mornings-mug':   '☕',
-      'sheroes-tee':            '♀',
-      'long-strange-trip-patch':'⚡',
-      'del-mccoury-collab-patch':'◈',
-    };
+    // Product image, or the ◈ placeholder when a product has none
+    function productVisual(drop, labelClass) {
+      const img = drop.images && drop.images[0];
+      if (img) return `<img class="drop-img" src="${img}" alt="${drop.name.replace(/"/g, '&quot;')}" loading="lazy">`;
+      return `<div class="${labelClass}">◈</div>`;
+    }
 
     const CATEGORY_LABELS = {
       'show_based':    'Show Merch',
@@ -936,21 +989,21 @@
       // Use the first limited drop, or fallback to first drop
       const drops = KRML_DATA.merchDrops;
       const featured = drops.find(d => d.availability === 'limited' && d.urgencyTier === 'P2_DAILY') || drops[0];
-      const gradient = THUMB_GRADIENTS[featured.id] || 'linear-gradient(135deg, #2a3f42 0%, #0d1a1c 100%)';
-      const label = THUMB_LABELS[featured.id] || '◈';
+      const category = CATEGORY_LABELS[featured.dropType] || '';
+      const isLimited = featured.availability === 'limited';
       const hasEndDate = !!featured.dropEnd;
       const endDate = hasEndDate ? formatDropDate(featured.dropEnd) : null;
 
       document.getElementById('featured-drop-container').innerHTML = `
         <div class="featured-drop-card">
-          <div class="featured-drop-visual" style="background:${gradient}">
-            <div class="drop-visual-label">${label}</div>
+          <div class="featured-drop-visual">
+            ${productVisual(featured, 'drop-visual-label')}
           </div>
           <div class="featured-drop-info">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <span class="drop-tag">${CATEGORY_LABELS[featured.dropType] || featured.dropType}</span>
-              ${featured.availability === 'limited' ? '<span class="drop-limited">Limited Run</span>' : ''}
-            </div>
+            ${category || isLimited ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${category ? `<span class="drop-tag">${category}</span>` : ''}
+              ${isLimited ? '<span class="drop-limited">Limited Run</span>' : ''}
+            </div>` : ''}
             <div>
               <div class="featured-drop-name">${featured.name}</div>
             </div>
@@ -974,14 +1027,14 @@
     function getBadgeClass(drop) {
       if (drop.dropType === 'session_based') return 'badge-session';
       if (drop.availability === 'limited') return 'badge-limited';
-      if (drop.availability === 'ongoing') return 'badge-ongoing';
-      return 'badge-new';
+      return 'badge-ongoing';
     }
 
     function getBadgeLabel(drop) {
       if (drop.dropType === 'session_based') return 'Session Ed.';
       if (drop.availability === 'limited') return 'Limited';
-      return 'Ongoing';
+      if (drop.availability === 'ongoing') return 'Ongoing';
+      return '';
     }
 
     function renderProducts() {
@@ -999,8 +1052,7 @@
       }
 
       grid.innerHTML = drops.map(drop => {
-        const gradient = THUMB_GRADIENTS[drop.id] || 'linear-gradient(135deg, #3a4a52 0%, #1d2a32 100%)';
-        const label = THUMB_LABELS[drop.id] || '◈';
+        const category = CATEGORY_LABELS[drop.dropType] || '';
         const badgeClass = getBadgeClass(drop);
         const badgeLabel = getBadgeLabel(drop);
 
@@ -1008,12 +1060,12 @@
           <a href="${drop.externalStoreUrl}" target="_blank" rel="noopener"
              class="product-card"
              onclick="krmlTrack('merch_shop_click',{id:'${drop.id}',source:'grid'})">
-            <div class="product-thumb" style="background:${gradient}">
-              <span class="product-thumb-label">${label}</span>
-              <span class="product-badge ${badgeClass}">${badgeLabel}</span>
+            <div class="product-thumb">
+              ${productVisual(drop, 'product-thumb-label')}
+              ${badgeLabel ? `<span class="product-badge ${badgeClass}">${badgeLabel}</span>` : ''}
             </div>
             <div class="product-info">
-              <div class="product-category">${CATEGORY_LABELS[drop.dropType] || drop.dropType}</div>
+              ${category ? `<div class="product-category">${category}</div>` : ''}
               <div class="product-name">${drop.name}</div>
               <div class="product-desc">${drop.description}</div>
               <div class="product-footer">
@@ -1027,7 +1079,10 @@
     }
 
     function renderDropSchedule() {
-      const drops = [...KRML_DATA.merchDrops].sort((a, b) => {
+      // Only real drops (with a start date) belong in the schedule; hide it when there are none
+      const scheduled = KRML_DATA.merchDrops.filter(d => d.dropStart);
+      document.getElementById('upcoming').hidden = scheduled.length === 0;
+      const drops = [...scheduled].sort((a, b) => {
         if (!a.dropEnd) return 1;
         if (!b.dropEnd) return -1;
         return new Date(a.dropEnd) - new Date(b.dropEnd);
@@ -1040,7 +1095,7 @@
             <div class="drop-date">${endStr}</div>
             <div class="drop-row-info">
               <h4>${drop.name}</h4>
-              <p>${CATEGORY_LABELS[drop.dropType]} · ${drop.availability === 'limited' ? 'Limited run' : 'Ongoing'}</p>
+              <p>${[CATEGORY_LABELS[drop.dropType], drop.availability === 'limited' ? 'Limited run' : 'Ongoing'].filter(Boolean).join(' · ')}</p>
             </div>
             <div class="drop-row-price">$${drop.price}</div>
           </div>
@@ -1048,7 +1103,23 @@
       }).join('');
     }
 
+    // Hide filters that would show no products (and the divider if nothing is left on one side of it)
+    function hideEmptyFilters() {
+      const all = KRML_DATA.merchDrops;
+      const counts = {
+        show_based: all.filter(d => d.dropType === 'show_based').length,
+        session_based: all.filter(d => d.dropType === 'session_based').length,
+        limited: all.filter(d => d.availability === 'limited').length,
+      };
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        if (c.dataset.filter !== 'all') c.hidden = !counts[c.dataset.filter];
+      });
+      const divider = document.querySelector('.filter-divider');
+      if (divider) divider.hidden = !counts.limited || !(counts.show_based || counts.session_based);
+    }
+
     // Init
+    hideEmptyFilters();
     renderFeaturedDrop();
     renderProducts();
     renderDropSchedule();

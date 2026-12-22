@@ -1,0 +1,76 @@
+# Nightly backup of the Content-Sheet "Website" events feed (PRD 10.8).
+# - Fetches the published CSV and checks Title, Start date and Status on every row
+# - Commits content/events-backup.csv to the events-backup branch only when it changed
+#   (main requires a reviewed pull request, so the bot can't commit there)
+# - Opens an issue (or comments on the open one) when the fetch or a check fails
+# data.js falls back to this backup when the live feed can't be loaded.
+name: Events feed backup
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 10:17 UTC = 2:17am Pacific (3:17am in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: events-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch and check the feed
+        run: python3 .github/scripts/backup_events.py "$RUNNER_TEMP/events-backup.csv" "$RUNNER_TEMP/problems.md"
+
+      - name: Commit the backup if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin events-backup >/dev/null; then
+            git fetch --depth=1 origin events-backup
+            git switch -C events-backup FETCH_HEAD
+          else
+            git switch -C events-backup
+          fi
+          mkdir -p content
+          cp "$RUNNER_TEMP/events-backup.csv" content/events-backup.csv
+          git add content/events-backup.csv
+          if git diff --cached --quiet; then
+            echo "Feed unchanged; nothing to commit."
+          else
+            git commit -m "Events backup $(date -u +%Y-%m-%d)"
+            git push origin events-backup
+          fi
+
+      - name: Report a failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Events feed backup failed"
+          {
+            echo "The nightly check of the Content-Sheet Website feed failed on $(date -u +%Y-%m-%d)."
+            echo
+            if [ -s "$RUNNER_TEMP/problems.md" ]; then
+              echo "Problems found (the previous backup was kept):"
+              echo
+              cat "$RUNNER_TEMP/problems.md"
+            else
+              echo "See the run log for details."
+            fi
+            echo
+            echo "Run: $RUN_URL"
+          } > "$RUNNER_TEMP/issue.md"
+          existing=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
+          fi

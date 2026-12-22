@@ -1,0 +1,22 @@
+# 0006. Host krml.com on GitHub Pages
+
+- Status: accepted
+- Date: 2026-12-18
+
+## Context
+The site is static files with no build step. The code already lives in the KRML-Radio GitHub
+organization, and the WordPress host is being retired.
+
+## Decision
+Serve `main` with GitHub Pages at krml.com (apex A/AAAA records to GitHub, www CNAME to
+krml-radio.github.io), with the domain verified for the organization. Pull-request previews
+come from a separate preview host (Cloudflare Pages recommended). Steps, DNS values and
+rollback are in [docs/launch-plan.md](../launch-plan.md).
+
+## Consequences
+- Free hosting with HTTPS; a merge to `main` is a deploy, and `main` requires a reviewed PR.
+- No server code: no path rewriting (pages use `?partner=` / `?location=` and 404.html forwards
+  old paths), no server-side redirects (old WordPress URLs get small redirect pages), and no
+  custom response headers.
+- The nightly events backup can't commit to protected `main`, so it writes to an
+  `events-backup` branch that `data.js` reads from directly.

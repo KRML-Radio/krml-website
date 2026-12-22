@@ -1,0 +1,239 @@
+# Launch plan: moving krml.com from WordPress to GitHub Pages
+
+Status: **plan only, nothing here has been done.** Every step that changes a GitHub setting,
+creates an account or touches DNS needs a go-ahead first. Written 2026-12-18.
+
+## 1. Before the switch
+
+### 1.1 GitHub Pages for this repo
+1. Merge the launch work into `main` (PR review required by branch protection).
+2. Repo **Settings → Pages**: *Build and deployment* → Source **Deploy from a branch**, branch
+   `main`, folder `/ (root)`. No build step: the files are served as they are.
+3. The site then appears at `https://krml-radio.github.io/krml-website/`. Because every page uses
+   root paths (`/data.js`, `/img/…`), that project URL will look broken; it is only a smoke test.
+   The real check is the preview host (section 2) or krml.com itself after the switch.
+4. Do **not** enter the custom domain yet (step 4.3); doing it early makes GitHub expect DNS that
+   isn't there.
+
+### 1.2 Verify krml.com for the KRML-Radio organization
+Verifying the domain stops anyone else from pointing a GitHub Pages site at krml.com or its
+subdomains. Source: GitHub Docs, *Verifying your custom domain for GitHub Pages*
+(https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
+
+1. GitHub → KRML-Radio organization **Settings → Pages → Add a domain** → `krml.com`.
+2. GitHub shows a TXT record: host `_github-pages-challenge-KRML-Radio`, value a one-time code.
+3. Namecheap → Domain List → krml.com → **Advanced DNS** → Add New Record → **TXT Record**,
+   Host `_github-pages-challenge-KRML-Radio` (Namecheap adds `.krml.com` itself), Value = the code,
+   TTL Automatic.
+4. Check it is live: `dig _github-pages-challenge-KRML-Radio.krml.com +short TXT`
+5. Back on GitHub, **Verify**. Leave the TXT record in place afterwards.
+
+This record doesn't affect the live WordPress site or email, so it can be done any time.
+
+## 2. Preview host for pull requests (optional, recommended)
+GitHub Pages only serves `main`. To look at a pull request before merging, connect a preview
+host to the repo. The site has no build step, so either host just serves the files.
+
+| | Cloudflare Pages | Netlify |
+|---|---|---|
+| Free plan | Unlimited sites, requests and bandwidth; build limit per month (irrelevant with no build) | Free plan with monthly usage allowance (bandwidth/credits); paid beyond it |
+| PR previews | Yes, a URL per branch/PR, posted on the PR | Yes, "Deploy Previews", posted on the PR |
+| Setup | Install the Cloudflare GitHub app on KRML-Radio, pick this repo, build command empty, output `/` | Install the Netlify GitHub app, pick this repo, build command empty, publish `/` |
+| Extras | Fast global CDN; could also host production later | Form handling, split testing (not needed) |
+| Watch out | Preview URLs are public unless Cloudflare Access is added | Public preview URLs by default; usage over the free allowance pauses sites |
+
+**Recommendation: Cloudflare Pages.** No bandwidth ceiling on the free plan, and nothing the site
+needs is missing. Check both pricing pages on the day, as plans change. KRML creates the
+account; installing the host's GitHub app on the organization is a GitHub setting (ask first).
+Previews only; production stays on GitHub Pages.
+
+## 3. DNS today (looked up 2026-12-18, Namecheap BasicDNS: dns1/dns2.registrar-servers.com)
+
+| Record | Host | Value | At the switch |
+|---|---|---|---|
+| A | @ | 63.250.43.146 | **replace** |
+| A | @ | 63.250.43.147 | **replace** |
+| CNAME | www | krml.com. | **replace** |
+| MX | @ | 1 aspmx.l.google.com, 5 alt1.aspmx.l.google.com, 5 alt2.aspmx.l.google.com, 10 aspmx2.googlemail.com, 10 aspmx3.googlemail.com | **leave unchanged** |
+| TXT | @ | `v=spf1 include:spf.easywp.com ~all` | **leave unchanged** |
+| TXT | @ | `brevo-code:919ac5f912609bcc5cde4996a5d02fee` | **leave unchanged** |
+| TXT | _dmarc | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` | **leave unchanged** |
+
+Only the A records and the www CNAME change. Email (Google Workspace MX), SPF, DMARC and the Brevo
+verification are untouched, so mail keeps working throughout.
+
+Side note, not part of this switch: the SPF record allows EasyWP but not Google
+(`include:_spf.google.com`) even though mail is on Google Workspace. Review separately with
+whoever runs email, and note EasyWP mail sending stops mattering once WordPress is retired.
+
+## 4. The switch
+
+Values from GitHub Docs, *Managing a custom domain for your GitHub Pages site*
+(https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site):
+
+**Apex `krml.com`: four A records**
+```
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
+**Apex `krml.com`: four AAAA records (IPv6, add together with the A records)**
+```
+2606:50c0:8000::153
+2606:50c0:8001::153
+2606:50c0:8002::153
+2606:50c0:8003::153
+```
+**`www`: CNAME → `krml-radio.github.io`** (the organization's default domain, without the repo name).
+Don't add wildcard records (`*.krml.com`); GitHub warns they allow domain takeovers.
+
+### 4.1 Timing
+- Pick a quiet time: a weekday morning, not during a live event push or a Bay Notes send.
+- **24 hours before:** in Namecheap, set the TTL of the two A records and the www CNAME to the
+  lowest value offered (1 min / 5 min) so the change and any rollback spread quickly.
+- Keep the WordPress hosting (EasyWP) paid and running for at least 30 days after the switch.
+
+### 4.2 DNS changes in Namecheap (Advanced DNS)
+1. Delete the A records `@ → 63.250.43.146` and `@ → 63.250.43.147`.
+2. Add four A records, Host `@`, values above.
+3. Add four AAAA records, Host `@`, values above.
+4. Edit CNAME `www` → `krml-radio.github.io.`
+5. Don't touch MX, TXT or _dmarc records. Namecheap sometimes adds a "URL Redirect" or parking
+   record for `@`. Remove it if it appears (GitHub: remove default records first).
+
+### 4.3 GitHub
+1. Repo **Settings → Pages → Custom domain**: `krml.com` → Save. GitHub runs a DNS check.
+2. Once the certificate is issued, tick **Enforce HTTPS**. This can take a while after DNS
+   propagates; GitHub notes DNS changes can take up to 24 hours.
+3. `www.krml.com` then redirects to `krml.com` automatically.
+
+### 4.4 Propagation and verification
+```
+dig krml.com +short A          # the four 185.199.x.153 addresses
+dig krml.com +short AAAA       # the four 2606:50c0:… addresses
+dig www.krml.com +short        # krml-radio.github.io. then the same IPs
+dig krml.com +short MX         # unchanged Google MX records
+curl -sI https://krml.com/ | head -5           # served by GitHub ("server: GitHub.com")
+curl -sI https://krml.com/live-radio/          # 200, redirect page to /listen/
+```
+Then by hand, on a phone and a laptop:
+- Homepage, /go/ (events load or show "coming soon"), /listen/, /membership/ Join → Fourthwall,
+  /newsletter/ (Kit form appears), /grand-opener/, /privacy/, an unknown URL (404 page).
+- Old links: /live-radio/, /krml-calendar/, /privacy-policy/, /culture/carmel/archives,
+  /stay/post-ranch all land on the right page.
+- Send a test email to a krml.com address to confirm mail still arrives.
+- Google Search Console: submit `https://krml.com/sitemap.xml`.
+
+### 4.5 Rollback
+If something is wrong and can't be fixed quickly:
+1. Namecheap: delete the four A and four AAAA records, re-add `@ → 63.250.43.146` and
+   `@ → 63.250.43.147`, set CNAME `www → krml.com.`
+2. GitHub Pages: remove the custom domain (keeps GitHub from claiming it while DNS points away).
+3. With the short TTL, most visitors are back on WordPress within minutes to an hour.
+   Email was never touched, so there is nothing to roll back for mail.
+
+## 5. Old WordPress URLs
+
+Redirect pages (meta refresh + canonical + noindex) exist in this repo for:
+
+| Old URL | New page |
+|---|---|
+| /live-radio/ | /listen/ |
+| /privacy-policy/ | /privacy/ |
+| /shows/ | /discover/ |
+| /our-team/ | /discover/#djs |
+| /krml-calendar/ | /go/ |
+| /archives/, /archive/ | /culture/ |
+| /contact/ | /community/ |
+
+`/` and `/partners/` exist at the same path on the new site.
+
+**No match on the new site (would show the 404 page):**
+
+Pages:
+- /rooms-suites/
+- /gallery/
+- /history/
+- /overflow/
+- /test-2/
+- /accessibility-statement/
+- /accessibility-statement-1/
+- /fcc-applications/
+- /elementor-hf/before-footer/
+
+Decide before the switch:
+- **/fcc-applications/**: check whether KRML needs this public notice or link on its website
+  (FCC public file / application notices). If so, add a page before switching.
+- **/accessibility-statement/**: worth carrying over as a page.
+- /rooms-suites/, /gallery/, /history/, /overflow/, /test-2/ and the Elementor template look like
+  leftovers; letting them 404 is fine.
+
+Posts (46): the new site has no blog. Options: keep them on a WordPress export,
+point them to the Bay Notes archive, or bring the most-read ones over as pages. Each one 404s until
+decided.
+- /larkin-poe/
+- /kaleo-from-iceland-with-groove/
+- /the-teskey-brothers-vintage-soul-meets-modern-melodies/
+- /krmls-mystery-gardener-fall-happens-eventually/
+- /rustic-pear-blueberry-galette/
+- /the-knucklehead-grand-tour/
+- /wings-over-the-slough/
+- /knowledge-is-transactional-wisdom-is-relational/
+- /frank-mastra-an-old-soul-in-a-very-young-body/
+- /frankie-laney-painting-a-life-in-full-color/
+- /my-sister-is-going-to-kill-me-nina-simon-review/
+- /allterra-solar-the-sunny-side-of-doing-business/
+- /curious-knucklehead-tea-bag-string/
+- /paws-on-the-bay-260-pets-looking-for-a-couch-this-week/
+- /santa-cruz-restaurant-week-eight-nights-three-courses-and-absolutely-no-reason-to-cook/
+- /paws-on-the-bay-89-pets-left-the-listings-including-teddy-and-bruno/
+- /fresh-food-good-neighbors-and-the-occasional-ridiculously-expensive-tomato/
+- /the-curious-knucklehead-the-biggest-skeleton-in-santa-cruz-is-back-and-shes-not-here-for-halloween/
+- /paws-on-the-bay-257-listings-minus-one-ball-python/
+- /the-curious-knucklehead-weve-never-been-here-before/
+- /castroville-gets-a-new-plant-this-one-grows-beer/
+- /november-in-monterey-bay-the-birds-have-apparently-missed-their-connecting-flights/
+- /krmls-mystery-gardener-sharpen-your-blades-the-rain-is-coming/
+- /a-cape-codder-visits-monterey-bay-same-coast-different-planet/
+- /paws-on-the-bay-240-listings-and-lucy-the-macaw-has-left-the-listings/
+- /the-war-on-drugs-the-best-road-trip-youve-never-taken/
+- /one-hello-at-a-time/
+- /leave-the-fret-noise-in/
+- /paws-on-the-bay-237-listings-and-gerta-the-tortoise-finally-made-her-move/
+- /thanksgiving-a-chance-to-be-useful-for-a-change/
+- /spinning-a-yarn-how-ann-patterson-keeps-pacific-grove-in-stitches/
+- /where-wood-finds-its-rhythm-carmel-sculptor-craig-lauterbach/
+- /the-ocean-is-for-everyone-somebody-has-to-make-that-true/
+- /your-year-end-giving-now-with-fewer-open-tabs/
+- /paws-on-the-bay-233-listings-64-departures-and-zero-turkeys/
+- /the-great-monterey-bay-clam-conspiracy/
+- /paws-on-the-bay-208-listings-83-departures-and-a-turtle-named-marty-mcfly/
+- /the-curious-knucklehead-how-to-make-yourself-miserable-this-holiday-season/
+- /good-wood-good-people-good-fire/
+- /a-grinch-with-a-heart-and-a-rather-excellent-old-ford/
+- /paws-on-the-bay-225-listings-61-departures-and-three-flemish-giants/
+- /krmls-mystery-gardener-in-praise-of-the-slightly-overgrown-garden/
+- /krmls-mystery-gardener-2-the-secret-society-beneath-your-garden/
+- /paws-on-the-bay-228-listings-65-departures-and-twenty-roosters/
+- /the-curious-knucklehead-mariah-carey-is-living-rent-free-in-your-brain/
+- /wings-over-the-bay-our-other-winter-tourists/
+
+Category archives (15) and author pages (2):
+- /category/community-newsletters/ai-by-the-bay/
+- /category/community-newsletters/behind-the-counter/
+- /category/community-newsletters/common-ground/
+- /category/community-newsletters/
+- /category/community-newsletters/fog-and-fork/
+- /category/community-newsletters/gardening/
+- /category/community-newsletters/new-artists/
+- /category/community-newsletters/paws-on-the-bay/
+- /category/community-newsletters/the-bay-book-shelf/
+- /category/community-newsletters/the-bay-studio/
+- /category/community-newsletters/the-coastal-shift/
+- /category/community-newsletters/the-curious-knucklehead/
+- /category/community-newsletters/through-someone-elses-eyes/
+- /category/uncategorized/
+- /category/community-newsletters/wings-over-the-slough/
+- /author/craigvachon/
+- /author/scotmckay/

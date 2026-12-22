@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Go — What's On in Monterey Bay · KRML 94.7</title>
   <meta name="description" content="Events, venues, and live culture in Monterey Bay — curated by KRML 94.7.">
+  <!-- Search and sharing -->
+  <link rel="canonical" href="https://krml.com/go/">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KRML 94.7">
+  <meta property="og:title" content="Go — What's On in Monterey Bay · KRML 94.7">
+  <meta property="og:description" content="Events, venues, and live culture in Monterey Bay — curated by KRML 94.7.">
+  <meta property="og:url" content="https://krml.com/go/">
+  <meta property="og:image" content="https://krml.com/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Go — What's On in Monterey Bay · KRML 94.7">
+  <meta name="twitter:description" content="Events, venues, and live culture in Monterey Bay — curated by KRML 94.7.">
+  <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
   <style>
@@ -75,9 +92,9 @@
     .player-play-btn:hover{transform:scale(1.08);background:var(--color-gold-light)}
     .player-info{flex:1;min-width:0}
     .player-track{font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .player-meta{font-size:.75rem;color:rgba(245,243,239,.6)}
+    .player-meta{font-size:.75rem;color:rgba(245,243,239,.7)}
     .player-meta span{color:var(--color-gold)}
-    .player-live{display:flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.5);flex-shrink:0}
+    .player-live{display:flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.7);flex-shrink:0}
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
     .dot{width:6px;height:6px;border-radius:50%;background:#e74c3c;animation:pulse 2s infinite}
 
@@ -126,7 +143,7 @@
     .page-hero-content{position:relative;z-index:1}
     .page-hero-eyebrow{
       font-size:.6875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-      color:rgba(245,243,239,.45);margin-bottom:var(--space-2);
+      color:rgba(245,243,239,.7);margin-bottom:var(--space-2);
     }
     .page-hero-title{
       font-family:var(--font-serif);
@@ -195,7 +212,7 @@
     }
     .featured-event-image-text{
       font-family:var(--font-serif);font-size:clamp(3rem,8vw,6rem);
-      letter-spacing:.02em;color:rgba(245,243,239,.08);
+      letter-spacing:.02em;color:rgba(245,243,239,.7);
       position:absolute;bottom:var(--space-3);left:var(--space-4);
       line-height:1;
     }
@@ -211,11 +228,11 @@
       font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin-bottom:var(--space-2);
     }
     .featured-event-venue{
-      font-size:.875rem;color:rgba(245,243,239,.6);margin-bottom:var(--space-2);
+      font-size:.875rem;color:rgba(245,243,239,.7);margin-bottom:var(--space-2);
     }
     .featured-event-venue strong{color:var(--color-gold)}
     .featured-event-desc{
-      font-size:.875rem;color:rgba(245,243,239,.65);line-height:1.65;margin-bottom:var(--space-4);
+      font-size:.875rem;color:rgba(245,243,239,.7);line-height:1.65;margin-bottom:var(--space-4);
     }
     .featured-event-footer{
       display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center;
@@ -306,6 +323,12 @@
       color:var(--color-text-muted);
     }
     .empty-state-title{font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-2)}
+    .empty-state-desc a{color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+    .calendar-empty{font-size:.875rem;color:var(--color-text-muted);padding:var(--space-3) 0}
+    .event-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .featured-event-image{overflow:hidden}
+    .featured-event-address{font-size:.8125rem;opacity:.7;margin:calc(-1 * var(--space-1)) 0 var(--space-2)}
+    .featured-event-tags{margin-bottom:var(--space-3)}
     .empty-state-desc{font-size:.875rem;line-height:1.65;max-width:360px;margin:0 auto var(--space-4)}
 
     /* ============================================================
@@ -332,7 +355,7 @@
     .venue-card-image--cannery{background:linear-gradient(135deg,#1a2028 0%,#2a3a5a 100%)}
     .venue-image-name{
       font-family:var(--font-serif);font-size:.75rem;letter-spacing:.08em;
-      color:rgba(245,243,239,.2);text-align:center;padding:var(--space-3);
+      color:rgba(245,243,239,.7);text-align:center;padding:var(--space-3);
     }
     .venue-partner-badge{
       position:absolute;top:var(--space-2);right:var(--space-2);
@@ -385,6 +408,28 @@
     .calendar-event-info{flex:1;min-width:0}
     .calendar-event-title{font-size:.9375rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .calendar-event-venue{font-size:.75rem;color:var(--color-text-muted)}
+
+    /* Event credit (events listed by an outside organization) */
+    .event-source{font-size:.75rem;color:var(--color-text-muted);margin-bottom:var(--space-2)}
+    .event-source a{color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+    .featured-event .event-source{color:inherit;opacity:.75;margin:calc(-1 * var(--space-1)) 0 var(--space-3)}
+    .featured-event .event-source a{color:var(--color-gold)}
+    .calendar-event-info .event-source{margin:2px 0 0}
+
+    /* More local events */
+    .more-events-section{background:var(--color-sand)}
+    .more-events-intro{font-size:.875rem;color:var(--color-text-muted);margin-bottom:var(--space-3);max-width:560px}
+    .more-events-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-2)}
+    @media(min-width:768px){.more-events-list{grid-template-columns:repeat(3,1fr)}}
+    .more-events-link{
+      display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);
+      padding:var(--space-3);background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md);
+      transition:border-color var(--transition),box-shadow var(--transition)
+    }
+    .more-events-link:hover{border-color:var(--color-ocean);box-shadow:0 2px 10px rgba(47,93,98,.1)}
+    .more-events-name{font-family:var(--font-serif);font-size:1rem;line-height:1.3}
+    .more-events-meta{font-size:.75rem;color:var(--color-text-muted);margin-top:2px}
+    .more-events-arrow{color:var(--color-ocean);font-weight:600;flex-shrink:0}
     .calendar-event-tag{flex-shrink:0}
 
     /* ============================================================
@@ -395,7 +440,7 @@
       display:grid;gap:var(--space-5);align-items:center;max-width:800px;margin:0 auto;text-align:center;
     }
     .submit-title{font-family:var(--font-serif);font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.15;margin-bottom:var(--space-2)}
-    .submit-desc{font-size:.9375rem;color:rgba(245,243,239,.65);line-height:1.65;margin-bottom:var(--space-4);max-width:480px;margin-left:auto;margin-right:auto}
+    .submit-desc{font-size:.9375rem;color:rgba(245,243,239,.7);line-height:1.65;margin-bottom:var(--space-4);max-width:480px;margin-left:auto;margin-right:auto}
 
     /* Submit form */
     .submit-form{
@@ -410,7 +455,7 @@
     }
     .form-field{display:flex;flex-direction:column;gap:var(--space-1)}
     .form-field--full{grid-column:1/-1}
-    .form-label{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.45)}
+    .form-label{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.7)}
     .form-input,.form-textarea,.form-select{
       font-size:.875rem;font-family:var(--font-sans);
       padding:10px 14px;border-radius:var(--radius-md);
@@ -420,7 +465,7 @@
       width:100%;
     }
     .form-textarea{resize:vertical;min-height:80px}
-    .form-input::placeholder,.form-textarea::placeholder{color:rgba(245,243,239,.3)}
+    .form-input::placeholder,.form-textarea::placeholder{color:rgba(245,243,239,.7)}
     .form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--color-gold)}
     .form-select{appearance:none;cursor:pointer;color:rgba(245,243,239,.7)}
     .form-select option{background:var(--color-charcoal);color:var(--color-sand)}
@@ -430,17 +475,17 @@
        FOOTER
     ============================================================ */
     .footer{
-      background:var(--color-charcoal);color:rgba(245,243,239,.45);
+      background:var(--color-charcoal);color:rgba(245,243,239,.7);
       padding:var(--space-4) 0;font-size:.8125rem;
     }
     .footer-inner{
       display:flex;flex-direction:column;gap:var(--space-3);
     }
     @media(min-width:640px){.footer-inner{flex-direction:row;align-items:center;justify-content:space-between}}
-    .footer-logo{font-family:var(--font-serif);font-size:1.25rem;color:rgba(245,243,239,.3);letter-spacing:.08em}
-    .footer-logo span{color:rgba(201,166,107,.6)}
+    .footer-logo{font-family:var(--font-serif);font-size:1.25rem;color:rgba(245,243,239,.7);letter-spacing:.08em}
+    .footer-logo span{color:var(--color-gold)}
     .footer-links{display:flex;gap:var(--space-3);flex-wrap:wrap}
-    .footer-links a{color:rgba(245,243,239,.45);transition:color var(--transition)}
+    .footer-links a{color:rgba(245,243,239,.7);transition:color var(--transition)}
     .footer-links a:hover{color:var(--color-sand)}
 
     /* ============================================================
@@ -531,6 +576,70 @@
       opacity: 0.5; margin-left: auto;
     }
 
+
+    /* ── Cancelled events + add to calendar ── */
+    .event-title-cancelled{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+    .event-card--cancelled .event-card-image,.calendar-event-row--cancelled .calendar-event-time{opacity:.55}
+    .urgency-badge--cancelled{background:var(--color-flash);color:var(--color-sand)}
+    .featured-badge--cancelled{color:var(--color-flash);background:var(--color-flash-bg)}
+    .tag--cancelled{background:var(--color-flash);color:var(--color-sand)}
+    .calendar-event-dot--cancelled{background:var(--color-flash)}
+    .event-addcal{font-size:.75rem;color:var(--color-text-muted);margin:var(--space-1) 0 var(--space-2)}
+    .event-addcal a{color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+    .event-addcal--dark{color:rgba(245,243,239,.7)}
+    .event-addcal--dark a{color:var(--color-gold-light)}
+
+    /* ── Calendar: list / month toggle (month view is desktop only) ── */
+    .calendar-view-toggle{display:none;gap:var(--space-1);background:var(--color-fog);padding:3px;border-radius:999px}
+    .calendar-view-btn{font-size:.8125rem;font-weight:600;padding:6px 14px;border-radius:999px;color:var(--color-text-muted)}
+    .calendar-view-btn.active{background:var(--color-charcoal);color:var(--color-sand)}
+    .calendar-month{display:none}
+    @media(min-width:1024px){
+      .calendar-view-toggle{display:inline-flex}
+      .calendar--month .calendar-list{display:none}
+      .calendar--month .calendar-month{display:block}
+    }
+    .month-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3)}
+    .month-title{font-family:var(--font-serif);font-size:1.25rem;font-weight:400}
+    .month-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--color-border);font-size:1rem;color:var(--color-charcoal)}
+    .month-nav:hover{border-color:var(--color-ocean);color:var(--color-ocean)}
+    .month-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--color-border);border-left:1px solid var(--color-border)}
+    .month-dow{font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);padding:var(--space-2);border-right:1px solid var(--color-border);border-bottom:1px solid var(--color-border);background:var(--color-surface)}
+    .month-cell{min-height:110px;padding:var(--space-1) var(--space-2) var(--space-2);border-right:1px solid var(--color-border);border-bottom:1px solid var(--color-border);display:flex;flex-direction:column;gap:4px;min-width:0}
+    .month-cell--blank{background:var(--color-surface)}
+    .month-cell-date{font-size:.8125rem;font-weight:600;color:var(--color-text-muted)}
+    .month-cell--today .month-cell-date{color:var(--color-sand);background:var(--color-ocean);border-radius:999px;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+    .month-event{display:block;font-size:.75rem;line-height:1.3;padding:3px 6px;border-radius:var(--radius-sm);background:var(--color-fog);color:var(--color-charcoal);overflow:hidden;text-overflow:ellipsis}
+    .month-event:hover{background:var(--color-ocean);color:var(--color-sand)}
+    .month-event--cancelled{background:var(--color-flash-bg);color:var(--color-flash)}
+    .month-event-time{font-weight:700}
+  
+    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
+    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
+    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
+    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
+    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
+    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
+    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
+    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
+    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
+    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
+    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+      .submit-form--link .submit-form-note{font-size:.9375rem;line-height:1.6;color:rgba(245,243,239,.75);margin-bottom:var(--space-4)}
+      .tag--series-link{text-decoration:underline;text-underline-offset:2px}
+    .tag--series-link:hover{background:var(--color-ocean);color:var(--color-sand)}
+  
+    /* ── Mobile menu button (opens the existing mobile nav drawer) ── */
+    .nav-menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;border:0;background:transparent;color:var(--color-charcoal);cursor:pointer;border-radius:8px}
+    .nav-menu-btn svg{display:block}
+    @media(min-width:768px){.nav-menu-btn{display:none}}
   </style>
 </head>
 <body>
@@ -553,17 +662,19 @@
   <nav class="nav">
     <div class="container">
       <div class="nav-inner">
-        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <ul class="nav-links">
           <li><a href="/listen">Listen</a></li>
           <li><a href="/watch">Watch</a></li>
           <li><a href="/go" class="active">Go</a></li>
+          <li><a href="/grand-opener/">Grand Opener</a></li>
           <li><a href="/discover">Discover</a></li>
           <li><a href="/community">Community</a></li>
           <li><a href="/shop">Shop</a></li>
           <li><a href="/partners">Partners</a></li>
         </ul>
-        <a href="/membership" class="nav-join"><span class="dot"></span> Join</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-join"><span class="dot"></span> Join</a>
+        <button type="button" class="nav-menu-btn" aria-label="Open menu" onclick="openMobileNav()"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
       </div>
     </div>
   </nav>
@@ -572,7 +683,7 @@
   <div class="mobile-overlay" id="mobile-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-head">
-        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
+        <a href="/" class="mobile-drawer-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img nav-logo-img--light" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
         <button class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -590,6 +701,10 @@
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Go
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Grand Opener
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -610,7 +725,7 @@
         </a>
       </nav>
       <div class="mobile-drawer-foot">
-        <a href="/membership/" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Join Soundtrack Club — $9/mo
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
@@ -632,18 +747,18 @@
       <div class="container">
         <div class="page-hero-eyebrow">KRML Cultural Guide</div>
         <h1 class="page-hero-title">What's On in<br>Monterey Bay</h1>
-        <div class="page-hero-date" id="heroDate">Wednesday, May 13, 2026</div>
+        <div class="page-hero-date" id="heroDate">&nbsp;</div>
         <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
           <button class="btn btn--gold btn--sm" onclick="scrollToSection('events')">Tonight's Events</button>
           <button class="btn btn--outline-light btn--sm" onclick="scrollToSection('calendar')">Full Calendar</button>
-          <button class="btn btn--outline-light btn--sm" onclick="scrollToSection('submit')">Submit Event</button>
+          <a class="btn btn--outline-light btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform" target="_blank" rel="noopener" onclick="krmlTrack('event_submit_form_open',{from:'go_hero'})">Submit Event ↗</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FILTER BAR -->
-  <div class="filter-bar" aria-label="Event filters">
+  <div class="filter-bar" role="group" aria-label="Event filters">
     <div class="container">
       <div class="filter-bar-inner">
         <div class="filter-group" role="group" aria-label="Date filter">
@@ -698,12 +813,43 @@
 
   <!-- FULL CALENDAR (list view) -->
   <section class="section calendar-section" id="calendar" aria-labelledby="calendar-title">
-    <div class="container">
+    <div class="container" id="calendarSection">
       <div class="section-header">
         <h2 class="section-title" id="calendar-title">Full Calendar</h2>
-        <span style="font-size:.8125rem;color:var(--color-text-muted)">May 2026</span>
+        <div class="calendar-view-toggle" role="group" aria-label="Calendar view">
+          <button type="button" class="calendar-view-btn active" data-calview="list" aria-pressed="true" onclick="setCalView('list')">List</button>
+          <button type="button" class="calendar-view-btn" data-calview="month" aria-pressed="false" onclick="setCalView('month')">Month</button>
+        </div>
       </div>
       <div class="calendar-list" id="calendarList" role="list"></div>
+      <div class="calendar-month" id="calendarMonth"></div>
+    </div>
+  </section>
+
+  <!-- MORE LOCAL EVENTS (outside calendars) -->
+  <section class="section more-events-section" id="more-events" aria-labelledby="more-events-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="more-events-title">More local events</h2>
+      </div>
+      <p class="more-events-intro">Our calendar is hand-picked. For everything else happening around the Bay, these local calendars go deeper.</p>
+      <ul class="more-events-list" role="list">
+        <li><a class="more-events-link" href="https://www.goodtimes.sc/events-calendar/" target="_blank" rel="noopener"
+           onclick="krmlTrack('more_events_click',{source:'good-times'})">
+          <div><div class="more-events-name">Good Times</div><div class="more-events-meta">Events calendar · Santa Cruz</div></div>
+          <span class="more-events-arrow" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="more-events-link" href="https://www.santacruzworks.org/eventscal" target="_blank" rel="noopener"
+           onclick="krmlTrack('more_events_click',{source:'santa-cruz-works'})">
+          <div><div class="more-events-name">Santa Cruz Works</div><div class="more-events-meta">Community Events Calendar</div></div>
+          <span class="more-events-arrow" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="more-events-link" href="https://www.montereycountynow.com/events/" target="_blank" rel="noopener"
+           onclick="krmlTrack('more_events_click',{source:'monterey-county-weekly'})">
+          <div><div class="more-events-name">Monterey County Weekly</div><div class="more-events-meta">Calendar of events</div></div>
+          <span class="more-events-arrow" aria-hidden="true">↗</span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
@@ -714,56 +860,33 @@
         <div>
           <h2 class="submit-title" id="submit-title">Know about something worth going to?</h2>
           <p class="submit-desc">KRML covers the Monterey Bay region. If you've got an event worth listing—music, art, food, culture—tell us about it.</p>
-          <form class="submit-form" id="eventSubmitForm" onsubmit="handleSubmit(event)">
+          <div class="submit-form submit-form--link">
             <div class="submit-form-title">Submit an Event</div>
-            <div class="form-field">
-              <label class="form-label" for="eventName">Event Name</label>
-              <input class="form-input" type="text" id="eventName" placeholder="What's happening?" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="eventVenue">Venue / Location</label>
-              <input class="form-input" type="text" id="eventVenue" placeholder="Where?" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="eventDate">Date & Time</label>
-              <input class="form-input" type="datetime-local" id="eventDate" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="eventCategory">Category</label>
-              <select class="form-select" id="eventCategory">
-                <option value="music">Music</option>
-                <option value="art">Art & Culture</option>
-                <option value="food">Food & Drink</option>
-                <option value="outdoor">Outdoor</option>
-                <option value="community">Community</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <div class="form-field form-field--full">
-              <label class="form-label" for="eventDesc">Description</label>
-              <textarea class="form-textarea" id="eventDesc" placeholder="Tell us about it in a few sentences…"></textarea>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="eventTicket">Ticket URL (optional)</label>
-              <input class="form-input" type="url" id="eventTicket" placeholder="https://…">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="eventContact">Your Email</label>
-              <input class="form-input" type="email" id="eventContact" placeholder="for follow-up" required>
-            </div>
-            <div class="form-submit-row">
-              <button type="submit" class="btn btn--gold">Submit Event</button>
-            </div>
-          </form>
-          <p id="submitConfirm" class="hidden" style="text-align:center;color:rgba(245,243,239,.7);font-size:.9375rem;padding:var(--space-4)">
-            Got it. We'll review it and add it to the calendar if it's a good fit. Thanks.
-          </p>
+            <p class="submit-form-note">Tell us the basics on our short Google Form: what, where, when, and a link. We review every submission before it goes on the calendar.</p>
+            <a class="btn btn--gold" href="https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform" target="_blank" rel="noopener"
+               onclick="krmlTrack('event_submit_form_open',{from:'go_section'})">Open the event form ↗</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
+  <!-- BAY NOTES NEWSLETTER (Kit form, mounted by data.js) -->
+  <section class="krml-newsletter-band" aria-labelledby="bayNotesBandTitle">
+    <div class="krml-newsletter-inner">
+      <div>
+        <p class="krml-newsletter-eyebrow">Bay Notes</p>
+        <h2 class="krml-newsletter-title" id="bayNotesBandTitle">The week around Monterey Bay, in your inbox.</h2>
+        <p class="krml-newsletter-desc">One email a week from KRML: shows worth catching, new sessions, and what's on around the Bay. <a href="/newsletter/">About Bay Notes</a></p>
+      </div>
+      <div>
+        <div data-newsletter-slot></div>
+        <p class="krml-newsletter-legal">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
@@ -774,7 +897,8 @@
           <a href="/watch">Sessions</a>
           <a href="/membership">Membership</a>
           <a href="/shop">Shop</a>
-          <a href="/culture/monterey/archives">Archives</a>
+          <a href="/culture/?location=monterey">Archives</a>
+          <a href="/privacy/">Privacy</a>
         </div>
         <span>© 2026 KRML · Monterey Bay</span>
       </div>
@@ -788,22 +912,11 @@
     // ============================================================
     let dateFilter = "tonight";
     let locationFilter = "all";
-    const NOW = new Date("2026-05-13T14:00:00");
+    let NOW = new Date();
 
     // ============================================================
     // DATE HELPERS
     // ============================================================
-    function windowFor(filter) {
-      const start = NOW;
-      const ends = {
-        tonight: new Date("2026-05-14T04:00:00"),
-        weekend: new Date("2026-05-18T04:00:00"),
-        week:    new Date("2026-05-21T04:00:00"),
-        all:     new Date("2026-12-31T23:59:59")
-      };
-      return { start, end: ends[filter] || ends.all };
-    }
-
     function subtitleFor(filter) {
       return { tonight:"Tonight in Monterey Bay", weekend:"This Weekend", week:"This Week", all:"All Upcoming Events" }[filter] || "";
     }
@@ -812,10 +925,7 @@
     // FILTER LOGIC
     // ============================================================
     function filterEvents() {
-      const { start, end } = windowFor(dateFilter);
-      return KRML_DATA.events.filter(e => {
-        const t = new Date(e.startDateTime);
-        if (t < start || t > end) return false;
+      return getEventsInWindow(dateFilter, NOW).filter(e => {
         if (locationFilter === "all") return true;
         return e.locationTags && e.locationTags.some(tag =>
           tag.toLowerCase().replace(/\s+/g,"-") === locationFilter
@@ -840,44 +950,51 @@
     // ============================================================
     // RENDER FEATURED EVENT
     // ============================================================
+    // Featured slot: prefer an event that isn't cancelled
+    function pickFeatured(events) {
+      return events.find(e => e.featured && !e.cancelled) || events.find(e => !e.cancelled) || events[0];
+    }
+
     function renderFeatured(events) {
       const wrap = document.getElementById("featuredEventWrap");
       const container = document.getElementById("featuredEvent");
-      const featured = events.find(e => e.featured && e.urgencyTier === "P1_FLASH")
-                    || events.find(e => e.featured)
-                    || events[0];
+      const featured = pickFeatured(events);
 
-      if (!featured) { wrap.classList.add("hidden"); return; }
+      if (!featured) { wrap.classList.add("hidden"); container.innerHTML = ""; return; }
       wrap.classList.remove("hidden");
 
-      const venue = KRML_DATA.venues.find(v => v.id === featured.venueId);
-      const isP1 = featured.urgencyTier === "P1_FLASH";
-      const isFree = featured.tags.includes("free");
+      const audience = getEventAudienceLabel(featured);
+      const desc = featured.description || featured.summary;
 
       container.innerHTML = `
         <div class="featured-event-image">
+          ${featured.image ? `<img class="event-img" src="${escapeHTML(featured.image)}" alt="${escapeHTML(featured.name)}" loading="lazy">` : ""}
           <div class="featured-event-image-overlay"></div>
-          <div class="featured-event-image-text">${featured.name.split("—")[0].trim()}</div>
+          ${featured.image ? "" : `<div class="featured-event-image-text">${escapeHTML(featured.name.split("—")[0].trim())}</div>`}
         </div>
         <div class="featured-event-body">
-          <div class="featured-badge">
+          <div class="featured-badge${featured.cancelled ? " featured-badge--cancelled" : ""}">
             <span class="dot" style="width:5px;height:5px"></span>
-            ${isP1 ? "Tonight · Selling Fast" : "Featured"}
+            ${featured.cancelled ? "Cancelled" : featured.urgencyTier === "P2_DAILY" ? "Today" : "Up next"}
           </div>
-          <h2 class="featured-event-title">${featured.name}</h2>
+          <h2 class="featured-event-title">${getEventTitleHTML(featured)}</h2>
           <div class="featured-event-venue">
-            <strong>${venue ? venue.name : "Monterey Bay"}</strong>
-            ${venue ? "· " + venue.city : ""}
-            · ${formatEventTime(featured.startDateTime)}
+            <strong>${escapeHTML(getEventVenueLabel(featured))}</strong>
+            · ${formatEventWhen(featured)}
           </div>
-          <p class="featured-event-desc">${featured.description}</p>
+          ${featured.address && !featured.venueId ? `<div class="featured-event-address">${escapeHTML(featured.address)}</div>` : ""}
+          ${getEventSourceCredit(featured)}
+          ${getAddToCalendarHTML(featured, "event-addcal event-addcal--dark")}
+          ${audience || getEventSeriesTag(featured) ? `<div class="event-card-tags featured-event-tags">
+            ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
+            ${getEventSeriesTagHTML(featured)}
+          </div>` : ""}
+          ${desc ? `<p class="featured-event-desc">${escapeHTML(desc)}</p>` : ""}
           <div class="featured-event-footer">
-            ${featured.ticketUrl
-              ? `<a href="${featured.ticketUrl}" class="btn btn--gold" target="_blank" rel="noopener"
-                   onclick="krmlTrack('featured_ticket_click',{id:'${featured.id}'})">Get Tickets →</a>`
-              : isFree
-                ? `<span class="btn btn--gold">Free Entry</span>`
-                : `<span class="btn btn--outline-light">Check at Door</span>`}
+            ${featured.ticketUrl && !featured.cancelled
+              ? `<a href="${escapeHTML(featured.ticketUrl)}" class="btn btn--gold" target="_blank" rel="noopener" data-rsvp
+                   onclick="krmlTrack('featured_ticket_click',{id:'${featured.id}'})">RSVP →</a>`
+              : ""}
             <button class="btn btn--outline-light" onclick="krmlTrack('featured_share',{id:'${featured.id}'})">Share</button>
           </div>
         </div>
@@ -892,16 +1009,24 @@
       const subtitle = document.getElementById("eventsSubtitle");
       subtitle.textContent = subtitleFor(dateFilter);
 
-      // Skip the featured event in the grid
-      const featured = events.find(e => e.featured && e.urgencyTier === "P1_FLASH") || events.find(e => e.featured) || events[0];
-      const rest = featured ? events.filter(e => e.id !== featured.id) : events;
-
       document.getElementById("resultsCount").textContent = events.length + " event" + (events.length !== 1 ? "s" : "");
+
+      // Nothing upcoming at all: friendly "coming soon" state instead of filters that can't help
+      if (getUpcomingEvents(NOW).length === 0) {
+        grid.removeAttribute("role"); // a status message, not a list
+        grid.innerHTML = getEventsEmptyStateHTML("empty-state");
+        return;
+      }
+      grid.setAttribute("role", "list");
+
+      // Skip the featured event in the grid
+      const featured = pickFeatured(events);
+      const rest = featured ? events.filter(e => e.id !== featured.id) : events;
 
       if (rest.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
-            <div class="empty-state-title">Nothing in this window yet.</div>
+            <div class="empty-state-title">${events.length ? "That's everything in this window." : "Nothing in this window yet."}</div>
             <p class="empty-state-desc">Try a wider date range or check the full calendar below.</p>
             <button class="btn btn--ocean" onclick="setDateFilter('all', document.querySelector('[data-date=all]'))">Show All Events</button>
           </div>`;
@@ -909,35 +1034,35 @@
       }
 
       grid.innerHTML = rest.map(event => {
-        const venue = KRML_DATA.venues.find(v => v.id === event.venueId);
-        const tierClass = event.urgencyTier === "P1_FLASH" ? "p1" : event.urgencyTier === "P2_DAILY" ? "p2" : "";
-        const tierLabel = event.urgencyTier === "P1_FLASH" ? "Tonight" : event.urgencyTier === "P2_DAILY" ? "Today" : "";
-        const isFree = event.tags.includes("free");
-        const isKrmlLive = event.tags.includes("krml-live");
+        const tierClass = event.urgencyTier === "P2_DAILY" ? "p2" : "";
+        const audience = getEventAudienceLabel(event);
+        const blurb = event.summary || event.description;
 
         return `
-          <div class="event-card" role="listitem"
+          <div class="event-card${event.cancelled ? " event-card--cancelled" : ""}" role="listitem"
                onclick="krmlTrack('event_card_click',{id:'${event.id}',page:'go'})">
             <div class="event-card-image">
-              <div class="event-card-image-text">${event.name.split("—")[0].trim().split(" ").slice(0,3).join(" ")}</div>
-              ${tierClass ? `<span class="urgency-badge urgency-badge--${tierClass}">${tierLabel}</span>` : ""}
-              ${isKrmlLive ? `<div class="krml-live-badge"><span class="dot" style="width:4px;height:4px"></span>KRML Live</div>` : ""}
+              ${event.image
+                ? `<img class="event-img" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" loading="lazy">`
+                : `<div class="event-card-image-text">${escapeHTML(event.name.split("—")[0].trim().split(" ").slice(0,3).join(" "))}</div>`}
+              ${event.cancelled ? getEventCancelledLabel(event, "urgency-badge urgency-badge--cancelled") : tierClass ? `<span class="urgency-badge urgency-badge--${tierClass}">Today</span>` : ""}
             </div>
             <div class="event-card-body">
-              <div class="event-card-venue">${venue ? venue.name + " · " + venue.city : "Monterey Bay"}</div>
-              <div class="event-card-title">${event.name}</div>
-              <div class="event-card-time">${formatEventTime(event.startDateTime)}</div>
-              <div class="event-card-desc">${event.description}</div>
+              <div class="event-card-venue">${escapeHTML(getEventVenueLabel(event))}</div>
+              <div class="event-card-title">${getEventTitleHTML(event)}</div>
+              <div class="event-card-time">${formatEventWhen(event)}</div>
+              ${getEventSourceCredit(event)}
+              ${getAddToCalendarHTML(event)}
+              ${blurb ? `<div class="event-card-desc">${escapeHTML(blurb)}</div>` : ""}
               <div class="event-card-footer">
                 <div class="event-card-tags">
-                  ${isFree ? '<span class="tag tag--ocean">Free</span>' : ""}
-                  ${isKrmlLive ? '<span class="tag tag--ocean">KRML Live</span>' : ""}
-                  ${event.category === "classical" ? '<span class="tag">Classical</span>' : ""}
+                  ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
+                  ${getEventSeriesTagHTML(event)}
                 </div>
-                ${event.ticketUrl
-                  ? `<a href="${event.ticketUrl}" class="event-card-ticket" target="_blank" rel="noopener"
-                       onclick="krmlTrack('event_ticket_click',{id:'${event.id}'})">Tickets →</a>`
-                  : isFree ? `<span class="event-card-ticket">Free Entry</span>` : ""}
+                ${event.ticketUrl && !event.cancelled
+                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-ticket" target="_blank" rel="noopener" data-rsvp
+                       onclick="event.stopPropagation(); krmlTrack('event_ticket_click',{id:'${event.id}'})">RSVP →</a>`
+                  : ""}
               </div>
             </div>
           </div>`;
@@ -955,7 +1080,7 @@
       };
 
       grid.innerHTML = KRML_DATA.venues.map(venue => {
-        const eventCount = KRML_DATA.events.filter(e => e.venueId === venue.id).length;
+        const eventCount = getUpcomingEvents(NOW).filter(e => e.venueId === venue.id).length;
         const cls = imageClass[venue.id] || "sunset";
         return `
           <div class="venue-card" role="listitem"
@@ -983,46 +1108,82 @@
     // ============================================================
     // RENDER CALENDAR (grouped by day)
     // ============================================================
-    function renderCalendar() {
-      const list = document.getElementById("calendarList");
-      const sorted = [...KRML_DATA.events]
-        .filter(e => new Date(e.startDateTime) >= NOW)
-        .sort((a,b) => new Date(a.startDateTime) - new Date(b.startDateTime));
+    // ============================================================
+    // CALENDAR — list (all widths) + month grid (desktop). Uses the same filters as the grid.
+    // ============================================================
+    let calView = "list";
+    let calMonth = null; // { y, mo } in Pacific time
+    const dayLabel = d => d.toLocaleDateString("en-US", { timeZone: KRML_TZ, weekday: "long", month: "long", day: "numeric" });
 
-      // Group by date string
+    function setCalView(view) {
+      calView = view;
+      document.querySelectorAll("[data-calview]").forEach(b => {
+        b.classList.toggle("active", b.dataset.calview === view);
+        b.setAttribute("aria-pressed", b.dataset.calview === view ? "true" : "false");
+      });
+      document.getElementById("calendarSection").classList.toggle("calendar--month", view === "month");
+      renderCalendar();
+      krmlTrack("go_calendar_view", { view });
+    }
+
+    function shiftCalMonth(delta) {
+      const u = new Date(Date.UTC(calMonth.y, calMonth.mo - 1 + delta, 1));
+      calMonth = { y: u.getUTCFullYear(), mo: u.getUTCMonth() + 1 };
+      renderMonth(filterEvents());
+      krmlTrack("go_calendar_month", { month: calMonth.y + "-" + calMonth.mo });
+    }
+
+    function renderCalendar() {
+      const events = filterEvents();
+      renderCalendarList(events);
+      renderMonth(events);
+    }
+
+    function renderCalendarList(events) {
+      const list = document.getElementById("calendarList");
+
+      if (events.length === 0) {
+        list.innerHTML = getUpcomingEvents(NOW).length
+          ? `<p class="calendar-empty">Nothing on the calendar for these filters.</p>`
+          : `<p class="calendar-empty">No upcoming events on the calendar yet.</p>`;
+        list.removeAttribute("role");
+        return;
+      }
+      list.setAttribute("role", "list");
+
+      // Group by Pacific calendar day
       const groups = {};
-      sorted.forEach(e => {
-        const d = new Date(e.startDateTime);
-        const key = d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+      events.forEach(e => {
+        const key = dayLabel(new Date(e.startDateTime));
         if (!groups[key]) groups[key] = [];
         groups[key].push(e);
       });
 
-      const todayKey = new Date(NOW).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+      const todayKey = dayLabel(NOW);
 
-      list.innerHTML = Object.entries(groups).map(([day, events]) => {
+      list.innerHTML = Object.entries(groups).map(([day, dayEvents]) => {
         const isToday = day === todayKey;
-        const rows = events.map(event => {
-          const venue = KRML_DATA.venues.find(v => v.id === event.venueId);
-          const d = new Date(event.startDateTime);
-          let h = d.getHours(), m = d.getMinutes().toString().padStart(2,"0");
-          const ampm = h >= 12 ? "pm" : "am"; h = h%12||12;
-          const dotClass = event.urgencyTier === "P1_FLASH" ? "p1" : event.urgencyTier === "P2_DAILY" ? "p2" : "p3";
-          const isFree = event.tags.includes("free");
+        const rows = dayEvents.map(event => {
+          const p = pacificParts(new Date(event.startDateTime));
+          const h = p.h % 12 || 12, m = String(p.mi).padStart(2, "0"), ampm = p.h >= 12 ? "pm" : "am";
+          const dotClass = event.cancelled ? "cancelled" : event.urgencyTier === "P2_DAILY" ? "p2" : "p3";
+          const audience = getEventAudienceLabel(event);
           return `
-            <div class="calendar-event-row" role="listitem"
+            <div class="calendar-event-row${event.cancelled ? " calendar-event-row--cancelled" : ""}" role="listitem" id="event-${event.id}"
                  onclick="krmlTrack('calendar_event_click',{id:'${event.id}'})">
               <div class="calendar-event-time">
-                ${h}:${m}<small>${ampm}</small>
+                ${event.allDay ? "All<small>day</small>" : `${h}:${m}<small>${ampm}</small>`}
               </div>
               <div class="calendar-event-dot calendar-event-dot--${dotClass}"></div>
               <div class="calendar-event-info">
-                <div class="calendar-event-title">${event.name}</div>
-                <div class="calendar-event-venue">${venue ? venue.name + " · " + venue.city : "Monterey Bay"}</div>
+                <div class="calendar-event-title">${getEventTitleHTML(event)}</div>
+                <div class="calendar-event-venue">${escapeHTML(getEventVenueLabel(event))}</div>
+                ${getEventSourceCredit(event)}
+                ${getAddToCalendarHTML(event)}
               </div>
               <div class="calendar-event-tag">
-                ${isFree ? '<span class="tag tag--ocean">Free</span>' : ""}
-                ${event.tags.includes("krml-live") ? '<span class="tag tag--ocean">KRML Live</span>' : ""}
+                ${getEventCancelledLabel(event, "tag tag--cancelled")}
+                ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
               </div>
             </div>`;
         }).join("");
@@ -1030,12 +1191,104 @@
         return `
           <div class="calendar-day-group">
             <div class="calendar-day-header">
-              ${day}
+              ${escapeHTML(day)}
               ${isToday ? '<span class="today-pill">Today</span>' : ""}
             </div>
             ${rows}
           </div>`;
       }).join("");
+    }
+
+    // Month grid (shown on desktop when "Month" is selected)
+    function renderMonth(events) {
+      const wrap = document.getElementById("calendarMonth");
+      if (!calMonth) { const p = pacificParts(NOW); calMonth = { y: p.y, mo: p.mo }; }
+      const { y, mo } = calMonth;
+      const first = new Date(Date.UTC(y, mo - 1, 1));
+      const daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+      const lead = first.getUTCDay(); // 0 = Sunday
+      const monthName = first.toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" });
+      const today = pacificParts(NOW);
+
+      const byDay = {};
+      events.forEach(e => {
+        const p = pacificParts(new Date(e.startDateTime));
+        if (p.y === y && p.mo === mo) (byDay[p.d] = byDay[p.d] || []).push(e);
+      });
+      const inMonth = Object.values(byDay).reduce((n, list) => n + list.length, 0);
+
+      let cells = "";
+      for (let i = 0; i < lead; i++) cells += `<div class="month-cell month-cell--blank" aria-hidden="true"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const list = byDay[d] || [];
+        const isToday = today.y === y && today.mo === mo && today.d === d;
+        cells += `<div class="month-cell${isToday ? " month-cell--today" : ""}${list.length ? " month-cell--has" : ""}">
+          <div class="month-cell-date">${d}</div>
+          ${list.map(e => `<a class="month-event${e.cancelled ? " month-event--cancelled" : ""}" href="#event-${e.id}"
+              onclick="event.preventDefault(); showEventInList('${e.id}')">${e.allDay ? "" : `<span class="month-event-time">${formatEventTime(e.startDateTime).split(" · ")[1]}</span> `}${getEventTitleHTML(e)}${e.cancelled ? '<span class="sr-only"> (cancelled)</span>' : ""}</a>`).join("")}
+        </div>`;
+      }
+
+      wrap.innerHTML = `
+        <div class="month-head">
+          <button class="month-nav" type="button" onclick="shiftCalMonth(-1)" aria-label="Previous month">←</button>
+          <h3 class="month-title" aria-live="polite">${monthName}</h3>
+          <button class="month-nav" type="button" onclick="shiftCalMonth(1)" aria-label="Next month">→</button>
+        </div>
+        <div class="month-grid">
+          ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(n => `<div class="month-dow" aria-hidden="true">${n}</div>`).join("")}
+          ${cells}
+        </div>
+        ${inMonth ? "" : `<p class="calendar-empty">No events in ${monthName} for these filters.</p>`}`;
+    }
+
+    // From the month grid: switch to the list and scroll to the event
+    function showEventInList(id) {
+      setCalView("list");
+      const row = document.getElementById("event-" + id);
+      if (row) row.scrollIntoView({ block: "center" });
+    }
+
+    // ============================================================
+    // SEARCH-FRIENDLY EVENT DATA (schema.org Event JSON-LD)
+    // ============================================================
+    function renderEventJsonLd() {
+      const old = document.getElementById("eventsJsonLd");
+      if (old) old.remove();
+      const events = getUpcomingEvents(NOW);
+      if (!events.length) return;
+      const pad = n => String(n).padStart(2, "0");
+      // 2027-01-08T19:00:00-08:00 (Pacific wall time with its offset)
+      const pacificISO = iso => {
+        const d = new Date(iso), p = pacificParts(d);
+        const off = Math.round((Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi) - d.getTime()) / 60000);
+        const a = Math.abs(off);
+        return `${p.y}-${pad(p.mo)}-${pad(p.d)}T${pad(p.h)}:${pad(p.mi)}:00${off < 0 ? "-" : "+"}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+      };
+      const dateOnly = iso => { const p = pacificParts(new Date(iso)); return `${p.y}-${pad(p.mo)}-${pad(p.d)}`; };
+      const graph = events.map(e => {
+        const item = {
+          "@type": "Event",
+          name: e.name,
+          startDate: e.allDay ? dateOnly(e.startDateTime) : pacificISO(e.startDateTime),
+          eventStatus: "https://schema.org/" + (e.cancelled ? "EventCancelled" : "EventScheduled"),
+          eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+          location: { "@type": "Place", name: getEventVenueLabel(e), address: e.address || getEventLocationText(e) },
+          url: getEventPageUrl(e),
+          organizer: { "@type": "Organization", name: "KRML 94.7", url: "https://krml.com" }
+        };
+        if (e.endDateTime) item.endDate = pacificISO(e.endDateTime);
+        else if (e.allDay) item.endDate = dateOnly(e.startDateTime);
+        if (e.summary || e.description) item.description = e.summary || e.description;
+        if (e.image) item.image = [e.image];
+        return item;
+      });
+      const s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.id = "eventsJsonLd";
+      // "<" escaped so sheet text can never close the script tag
+      s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\" + "u003c");
+      document.head.appendChild(s);
     }
 
     // ============================================================
@@ -1045,22 +1298,12 @@
       const filtered = filterEvents();
       renderFeatured(filtered);
       renderEventsGrid(filtered);
+      renderCalendar();
     }
 
     // ============================================================
     // FORM
     // ============================================================
-    function handleSubmit(e) {
-      e.preventDefault();
-      document.getElementById("eventSubmitForm").classList.add("hidden");
-      document.getElementById("submitConfirm").classList.remove("hidden");
-      krmlTrack("event_submit", {
-        name: document.getElementById("eventName").value,
-        venue: document.getElementById("eventVenue").value,
-        category: document.getElementById("eventCategory").value
-      });
-    }
-
     // ============================================================
     // SCROLL
     // ============================================================
@@ -1087,12 +1330,24 @@
     document.addEventListener("DOMContentLoaded", () => {
       // Set today's date in hero
       document.getElementById("heroDate").textContent = NOW.toLocaleDateString("en-US",{
-        weekday:"long", month:"long", day:"numeric", year:"numeric"
+        timeZone: KRML_TZ, weekday:"long", month:"long", day:"numeric", year:"numeric"
       });
 
-      renderAll();
       renderVenues();
-      renderCalendar();
+      // Events come from the Content-Sheet feed; render once it has loaded (or failed)
+      loadEvents().then(() => {
+        NOW = new Date();
+        // A link to one event (#event-…) shows every upcoming event so that row exists
+        if (/^#event-/.test(location.hash)) {
+          dateFilter = "all";
+          document.querySelectorAll("[data-date]").forEach(b => b.classList.toggle("active", b.dataset.date === "all"));
+        }
+        renderAll();
+        renderVenues();
+        renderEventJsonLd();
+        const target = /^#event-/.test(location.hash) && document.getElementById(location.hash.slice(1));
+        if (target) setTimeout(() => target.scrollIntoView({ block: "center", behavior: "instant" }), 100);
+      });
 
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
       krmlTrack("page_view", { page:"go" });

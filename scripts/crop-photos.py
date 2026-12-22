@@ -12,7 +12,7 @@ import os
 PHOTOS = {
     "img/Jeff-White.png":            "img/jeff-white.jpg",
     "img/Jasmine-Jones.png":         "img/jasmine-jones.jpg",
-    "img/Perri-Chaney.jpg":          "img/perri-chaney.jpg",
+    "img/perri-chaney-original.jpg": "img/perri-chaney.jpg",
     "img/rhonda-Howard-vachon.png":  "img/rhonda-howard.jpg",
     "img/Craig-vachon.jpeg":         "img/craig-vachon.jpg",
 }
