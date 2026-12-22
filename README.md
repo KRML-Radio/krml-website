@@ -55,7 +55,7 @@ checks below pass and it is up to date with `main` (auto-merge is on; no approvi
 since 2026-12-21). Nothing bypasses the checks, admins included.
 
 Every pull request runs (`.github/workflows/pr-checks.yml`):
-- HTML validation (Nu HTML Checker, errors only)
+- HTML validation (Nu HTML Checker, errors only), plus the em dash check (`python3 .github/scripts/check_dashes.py`)
 - internal link check (`python3 .github/scripts/check_links.py`, runs locally too)
 - gitleaks secret scan
 - axe accessibility check on the main pages, the legal pages, /blog/ and two posts
@@ -79,3 +79,7 @@ axe-core@4.14.1` in a scratch folder next to a copy of `.github/scripts/a11y-che
 6. [Host on GitHub Pages](docs/decisions/0006-github-pages-hosting.md)
 7. [Move the WordPress posts into the static site](docs/decisions/0007-wordpress-posts-as-static-pages.md)
 8. [Website forms send email through one Google Apps Script](docs/decisions/0008-forms-via-apps-script.md)
+
+## Copyright
+
+All rights reserved. See [COPYRIGHT](COPYRIGHT).
