@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KRML 94.7 — The Cultural OS of Monterey Bay</title>
-  <meta name="description" content="KRML is the daily interface to Monterey Bay culture—where music, place, and people meet in real time.">
+  <title>Local Radio and Live Music | KRML 94.7 Monterey Bay</title>
+  <meta name="description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
   <!-- Search and sharing -->
   <link rel="canonical" href="https://krml.com/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KRML 94.7">
-  <meta property="og:title" content="KRML 94.7 — The Cultural OS of Monterey Bay">
-  <meta property="og:description" content="KRML is the daily interface to Monterey Bay culture—where music, place, and people meet in real time.">
+  <meta property="og:title" content="Local Radio and Live Music | KRML 94.7 Monterey Bay">
+  <meta property="og:description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
   <meta property="og:url" content="https://krml.com/">
   <meta property="og:image" content="https://krml.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KRML 94.7 — The Cultural OS of Monterey Bay">
-  <meta name="twitter:description" content="KRML is the daily interface to Monterey Bay culture—where music, place, and people meet in real time.">
+  <meta name="twitter:title" content="Local Radio and Live Music | KRML 94.7 Monterey Bay">
+  <meta name="twitter:description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
   <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
   <style>
     /* ============================================================
-       DESIGN SYSTEM — KRML
+       DESIGN SYSTEM: KRML
     ============================================================ */
     :root {
       --color-sand:   #F5F3EF;
@@ -226,15 +226,15 @@
       display: flex;
       align-items: center;
       gap: var(--space-1);
-      background: var(--color-charcoal);
-      color: var(--color-sand);
+      background: var(--color-gold);
+      color: var(--color-charcoal);
       font-size: 0.8125rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: 999px;
       transition: background var(--transition);
     }
-    .nav-listen-btn:hover { background: var(--color-ocean); }
+    .nav-listen-btn:hover { background: var(--color-gold-light); }
     .nav-listen-btn .dot {
       width: 6px;
       height: 6px;
@@ -262,7 +262,7 @@
     }
 
     /* ============================================================
-       GLOBAL AUDIO PLAYER — bottom sticky on mobile, top on desktop
+       GLOBAL AUDIO PLAYER: bottom sticky on mobile, top on desktop
     ============================================================ */
     .audio-player {
       position: fixed;
@@ -363,7 +363,7 @@
     }
 
     /* ============================================================
-       HERO — RIGHT NOW
+       HERO: RIGHT NOW
     ============================================================ */
     .hero {
       position: relative;
@@ -514,6 +514,13 @@
     .btn--ocean:hover { background: #245058; }
 
     /* Low energy mode banner */
+    .hero-lede {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: rgba(245,243,239,.8);
+      max-width: 560px;
+      margin: calc(var(--space-3) - var(--space-5)) 0 var(--space-5);
+    }
     .low-energy-banner {
       display: none;
       align-items: center;
@@ -1227,60 +1234,19 @@
     /* ============================================================
        FOOTER
     ============================================================ */
-    .footer {
-      background: var(--color-charcoal);
-      color: rgba(245,243,239,.7);
-      padding: var(--space-6) 0 var(--space-4);
-    }
-    .footer-grid {
-      display: grid;
-      gap: var(--space-5);
-      margin-bottom: var(--space-5);
-    }
-    @media (min-width: 768px) {
-      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
-    }
-    .footer-brand-name {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: normal;
-      letter-spacing: 0.1em;
-      color: var(--color-sand);
-      margin-bottom: var(--space-2);
-    }
-    .footer-brand-name span { color: var(--color-gold); }
-    .footer-brand-desc { font-size: 0.875rem; line-height: 1.6; max-width: 280px; }
-    .footer-col-title {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(245,243,239,.7);
-      margin-bottom: var(--space-2);
-    }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-links a {
-      font-size: 0.875rem;
-      color: rgba(245,243,239,.7);
-      transition: color var(--transition);
-    }
-    .footer-links a:hover { color: var(--color-sand); }
-    .footer-bottom {
-      border-top: 1px solid rgba(245,243,239,0.1);
-      padding-top: var(--space-4);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      flex-wrap: wrap;
-    }
-    .footer-bottom-copy { font-size: 0.8125rem; }
-    .footer-bottom-freq {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      color: rgba(245,243,239,.7);
-      letter-spacing: 0.05em;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /* ============================================================
        UTILITIES
@@ -1393,9 +1359,74 @@
     .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
     .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
     .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
-    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
       .tag--series-link{text-decoration:underline;text-underline-offset:2px}
     .tag--series-link:hover{background:var(--color-ocean);color:var(--color-sand)}
+
+    /* ============================================================
+       SITE FOOTER (the same on every page; homepage footer design)
+    ============================================================ */
+    .site-footer { background: var(--color-charcoal); color: rgba(245,243,239,.7); padding: var(--space-6, 64px) 0 var(--space-4, 24px); }
+    .site-footer-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--space-3, 16px); }
+    .site-footer-grid { display: grid; gap: var(--space-5, 40px); margin-bottom: var(--space-5, 40px); }
+    @media (min-width: 768px) { .site-footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+    .site-footer-brand { font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: normal; letter-spacing: 0.1em; color: var(--color-sand); margin: 0 0 var(--space-2, 8px); }
+    .site-footer-brand span { color: var(--color-gold); }
+    .site-footer-desc { font-size: 0.875rem; line-height: 1.6; max-width: 280px; margin: 0; }
+    .site-footer-title { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,243,239,.7); margin: 0 0 var(--space-2, 8px); }
+    .site-footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .site-footer-links a, .site-footer-copy a { font-size: 0.875rem; color: rgba(245,243,239,.75); text-decoration: none; transition: color 0.2s ease; }
+    .site-footer-copy a { font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .site-footer-links a:hover, .site-footer-copy a:hover { color: var(--color-sand); }
+    .site-footer-bottom { border-top: 1px solid rgba(245,243,239,0.1); padding-top: var(--space-4, 24px); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 16px); flex-wrap: wrap; }
+    .site-footer-copy { font-size: 0.8125rem; margin: 0; }
+    .site-footer-freq { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; color: rgba(245,243,239,.7); letter-spacing: 0.05em; }
+    .mobile-drawer-link[aria-current="page"] { color: var(--color-gold); }
+      /* SITE STANDARD START: the homepage is the reference. Keep this block identical on every page
+       and in scripts/wordpress/page.html.tmpl (see CLAUDE.md, "Before you finish any change"). */
+    :root { --site-max: 1200px; --site-pad: var(--space-3, 16px); --site-nav-h: 60px; }
+    @media (min-width: 768px) { :root { --site-pad: var(--space-4, 24px); } }
+    .site-wrap { width: 100%; max-width: var(--site-max); margin: 0 auto; padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    .container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
+
+    /* Menu */
+    .site-nav { position: sticky; top: 0; z-index: 100; height: var(--site-nav-h); background: rgba(245,243,239,0.95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border, #D8D4CE); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); }
+    .site-nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 16px); }
+    .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .site-nav-logo-img { height: 32px; width: auto; display: block; object-fit: contain; }
+    .site-nav-logo-text { display: none; font-family: var(--font-serif, Georgia, serif); font-size: 1.375rem; letter-spacing: 0.08em; color: var(--color-charcoal); }
+    .site-nav-logo-text span { color: var(--color-gold); }
+    .site-nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: var(--space-3, 16px); align-items: center; }
+    .site-nav-links a { font-size: 0.8125rem; font-weight: 500; line-height: 1.5; letter-spacing: normal; text-transform: none; color: var(--color-text-muted, #6B6560); text-decoration: none; padding: var(--space-1, 4px) 0; white-space: nowrap; transition: color 200ms ease; }
+    .site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--color-charcoal); }
+    .site-nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+    .site-nav-cta { display: flex; align-items: center; margin-left: auto; background: var(--color-gold); color: var(--color-charcoal); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; padding: 7px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: opacity 200ms ease; }
+    .site-nav-cta:hover { opacity: 0.85; }
+    .site-nav-links + .site-nav-cta { margin-left: 0; }
+    .site-nav-menu { display: flex; flex-direction: column; gap: 5px; padding: var(--space-2, 8px); background: none; border: 0; cursor: pointer; }
+    .site-nav-menu span { display: block; width: 20px; height: 1.5px; background: var(--color-charcoal); }
+    @media (min-width: 768px) { .site-nav-links { display: flex; } .site-nav-menu { display: none; } }
+
+    /* Footer and Bay Notes band: same edges as the page */
+    .site-footer-container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    .krml-newsletter-band { padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    .krml-newsletter-inner { max-width: calc(var(--site-max) - 2 * var(--site-pad)); }
+
+    /* Headlines: one page title size and one section title size, as on the homepage */
+    h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+    h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+
+    /* Buttons: one height, padding and shape per type; labels stay on one line */
+    :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
+    :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+    :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
+    /* No text under 12px */
+    :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
+    /* SITE STANDARD END */
+    /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
+    .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    /* min 12px */ :is(.session-label.session-label, .vibe-card-tag.vibe-card-tag, .takewithyou-label.takewithyou-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
+    /* PAGE LAYOUT END */
   </style>
 </head>
 <body>
@@ -1416,8 +1447,8 @@
       </div>
     </a>
     <div class="player-actions">
-      <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="player-action-btn" onclick="krmlTrack('player_save')">Join Club</a>
-      <a href="/discover/" class="player-action-btn" onclick="krmlTrack('player_artist')">Discover</a>
+      <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="player-action-btn" onclick="krmlTrack('player_save')">Membership</a>
+      <a href="/discover/" class="player-action-btn" onclick="krmlTrack('player_artist')">Shows &amp; DJs</a>
       <a href="/go/" class="player-action-btn" onclick="krmlTrack('player_events')">Events</a>
     </div>
     <div class="player-live-badge">
@@ -1429,28 +1460,19 @@
   <!-- ============================================================
        NAVIGATION
   ============================================================ -->
-  <nav class="nav" role="navigation">
-    <div class="container">
-      <div class="nav-inner">
-        <a href="/" class="nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="nav-logo-text">KRML <span>94.7</span></span></a>
-        <ul class="nav-links" role="list">
-          <li><a href="/listen">Listen</a></li>
-          <li><a href="/watch">Watch</a></li>
-          <li><a href="/go">Go</a></li>
-          <li><a href="/grand-opener/">Grand Opener</a></li>
-          <li><a href="/discover">Discover</a></li>
-          <li><a href="/community">Community</a></li>
-          <li><a href="/shop">Shop</a></li>
-          <li><a href="/partners">Partners</a></li>
-        </ul>
-        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="nav-listen-btn" onclick="krmlTrack('nav_membership_click')">
-          <span class="dot"></span>
-          Join
-        </a>
-        <button class="nav-menu-btn" aria-label="Open menu" onclick="toggleMenu()">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+  <nav class="site-nav" aria-label="Main">
+    <div class="site-wrap site-nav-inner">
+      <a href="/" class="site-nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="site-nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="site-nav-logo-text">KRML <span>94.7</span></span></a>
+      <ul class="site-nav-links">
+        <li><a href="/listen/">Listen Live</a></li>
+        <li><a href="/go/">Events</a></li>
+        <li><a href="/watch/">Sessions</a></li>
+        <li><a href="/discover/">Shows &amp; DJs</a></li>
+        <li><a href="/grand-opener/">Grand Opener</a></li>
+        <li><a href="/shop/">Shop</a></li>
+      </ul>
+      <a href="/membership/" class="site-nav-cta" onclick="krmlTrack('nav_membership_click')">Membership</a>
+      <button type="button" class="site-nav-menu" aria-label="Open menu" onclick="openMobileNav()"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
@@ -1467,41 +1489,37 @@
       </div>
       <nav class="mobile-drawer-nav">
         <a href="/listen/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Listen
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
-        </a>
-        <a href="/watch/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Watch
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+          Listen Live
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Go
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+          Events
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/watch/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Sessions
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Shows &amp; DJs
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Grand Opener
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
-        </a>
-        <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Discover
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
-        </a>
-        <a href="/community/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Community
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/shop/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Shop
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
-        <a href="/partners/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Partners
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        <a href="/membership/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Membership
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
       </nav>
       <div class="mobile-drawer-foot">
         <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
-          Join Soundtrack Club — $9/mo
+          Become a member (from $9/mo)
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
           <div class="mobile-drawer-listen-dot"></div>
@@ -1527,7 +1545,8 @@
           <span class="dot"></span>
           <span>Right Now in Monterey Bay</span>
         </div>
-        <h1 class="hero-title" id="hero-title">What's happening here, right now.</h1>
+        <h1 class="page-title hero-title" id="hero-title">What's happening here, right now.</h1>
+          <p class="hero-lede">Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz.</p>
 
         <!-- Low energy mode banner -->
         <div class="low-energy-banner" id="lowEnergyBanner">
@@ -1543,7 +1562,7 @@
             ▶ Listen Live
           </a>
           <a href="/go" class="btn btn--outline-light" onclick="krmlTrack('hero_go_click')">
-            See What's Happening Today
+            See all events
           </a>
         </div>
       </div>
@@ -1557,18 +1576,18 @@
     <div class="container">
       <div class="session-inner" id="featuredSession">
         <div class="session-video-placeholder">
-          <button class="session-play-btn" onclick="krmlTrack('session_play', {sessionId: 'session-sara-watkins-2026'})" aria-label="Watch KRML Session">
+          <button class="session-play-btn" onclick="krmlTrack('session_play', {sessionId: 'session-sara-watkins-2026'})" aria-label="Watch the session">
             <svg viewBox="0 0 24 24" fill="currentColor">
               <polygon points="5,3 19,12 5,21"/>
             </svg>
           </button>
         </div>
         <div class="session-info">
-          <p class="session-label">KRML Session</p>
-          <h2 class="session-title" id="session-title">Sara Watkins — Live from the Studio</h2>
+          <p class="session-label">Session</p>
+          <h2 class="section-title-std session-title" id="session-title">Sara Watkins, Live from the Studio</h2>
           <p class="session-desc">She came in the morning before her Golden Bough show. Three songs, one take each. The kind of session that makes this job feel like a privilege.</p>
           <div class="session-ctas">
-            <a href="/watch" class="btn btn--primary" onclick="krmlTrack('session_watch_click')">Watch Now</a>
+            <a href="/watch" class="btn btn--primary" onclick="krmlTrack('session_watch_click')">Watch the session</a>
           </div>
         </div>
       </div>
@@ -1582,7 +1601,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-header__title" id="events-title">Events</h2>
-        <a href="/go" class="section-header__link" onclick="krmlTrack('events_seeall_click')">Full Calendar →</a>
+        <a href="/go" class="section-header__link" onclick="krmlTrack('events_seeall_click')">See all events →</a>
       </div>
       <div class="events-toggle" role="group" aria-label="Event filter">
         <button class="events-toggle-btn active" data-filter="tonight" onclick="filterEvents('tonight', this)">Tonight</button>
@@ -1599,8 +1618,8 @@
   <section class="section" aria-labelledby="vibes-title">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-header__title" id="vibes-title">Explore KRML</h2>
-        <a href="/discover" class="section-header__link" onclick="krmlTrack('vibes_explore_click')">All Shows →</a>
+        <h2 class="section-header__title" id="vibes-title">Find your show</h2>
+        <a href="/discover" class="section-header__link" onclick="krmlTrack('vibes_explore_click')">See all shows →</a>
       </div>
       <div class="vibes-grid" id="vibesGrid" role="list"></div>
     </div>
@@ -1614,8 +1633,8 @@
       <div class="takewithyou-inner">
         <div>
           <p class="takewithyou-label">Wherever You Are</p>
-          <h2 class="takewithyou-title" id="takewithyou-title">Leaving Monterey? Take KRML with you.</h2>
-          <p class="takewithyou-desc">The fog, the kelp, the music—you can carry it. KRML streams live 24 hours a day. Add it to your home screen, follow the playlist, or just keep the tab open.</p>
+          <h2 class="section-title-std takewithyou-title" id="takewithyou-title">Leaving Monterey? Take KRML with you.</h2>
+          <p class="takewithyou-desc">KRML streams live 24 hours a day. Add it to your home screen, follow the playlist or just keep the tab open.</p>
           <div class="takewithyou-actions">
             <button class="takewithyou-action" onclick="krmlTrack('takewithyou_listen')">
               <span class="takewithyou-action-icon" aria-hidden="true">📻</span>
@@ -1681,13 +1700,12 @@
       <div class="merch-inner">
         <img class="merch-image" src="https://imgproxy.fourthwall.dev/e815Y8gZERYppMw0AtoNK7sLLWuYg-r-4JBAbjlBTdE/w:1200/sm:1/enc/REtJvWx9OVAeR1ow/jftS2tyZaACL4qtS/Z6A3tYdVhrhFpyea/mxLigRUipX-JRHrO/NtK15k6aJqoeGU6A/qVwcvMW-Vl0uPS2i/_jcQZ3gHhQqmLebg/3ntlv6FZHD872doz/VMyrqo9DEfeEeSMa/fGIFnk5-4cXNBO1q/lYRVOPiUjRozkqyf/gYsB9ACeQPQ4Gu0D/tjsM9KeCM6YuGVJN/VHGtnJj2FORJWcF5/98xIq2Oset8.png" alt="KRML T's" loading="lazy">
         <div>
-          <h2 class="merch-title" id="merch-title">KRML T's</h2>
+          <h2 class="section-title-std merch-title" id="merch-title">KRML T's</h2>
           <p class="merch-desc">Show your love for the Locals' Radio Station. Serving Monterey Bay and beyond.</p>
-          <p class="merch-principle">Artifacts of place, moments, and belonging.</p>
           <p class="merch-price">$28</p>
           <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
-            <a href="https://krml-94-7-shop.fourthwall.com/products/krml-ts" class="btn btn--primary" target="_blank" rel="noopener" onclick="krmlTrack('merch_shop_click', {itemId:'krml-ts'})">Shop Now</a>
-            <a href="/shop" class="btn btn--outline" onclick="krmlTrack('merch_alldrops_click')">All Drops →</a>
+            <a href="https://krml-94-7-shop.fourthwall.com/products/krml-ts" class="btn btn--primary" target="_blank" rel="noopener" onclick="krmlTrack('merch_shop_click', {itemId:'krml-ts'})">Buy the T-shirt</a>
+            <a href="/shop" class="btn btn--outline" onclick="krmlTrack('merch_alldrops_click')">See the shop →</a>
           </div>
         </div>
       </div>
@@ -1713,11 +1731,11 @@
   <section class="section membership-section" aria-labelledby="membership-title">
     <div class="container">
       <div class="membership-inner">
-        <p class="membership-label">Soundtrack Club</p>
-        <h2 class="membership-title" id="membership-title">Stay part of Monterey Bay,<br>wherever you are.</h2>
-        <p class="membership-desc">KRML is the sound of this place. Membership keeps it going—and keeps you connected to it.</p>
+        <p class="membership-label">Membership</p>
+        <h2 class="section-title-std membership-title" id="membership-title">Stay part of Monterey Bay,<br>wherever you are.</h2>
+        <p class="membership-desc">KRML is the sound of this place. Membership keeps it going and keeps you connected to it.</p>
         <div class="membership-cards" id="membershipCards"></div>
-        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--primary" onclick="krmlTrack('membership_join_click')">Join KRML</a>
+        <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--primary" onclick="krmlTrack('membership_join_click')">Become a member</a>
       </div>
     </div>
   </section>
@@ -1729,26 +1747,11 @@
     <div class="container">
       <div class="pulse-inner">
         <div>
-          <p class="t-label text-muted" style="margin-bottom:var(--space-2)">KRML Cultural Pulse</p>
-          <h2 class="t-headline" id="pulse-title" style="margin-bottom:var(--space-2)">What Monterey Bay is listening to right now</h2>
-          <p class="t-body text-muted" style="margin-bottom:var(--space-4)">Listening in Carmel, Seaside, Santa Cruz, Austin, and 41 other cities. Real taste, real time.</p>
-          <a href="/discover" class="btn btn--ocean" onclick="krmlTrack('pulse_discover_click')">See the KRML Community</a>
+          <p class="t-label text-muted" style="margin-bottom:var(--space-2)">Listening now</p>
+          <h2 class="section-title-std t-headline" id="pulse-title" style="margin-bottom:var(--space-2)">What Monterey Bay is listening to right now</h2>
+          <a href="/discover" class="btn btn--ocean" onclick="krmlTrack('pulse_discover_click')">See Shows &amp; DJs</a>
         </div>
         <div class="pulse-items" id="pulseItems">
-          <div class="pulse-item">
-            <span class="pulse-item-dot"></span>
-            <div class="pulse-item-text">
-              <strong>Listening in</strong>
-              <small>Carmel · Seaside · Santa Cruz · Austin · 41 more</small>
-            </div>
-          </div>
-          <div class="pulse-item">
-            <span class="pulse-item-dot pulse-item-dot--gold"></span>
-            <div class="pulse-item-text">
-              <strong>Trending: Sara Watkins</strong>
-              <small>Up 340% since session drop this morning</small>
-            </div>
-          </div>
           <div class="pulse-item">
             <span class="pulse-item-dot"></span>
             <div class="pulse-item-text">
@@ -1774,7 +1777,7 @@
   <section class="section email-section" id="newsletter" aria-labelledby="email-title">
     <div class="container">
       <div class="email-inner">
-        <h2 class="email-title" id="email-title">Monterey in your inbox.</h2>
+        <h2 class="section-title-std email-title" id="email-title">Monterey in your inbox.</h2>
         <p class="email-desc">A weekly note on what's worth your time. Music, events, sessions, and whatever's good right now. No noise.</p>
         <!-- Bay Notes signup: Kit form mounted by data.js -->
         <div class="email-kit" data-newsletter-slot></div>
@@ -1786,44 +1789,44 @@
   <!-- ============================================================
        FOOTER
   ============================================================ -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
+  <footer class="site-footer">
+    <div class="site-footer-container">
+      <div class="site-footer-grid">
         <div>
-          <div class="footer-brand-name">KRML <span>94.7</span></div>
-          <p class="footer-brand-desc">The daily interface to Monterey Bay culture—where music, place, and people meet in real time.</p>
+          <div class="site-footer-brand">KRML <span>94.7</span></div>
+          <p class="site-footer-desc">Local radio, live music and what's on around Monterey Bay.</p>
         </div>
         <div>
-          <p class="footer-col-title">Listen</p>
-          <ul class="footer-links" role="list">
-            <li><a href="/listen">Live Stream</a></li>
-            <li><a href="/discover">Shows & DJs</a></li>
-            <li><a href="/watch">KRML Sessions</a></li>
-            <li><a href="/discover">Artists</a></li>
+          <p class="site-footer-title">Listen</p>
+          <ul class="site-footer-links">
+            <li><a href="/listen/">Listen Live</a></li>
+            <li><a href="/discover/">Shows &amp; DJs</a></li>
+            <li><a href="/watch/">Sessions</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-col-title">Experience</p>
-          <ul class="footer-links" role="list">
-            <li><a href="/go">Events</a></li>
-            <li><a href="/community">Community</a></li>
-            <li><a href="/shop">Shop</a></li>
-            <li><a href="/membership">Membership</a></li>
+          <p class="site-footer-title">Around the Bay</p>
+          <ul class="site-footer-links">
+            <li><a href="/go/">Events</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/newsletter/">Bay Notes Newsletter</a></li>
+            <li><a href="/culture/">Archive</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-col-title">KRML</p>
-          <ul class="footer-links" role="list">
-            <li><a href="/partners">Partners</a></li>
-            <li><a href="/community">Submit Music</a></li>
-            <li><a href="/stay/?partner=post-ranch">Hotel Concierge</a></li>
-            <li><a href="/culture/?location=monterey">Archives</a></li>
+          <p class="site-footer-title">KRML</p>
+          <ul class="site-footer-links">
+            <li><a href="/membership/">Membership</a></li>
+            <li><a href="/shop/">Shop</a></li>
+            <li><a href="/community/">Get Involved</a></li>
+            <li><a href="/partners/">Partner With Us</a></li>
+            <li><a href="/stay/">Hotel Concierge</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p class="footer-bottom-copy">© 2026 KRML · Monterey Bay, California · <a href="/blog/" class="footer-privacy-link">Blog</a> · <a href="/privacy/" class="footer-privacy-link">Privacy</a> · <a href="/accessibility-statement/" class="footer-privacy-link">Accessibility</a> · <a href="/fcc-applications/" class="footer-privacy-link">FCC Applications</a></p>
-        <div class="footer-bottom-freq">94.7</div>
+      <div class="site-footer-bottom">
+        <p class="site-footer-copy">© 2026 KRML · Monterey Bay, California · <a href="/privacy/">Privacy</a> · <a href="/accessibility-statement/">Accessibility</a> · <a href="/fcc-applications/">FCC Applications</a></p>
+        <div class="site-footer-freq" aria-hidden="true">94.7</div>
       </div>
     </div>
   </footer>
@@ -2033,7 +2036,7 @@
     }
 
     // ============================================================
-    // MOBILE MENU (stub — expand for full nav)
+    // MOBILE MENU (stub: expand for full nav)
     // ============================================================
     function toggleMenu() { openMobileNav(); }
 
