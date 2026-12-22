@@ -1,7 +1,7 @@
 {
-  "name": "KRML 94.7 — Monterey Bay",
+  "name": "KRML 94.7 Monterey Bay",
   "short_name": "KRML 94.7",
-  "description": "The daily interface to Monterey Bay culture.",
+  "description": "Local radio, live music and events from Monterey Bay.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1F1F1F",
@@ -29,7 +29,7 @@
       "description": "Stream KRML live"
     },
     {
-      "name": "What's On Tonight",
+      "name": "Events",
       "url": "/go",
       "description": "Events and culture in Monterey Bay"
     }

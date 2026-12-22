@@ -1,4 +1,4 @@
-// KRML Service Worker — Monterey Bay Cultural OS
+// KRML Service Worker: Monterey Bay Cultural OS
 
 const CACHE_VERSION = "krml-v2";
 // v2: only successful responses are cached (v1 could keep a failed image); old caches are deleted on activate
@@ -26,7 +26,7 @@ self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(cache => {
       return cache.addAll(SHELL_ASSETS).catch(() => {
-        // Partial cache is acceptable — don't fail install
+        // Partial cache is acceptable: don't fail install
       });
     }).then(() => self.skipWaiting())
   );
@@ -115,7 +115,7 @@ function offlineFallback() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>KRML — Offline</title>
+  <title>Offline | KRML 94.7 Monterey Bay</title>
   <style>
     :root { --charcoal:#1F1F1F; --sand:#F5F3EF; --gold:#C9A66B; --ocean:#2F5D62; }
     * { box-sizing:border-box; margin:0; padding:0; }
