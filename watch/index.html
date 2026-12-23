@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sessions | KRML 94.7 Monterey Bay</title>
-  <meta name="description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs. Watch the latest Session.">
+  <meta name="description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs.">
   <!-- Search and sharing -->
   <link rel="canonical" href="https://krml.com/watch/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KRML 94.7">
   <meta property="og:title" content="Sessions | KRML 94.7 Monterey Bay">
-  <meta property="og:description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs. Watch the latest Session.">
+  <meta property="og:description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs.">
   <meta property="og:url" content="https://krml.com/watch/">
   <meta property="og:image" content="https://krml.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sessions | KRML 94.7 Monterey Bay">
-  <meta name="twitter:description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs. Watch the latest Session.">
+  <meta name="twitter:description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs.">
   <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
@@ -735,6 +735,8 @@
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
     /* SITE STANDARD END */
+    [data-when-confirmed][hidden], [data-until-confirmed][hidden] { display: none; }
+    .sessions-empty a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 2px; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .featured-session, .sessions-section, .clips-section, .about-section, .membership-strip { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .featured-session, .sessions-section, .clips-section, .about-section, .membership-strip { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
@@ -841,7 +843,7 @@
           <h1 class="page-title">In the studio.<br>One take.</h1>
           <p class="page-desc">Artists playing live at KRML, with nothing polished away.</p>
         </div>
-        <div class="page-header-stats">
+        <div class="page-header-stats" data-when-confirmed="sessions" hidden>
           <div class="stat">
             <div class="stat-number" id="statSessions">…</div>
             <div class="stat-label">Sessions</div>
@@ -850,8 +852,19 @@
     </div>
   </header>
 
+  <!-- Sessions, filters and clips are hidden until KRML confirms them (KRML_CONFIRMED in data.js).
+       Until then this message shows instead. -->
+  <section class="sessions-section" data-until-confirmed="sessions" aria-labelledby="sessions-soon-title">
+    <div class="container">
+      <div class="sessions-empty">
+        <h2 class="sessions-empty-title" id="sessions-soon-title">Nothing to watch just yet.</h2>
+        <p>When a Session is ready, it goes up here. Get <a href="/newsletter/">Bay Notes</a> to hear first.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURED SESSION -->
-  <section class="featured-session" aria-labelledby="featured-session-title">
+  <section class="featured-session" aria-labelledby="featured-session-title" data-when-confirmed="sessions" hidden>
     <div class="container">
       <div class="featured-session-inner">
 
@@ -926,7 +939,7 @@
   </section>
 
   <!-- FILTER BAR -->
-  <div class="filter-bar" role="group" aria-label="Session filters">
+  <div class="filter-bar" role="group" aria-label="Session filters" data-when-confirmed="sessions" hidden>
     <div class="container">
       <div class="filter-bar-inner">
         <button class="filter-chip active" data-filter="all" onclick="setFilter('all',this)">All Sessions</button>
@@ -946,7 +959,7 @@
   </div>
 
   <!-- SESSIONS GRID -->
-  <section class="sessions-section" aria-labelledby="sessions-grid-title">
+  <section class="sessions-section" aria-labelledby="sessions-grid-title" data-when-confirmed="sessions" hidden>
     <div class="container">
       <h2 class="sr-only" id="sessions-grid-title">All Sessions</h2>
       <div class="sessions-grid" id="sessionsGrid" role="list"></div>
@@ -954,7 +967,7 @@
   </section>
 
   <!-- SHORT CLIPS -->
-  <section class="clips-section" aria-labelledby="clips-title">
+  <section class="clips-section" aria-labelledby="clips-title" data-when-confirmed="sessions" hidden>
     <div class="container">
       <div class="clips-section-header">
         <div>
@@ -1128,7 +1141,7 @@
         id:"session-mccoury-2025b", title:"Del McCoury: Solo Acoustic",
         slug:"session-del-mccoury-2025-solo", artistId:"del-mccoury",
         description:"Del came back a week after the full band session and asked if he could do a solo set. Just him and a guitar. We said yes immediately.",
-        publishDate:"2025-11-15", relatedShowId:"long-strange-trip", relatedEventId:null,
+        publishDate:"2025-11-15", relatedShowId:"grateful-dead-hour", relatedEventId:null,
         featured:false, urgencyTier:"P3_FEATURED",
         _genres:["bluegrass","folk"], _duration:"16:42", _tracks:4
       }
@@ -1310,8 +1323,10 @@
     // INIT
     // ============================================================
     document.addEventListener("DOMContentLoaded", () => {
-      renderSessions();
-      renderClips();
+      if (KRML_CONFIRMED.sessions) {
+        renderSessions();
+        renderClips();
+      }
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
       krmlTrack("page_view", { page:"watch" });
     });

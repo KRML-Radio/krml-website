@@ -496,7 +496,7 @@
   </header>
 
   <!-- ADVERTISER OF THE WEEK -->
-  <section class="advertiser-spotlight" id="advertiser-spotlight">
+  <section class="advertiser-spotlight" id="advertiser-spotlight" style="display:none">
     <div class="spotlight-inner" id="spotlight-inner">
       <div class="spotlight-left">
         <div class="spotlight-kicker">
@@ -767,7 +767,8 @@
     // Advertiser of the Week
     (function() {
       const adv = KRML_DATA.advertiserOfTheWeek;
-      if (!adv) { document.getElementById('advertiser-spotlight').style.display = 'none'; return; }
+      if (!adv) return;
+      document.getElementById('advertiser-spotlight').style.display = '';
       document.getElementById('spotlight-adv-name').textContent = adv.name;
       document.getElementById('spotlight-adv-tagline').textContent = adv.tagline;
       document.getElementById('spotlight-adv-message').textContent = adv.message;

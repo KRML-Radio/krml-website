@@ -53,8 +53,10 @@ WordPress keeps publishing until the switch, so bring the latest posts and pages
    Any difference in the FCC notice must be copied over exactly before switching. The accessibility
    statement has one expected difference: the contact email is eng@krml.com here and jasmine@krml.com on
    WordPress. The script reports it and exits 1; anything else it lists must be copied over.
-3. Open a pull request with the result and let it merge.
-4. After the switch WordPress no longer answers at krml.com. If it stays reachable elsewhere, the
+3. Ask Craig about everything still set to `false` in `KRML_CONFIRMED` (top of `data.js`), and compare the show
+   times in `data.js` with https://krml.com/krml-calendar/ once more.
+4. Open a pull request with the result and let it merge.
+5. After the switch WordPress no longer answers at krml.com. If it stays reachable elsewhere, the
    import takes `--wp-url <its new address>`.
 
 ## 2. Preview host for pull requests (optional, recommended)

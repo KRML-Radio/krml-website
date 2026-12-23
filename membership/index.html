@@ -281,12 +281,6 @@
     }
     .pricing-card--featured:hover{box-shadow:0 8px 32px rgba(201,166,107,.2)}
 
-    .pricing-card-badge{
-      position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-      background:var(--color-gold);color:var(--color-charcoal);
-      font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-      padding:4px 12px;border-radius:999px;white-space:nowrap;
-    }
     .pricing-card-name{
       font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-1);
     }
@@ -811,7 +805,7 @@
     .pricing-section, .archive-section, .meaning-section, .perks-section, .faq-section, .final-cta { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .pricing-section, .archive-section, .meaning-section, .perks-section, .faq-section, .final-cta { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     @media (max-width: 479px) { .ladder-step { padding: 0 var(--space-2, 8px); } .ladder-step-name { font-size: 1rem; } }
-    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .ladder-eyebrow.ladder-eyebrow, .ladder-step-job.ladder-step-job, .pricing-eyebrow.pricing-eyebrow, .pricing-save-pill.pricing-save-pill, .pricing-check.pricing-check, .pricing-card-badge.pricing-card-badge, .pricing-card-requires.pricing-card-requires, .archive-eyebrow.archive-eyebrow, .meaning-label.meaning-label, .perk-tier.perk-tier) { font-size: 0.75rem; }
+    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .ladder-eyebrow.ladder-eyebrow, .ladder-step-job.ladder-step-job, .pricing-eyebrow.pricing-eyebrow, .pricing-save-pill.pricing-save-pill, .pricing-check.pricing-check, .pricing-card-requires.pricing-card-requires, .archive-eyebrow.archive-eyebrow, .meaning-label.meaning-label, .perk-tier.perk-tier) { font-size: 0.75rem; }
     /* contrast */ :is(.pricing-card-requires.pricing-card-requires, .pricing-card-emotional.pricing-card-emotional, .pricing-card-interval.pricing-card-interval, .pricing-card-fine.pricing-card-fine) { color: rgba(245,243,239,0.85); opacity: 1; }
     .pricing-card--curator.pricing-card--curator :is(.pricing-card-emotional, .pricing-card-interval, .pricing-card-fine, .pricing-card-requires) { color: rgba(245,243,239,0.85); }
     /* PAGE LAYOUT END */
@@ -1239,7 +1233,6 @@
         const annualNote = "Billed annually as $" + (tier.price * 10) + "/yr (2 months free)";
 
         return '<div class="pricing-card' + (isFeatured ? ' pricing-card--featured' : '') + '">'
-          + (isFeatured ? '<div class="pricing-card-badge">Most Popular</div>' : '')
           + '<div class="pricing-card-name">' + tier.name + '</div>'
           + '<div class="pricing-card-emotional">' + tier.emotionalJob + '</div>'
           + '<div class="pricing-card-price"><sup>$</sup>' + price + '</div>'
@@ -1271,10 +1264,8 @@
     const VOICES = [
       { quote: "I moved to Austin three years ago. KRML is still the first thing I open every morning. It's the one part of Monterey I didn't have to leave behind.", name: "Marcus R.", where: "Austin, TX", avatar: "a" },
       { quote: "My husband grew up in Carmel. We play KRML at dinner so he doesn't get too homesick. Now I get it too.", name: "Jenn T.", where: "Brooklyn, NY", avatar: "b" },
-      { quote: "The sessions alone are worth it. Del McCoury in that room sounded like a recording from 1968. I've listened to it probably forty times.", name: "Aaron K.", where: "Pacific Grove, CA", avatar: "c" },
       { quote: "I'm a Sustainer because KRML is the reason I know what's happening in this town. That's worth more than what I pay.", name: "Sheila B.", where: "Monterey, CA", avatar: "d" },
       { quote: "I was a tourist who got obsessed. Listened to it every day for a month before my next trip. Membership made the next visit feel like I already lived there.", name: "Owen F.", where: "Chicago, IL", avatar: "e" },
-      { quote: "Rosa's playlists from Made Here are the only reason I found half the local restaurants I love. That alone.", name: "Carmen L.", where: "Carmel Valley, CA", avatar: "f" }
     ];
 
     function renderVoices() {

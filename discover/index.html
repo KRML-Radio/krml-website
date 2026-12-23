@@ -798,7 +798,7 @@
         <div class="vibe-result-desc">${rec.note}</div>
         <div class="vibe-result-links">
           <a href="/listen/" class="vibe-result-link" onclick="krmlTrack('vibe_listen_click',{vibe:'${vibe}',show:'${rec.show}'})">Listen Now →</a>
-          ${airtime ? `<span class="vibe-result-link" style="opacity:0.5;cursor:default;">${airtime.day} · ${airtime.start}</span>` : ''}
+          ${airtime ? `<span class="vibe-result-link" style="opacity:0.5;cursor:default;">${airtime.day} · ${formatAirTime(airtime.start)}</span>` : ''}
         </div>
       `;
       el.classList.add('visible');
@@ -888,7 +888,7 @@
         const gradient = ARTIST_GRADIENTS[artist.id] || 'linear-gradient(135deg, #2a3a3f 0%, #0f1f24 100%)';
         const initial = artist.name.charAt(0);
         const hasEvents = (artist.upcomingEventIds || []).some(id => getEvent(id)); // hide when nothing would be found
-        const hasSessions = artist.sessionIds && artist.sessionIds.length > 0;
+        const hasSessions = KRML_CONFIRMED.sessions && artist.sessionIds && artist.sessionIds.length > 0;
         return `
           <div class="artist-card" onclick="krmlTrack('artist_card_click',{id:'${artist.id}'})">
             <div class="artist-thumb" style="background:${gradient}">
@@ -959,16 +959,6 @@
         gradient: 'linear-gradient(135deg, #2a3f52 0%, #0f2233 100%)',
         label: '◌',
         featured: true,
-      },
-      {
-        id: 'story-lucia-picks',
-        kicker: 'DJ Picks',
-        headline: 'Lucía\'s 10 records every Sheroes listener needs to hear',
-        dek: 'From Soledad Bravo to Sharon Van Etten, the canonical starting point for anyone new to the show.',
-        date: 'May 6, 2026',
-        gradient: 'linear-gradient(135deg, #5a2d4a 0%, #3a1d30 100%)',
-        label: '♫',
-        featured: false,
       },
       {
         id: 'story-big-sur-music',

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Archive | KRML 94.7 Monterey Bay</title>
-  <meta name="description" content="Past events, Sessions, DJ picks, surf reports and notes from around Monterey Bay, kept by KRML 94.7.">
+  <meta name="description" content="A place to keep what happened around Monterey Bay, from KRML 94.7.">
   <!-- Search and sharing -->
   <link rel="canonical" href="https://krml.com/culture/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KRML 94.7">
   <meta property="og:title" content="Archive | KRML 94.7 Monterey Bay">
-  <meta property="og:description" content="Past events, Sessions, DJ picks, surf reports and notes from around Monterey Bay, kept by KRML 94.7.">
+  <meta property="og:description" content="A place to keep what happened around Monterey Bay, from KRML 94.7.">
   <meta property="og:url" content="https://krml.com/culture/">
   <meta property="og:image" content="https://krml.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Archive | KRML 94.7 Monterey Bay">
-  <meta name="twitter:description" content="Past events, Sessions, DJ picks, surf reports and notes from around Monterey Bay, kept by KRML 94.7.">
+  <meta name="twitter:description" content="A place to keep what happened around Monterey Bay, from KRML 94.7.">
   <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
@@ -334,6 +334,10 @@
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
     /* SITE STANDARD END */
+    .location-tabs[hidden], .archive-filters[hidden] { display: none; }
+    .archive-empty { grid-column: 1 / -1; padding: var(--space-5, 40px) 0; font-size: .9375rem; line-height: 1.6; color: var(--color-text-muted); }
+    .archive-empty-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; color: var(--color-charcoal); margin-bottom: var(--space-2, 8px); }
+    .archive-empty a { color: var(--color-ocean); text-decoration: underline; text-underline-offset: 2px; }
     /* PLAYER */
     .audio-player {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
@@ -459,7 +463,7 @@
         <span>Archives</span>
       </div>
       <h1 class="page-title archive-title" id="archiveTitle">Monterey Bay · Cultural Archive</h1>
-      <p class="archive-desc">Everything that was Right Now, preserved. Past events, sessions, surf reports, DJ picks, and cultural notes from the Monterey Bay region.</p>
+      <p class="archive-desc">A place to keep what happened around Monterey Bay once it has passed.</p>
     </div>
   </div>
 
@@ -476,7 +480,7 @@
     </div>
 
     <!-- Type Filters -->
-    <div class="archive-filters" role="group" aria-label="Filter by type">
+    <div class="archive-filters" id="typeFilters" role="group" aria-label="Filter by type">
       <button class="filter-btn active" data-type="all" onclick="filterByType('all', this)">All</button>
       <button class="filter-btn" data-type="event_highlight" onclick="filterByType('event_highlight', this)">Events</button>
       <button class="filter-btn" data-type="session_drop" onclick="filterByType('session_drop', this)">Sessions</button>
@@ -495,10 +499,8 @@
     <div class="seo-context">
       <h2 class="seo-context-title">About This Archive</h2>
       <p class="seo-context-body">
-        KRML's archive preserves every "Right Now" moment from the Monterey Bay region.
-        Events, sessions, DJ picks, surf conditions, and cultural notes. Everything that was
-        happening, kept for the record. Browse by location, type, or artist.
-        The archive is updated continuously as new moments expire from the live feed.
+        This is where KRML keeps moments from around Monterey Bay after they've passed,
+        so you can look back by place or by type.
       </p>
       <div class="seo-links">
         <a href="/discover" class="seo-link">Discover Artists →</a>
@@ -570,58 +572,8 @@
 
   <script src="/data.js"></script>
   <script>
-    // Mock archive data: in production this would come from a CMS/API
-    // including all expired rightNowItems + historical records
-    const ARCHIVE_MOCK = [
-      ...KRML_DATA.rightNowItems,
-      // Simulate expired/historical items
-      {
-        id: "arch-001", title: "Big Wave Alert: Maverick's Swell Hits Asilomar", slug: "surf-mavericks-0412",
-        type: "surf_report", description: "10–15ft faces at dawn. The kind of morning that makes Monterey Bay what it is.",
-        timestamp: "2026-04-12T07:00:00", expirationTime: "2026-04-12T20:00:00",
-        urgencyTier: "P1_FLASH", priority: "now", autoGenerated: true,
-        locationTags: ["asilomar", "pacific-grove"], vibeTags: ["surf", "big-wave"]
-      },
-      {
-        id: "arch-002", title: "Session: Del McCoury Band in Studio A", slug: "session-del-mccoury-2025",
-        type: "session_drop", description: "Del and the boys set up in Studio A. The crew came in for lunch and ended up staying until 6pm.",
-        timestamp: "2025-11-08T12:00:00", expirationTime: "2025-11-15T00:00:00",
-        urgencyTier: "P2_DAILY", priority: "today", autoGenerated: false,
-        locationTags: ["monterey"], vibeTags: ["bluegrass", "session", "americana"]
-      },
-      {
-        id: "arch-003", title: "Monterey Jazz Festival Weekend, Day 1",
-        slug: "jazz-fest-day1-2025", type: "festival",
-        description: "The 68th Monterey Jazz Festival opens. Three stages, thirty artists, and the kind of September air that makes it perfect.",
-        timestamp: "2025-09-19T16:00:00", expirationTime: "2025-09-20T00:00:00",
-        urgencyTier: "P1_FLASH", priority: "now", autoGenerated: false,
-        locationTags: ["monterey"], vibeTags: ["jazz", "festival", "outdoor"]
-      },
-      {
-        id: "arch-004", title: "Lucía's Pick: 'Diamonds and Rust' by Joan Baez, Live 1975",
-        slug: "dj-pick-lucia-baez-0301", type: "dj_pick",
-        description: "Lucía: \"I play this every March. It just fits the light.\"",
-        timestamp: "2026-03-01T14:00:00", expirationTime: "2026-03-02T07:00:00",
-        urgencyTier: "P2_DAILY", priority: "today", autoGenerated: false,
-        locationTags: [], vibeTags: ["folk", "dj-pick", "morning"]
-      },
-      {
-        id: "arch-005", title: "Road Note: Highway 1 Open at Deetjen's", slug: "road-hwy1-deetjens-0220",
-        type: "road_closure",
-        description: "After three weeks of repair work, Highway 1 through Big Sur reopened at Deetjen's. The coast is open.",
-        timestamp: "2026-02-20T10:00:00", expirationTime: "2026-02-20T23:59:00",
-        urgencyTier: "P2_DAILY", priority: "today", autoGenerated: false,
-        locationTags: ["big-sur"], vibeTags: ["road", "big-sur", "community"]
-      },
-      {
-        id: "arch-006", title: "Made Here: Marina Oyster Festival Recap", slug: "marina-oyster-2026",
-        type: "cultural_note",
-        description: "Three hours of local food, music, and fog. KRML was there. Photos and a playlist in the archive.",
-        timestamp: "2026-04-05T20:00:00", expirationTime: "2026-04-06T23:59:00",
-        urgencyTier: "P3_FEATURED", priority: "this_week", autoGenerated: false,
-        locationTags: ["marina"], vibeTags: ["food", "community", "local"]
-      }
-    ];
+    // Right Now moments (rightNowItems in data.js) that have passed. Never add samples here.
+    const ARCHIVE = KRML_DATA.rightNowItems.filter(i => new Date(i.expirationTime) <= new Date());
 
     let currentType = "all";
     let currentLocation = "all";
@@ -665,7 +617,7 @@
     }
 
     function renderArchive() {
-      let items = [...ARCHIVE_MOCK];
+      let items = [...ARCHIVE];
       if (currentType !== "all") items = items.filter(i => i.type === currentType);
       if (currentLocation !== "all") {
         items = items.filter(i => i.locationTags && i.locationTags.includes(currentLocation));
@@ -675,6 +627,19 @@
       const total = items.length;
       const slice = items.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
       const grid = document.getElementById("archiveGrid");
+
+      // Nothing kept yet: say so, and don't offer filters that can't find anything
+      const empty = ARCHIVE.length === 0;
+      document.getElementById("locationTabs").hidden = empty;
+      document.getElementById("typeFilters").hidden = empty;
+      if (empty) {
+        grid.removeAttribute("role"); // a status message, not a list
+        grid.innerHTML = `<div class="archive-empty" role="status">
+          <p class="archive-empty-title">Nothing in the archive yet.</p>
+          <p>When a moment is worth keeping, it lands here. For stories from around the Bay, <a href="/blog/">read the blog</a> or <a href="/go/">see what's on</a>.</p>
+        </div>`;
+        return;
+      }
 
       if (slice.length === 0) {
         grid.innerHTML = `<p style="grid-column:1/-1;color:var(--color-text-muted);font-size:.9375rem;padding:var(--space-5) 0">
