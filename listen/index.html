@@ -97,14 +97,6 @@
     .player-track { font-size: .875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .player-meta { font-size: .75rem; color: rgba(245,243,239,.7); }
     .player-meta span { color: var(--color-gold); }
-    .player-actions { display: none; gap: var(--space-2); }
-    @media (min-width: 640px) { .player-actions { display: flex; } }
-    .player-action-btn {
-      font-size: .75rem; color: rgba(245,243,239,.7);
-      padding: 4px 10px; border: 1px solid rgba(245,243,239,.2); border-radius: 999px;
-      transition: all var(--transition);
-    }
-    .player-action-btn:hover { color: var(--color-sand); border-color: rgba(245,243,239,.5); }
     .player-live-badge {
       display: flex; align-items: center; gap: 5px;
       font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
@@ -311,27 +303,8 @@
       font-family: var(--font-serif); font-size: 1.125rem;
       margin-bottom: 4px;
     }
-    .current-show-dj { font-size: .8125rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-3); }
-    .current-show-desc { font-size: .8125rem; color: rgba(245,243,239,.7); line-height: 1.6; margin-bottom: var(--space-3); }
-    .current-show-time {
-      display: flex; align-items: center; gap: var(--space-2);
-      font-size: .8125rem; color: rgba(245,243,239,.7);
-      padding-top: var(--space-3); border-top: 1px solid rgba(245,243,239,.1);
-    }
-    .current-show-time strong { color: var(--color-gold); }
+    .current-show-dj { font-size: .8125rem; color: rgba(245,243,239,.7); }
     .next-up-label { font-size: .625rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-
-    /* Quick share strip */
-    .share-strip {
-      display: flex; gap: var(--space-2); margin-top: var(--space-3);
-    }
-    .share-btn {
-      flex: 1; font-size: .75rem; font-weight: 600;
-      padding: 8px; border-radius: var(--radius-md); text-align: center;
-      background: rgba(245,243,239,.08); border: 1px solid rgba(245,243,239,.12);
-      color: rgba(245,243,239,.7); transition: all var(--transition);
-    }
-    .share-btn:hover { background: rgba(245,243,239,.14); color: var(--color-sand); }
 
     /* ============================================================
        SECTION HEADER
@@ -766,10 +739,6 @@
       <div class="player-track" data-player-line>Press play to listen live</div>
       <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
     </div>
-    <div class="player-actions">
-      <button class="player-action-btn" onclick="krmlTrack('player_save')">Save Track</button>
-      <button class="player-action-btn" onclick="krmlTrack('player_artist')">Artist</button>
-    </div>
     <div class="player-live-badge" data-player-live hidden><span class="dot"></span> LIVE</div>
   </div>
 
@@ -905,7 +874,6 @@
             <!-- Stream options -->
             <div class="stream-options">
               <button class="stream-btn active" onclick="selectStream('web', this)">Web Player</button>
-              <button class="stream-btn" onclick="selectStream('hifi', this)">Hi-Fi Stream</button>
               <button class="stream-btn" onclick="selectStream('mobile', this)">Mobile App</button>
               <button class="stream-btn" onclick="selectStream('alexa', this)">Alexa / Sonos</button>
             </div>
@@ -919,10 +887,6 @@
             </div>
             <div class="current-show-name">KRML 94.7</div>
             <div class="current-show-dj">Monterey Bay, California</div>
-            <div class="share-strip">
-              <button class="share-btn" onclick="krmlTrack('share_twitter')">𝕏 Share</button>
-              <button class="share-btn" onclick="krmlTrack('share_copy')">Copy URL</button>
-            </div>
           </div>
 
         </div>
@@ -1314,9 +1278,6 @@
       }
     }
 
-    // ============================================================
-    // SHARE
-    // ============================================================
     // ============================================================
     // INIT
     // ============================================================

@@ -1481,7 +1481,7 @@ const KRML_PLAYER_LINES = {
   idle: "Press play to listen live",
   connecting: "Connecting…",
   playing: "KRML 94.7 Live",
-  error: "No signal. Press play again.",
+  error: "No signal. Press play.",
 };
 const KRML_PLAYER_BUTTONS = {
   idle: "Play KRML 94.7 live",

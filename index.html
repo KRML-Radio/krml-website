@@ -1198,39 +1198,6 @@
     .email-input::placeholder { color: var(--color-text-muted); }
 
     /* ============================================================
-       CULTURAL PULSE TEASER
-    ============================================================ */
-    .pulse-section { background: var(--color-sand); }
-    .pulse-inner {
-      display: grid;
-      gap: var(--space-3);
-    }
-    @media (min-width: 768px) { .pulse-inner { grid-template-columns: 1fr 2fr; gap: var(--space-5); align-items: center; } }
-    .pulse-items {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-    .pulse-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      padding: var(--space-2) var(--space-3);
-      background: var(--color-fog);
-      border-radius: var(--radius-md);
-    }
-    .pulse-item-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--color-ocean);
-      flex-shrink: 0;
-    }
-    .pulse-item-dot--gold { background: var(--color-gold); }
-    .pulse-item-text { font-size: 0.875rem; color: var(--color-charcoal); }
-    .pulse-item-text small { display: block; font-size: 0.75rem; color: var(--color-text-muted); }
-
-    /* ============================================================
        FOOTER
     ============================================================ */
 
@@ -1737,37 +1704,6 @@
         <p class="membership-desc">KRML is the sound of this place. Membership keeps it going and keeps you connected to it.</p>
         <div class="membership-cards" id="membershipCards"></div>
         <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--primary" onclick="krmlTrack('membership_join_click')">Become a member</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CULTURAL PULSE TEASER (V2-ready)
-  ============================================================ -->
-  <section class="section pulse-section" aria-labelledby="pulse-title">
-    <div class="container">
-      <div class="pulse-inner">
-        <div>
-          <p class="t-label text-muted" style="margin-bottom:var(--space-2)">Listening now</p>
-          <h2 class="section-title-std t-headline" id="pulse-title" style="margin-bottom:var(--space-2)">What Monterey Bay is listening to right now</h2>
-          <a href="/discover" class="btn btn--ocean" onclick="krmlTrack('pulse_discover_click')">See Shows &amp; DJs</a>
-        </div>
-        <div class="pulse-items" id="pulseItems">
-          <div class="pulse-item">
-            <span class="pulse-item-dot"></span>
-            <div class="pulse-item-text">
-              <strong>Most-clicked event</strong>
-              <small>Sara Watkins · Golden Bough · Tonight</small>
-            </div>
-          </div>
-          <div class="pulse-item">
-            <span class="pulse-item-dot pulse-item-dot--gold"></span>
-            <div class="pulse-item-text">
-              <strong>Coastal Mornings</strong>
-              <small>Highest engagement show this week</small>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>

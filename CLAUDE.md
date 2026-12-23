@@ -88,9 +88,8 @@ Sections (in order):
 7. **TakeKRMLWithYou** — Listen Anywhere, Playlist, PWA install
 8. **MerchDrop** — Single featured drop, editorial framing
 9. **MembershipCards** — Two tiers, emotional framing first
-10. **CulturalPulseTeaser** — V2-ready, mock listening data
-11. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
-12. **Footer**
+10. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
+11. **Footer**
 
 ### `data.js` — Content Models + Utilities
 All mock data lives here **except events**. CMS-ready schemas for:
@@ -284,7 +283,7 @@ Avoid: generic radio templates, stock imagery, tourist kitsch, cluttered event-b
 - The site must work with Umami blocked. Test with a stand-in for `umami.track`, never the live service.
 
 All user interactions call `krmlTrack(eventName, props)`. Events tracked in the page:
-- `page_view` · `player_play` · `player_stop` · `player_retry` · `player_error` · `player_info_click` · `player_save` · `player_artist` · `player_events`
+- `page_view` · `player_play` · `player_stop` · `player_retry` · `player_error` · `player_info_click` · `player_events`
 - `feed_item_click` · `events_filter` · `event_card_click` · `event_ticket_click`
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
