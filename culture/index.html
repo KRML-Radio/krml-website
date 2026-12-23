@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KRML Archives — Monterey Bay Culture</title>
-  <meta name="description" content="KRML's archive of Monterey Bay culture—past events, sessions, DJ picks, surf reports, and cultural notes.">
+  <title>Archive | KRML 94.7 Monterey Bay</title>
+  <meta name="description" content="Past events, Sessions, DJ picks, surf reports and notes from around Monterey Bay, kept by KRML 94.7.">
   <!-- Search and sharing -->
   <link rel="canonical" href="https://krml.com/culture/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KRML 94.7">
-  <meta property="og:title" content="KRML Archives — Monterey Bay Culture">
-  <meta property="og:description" content="KRML's archive of Monterey Bay culture—past events, sessions, DJ picks, surf reports, and cultural notes.">
+  <meta property="og:title" content="Archive | KRML 94.7 Monterey Bay">
+  <meta property="og:description" content="Past events, Sessions, DJ picks, surf reports and notes from around Monterey Bay, kept by KRML 94.7.">
   <meta property="og:url" content="https://krml.com/culture/">
   <meta property="og:image" content="https://krml.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KRML Archives — Monterey Bay Culture">
-  <meta name="twitter:description" content="KRML's archive of Monterey Bay culture—past events, sessions, DJ picks, surf reports, and cultural notes.">
+  <meta name="twitter:title" content="Archive | KRML 94.7 Monterey Bay">
+  <meta name="twitter:description" content="Past events, Sessions, DJ picks, surf reports and notes from around Monterey Bay, kept by KRML 94.7.">
   <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
@@ -167,12 +167,9 @@
     .seo-link { font-size: 0.8125rem; color: var(--color-ocean); font-weight: 600; }
     .seo-link:hover { text-decoration: underline; }
 
-    .footer {
-      background: var(--color-charcoal); color: rgba(245,243,239,.7);
-      padding: var(--space-4) var(--space-3); text-align: center; font-size: 0.8125rem; margin-top: var(--space-6);
-    }
-    .footer a { color: rgba(245,243,239,.7); }
-    .footer a:hover { color: var(--color-sand); }
+
+
+
   
     /* ── MOBILE NAV OVERLAY ── */
     .mobile-overlay {
@@ -274,7 +271,75 @@
     .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
     .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
     .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
-    .footer-privacy-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ============================================================
+       SITE FOOTER (the same on every page; homepage footer design)
+    ============================================================ */
+    .site-footer { background: var(--color-charcoal); color: rgba(245,243,239,.7); padding: var(--space-6, 64px) 0 var(--space-4, 24px); }
+    .site-footer-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--space-3, 16px); }
+    .site-footer-grid { display: grid; gap: var(--space-5, 40px); margin-bottom: var(--space-5, 40px); }
+    @media (min-width: 768px) { .site-footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+    .site-footer-brand { font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: normal; letter-spacing: 0.1em; color: var(--color-sand); margin: 0 0 var(--space-2, 8px); }
+    .site-footer-brand span { color: var(--color-gold); }
+    .site-footer-desc { font-size: 0.875rem; line-height: 1.6; max-width: 280px; margin: 0; }
+    .site-footer-title { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,243,239,.7); margin: 0 0 var(--space-2, 8px); }
+    .site-footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .site-footer-links a, .site-footer-copy a { font-size: 0.875rem; color: rgba(245,243,239,.75); text-decoration: none; transition: color 0.2s ease; }
+    .site-footer-copy a { font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .site-footer-links a:hover, .site-footer-copy a:hover { color: var(--color-sand); }
+    .site-footer-bottom { border-top: 1px solid rgba(245,243,239,0.1); padding-top: var(--space-4, 24px); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 16px); flex-wrap: wrap; }
+    .site-footer-copy { font-size: 0.8125rem; margin: 0; }
+    .site-footer-freq { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; color: rgba(245,243,239,.7); letter-spacing: 0.05em; }
+    .mobile-drawer-link[aria-current="page"] { color: var(--color-gold); }
+      /* SITE STANDARD START: the homepage is the reference. Keep this block identical on every page
+       and in scripts/wordpress/page.html.tmpl (see CLAUDE.md, "Before you finish any change"). */
+    :root { --site-max: 1200px; --site-pad: var(--space-3, 16px); --site-nav-h: 60px; }
+    @media (min-width: 768px) { :root { --site-pad: var(--space-4, 24px); } }
+    .site-wrap { width: 100%; max-width: var(--site-max); margin: 0 auto; padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    .container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
+
+    /* Menu */
+    .site-nav { position: sticky; top: 0; z-index: 100; height: var(--site-nav-h); background: rgba(245,243,239,0.95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border, #D8D4CE); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); }
+    .site-nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 16px); }
+    .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .site-nav-logo-img { height: 32px; width: auto; display: block; object-fit: contain; }
+    .site-nav-logo-text { display: none; font-family: var(--font-serif, Georgia, serif); font-size: 1.375rem; letter-spacing: 0.08em; color: var(--color-charcoal); }
+    .site-nav-logo-text span { color: var(--color-gold); }
+    .site-nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: var(--space-3, 16px); align-items: center; }
+    .site-nav-links a { font-size: 0.8125rem; font-weight: 500; line-height: 1.5; letter-spacing: normal; text-transform: none; color: var(--color-text-muted, #6B6560); text-decoration: none; padding: var(--space-1, 4px) 0; white-space: nowrap; transition: color 200ms ease; }
+    .site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--color-charcoal); }
+    .site-nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+    .site-nav-cta { display: flex; align-items: center; margin-left: auto; background: var(--color-gold); color: var(--color-charcoal); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; padding: 7px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: opacity 200ms ease; }
+    .site-nav-cta:hover { opacity: 0.85; }
+    .site-nav-links + .site-nav-cta { margin-left: 0; }
+    .site-nav-menu { display: flex; flex-direction: column; gap: 5px; padding: var(--space-2, 8px); background: none; border: 0; cursor: pointer; }
+    .site-nav-menu span { display: block; width: 20px; height: 1.5px; background: var(--color-charcoal); }
+    @media (min-width: 768px) { .site-nav-links { display: flex; } .site-nav-menu { display: none; } }
+
+    /* Footer and Bay Notes band: same edges as the page */
+    .site-footer-container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    .krml-newsletter-band { padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    .krml-newsletter-inner { max-width: calc(var(--site-max) - 2 * var(--site-pad)); }
+
+    /* Headlines: one page title size and one section title size, as on the homepage */
+    h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+    h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+
+    /* Buttons: one height, padding and shape per type; labels stay on one line */
+    :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
+    :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+    :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
+    /* No text under 12px */
+    :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
+    /* SITE STANDARD END */
+    /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
+    .nav-inner { max-width: var(--site-max); padding: 0 var(--site-pad); }
+    .archive-header { padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    .archive-header-inner { max-width: calc(var(--site-max) - 2 * var(--site-pad)); }
+    .archive-content { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
+    /* min 12px */ :is(.archive-card-type.archive-card-type, .archive-tag.archive-tag) { font-size: 0.75rem; }
+    .archive-card-type--session_drop, .archive-card-type--surf_report { color: var(--color-charcoal); }
+    /* PAGE LAYOUT END */
   </style>
 </head>
 <body>
@@ -299,41 +364,37 @@
       </div>
       <nav class="mobile-drawer-nav">
         <a href="/listen/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Listen
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
-        </a>
-        <a href="/watch/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Watch
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+          Listen Live
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Go
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+          Events
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/watch/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Sessions
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
+        <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Shows &amp; DJs
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Grand Opener
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
-        </a>
-        <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Discover
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
-        </a>
-        <a href="/community/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Community
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/shop/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Shop
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
-        <a href="/partners/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Partners
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        <a href="/membership/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Membership
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
       </nav>
       <div class="mobile-drawer-foot">
         <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
-          Join Soundtrack Club — $9/mo
+          Become a member (from $9/mo)
         </a>
         <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
           <div class="mobile-drawer-listen-dot"></div>
@@ -355,8 +416,8 @@
         <span id="locationBreadcrumb">Monterey Bay</span> <span>›</span>
         <span>Archives</span>
       </div>
-      <h1 class="archive-title" id="archiveTitle">Monterey Bay · Cultural Archive</h1>
-      <p class="archive-desc">Everything that was Right Now—preserved. Past events, sessions, surf reports, DJ picks, and cultural notes from the Monterey Bay region.</p>
+      <h1 class="page-title archive-title" id="archiveTitle">Monterey Bay · Cultural Archive</h1>
+      <p class="archive-desc">Everything that was Right Now, preserved. Past events, sessions, surf reports, DJ picks, and cultural notes from the Monterey Bay region.</p>
     </div>
   </div>
 
@@ -393,7 +454,7 @@
       <h2 class="seo-context-title">About This Archive</h2>
       <p class="seo-context-body">
         KRML's archive preserves every "Right Now" moment from the Monterey Bay region.
-        Events, sessions, DJ picks, surf conditions, and cultural notes—everything that was
+        Events, sessions, DJ picks, surf conditions, and cultural notes. Everything that was
         happening, kept for the record. Browse by location, type, or artist.
         The archive is updated continuously as new moments expire from the live feed.
       </p>
@@ -423,14 +484,51 @@
   </section>
 
 
-  <footer class="footer">
-    <a href="/">KRML 94.7</a> · Monterey Bay, California ·
-    <a href="/community">Submit Music</a> · <a href="/partners">Partners</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a> · <a href="/accessibility-statement/">Accessibility</a> · <a href="/fcc-applications/">FCC Applications</a>
+  <footer class="site-footer">
+    <div class="site-footer-container">
+      <div class="site-footer-grid">
+        <div>
+          <div class="site-footer-brand">KRML <span>94.7</span></div>
+          <p class="site-footer-desc">Local radio, live music and what's on around Monterey Bay.</p>
+        </div>
+        <div>
+          <p class="site-footer-title">Listen</p>
+          <ul class="site-footer-links">
+            <li><a href="/listen/">Listen Live</a></li>
+            <li><a href="/discover/">Shows &amp; DJs</a></li>
+            <li><a href="/watch/">Sessions</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer-title">Around the Bay</p>
+          <ul class="site-footer-links">
+            <li><a href="/go/">Events</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/newsletter/">Bay Notes Newsletter</a></li>
+            <li><a href="/culture/">Archive</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer-title">KRML</p>
+          <ul class="site-footer-links">
+            <li><a href="/membership/">Membership</a></li>
+            <li><a href="/shop/">Shop</a></li>
+            <li><a href="/community/">Get Involved</a></li>
+            <li><a href="/partners/">Partner With Us</a></li>
+            <li><a href="/stay/">Hotel Concierge</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <p class="site-footer-copy">© 2026 KRML · Monterey Bay, California · <a href="/privacy/">Privacy</a> · <a href="/accessibility-statement/">Accessibility</a> · <a href="/fcc-applications/">FCC Applications</a></p>
+        <div class="site-footer-freq" aria-hidden="true">94.7</div>
+      </div>
+    </div>
   </footer>
 
   <script src="/data.js"></script>
   <script>
-    // Mock archive data — in production this would come from a CMS/API
+    // Mock archive data: in production this would come from a CMS/API
     // including all expired rightNowItems + historical records
     const ARCHIVE_MOCK = [
       ...KRML_DATA.rightNowItems,
@@ -443,14 +541,14 @@
         locationTags: ["asilomar", "pacific-grove"], vibeTags: ["surf", "big-wave"]
       },
       {
-        id: "arch-002", title: "KRML Session: Del McCoury Band — Studio A", slug: "session-del-mccoury-2025",
+        id: "arch-002", title: "Session: Del McCoury Band in Studio A", slug: "session-del-mccoury-2025",
         type: "session_drop", description: "Del and the boys set up in Studio A. The crew came in for lunch and ended up staying until 6pm.",
         timestamp: "2025-11-08T12:00:00", expirationTime: "2025-11-15T00:00:00",
         urgencyTier: "P2_DAILY", priority: "today", autoGenerated: false,
         locationTags: ["monterey"], vibeTags: ["bluegrass", "session", "americana"]
       },
       {
-        id: "arch-003", title: "Monterey Jazz Festival Weekend — Day 1",
+        id: "arch-003", title: "Monterey Jazz Festival Weekend, Day 1",
         slug: "jazz-fest-day1-2025", type: "festival",
         description: "The 68th Monterey Jazz Festival opens. Three stages, thirty artists, and the kind of September air that makes it perfect.",
         timestamp: "2025-09-19T16:00:00", expirationTime: "2025-09-20T00:00:00",
@@ -458,9 +556,9 @@
         locationTags: ["monterey"], vibeTags: ["jazz", "festival", "outdoor"]
       },
       {
-        id: "arch-004", title: "Lucía's Pick: 'Diamonds and Rust' — Joan Baez, Live 1975",
+        id: "arch-004", title: "Lucía's Pick: 'Diamonds and Rust' by Joan Baez, Live 1975",
         slug: "dj-pick-lucia-baez-0301", type: "dj_pick",
-        description: "\"I play this every March. It just fits the light.\" — Lucía",
+        description: "Lucía: \"I play this every March. It just fits the light.\"",
         timestamp: "2026-03-01T14:00:00", expirationTime: "2026-03-02T07:00:00",
         urgencyTier: "P2_DAILY", priority: "today", autoGenerated: false,
         locationTags: [], vibeTags: ["folk", "dj-pick", "morning"]

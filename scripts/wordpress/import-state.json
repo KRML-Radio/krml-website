@@ -218,13 +218,10 @@
   "posts": {
     "1467": {
       "author": "Matt McKay",
-      "category": {
-        "name": "Uncategorized",
-        "slug": "uncategorized"
-      },
+      "category": null,
       "date": "2023-12-04T16:40:59",
       "date_gmt": "2023-12-05T00:40:59",
-      "excerpt": "Hey there, Monterey Bay music lovers! It’s [Author Name] from your very own KRML, where we breathe and live the local vibe. Today, I’m super excited to share our amazing experience with a band that’s stirring up the roots rock scene – Larkin Poe. Meet Larkin Poe: Our Kind of Sound Hailing from the rich",
+      "excerpt": "Hey there, Monterey Bay music lovers! It’s Matt McKay from your very own KRML, where we breathe and live the local vibe. Today, I’m super excited to share our amazing experience with a band that’s stirring up the roots rock scene: Larkin Poe. Meet Larkin Poe: Our Kind of Sound Hailing from the rich",
       "image": {
         "file": "/img/blog/larkinpoe004911-cx.jpg",
         "height": 560,
@@ -237,10 +234,7 @@
     },
     "1490": {
       "author": "Matt McKay",
-      "category": {
-        "name": "Uncategorized",
-        "slug": "uncategorized"
-      },
+      "category": null,
       "date": "2023-12-05T11:41:06",
       "date_gmt": "2023-12-05T19:41:06",
       "excerpt": "So, Kaleo. These guys hail from Mosfellsbær, a little spot near Reykjavik, Iceland. They’ve got JJ Julius Son leading with his killer vocals, David Antonsson on the drums, Daniel Kristjansson handling the bass, and Rubin Pollock shredding the guitar. They started out back in 2012, just a bunch of friends making tunes that somehow capture",
@@ -256,10 +250,7 @@
     },
     "1493": {
       "author": "Matt McKay",
-      "category": {
-        "name": "Uncategorized",
-        "slug": "uncategorized"
-      },
+      "category": null,
       "date": "2023-12-05T11:47:59",
       "date_gmt": "2023-12-05T19:47:59",
       "excerpt": "Hey folks, it’s time to tune in to something a little different, a little soulful, and a whole lot of amazing. Today, we’re diving into the world of The Teskey Brothers, an Australian band that’s been turning heads and capturing hearts with their blend of soul, blues, and a touch of good ol’ rock n’",
@@ -406,7 +397,7 @@
       "image_alt": "",
       "modified_gmt": "2026-10-17T21:41:21",
       "slug": "allterra-solar-the-sunny-side-of-doing-business",
-      "title": "Allterra Solar — The Sunny Side of Doing Business"
+      "title": "Allterra Solar: The Sunny Side of Doing Business"
     },
     "4886": {
       "author": "Craig Vachon",
@@ -521,7 +512,7 @@
       },
       "date": "2026-11-03T10:19:15",
       "date_gmt": "2026-11-03T18:19:15",
-      "excerpt": "You’re hurtling through the galaxy at 828,000 km/h — even in Highway 1 traffic. An astronomical reminder that no moment on Monterey Bay ever repeats.",
+      "excerpt": "You’re hurtling through the galaxy at 828,000 km/h, even in Highway 1 traffic. An astronomical reminder that no moment on Monterey Bay ever repeats.",
       "image": {
         "file": "/img/blog/milky-way-lighthouse-zachary-moneypenny-unsplash.jpg",
         "height": 1257,
@@ -615,7 +606,7 @@
       },
       "date": "2026-11-09T12:20:14",
       "date_gmt": "2026-11-09T20:20:14",
-      "excerpt": "Springsteen’s ambition, Dylan’s introspection, Dire Straits’ guitars, and a synth from 1985. Meet The War on Drugs — the perfect Monterey Bay drive soundtrack.",
+      "excerpt": "Springsteen’s ambition, Dylan’s introspection, Dire Straits’ guitars, and a synth from 1985. Meet The War on Drugs, the perfect Monterey Bay drive soundtrack.",
       "image": null,
       "image_alt": "",
       "modified_gmt": "2026-11-09T20:20:15",
@@ -950,7 +941,7 @@
       "image_alt": "",
       "modified_gmt": "2026-12-21T17:52:10",
       "slug": "the-krml-listening-room-six-songs-worth-your-ears",
-      "title": "The KRML Listening Room — Six Songs Worth Your Ears"
+      "title": "The KRML Listening Room: Six Songs Worth Your Ears"
     }
   },
   "redirects": []

@@ -1,4 +1,4 @@
-// KRML Mock Data — Monterey Bay Cultural OS
+// KRML Mock Data: Monterey Bay Cultural OS
 
 const KRML_DATA = {
 
@@ -7,7 +7,7 @@ const KRML_DATA = {
     // ── THURSDAY ──
     {
       id: "pub-talk", name: "Pub Talk", slug: "pub-talk",
-      description: "The weekly community gathering spot where we host the Central Coast's essential voices—from local chefs and artists to civic leaders and cultural instigators—who are defining the Monterey Bay vibe. Pull up a stool, grab a pint, and engage in the kind of authentic conversation that turns neighbors into friends. Visit @krmlradio on Instagram for location and guest details.",
+      description: "The weekly community gathering spot where we host the Central Coast's essential voices (from local chefs and artists to civic leaders and cultural instigators) who are defining the Monterey Bay vibe. Pull up a stool, grab a pint, and engage in the kind of authentic conversation that turns neighbors into friends. Visit @krmlradio on Instagram for location and guest details.",
       hostIds: [], airTimes: [{ day: "Thursday", start: "17:00", end: "18:00" }],
       coverImage: null, vibeTags: ["community", "conversation", "local", "culture"],
       featured: true, type: "show", sponsor: { name: "Alvarado Street Brewery" }, comingSoon: false,
@@ -17,7 +17,7 @@ const KRML_DATA = {
     // ── FRIDAY ──
     {
       id: "modern-jetset", name: "Modern Jetset", slug: "modern-jetset",
-      description: "Host Iris Berkeley is your pilot for this weekly hour-long flight of eclectic new and recent releases, plus the vintage vibes that inspire them—all guaranteed fresh and fabulous. Come fly the fancy skies over Monterey Bay!",
+      description: "Host Iris Berkeley is your pilot for this weekly hour-long flight of eclectic new and recent releases, plus the vintage vibes that inspire them, all guaranteed fresh and fabulous. Come fly the fancy skies over Monterey Bay!",
       hostIds: ["iris-berkeley"], airTimes: [{ day: "Friday", start: "23:00", end: "00:00" }],
       coverImage: null, vibeTags: ["new-music", "eclectic", "discovery", "late-night"],
       featured: true, type: "show", sponsor: null, comingSoon: false,
@@ -27,7 +27,7 @@ const KRML_DATA = {
     // ── SATURDAY ──
     {
       id: "mornings-with-marley", name: "Mornings with Marley & Friends", slug: "mornings-with-marley",
-      description: "Kick off your weekend with the official sounds of the Monterey Bay's reggae scene. Delivers the essential 'Good Vibez' of the Central Coast, brought to you by the locally-grown California Roots Music & Arts Festival—anchoring itself every Memorial Day weekend at the historic Monterey County Fairgrounds.",
+      description: "Kick off your weekend with the official sounds of the Monterey Bay's reggae scene. Delivers the essential 'Good Vibez' of the Central Coast, brought to you by the locally-grown California Roots Music & Arts Festival, anchoring itself every Memorial Day weekend at the historic Monterey County Fairgrounds.",
       hostIds: [], airTimes: [{ day: "Saturday", start: "07:00", end: "10:00" }],
       coverImage: null, vibeTags: ["reggae", "morning", "positive", "weekend", "community"],
       featured: true, type: "show", sponsor: { name: "Cali Roots" }, comingSoon: false,
@@ -51,7 +51,7 @@ const KRML_DATA = {
     },
     {
       id: "underground-garage", name: "Little Steven's Underground Garage", slug: "underground-garage",
-      description: "The Central Coast's essential Rock n' Roll dance party! Little Steven Van Zandt of the E Street Band curates a two-hour trip through all 60 years of Rock and Roll—from its deep roots to the best new rock bands in the world. History, anecdotes, fun facts, and occasional interviews.",
+      description: "The Central Coast's essential Rock n' Roll dance party! Little Steven Van Zandt of the E Street Band curates a two-hour trip through all 60 years of Rock and Roll, from its deep roots to the best new rock bands in the world. History, anecdotes, fun facts, and occasional interviews.",
       hostIds: ["little-steven"], airTimes: [{ day: "Saturday", start: "20:00", end: "22:00" }],
       coverImage: null, vibeTags: ["rock", "classic", "e-street", "dance", "late-night"],
       featured: false, type: "show", sponsor: null, comingSoon: false,
@@ -59,7 +59,7 @@ const KRML_DATA = {
     },
     {
       id: "passport-approved", name: "Passport Approved", slug: "passport-approved",
-      description: "Global Music Flown into KRML. This independent, tastemaker radio show acts as your worldwide cultural guide, showcasing a wide array of global music talents and breaking essential emerging artists like Mon Rovia, Wet Leg and IDLES—giving the Monterey Bay scene an exclusive pass to the world's freshest sounds.",
+      description: "Global Music Flown into KRML. This independent, tastemaker radio show acts as your worldwide cultural guide, showcasing a wide array of global music talents and breaking essential emerging artists like Mon Rovia, Wet Leg and IDLES, giving the Monterey Bay scene an exclusive pass to the world's freshest sounds.",
       hostIds: [], airTimes: [{ day: "Saturday", start: "22:00", end: "00:00" }],
       coverImage: null, vibeTags: ["global", "world-music", "eclectic", "discovery", "emerging"],
       featured: false, type: "show", sponsor: null, comingSoon: false,
@@ -69,7 +69,7 @@ const KRML_DATA = {
     // ── SUNDAY ──
     {
       id: "grateful-dead-hour", name: "Grateful Dead Hour", slug: "grateful-dead-hour",
-      description: "Tune in for a long, strange trip into the musical world of the Grateful Dead, featuring live performances, rare recordings, and interviews. A weekly journey honoring the iconic band's enduring legacy and deep Bay Area roots—from their early gigs in the region to the thriving Deadhead community right here in the Monterey Bay.",
+      description: "Tune in for a long, strange trip into the musical world of the Grateful Dead, featuring live performances, rare recordings, and interviews. A weekly journey honoring the iconic band's enduring legacy and deep Bay Area roots, from their early gigs in the region to the thriving Deadhead community right here in the Monterey Bay.",
       hostIds: [], airTimes: [{ day: "Sunday", start: "07:00", end: "08:00" }, { day: "Sunday", start: "20:00", end: "21:00" }],
       coverImage: null, vibeTags: ["grateful-dead", "jam", "psychedelic", "legacy", "bay-area"],
       featured: false, type: "show", sponsor: null, comingSoon: false,
@@ -77,7 +77,7 @@ const KRML_DATA = {
     },
     {
       id: "acoustic-cafe", name: "Acoustic Cafe", slug: "acoustic-cafe",
-      description: "Hosted by renowned radio veteran Rob Reinhart, Acoustic Cafe is your expertly curated soundtrack for a serene Sunday morning on the Monterey Coast. Featuring the best acoustic songwriting talents—from Jason Isbell and Norah Jones to The Lumineers—with intimate interviews alongside a melodic collection of music.",
+      description: "Hosted by renowned radio veteran Rob Reinhart, Acoustic Cafe is your expertly curated soundtrack for a serene Sunday morning on the Monterey Coast. Featuring the best acoustic songwriting talents (from Jason Isbell and Norah Jones to The Lumineers) with intimate interviews alongside a melodic collection of music.",
       hostIds: ["rob-reinhart"], airTimes: [{ day: "Sunday", start: "08:00", end: "10:00" }],
       coverImage: null, vibeTags: ["acoustic", "folk", "soft-rock", "sunday", "morning"],
       featured: true, type: "show", sponsor: null, comingSoon: false,
@@ -85,7 +85,7 @@ const KRML_DATA = {
     },
     {
       id: "putumayo", name: "Putumayo World Music Hour", slug: "putumayo",
-      description: "An immersive exploration of the world's rich musical tapestry, blending traditional and contemporary sounds from every corner of the globe. Guided by host Rosalie Howarth—beloved for her decades at KFOG—bringing that same spirit of curation and community to diverse international melodies.",
+      description: "An immersive exploration of the world's rich musical tapestry, blending traditional and contemporary sounds from every corner of the globe. Guided by host Rosalie Howarth (beloved for her decades at KFOG), bringing that same spirit of curation and community to diverse international melodies.",
       hostIds: ["rosalie-howarth"], airTimes: [{ day: "Sunday", start: "10:00", end: "11:00" }],
       coverImage: null, vibeTags: ["world-music", "global", "traditional", "cultural"],
       featured: false, type: "show", sponsor: null, comingSoon: false,
@@ -93,7 +93,7 @@ const KRML_DATA = {
     },
     {
       id: "etown", name: "eTown", slug: "etown",
-      description: "A classic variety show format blending live musical performances with insightful interviews. Backed by Coastal Roots Hospitality—featuring local institutions Montrio, Rio Grill, and Tarpys—a powerful voice for an artistically-rich, socially responsible, and environmentally sustainable world.",
+      description: "A classic variety show format blending live musical performances with insightful interviews. Backed by Coastal Roots Hospitality (featuring local institutions Montrio, Rio Grill, and Tarpys), a powerful voice for an artistically-rich, socially responsible, and environmentally sustainable world.",
       hostIds: [], airTimes: [{ day: "Sunday", start: "11:00", end: "12:00" }, { day: "Sunday", start: "19:00", end: "20:00", note: "Encore" }],
       coverImage: null, vibeTags: ["variety", "live-music", "sustainability", "community"],
       featured: false, type: "show", sponsor: { name: "Coastal Roots Hospitality" }, comingSoon: false,
@@ -101,7 +101,7 @@ const KRML_DATA = {
     },
     {
       id: "just-jazz", name: "Just Jazz KRML", slug: "just-jazz",
-      description: "Join 'The Jazz Cat,' Leroy Downs, for a sonic exploration of the genre that is the historic backbone of KRML and the city of Monterey. From the station's roots—immortalized in Clint Eastwood's Play Misty for Me—to the world-class talent at the Monterey Jazz Festival.",
+      description: "Join 'The Jazz Cat,' Leroy Downs, for a sonic exploration of the genre that is the historic backbone of KRML and the city of Monterey. From the station's roots (immortalized in Clint Eastwood's Play Misty for Me) to the world-class talent at the Monterey Jazz Festival.",
       hostIds: ["leroy-downs"], airTimes: [{ day: "Sunday", start: "17:00", end: "18:00" }],
       coverImage: null, vibeTags: ["jazz", "classic", "monterey", "history"],
       featured: true, type: "show", sponsor: { name: "Wild Fish Restaurant" }, comingSoon: false,
@@ -119,7 +119,7 @@ const KRML_DATA = {
     // ── DAILY FEATURES ──
     {
       id: "surf-report", name: "Surfrider Surf Report", slug: "surf-report",
-      description: "Your essential daily forecast for the open water. Latest swell direction, tide charts, and ocean conditions—ensuring our community of boaters and surfers knows when the Bay is firing. 100% focused on protecting the breaks and preserving the Monterey Bay.",
+      description: "Your essential daily forecast for the open water. Latest swell direction, tide charts, and ocean conditions, ensuring our community of boaters and surfers knows when the Bay is firing. 100% focused on protecting the breaks and preserving the Monterey Bay.",
       hostIds: [], airTimes: [{ day: "Weekdays", start: "08:45", end: "09:00" }],
       coverImage: null, vibeTags: ["surf", "ocean", "conditions", "daily"],
       featured: false, type: "segment", sponsor: { name: "Surfrider Foundation Monterey County" }, comingSoon: false,
@@ -127,7 +127,7 @@ const KRML_DATA = {
     },
     {
       id: "sports-fix", name: "Peter B's Sports Fix", slug: "sports-fix",
-      description: "Your essential dispatch for deep dives and high-stakes updates that define the Monterey Bay athletic scene—from high school rivalries and Hartnell, Cabrillo, and MPC to UCSC and CSUMB athletics. An informative, quintessentially KRML take on local sports.",
+      description: "Your essential dispatch for deep dives and high-stakes updates that define the Monterey Bay athletic scene, from high school rivalries and Hartnell, Cabrillo, and MPC to UCSC and CSUMB athletics. An informative, quintessentially KRML take on local sports.",
       hostIds: [], airTimes: [{ day: "Weekdays", start: "09:45", end: "10:00" }],
       coverImage: null, vibeTags: ["sports", "local", "athletics"],
       featured: false, type: "segment", sponsor: { name: "Peter B's" }, comingSoon: false,
@@ -143,7 +143,7 @@ const KRML_DATA = {
     },
     {
       id: "local-music-spotlight", name: "Local Music Spotlight", slug: "local-music-spotlight",
-      description: "A daily discovery of our awesome local music scene, featuring artists and bands from a multitude of genres—from breakout Santa Cruz hardcore bands like Scowl to the diverse melodic voices that define our region.",
+      description: "A daily discovery of our awesome local music scene, featuring artists and bands from a multitude of genres, from breakout Santa Cruz hardcore bands like Scowl to the diverse melodic voices that define our region.",
       hostIds: [], airTimes: [{ day: "Weekdays", start: "14:15", end: "14:30" }],
       coverImage: null, vibeTags: ["local-music", "discovery", "emerging"],
       featured: false, type: "segment", sponsor: { name: "Monterey Regional Airport" }, comingSoon: false,
@@ -175,7 +175,7 @@ const KRML_DATA = {
     },
     {
       id: "more-than-a-mouthful", name: "More Than a Mouthful", slug: "more-than-a-mouthful",
-      description: "Featuring renowned Chef Todd Fisher, we cut into the world of gastronomy—food trends, cooking tips, and what's fresh at The Meatery in Seaside. A delicious mix of entertainment, education, and mouth-watering conversation.",
+      description: "Featuring renowned Chef Todd Fisher, we cut into the world of gastronomy: food trends, cooking tips, and what's fresh at The Meatery in Seaside. A delicious mix of entertainment, education, and mouth-watering conversation.",
       hostIds: ["todd-fisher"], airTimes: [{ day: "Wednesday", start: "12:15", end: "12:30" }],
       coverImage: null, vibeTags: ["food", "chefs", "local", "gastronomy"],
       featured: false, type: "segment", sponsor: { name: "The Meatery" }, comingSoon: false,
@@ -199,7 +199,7 @@ const KRML_DATA = {
     },
     {
       id: "canna-conversation", name: "Canna Conversation", slug: "canna-conversation",
-      description: "Curious about cannabis? Tune in as we chat about the ever-changing cannabis industry and highlight the best in the biz—Big Sur Canna Botanicals. Latest trends, benefits, products, and specials in the evolving landscape of cannabis.",
+      description: "Curious about cannabis? Tune in as we chat about the ever-changing cannabis industry and highlight the best in the biz, Big Sur Canna Botanicals. Latest trends, benefits, products, and specials in the evolving landscape of cannabis.",
       hostIds: [], airTimes: [{ day: "Friday", start: "16:20", end: "16:35" }],
       coverImage: null, vibeTags: ["cannabis", "local", "wellness"],
       featured: false, type: "segment", sponsor: { name: "Big Sur Canna Botanicals" }, comingSoon: false,
@@ -209,7 +209,7 @@ const KRML_DATA = {
     // ── COMING SOON ──
     {
       id: "innovation-on-the-edge", name: "Innovation on the Edge", slug: "innovation-on-the-edge",
-      description: "Plug into the electric pulse of the Monterey Bay's booming innovation economy. Craig and a rotating crew of visionaries dive into breakthrough trends and high-impact startups transforming the Central Coast—from AI to AgTech—spotlighting local dreamers and disruptors engineering a better world right here.",
+      description: "Plug into the electric pulse of the Monterey Bay's booming innovation economy. Craig and a rotating crew of visionaries dive into breakthrough trends and high-impact startups transforming the Central Coast (from AI to AgTech), spotlighting local dreamers and disruptors engineering a better world right here.",
       hostIds: [], airTimes: [],
       coverImage: null, vibeTags: ["tech", "startups", "innovation", "local", "future"],
       featured: false, type: "show", sponsor: { name: "El Avance, Santa Cruz Works & Digital Nest" }, comingSoon: true,
@@ -218,20 +218,20 @@ const KRML_DATA = {
   ],
 
   djs: [
-    { id: "jeff-white", name: "Jeff White", slug: "jeff-white", bio: "The man who defines the sound of KRML and truly lives the local vibe. A multiple-time Triple A National Program Director of the Year nominee and multiple Monterey County Weekly's Best Radio DJ winner. When he's not curating the perfect Central Coast soundtrack, he's shaping the community — serving on the Monterey Peninsula Chamber of Commerce Board, fighting to protect our breaks as a former Chair of the Surfrider Foundation, and paddling out to surf the Bay with his family. Jeff is 100% KRML, 100% local.", photo: "/img/jeff-white.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Program Director", category: "dj" },
+    { id: "jeff-white", name: "Jeff White", slug: "jeff-white", bio: "The man who defines the sound of KRML and truly lives the local vibe. A multiple-time Triple A National Program Director of the Year nominee and multiple Monterey County Weekly's Best Radio DJ winner. When he's not curating the perfect Central Coast soundtrack, he's shaping the community, serving on the Monterey Peninsula Chamber of Commerce Board, fighting to protect our breaks as a former Chair of the Surfrider Foundation, and paddling out to surf the Bay with his family. Jeff is 100% KRML, 100% local.", photo: "/img/jeff-white.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Program Director", category: "dj" },
     { id: "jasmine-jones", name: "Jasmine Jones", slug: "jasmine-jones", bio: "From designing dynamic film sets in New York City to mastering the multifaceted world of KRML, Jasmine is the voice and energy behind your entertaining afternoons. She plays a crucial role in shaping the station's business and sound, bringing her unique creative flair to the Monterey Bay. She has found her true home on the bay and crafts every afternoon set with care and fabulous vibes.", photo: "/img/jasmine-jones.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Afternoons", category: "dj" },
-    { id: "iris-berkeley", name: "Iris Berkeley", slug: "iris-berkeley", bio: "Your pilot for Modern Jetset — a weekly hour-long flight of eclectic new and recent releases, plus the vintage vibes that inspire them. Fresh, fabulous, and always on time.", photo: null, showIds: ["modern-jetset"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
-    { id: "carmel-holt", name: "Carmel Holt", slug: "carmel-holt", bio: "Creator of Sheroes Radio. Carmel champions the womxn defining today's music landscape with a weekly hour of diverse songs and conversations — 'SHEROES In The Spotlight.' One of KRML's most beloved programs.", photo: null, showIds: ["sheroes-radio"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
-    { id: "rob-reinhart", name: "Rob Reinhart", slug: "rob-reinhart", bio: "Radio veteran and host of Acoustic Cafe. Rob brings decades of expertise to Sunday mornings on the Monterey Coast, curating sets from Jason Isbell to The Lumineers — the sound of a Central Coast Sunday.", photo: null, showIds: ["acoustic-cafe"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
+    { id: "iris-berkeley", name: "Iris Berkeley", slug: "iris-berkeley", bio: "Your pilot for Modern Jetset, a weekly hour-long flight of eclectic new and recent releases, plus the vintage vibes that inspire them. Fresh, fabulous, and always on time.", photo: null, showIds: ["modern-jetset"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
+    { id: "carmel-holt", name: "Carmel Holt", slug: "carmel-holt", bio: "Creator of Sheroes Radio. Carmel champions the womxn defining today's music landscape with a weekly hour of diverse songs and conversations: 'SHEROES In The Spotlight.' One of KRML's most beloved programs.", photo: null, showIds: ["sheroes-radio"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
+    { id: "rob-reinhart", name: "Rob Reinhart", slug: "rob-reinhart", bio: "Radio veteran and host of Acoustic Cafe. Rob brings decades of expertise to Sunday mornings on the Monterey Coast, curating sets from Jason Isbell to The Lumineers. It's the sound of a Central Coast Sunday.", photo: null, showIds: ["acoustic-cafe"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
     { id: "rosalie-howarth", name: "Rosalie Howarth", slug: "rosalie-howarth", bio: "A seasoned voice beloved for her decades at the Bay Area's legendary KFOG. Rosalie brings that same spirit of curation and community to the Putumayo World Music Hour, connecting Monterey Bay to the world.", photo: null, showIds: ["putumayo"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
-    { id: "leroy-downs", name: "Leroy Downs", slug: "leroy-downs", bio: "'The Jazz Cat.' Committed to curating the best in jazz — both classic and new — honoring KRML's deep roots in the genre immortalized in Clint Eastwood's Play Misty for Me. He connects the Monterey Jazz Festival's legacy to what's happening now.", photo: null, showIds: ["just-jazz"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
-    { id: "little-steven", name: "Little Steven Van Zandt", slug: "little-steven", bio: "Of the E Street Band. Little Steven curates the Underground Garage — a two-hour trip through all 60 years of Rock and Roll, from its deep roots to the best new bands in the world.", photo: null, showIds: ["underground-garage"], favoriteArtistIds: [], socialLinks: { instagram: "@littlestevenug" }, featured: false, category: "host" },
+    { id: "leroy-downs", name: "Leroy Downs", slug: "leroy-downs", bio: "'The Jazz Cat.' Committed to curating the best in jazz (both classic and new), honoring KRML's deep roots in the genre immortalized in Clint Eastwood's Play Misty for Me. He connects the Monterey Jazz Festival's legacy to what's happening now.", photo: null, showIds: ["just-jazz"], favoriteArtistIds: [], socialLinks: {}, featured: true, category: "host" },
+    { id: "little-steven", name: "Little Steven Van Zandt", slug: "little-steven", bio: "Of the E Street Band. Little Steven curates the Underground Garage, a two-hour trip through all 60 years of Rock and Roll, from its deep roots to the best new bands in the world.", photo: null, showIds: ["underground-garage"], favoriteArtistIds: [], socialLinks: { instagram: "@littlestevenug" }, featured: false, category: "host" },
     { id: "todd-fisher", name: "Chef Todd Fisher", slug: "todd-fisher", bio: "Renowned Monterey chef and host of More Than a Mouthful. Todd brings deep knowledge of the Central Coast culinary scene to weekly conversations about food trends, cooking, and what's fresh at The Meatery in Seaside.", photo: null, showIds: ["more-than-a-mouthful"], favoriteArtistIds: [], socialLinks: {}, featured: false, category: "host" },
     { id: "kim-stemler", name: "Kim Stemler", slug: "kim-stemler", bio: "Director of the Monterey County Vintners and Growers Association. Kim explores how the storied winemaking history of Santa Cruz and Monterey has evolved into a world-class scene on Wine Down Wednesdays.", photo: null, showIds: ["wine-down-wednesdays"], favoriteArtistIds: [], socialLinks: {}, featured: false, category: "host" },
     { id: "mark-anderson", name: "Mark C. Anderson", slug: "mark-anderson", bio: "Edible Monterey Bay contributor and host of Friday Found Treasures. Mark uncovers hidden culinary gems and celebrates the extraordinary food culture of the Central Coast every Friday.", photo: null, showIds: ["friday-found-treasures"], favoriteArtistIds: [], socialLinks: {}, featured: false, category: "host" },
-    { id: "perri-chaney", name: "Perri Chaney", slug: "perri-chaney", bio: "Our unstoppable Santa Cruz Ambassador, cruising the coast in search of the best local businesses and the next great song. With over 20 years of hospitality experience and an immense love for music — she's an avid singer herself — Perri brings the good times to everything she does. Off-air, catch her playing in the sunshine with her two little boys or enjoying a craft cocktail at a local distillery. She is the definition of Central Coast fun.", photo: "/img/perri-chaney.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Santa Cruz Ambassador", category: "team" },
-    { id: "rhonda-howard", name: "Rhonda Howard", slug: "rhonda-howard", bio: "Rho is the undisputed queen of Central Coast cool, blending her special zeal with exceptional taste. When she's not tirelessly working to grow the KRML community, she's on the hunt for the region's next great find, cruising the consignment shops for stylish treasures. A domestic legend, she is also the maker of what many claim are the world's very best chocolate chip cookies — embodying the warm, generous spirit of the Monterey Bay. Rho is the heart that keeps our Central Coast community thriving and fabulous.", photo: "/img/rhonda-howard.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Community", category: "team" },
-    { id: "craig-vachon", name: "Craig Vachon", slug: "craig-vachon", bio: "When he's not locked in a fierce battle with his two primary addictions — Rho's legendary chocolate chip cookies and singing at volume on international flights (noise-canceling headphones on, dignity off) — Craig serves as our resident cultural instigator and the self-proclaimed Knucklehead of Monterey Bay. Between his duties as a hobby farmer and his dedicated ballet practice — where reportedly he moves with all the grace and precision of a newborn water buffalo — Craig keeps the Central Coast spirit weird and wonderful.", photo: "/img/craig-vachon.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Cultural Instigator", category: "team" }
+    { id: "perri-chaney", name: "Perri Chaney", slug: "perri-chaney", bio: "Our unstoppable Santa Cruz Ambassador, cruising the coast in search of the best local businesses and the next great song. With over 20 years of hospitality experience and an immense love for music (she's an avid singer herself), Perri brings the good times to everything she does. Off-air, catch her playing in the sunshine with her two little boys or enjoying a craft cocktail at a local distillery. She is the definition of Central Coast fun.", photo: "/img/perri-chaney.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Santa Cruz Ambassador", category: "team" },
+    { id: "rhonda-howard", name: "Rhonda Howard", slug: "rhonda-howard", bio: "Rho is the undisputed queen of Central Coast cool, blending her special zeal with exceptional taste. When she's not tirelessly working to grow the KRML community, she's on the hunt for the region's next great find, cruising the consignment shops for stylish treasures. A domestic legend, she is also the maker of what many claim are the world's very best chocolate chip cookies, embodying the warm, generous spirit of the Monterey Bay. Rho is the heart that keeps our Central Coast community thriving and fabulous.", photo: "/img/rhonda-howard.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Community", category: "team" },
+    { id: "craig-vachon", name: "Craig Vachon", slug: "craig-vachon", bio: "When he's not locked in a fierce battle with his two primary addictions, Rho's legendary chocolate chip cookies and singing at volume on international flights (noise-canceling headphones on, dignity off), Craig serves as our resident cultural instigator and the self-proclaimed Knucklehead of Monterey Bay. Between his duties as a hobby farmer and his dedicated ballet practice (where reportedly he moves with all the grace and precision of a newborn water buffalo), Craig keeps the Central Coast spirit weird and wonderful.", photo: "/img/craig-vachon.jpg", showIds: [], favoriteArtistIds: [], socialLinks: {}, featured: true, role: "Cultural Instigator", category: "team" }
   ],
 
   team: [
@@ -349,7 +349,7 @@ const KRML_DATA = {
   ],
 
   // Events are NOT edited here. They load at page time from the Content-Sheet's
-  // "Website" feed (published CSV, Published rows only) — see loadEvents() below.
+  // "Website" feed (published CSV, Published rows only): see loadEvents() below.
   // Each event: { id, name, slug, summary, description, startDateTime, endDateTime,
   //   allDay, venueId, venueName, address, locationTags, audience, ticketUrl,
   //   capacity, series, tags, image, source: { name, url } | null, featured,
@@ -360,7 +360,7 @@ const KRML_DATA = {
   sessions: [
     {
       id: "session-sara-watkins-2026",
-      title: "Sara Watkins — KRML Session",
+      title: "Sara Watkins Session",
       slug: "session-sara-watkins-2026",
       artistId: "sara-watkins",
       videoUrl: null,
@@ -375,7 +375,7 @@ const KRML_DATA = {
     },
     {
       id: "session-del-mccoury-2025",
-      title: "Del McCoury Band — KRML Session",
+      title: "Del McCoury Band Session",
       slug: "session-del-mccoury-2025",
       artistId: "del-mccoury",
       videoUrl: null,
@@ -393,7 +393,7 @@ const KRML_DATA = {
   rightNowItems: [
     {
       id: "rn-sara-tonight",
-      title: "Sara Watkins Tonight — 3 Tickets Left",
+      title: "Sara Watkins Tonight: 3 Tickets Left",
       slug: "sara-watkins-tonight",
       type: "event_highlight",
       description: "Golden Bough Playhouse, 7:30pm. Solo set. If you've been waiting, stop waiting.",
@@ -413,7 +413,7 @@ const KRML_DATA = {
     },
     {
       id: "rn-free-friday",
-      title: "Free Live Music on Cannery Row — Starts 5pm",
+      title: "Free Live Music on Cannery Row, Starts 5pm",
       slug: "free-friday-cannery-row",
       type: "event_highlight",
       description: "KRML is broadcasting live from the Cannery Row Bandstand. Free entry, bring a jacket.",
@@ -453,7 +453,7 @@ const KRML_DATA = {
     },
     {
       id: "rn-sara-session",
-      title: "New KRML Session: Sara Watkins — Watch Now",
+      title: "New Session: Sara Watkins",
       slug: "session-sara-watkins-2026",
       type: "session_drop",
       description: "She came in this morning before her show. Three songs, one take each.",
@@ -473,7 +473,7 @@ const KRML_DATA = {
     },
     {
       id: "rn-del-weekend",
-      title: "Del McCoury — This Saturday at Sunset Center",
+      title: "Del McCoury, This Saturday at Sunset Center",
       slug: "del-mccoury-sunset-center",
       type: "event_highlight",
       description: "Bluegrass royalty on the peninsula's best stage. Saturday, 8pm. Tickets still available.",
@@ -516,7 +516,7 @@ const KRML_DATA = {
       title: "Sam's Pick: Listening for Fog by Nils Frahm",
       slug: "dj-pick-sam-frahm-0513",
       type: "dj_pick",
-      description: "\"Put this on at 7am with the window cracked. Let me know if you make it past the second track without crying.\" — Sam",
+      description: "\"Put this on at 7am with the window cracked. Let me know if you make it past the second track without crying.\" (Sam)",
       timestamp: "2026-05-13T07:15:00",
       expirationTime: "2026-05-14T07:00:00",
       urgencyTier: "P2_DAILY",
@@ -616,7 +616,7 @@ const KRML_DATA = {
       price: 9,
       billingInterval: "month",
       benefits: [
-        "Early access to KRML Sessions before public release",
+        "Early access to Sessions before public release",
         "Member-only DJ playlists",
         "Discounts at partner venues and restaurants",
         "Monthly cultural note from the KRML team",
@@ -634,10 +634,10 @@ const KRML_DATA = {
       benefits: [
         "Everything in Soundtrack Club",
         "Two guest passes to partner events per year",
-        "Your name in the credits of KRML Sessions",
+        "Your name in the credits of Sessions",
         "Invitation to the annual Inner Circle gathering",
         "First access to collab merch drops",
-        "KRML archive residency — your Curator Session lives here"
+        "KRML archive residency, where your Curator Session lives"
       ],
       featured: true,
       emotionalJob: "You're not just a listener. You're part of what keeps this place alive."
@@ -651,13 +651,13 @@ const KRML_DATA = {
       requiresTier: "inner-circle",
       benefits: [
         "A professionally produced 60-minute KRML recording session",
-        "Published in the KRML archive — discoverable and shareable",
-        "Full recording, highlight reel, and social clips — yours to keep",
+        "Published in the KRML archive, discoverable and shareable",
+        "Full recording, highlight reel, and social clips, yours to keep",
         "Session remains public while Inner Circle membership is active",
         "Private archive copy preserved if membership lapses"
       ],
       featured: false,
-      emotionalJob: "Your voice, your story — part of the KRML living archive.",
+      emotionalJob: "Your voice, your story, part of the KRML living archive.",
       archiveNote: "Your KRML session remains part of our living archive while you're an active Inner Circle member."
     }
   ],
@@ -667,7 +667,7 @@ const KRML_DATA = {
     name: "Carmel Valley Ranch",
     category: "resort",
     tagline: "Farm-to-table dining above Carmel Valley. Vineyard views, wood-fired kitchen, spa.",
-    message: "This week on KRML, we're spotlighting Carmel Valley Ranch — an expansive resort hidden in the sun-drenched valley behind Carmel. Book a stay, visit the spa, or come for dinner at Lucia.",
+    message: "This week on KRML, we're spotlighting Carmel Valley Ranch, an expansive resort hidden in the sun-drenched valley behind Carmel. Book a stay, visit the spa, or come for dinner at Lucia.",
     week: "2026-05-11",
     url: "https://carmelvalleyranch.com",
     cta: "Explore the Ranch",
@@ -836,7 +836,7 @@ function getEventSourceCredit(event, className = "event-source") {
 }
 
 // ============================================================
-// EVENTS FEED — Content-Sheet "Website" tab, published as CSV
+// EVENTS FEED: Content-Sheet "Website" tab, published as CSV
 // ============================================================
 const KRML_EVENTS_FEED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSCpu6ehLVf5VuQAIXTzrY_MAXSc8uljLm6n6Z_D6Aqb3iJhS_xVabKtKV-1N62Jeq_kMESNhwJxmwP/pub?gid=2&single=true&output=csv";
 const KRML_TZ = "America/Los_Angeles";
@@ -956,13 +956,28 @@ function slugify(value) {
     .replace(/^-+|-+$/g, "").slice(0, 60) || "event";
 }
 
+// The site uses no em dashes. Event text comes from the Content-Sheet as typed, so dashes are
+// cleaned on load: in titles a dash between two parts becomes a colon ("Jazz Night: Duo Set"),
+// elsewhere it becomes a comma. En dashes in ranges with no spaces (7\u20139pm) are kept.
+// check_dashes: allowed (this pattern finds dashes to remove)
+const EVENT_DASH = /\s*(?:\u2014|&[m]dash;)\s*|\s+\u2013\s+/g;
+function cleanEventDashes(text, isTitle) {
+  if (!text) return text;
+  let first = true;
+  return String(text).replace(EVENT_DASH, () => {
+    const sep = isTitle && first ? ": " : ", ";
+    first = false;
+    return sep;
+  }).replace(/^[,:]\s*|[,:]\s*$/g, "");
+}
+
 // One CSV row (as { header: value }) -> event, or null if it can't be shown
 function mapSheetRowToEvent(rec) {
   const get = key => String(rec[key] == null ? "" : rec[key]).trim();
   // Published rows are shown; Cancelled rows are shown as cancelled; everything else is skipped
   const status = get("status").toLowerCase();
   if (status !== "published" && status !== "cancelled" && status !== "canceled") return null;
-  const name = get("title");
+  const name = cleanEventDashes(get("title"), true);
   const date = parseSheetDate(get("start date"));
   if (!name || !date) return null;
 
@@ -999,8 +1014,8 @@ function mapSheetRowToEvent(rec) {
     id: slugify(name) + "-" + date.y + "-" + String(date.mo).padStart(2, "0") + "-" + String(date.d).padStart(2, "0"),
     name,
     slug: slugify(name),
-    summary: get("short summary"),
-    description: get("description"),
+    summary: cleanEventDashes(get("short summary")),
+    description: cleanEventDashes(get("description")),
     startDateTime: start.toISOString(),
     endDateTime: end ? end.toISOString() : null,
     allDay: !startTime,
@@ -1084,7 +1099,7 @@ function loadEvents() {
       if (i + 1 < sources.length) return trySource(i + 1);
       KRML_DATA.events = [];
       KRML_DATA.eventsStatus = "error";
-      console.warn("KRML: events feed and backups unavailable —", err && err.message);
+      console.warn("KRML: events feed and backups unavailable:", err && err.message);
     });
   krmlEventsPromise = trySource(0).then(() => KRML_DATA.events);
   return krmlEventsPromise;
@@ -1290,7 +1305,7 @@ if (typeof document !== "undefined") {
 function getEventsEmptyStateHTML(className = "events-empty") {
   return `<div class="${className}" role="status">
     <p class="${className}-title">New events are coming soon.</p>
-    <p class="${className}-desc"><a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Join the newsletter</a> to hear first.</p>
+    <p class="${className}-desc">Get <a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Bay Notes</a> to hear first.</p>
   </div>`;
 }
 
@@ -1352,13 +1367,109 @@ async function submitSiteForm(form, type, onSuccess) {
   }
 }
 
-// Analytics hook (stub for Cultural Pulse)
+// ── ANALYTICS (Umami Cloud) ──
+// Umami counts page views itself, so page_view is never forwarded. Of everything passed to
+// krmlTrack, only the names listed here go to Umami, and only as the plain name on the right:
+// no properties, names, emails or message text. Everything else stays in window.__krml_analytics.
+const KRML_UMAMI_SRC = "https://cloud.umami.is/script.js";
+const KRML_UMAMI_WEBSITE_ID = "32d69557-839c-40f7-a85a-312b70abbf41";
+const KRML_UMAMI_DOMAINS = "krml.com,www.krml.com"; // nothing is counted on other addresses
+const KRML_UMAMI_EVENTS = {
+  // Leaves for the Fourthwall membership checkout
+  membership_join_click: "join_click",
+  membership_tier_click: "join_click",
+  player_membership_click: "join_click",
+  watch_membership_click: "join_click",
+  meaning_cta_click: "join_click",
+  grand_opener_join_click: "join_click",
+  concierge_membership_click: "join_click",
+  // Looks at membership on this site
+  nav_membership_click: "membership_click",
+  drawer_membership_click: "membership_click",
+  membership_hero_cta: "membership_click",
+  membership_hero_archive: "membership_click",
+  final_cta_click: "membership_click",
+  watch_learn_more: "membership_click",
+  // Every button labeled RSVP. A button that says "tickets" would be "ticket_click"; there is none yet
+  grand_opener_rsvp_click: "rsvp_click",
+  event_ticket_click: "rsvp_click",
+  featured_ticket_click: "rsvp_click",
+  concierge_ticket_click: "rsvp_click",
+  newsletter_prompt_shown: "newsletter_prompt",
+  // Pressing play (not pause) and the listen buttons
+  player_toggle: "listen_click",
+  live_play_toggle: "listen_click",
+  hero_listen_click: "listen_click",
+  drawer_listen_click: "listen_click",
+  not_found_listen_click: "listen_click",
+  vibe_listen_click: "listen_click",
+  takewithyou_listen: "listen_click",
+  concierge_listen_anywhere: "listen_click",
+  merch_shop_click: "shop_click",
+  merch_alldrops_click: "shop_click",
+  event_add_to_calendar: "add_to_calendar",
+  // Only after the form was really sent
+  form_submit_success: "form_submit",
+};
+
+let krmlUmamiQueue = []; // clicks made before Umami has loaded; null once it has failed
+
+function getUmamiEventName(event, props) {
+  if (!Object.prototype.hasOwnProperty.call(KRML_UMAMI_EVENTS, event)) return "";
+  if (props && props.playing === false) return ""; // pause
+  const name = KRML_UMAMI_EVENTS[event];
+  // Curator Sessions has no checkout yet, so its button isn't a join
+  if (name === "join_click" && props && props.tier === "curator-sessions") return "membership_click";
+  return name;
+}
+
+// Umami may be blocked, slow or broken: nothing here may throw or hold up the page
+function sendToUmami(name) {
+  try {
+    if (window.umami && typeof window.umami.track === "function") {
+      Promise.resolve(window.umami.track(name)).catch(() => {});
+    } else if (krmlUmamiQueue && krmlUmamiQueue.length < 20) {
+      krmlUmamiQueue.push(name);
+    }
+  } catch (e) {}
+}
+
+function loadUmami() {
+  if (document.querySelector("script[data-website-id]")) return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = KRML_UMAMI_SRC;
+  s.setAttribute("data-website-id", KRML_UMAMI_WEBSITE_ID);
+  s.setAttribute("data-domains", KRML_UMAMI_DOMAINS);
+  s.setAttribute("data-exclude-search", "true");
+  s.setAttribute("data-exclude-hash", "true");
+  s.onload = () => {
+    const waiting = krmlUmamiQueue || [];
+    krmlUmamiQueue = null;
+    waiting.forEach(sendToUmami);
+  };
+  s.onerror = () => { krmlUmamiQueue = null; };
+  document.head.appendChild(s);
+}
+
+// Analytics hook: every interaction calls this; see KRML_UMAMI_EVENTS for what is sent on
 function krmlTrack(event, props = {}) {
   const payload = { event, timestamp: new Date().toISOString(), ...props };
-  if (typeof window !== "undefined" && window.__krml_analytics) {
-    window.__krml_analytics.push(payload);
-  }
-  // Future: flush to analytics endpoint
+  if (typeof window === "undefined") return;
+  if (window.__krml_analytics) window.__krml_analytics.push(payload);
+  const name = getUmamiEventName(event, props);
+  if (name) sendToUmami(name);
+}
+
+if (typeof document !== "undefined") {
+  // After the page has loaded, so a slow Umami can't hold it up; earlier clicks wait in the queue
+  if (document.readyState === "complete") loadUmami();
+  else window.addEventListener("load", loadUmami);
+  // The phone menu is the same markup on every page, so its two links are tracked here
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.mobile-drawer-listen, a.mobile-drawer-link[href='/membership/']");
+    if (a) krmlTrack(a.classList.contains("mobile-drawer-listen") ? "drawer_listen_click" : "drawer_membership_click");
+  });
 }
 
 if (typeof window !== "undefined") {

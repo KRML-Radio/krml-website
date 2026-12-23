@@ -23,6 +23,8 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/vnu" --no-fund --no-audit vnu-jar@26.12.17
       - name: Validate every HTML page (errors only)
         run: git ls-files -z '*.html' | xargs -0 java -jar "$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar" --errors-only
+      - name: No em dashes in anything the site shows
+        run: python3 .github/scripts/check_dashes.py
 
   links:
     name: Internal links

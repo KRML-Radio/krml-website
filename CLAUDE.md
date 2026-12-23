@@ -33,7 +33,7 @@ krml.com/
 ├── culture/
 │   └── index.html           # SEO archive (/culture/?location=[location])
 ├── newsletter/index.html    # Bay Notes: what it is, Kit signup, archive link
-├── privacy/index.html       # Privacy policy ([Effective date] and [Analytics service] still highlighted)
+├── privacy/index.html       # Privacy policy ([Effective date] still highlighted)
 ├── accessibility-statement/index.html # Accessibility statement (copied from the WordPress page)
 ├── fcc-applications/index.html        # FCC public notice (regulatory: copy wording exactly)
 ├── blog/index.html          # All WordPress posts, newest first, ?category= filter (generated)
@@ -47,6 +47,7 @@ krml.com/
 ├── content/events-backup.csv # Copy of the events feed (fallback; nightly copy lives on the events-backup branch)
 ├── .github/                 # CI: PR checks + nightly events backup (tools run in CI only);
 │                            # main needs a PR with all 4 checks green, no approval; auto-merge on
+├── COPYRIGHT                # All rights reserved (no open license)
 └── CLAUDE.md                # This file
 ```
 
@@ -99,7 +100,7 @@ All mock data lives here **except events**. CMS-ready schemas for:
 
 Key utilities exported to `window`:
 - `KRML_DATA` — full data object
-- `krmlTrack(event, props)` — analytics stub (Cultural Pulse hooks)
+- `krmlTrack(event, props)` — analytics hook; sends the names in `KRML_UMAMI_EVENTS` to Umami
 - `getActiveRightNowItems(items)` — filters expired
 - `sortRightNow(items)` — P1 → P2 → P3, then by timestamp
 - `isLowEnergyMode(items)` — true if no editorial update in 3h
@@ -134,7 +135,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - `.github/workflows/events-backup.yml` (nightly, and on demand) fetches the feed, checks Status, Title
   and Start date on every row (`.github/scripts/backup_events.py`), commits the CSV to the
   `events-backup` branch only when it changed, and opens an issue when a check fails.
-- `.github/workflows/pr-checks.yml` runs on every PR: Nu HTML Checker (errors only), internal links
+- `.github/workflows/pr-checks.yml` runs on every PR: Nu HTML Checker (errors only) plus the em dash check, internal links
   (`.github/scripts/check_links.py`), gitleaks, and axe on the main pages (`.github/scripts/a11y-check.mjs`).
   These tools are installed on the CI runner only; the site itself stays dependency-free.
 - Links must be real files: GitHub Pages has no path routing, so use `/stay/?partner=slug` and
@@ -156,6 +157,26 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   not the page, picks the recipient. Each form has a hidden `website` trap field and a Privacy line.
   Never put names, emails or messages in `krmlTrack`.
 
+### Navigation and naming (keep these consistent)
+- **Menu**, the same on every page and on phone and desktop: Listen Live (`/listen/`) · Events (`/go/`) ·
+  Sessions (`/watch/`) · Shows & DJs (`/discover/`) · Grand Opener (`/grand-opener/`) · Shop (`/shop/`) ·
+  Membership (`/membership/`, the gold button). The menu markup (`nav.site-nav`) is identical on every page; the current page's link gets `aria-current="page"`
+  (the mobile drawer uses `aria-current` only). /stay/ and /culture/ keep their simple back link instead.
+- **Footer**: one `<footer class="site-footer">` on every page, in the homepage footer's design. Columns:
+  Listen (Listen Live, Shows & DJs, Sessions) · Around the Bay (Events, Blog, Bay Notes Newsletter, Archive) ·
+  KRML (Membership, Shop, Get Involved, Partner With Us, Hotel Concierge); bottom line: Privacy, Accessibility,
+  FCC Applications. Hotel Concierge is there because nothing else links to /stay/.
+- Menu or footer changes go into every page **and** `scripts/wordpress/page.html.tmpl` (then re-run the importer).
+- **The naming rule:** menus and buttons say plainly what you'll get ("See all events", "Watch the session",
+  "Become a member"). The personality goes in the headline and the line under it.
+- **One name for each thing:** Events, Sessions, Membership, Bay Notes (the newsletter only; the posts are the
+  Blog), Shows & DJs, Get Involved (/community/), Partner With Us (/partners/). "Soundtrack Club" is used only as
+  the name of the $9 membership tier. Don't use "Cultural OS", "daily interface", "cultural interface" or
+  "memory objects" in site text.
+- **Titles:** browser titles follow "Page name | KRML 94.7 Monterey Bay". Each page has one h1, a small plain
+  label above it and one short line below it. Keep Monterey touches light (about one per page) and never
+  invent facts, events, numbers, quotes or people.
+
 ### Blog (generated from WordPress)
 - `scripts/import_wordpress.py` (run by hand, Python + Pillow) writes `/<post-slug>/index.html`,
   `/blog/index.html`, `category/…` redirects, `img/blog/` and the blog block of `sitemap.xml`, using
@@ -164,13 +185,18 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Don't hand-edit generated pages; change the template or the importer and re-run. Page-wide changes
   (nav, footer, CSS) must also go into the template.
 - `scripts/verify_wordpress_import.py` checks count, old addresses, wp-content and images.
-- Missing alt text is reported, never invented. Only YouTube, Vimeo, Spotify and SoundCloud embeds.
+- Wording corrected on this site only goes in `scripts/wordpress/text-fixes.json` (pairs of old and new text per
+  post); the importer reapplies it. So far: the author name in /larkin-poe/, which WordPress still lacks.
+- Alt text for images with none in WordPress is in `scripts/wordpress/alt-text.json` (short, factual, look at
+  the image, never guess who someone is); WordPress alt text wins. Images still without any are reported.
+- Only YouTube, Vimeo, Spotify and SoundCloud embeds.
 - Blog is linked from every footer, not from the top menu.
 
 ### Legal and regulatory pages
 - /privacy/, /accessibility-statement/ and /fcc-applications/ are linked from every footer.
 - /fcc-applications/ and /accessibility-statement/ copy the WordPress text exactly; check with
-  `scripts/compare_wordpress_page.py`. Don't rewrite their wording.
+  `scripts/compare_wordpress_page.py`. Don't rewrite their wording. The one expected difference is the contact
+  email on /accessibility-statement/: eng@krml.com here.
 
 ### `stay/index.html` — Hotel Concierge
 Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
@@ -233,19 +259,29 @@ Avoid: generic radio templates, stock imagery, tourist kitsch, cluttered event-b
 
 ---
 
-## Analytics Hooks (Cultural Pulse Foundation)
+## Analytics (Umami Cloud)
 
-All user interactions call `krmlTrack(eventName, props)`. Events tracked:
+`data.js` loads Umami once per page and counts only on krml.com and www.krml.com (decision 0009).
+- Umami counts page views itself: never forward `page_view`.
+- `KRML_UMAMI_EVENTS` in `data.js` lists the `krmlTrack` names that are sent and the Umami event each becomes:
+  `join_click` · `membership_click` · `rsvp_click` · `newsletter_prompt` · `listen_click` · `shop_click` ·
+  `add_to_calendar` · `form_submit`. Names not listed stay in the browser.
+- Every button labeled RSVP is `rsvp_click`. `ticket_click` is only for buttons that say tickets (none yet).
+- Only the event name is sent. Never send properties, names, emails or message text.
+- A new Join, listen, shop or RSVP button needs a `krmlTrack` name from that list.
+- The site must work with Umami blocked. Test with a stand-in for `umami.track`, never the live service.
+
+All user interactions call `krmlTrack(eventName, props)`. Events tracked in the page:
 - `page_view` · `player_toggle` · `player_save` · `player_artist` · `player_events`
 - `feed_item_click` · `events_filter` · `event_card_click` · `event_ticket_click`
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
-- `membership_join_click` · `membership_tier_click`
-- `takewithyou_listen` · `takewithyou_playlist` · `pwa_install`
+- `membership_join_click` · `membership_tier_click` · `player_membership_click` · `drawer_membership_click`
+- `drawer_listen_click` · `not_found_listen_click` · `vibe_listen_click` · `takewithyou_listen` · `takewithyou_playlist` · `pwa_install`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
-Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
+`window.__krml_analytics` holds everything tracked on the current page, for debugging.
 
 ---
 
@@ -259,6 +295,49 @@ Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
 6. **Responsive breakpoints:** 640px, 768px, 1024px (mobile-first)
 7. **Keep it vanilla** — no npm, no build tools, no external dependencies
 8. **Every section must drive one of:** Listen · Watch · Go · Join · Shop · Submit
+
+---
+
+## Before you finish any change
+
+Follow this from now on, on every change.
+
+### Punctuation
+- No em dashes anywhere visitors, search engines or share previews can see: pages, titles,
+  descriptions, alt text, `data.js`, `manifest.json` and the blog posts. That includes `&mdash;` and
+  spaced en dashes ( – ). En dashes in ranges with no spaces (7–10am) are fine.
+- Fix each dash by reading the sentence: a comma, a period, parentheses or a small rewrite. Never
+  swap in one character for all of them, and never a hyphen or a semicolon.
+- Site copy: no semicolons. Colons only for times, labels and real lists.
+- Blog posts: change only the dashes, keep every word, leave quotes as they are. In a post title, use a colon.
+- Blog dash fixes live in `scripts/wordpress/dash-fixes.json` (pairs of old and new text per post);
+  the importer reapplies them and lists any dash in a new post under "Dashes to review".
+- Event text from the Content-Sheet is cleaned when it loads (`cleanEventDashes` in `data.js`).
+- Don't change the wording of /privacy/, /fcc-applications/ or /accessibility-statement/.
+- CI: the "HTML validation" job runs `python3 .github/scripts/check_dashes.py`; run it locally too.
+
+### The theme is locked
+Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or
+the body font; photos, hero backgrounds, gradients, watermarks, logo, icons, the player bar, card
+style, corner radius or shadows; or section order. No redesign, decoration, animation or framework.
+
+### The homepage is the standard
+- Every page has the same block between `/* SITE STANDARD START */` and `/* SITE STANDARD END */` at
+  the end of its `<style>` (and `scripts/wordpress/page.html.tmpl`): content width 1200px, side
+  padding 16px (24px from 768px), the menu (`.site-nav`, 60px), page title (`h1.page-title`), section
+  title (`h2.section-title-std`), button sizes and the 12px minimum. Change it in every page at once.
+- Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
+- Same content width and left edge for menu, hero, sections and footer; same headline sizes and
+  weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`).
+- Same button height, padding and shape for each button type; labels stay on one line.
+- Cards in a row have equal heights, with titles, text and links aligned.
+- No text under 12px; text meets WCAG AA contrast using the existing colors.
+- The player bar never covers the end of a page. No sideways scroll at any width down to 320px.
+
+### Check before showing anything
+After any visible change, screenshot every affected page at 1440, 1280, 768 and 390px, compare with
+before, and fix anything misaligned, overlapping, cut off, wrapped badly or inconsistent before
+showing it.
 
 ---
 

@@ -7,3 +7,6 @@
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Local notes (handoffs, to-do lists): never commit, the repo is public
+*.local.md

@@ -21,6 +21,7 @@ then open http://localhost:8000. Any static file server works; pages use root pa
 | Pages | `index.html`, and `<section>/index.html` (listen, watch, go, discover, membership, shop, newsletter, grand-opener, privacy, accessibility-statement, fcc-applications, community, partners, culture, stay) |
 | Blog | `/blog/` and one folder per post (`/<post-slug>/`), generated from WordPress by `scripts/import_wordpress.py`; images in `img/blog/` |
 | Forms (session pitch, news tip, session inquiry, partner contact) | `submitSiteForm()` in `data.js` → Google Apps Script `docs/apps-script/forms.gs` |
+| Analytics | Umami Cloud, loaded by `data.js`; `KRML_UMAMI_EVENTS` there lists the clicks that are sent |
 | Shared content (shows, DJs, merch, partners…) and helpers | `data.js` |
 | Events | Content-Sheet "Website" tab, published as CSV; loaded by `loadEvents()` in `data.js` |
 | Events backup | `content/events-backup.csv` and the `events-backup` branch (nightly) |
@@ -41,12 +42,14 @@ then open http://localhost:8000. Any static file server works; pages use root pa
   the newsletter section in `data.js`.
 - **Blog posts:** written in WordPress until the switch. To bring new or edited posts over, run
   `python3 scripts/import_wordpress.py` (needs Pillow), then `python3 scripts/verify_wordpress_import.py`,
-  and open a pull request. Don't edit the generated post pages by hand.
+  and open a pull request. Don't edit the generated post pages by hand. Alt text for images that have none
+  in WordPress goes in `scripts/wordpress/alt-text.json`, and wording corrected only on this site in
+  `scripts/wordpress/text-fixes.json`.
 - **Forms:** each form emails a fixed address chosen by the Apps Script (`docs/apps-script/forms.gs`).
   To change recipients or limits, edit the script in Apps Script, deploy a new version, and copy the
   change back into `docs/apps-script/forms.gs`.
 - **Regulatory and legal pages:** /fcc-applications/ and /accessibility-statement/ copy the WordPress
-  wording exactly. `python3 scripts/compare_wordpress_page.py <WordPress URL> <file>` shows any difference.
+  wording exactly, except the contact email on /accessibility-statement/ (eng@krml.com). `python3 scripts/compare_wordpress_page.py <WordPress URL> <file>` shows any difference.
 
 ## Checks and merging
 
@@ -55,7 +58,7 @@ checks below pass and it is up to date with `main` (auto-merge is on; no approvi
 since 2026-12-21). Nothing bypasses the checks, admins included.
 
 Every pull request runs (`.github/workflows/pr-checks.yml`):
-- HTML validation (Nu HTML Checker, errors only)
+- HTML validation (Nu HTML Checker, errors only), plus the em dash check (`python3 .github/scripts/check_dashes.py`)
 - internal link check (`python3 .github/scripts/check_links.py`, runs locally too)
 - gitleaks secret scan
 - axe accessibility check on the main pages, the legal pages, /blog/ and two posts
@@ -79,3 +82,8 @@ axe-core@4.14.1` in a scratch folder next to a copy of `.github/scripts/a11y-che
 6. [Host on GitHub Pages](docs/decisions/0006-github-pages-hosting.md)
 7. [Move the WordPress posts into the static site](docs/decisions/0007-wordpress-posts-as-static-pages.md)
 8. [Website forms send email through one Google Apps Script](docs/decisions/0008-forms-via-apps-script.md)
+9. [Umami Cloud for analytics](docs/decisions/0009-umami-for-analytics.md)
+
+## Copyright
+
+All rights reserved. See [COPYRIGHT](COPYRIGHT).
