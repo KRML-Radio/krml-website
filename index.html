@@ -1072,7 +1072,7 @@
        MEMBERSHIP
     ============================================================ */
     .membership-section { background: var(--color-charcoal); color: var(--color-sand); }
-    .membership-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+    .membership-inner { margin: 0 auto; text-align: center; }
     .membership-label {
       font-size: 0.6875rem;
       font-weight: 700;
@@ -1101,7 +1101,8 @@
       gap: var(--space-3);
       margin-bottom: var(--space-5);
     }
-    @media (min-width: 640px) { .membership-cards { grid-template-columns: 1fr 1fr; } }
+    /* All three tiers side by side, with the quotes and buttons lined up */
+    @media (min-width: 768px) { .membership-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .membership-card {
       background: rgba(245,243,239,0.06);
       border: 1px solid rgba(245,243,239,0.12);
@@ -1109,7 +1110,11 @@
       padding: var(--space-4);
       text-align: left;
       transition: all var(--transition);
+      display: flex; flex-direction: column;
     }
+    .membership-card .membership-emotional-job { margin-top: auto; }
+    .membership-card .btn { align-self: flex-start; }
+    @media (min-width: 768px) and (max-width: 1023px) { .membership-card { padding: var(--space-3); } }
     .membership-card:hover {
       background: rgba(245,243,239,0.1);
       border-color: rgba(245,243,239,0.22);
