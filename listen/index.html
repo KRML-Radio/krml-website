@@ -250,7 +250,7 @@
     .progress-bar {
       flex: 1; min-width: 140px; height: 3px;
       background: rgba(245,243,239,.15); border-radius: 999px;
-      overflow: hidden; cursor: pointer;
+      overflow: hidden;
     }
     .progress-fill {
       height: 100%; border-radius: 999px;
@@ -259,6 +259,7 @@
     }
     .live-time { font-size: .75rem; color: rgba(245,243,239,.7); white-space: nowrap; }
     .volume-wrap { display: flex; align-items: center; gap: var(--space-2); }
+    .volume-wrap[hidden] { display: none; }
     .volume-icon { font-size: .875rem; color: rgba(245,243,239,.7); }
     .volume-slider {
       -webkit-appearance: none; appearance: none;
@@ -738,6 +739,8 @@
     :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
     /* No text under 12px */
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
+    /* Live player (data.js): LIVE shows only while sound is really playing */
+    [data-player-live][hidden] { display: none; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .section { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
@@ -754,20 +757,20 @@
        GLOBAL AUDIO PLAYER
   ============================================================ -->
   <div class="audio-player" id="globalPlayer">
-    <button class="player-play-btn" onclick="togglePlay()" aria-label="Play/pause">
-      <svg id="globalPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
     </button>
     <div class="player-info">
-      <div class="player-track" id="globalTrack">Coastal Mornings with Sam Tidewell</div>
+      <div class="player-track" data-player-line>Press play to listen live</div>
       <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
     </div>
     <div class="player-actions">
       <button class="player-action-btn" onclick="krmlTrack('player_save')">Save Track</button>
       <button class="player-action-btn" onclick="krmlTrack('player_artist')">Artist</button>
     </div>
-    <div class="player-live-badge"><span class="dot"></span> LIVE</div>
+    <div class="player-live-badge" data-player-live hidden><span class="dot"></span> LIVE</div>
   </div>
 
   <!-- ============================================================
@@ -864,37 +867,37 @@
           <!-- Left: player -->
           <div>
             <div class="live-now-label">
-              <span class="dot"></span>
+              <span class="dot" data-player-live hidden></span>
               On Air Now
             </div>
 
             <div class="live-player-main">
-              <button class="live-play-btn" id="livePlayBtn" onclick="toggleLivePlay()" aria-label="Play/pause live stream">
-                <svg id="livePlayIcon" viewBox="0 0 24 24" fill="currentColor">
+              <button type="button" class="live-play-btn" id="livePlayBtn" data-krml-play="listen_live" aria-label="Play KRML 94.7 live">
+                <svg data-player-icon viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <polygon points="5,3 19,12 5,21"/>
                 </svg>
               </button>
               <div class="live-track-info">
-                <div class="live-show-name" id="heroShowName">Coastal Mornings</div>
-                <div class="live-track-title" id="heroTrackTitle">Iron & Wine, Naked As We Came</div>
-                <div class="live-track-artist" id="heroTrackArtist">Sam Bean · Sub Pop Records · 2004</div>
+                <div class="live-show-name" id="heroShowName" data-player-show>KRML 94.7</div>
+                <div class="live-track-title" id="heroTrackTitle">Press play to listen live</div>
+                <div class="live-track-artist" id="heroTrackArtist">Monterey Bay, California</div>
               </div>
             </div>
 
             <!-- Waveform -->
             <div class="waveform" id="waveform" aria-hidden="true"></div>
 
-            <!-- Progress -->
+            <!-- Live radio has no progress: the line is empty when stopped and full while playing -->
             <div class="live-controls">
-              <div class="progress-bar" onclick="krmlTrack('player_seek')">
-                <div class="progress-fill" id="progressFill" style="width:38%"></div>
+              <div class="progress-bar" aria-hidden="true">
+                <div class="progress-fill" id="liveLine" style="width:0"></div>
               </div>
-              <span class="live-time" id="liveTime">LIVE</span>
-              <div class="volume-wrap">
-                <span class="volume-icon">🔈</span>
+              <span class="live-time" data-player-live hidden>LIVE</span>
+              <div class="volume-wrap" id="volumeWrap">
+                <span class="volume-icon" aria-hidden="true">🔈</span>
                 <input type="range" class="volume-slider" id="volumeSlider"
                        min="0" max="100" value="80"
-                       oninput="krmlTrack('player_volume', {value: this.value})"
+                       oninput="krmlPlayer.setVolume(this.value / 100)"
                        aria-label="Volume">
               </div>
             </div>
@@ -910,23 +913,12 @@
 
           <!-- Right: current show card -->
           <div class="current-show-card" id="currentShowCard">
-            <div class="current-show-label">Current Show</div>
+            <div class="current-show-label">The Station</div>
             <div class="current-show-cover">
-              <span class="current-show-cover-text">COASTAL<br>MORNINGS</span>
+              <span class="current-show-cover-text">KRML<br>94.7</span>
             </div>
-            <div class="current-show-name">Coastal Mornings</div>
-            <div class="current-show-dj">with Sam Tidewell</div>
-            <div class="current-show-desc">Start slow. The fog, the kelp, the coffee. Music for mornings in Monterey Bay.</div>
-            <div class="current-show-time">
-              <div>
-                <div class="next-up-label">On air</div>
-                <strong>7:00am–10:00am</strong>
-              </div>
-              <div style="margin-left:auto">
-                <div class="next-up-label">Up next</div>
-                <strong style="color:rgba(245,243,239,.7)">Made Here · 10am</strong>
-              </div>
-            </div>
+            <div class="current-show-name">KRML 94.7</div>
+            <div class="current-show-dj">Monterey Bay, California</div>
             <div class="share-strip">
               <button class="share-btn" onclick="krmlTrack('share_twitter')">𝕏 Share</button>
               <button class="share-btn" onclick="krmlTrack('share_copy')">Copy URL</button>
@@ -997,7 +989,7 @@
       <div class="takewithyou-strip-inner">
         <div class="strip-title">Leaving Monterey?<br>Take KRML with you.</div>
         <div class="strip-actions">
-          <button class="btn btn--gold" onclick="krmlTrack('takewithyou_listen')">Listen Anywhere</button>
+          <button type="button" class="btn btn--gold" data-krml-play="listen_anywhere"><span data-play-label>Listen Anywhere</span></button>
           <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="btn btn--outline-light" onclick="krmlTrack('membership_join_click',{source:'listen_strip'})">Become a member</a>
         </div>
       </div>
@@ -1153,14 +1145,12 @@
 
       list.innerHTML = items.map((item, idx) => {
         const startHour = parseInt(item.time);
-        const isNowish = activeDay === today && idx === 0; // simplified: mark first as live today
         return `
-          <div class="schedule-item ${isNowish ? "schedule-item--live" : ""}" role="listitem"
+          <div class="schedule-item" role="listitem"
                onclick="krmlTrack('schedule_item_click', {show:'${item.show}'})">
             <div class="schedule-time">
               <strong>${item.time}</strong>
               <span>–${item.end}</span>
-              ${isNowish ? '<div class="schedule-live-pill"><span class="dot dot--gold" style="width:4px;height:4px"></span>LIVE</div>' : ""}
             </div>
             <div class="schedule-show-cover schedule-show-cover--${item.cover}">
               <span aria-hidden="true" style="font-family:var(--font-serif);font-size:.875rem;color:var(--color-sand);text-align:center">${item.show.split(" ").slice(0,2).map(w => w[0]).join("")}</span>
@@ -1289,50 +1279,24 @@
     }
 
     // ============================================================
-    // LIVE PLAYER STATE
+    // LIVE PLAYER: the shared player is in data.js, this page only follows it
     // ============================================================
-    let isPlaying = false;
+    document.addEventListener("krml:player", e => {
+      const { state, song } = e.detail;
+      const playing = state === "playing";
+      document.getElementById("livePlayBtn").classList.toggle("playing", playing);
+      document.querySelectorAll(".waveform-bar").forEach(b => b.classList.toggle("playing", playing));
+      document.getElementById("liveLine").style.width = playing ? "100%" : "0";
+      document.getElementById("heroTrackTitle").textContent = song ? song.title : KRML_PLAYER_LINES[state];
+      document.getElementById("heroTrackArtist").textContent = song && song.artist ? song.artist : "Monterey Bay, California";
+    });
 
-    function toggleLivePlay() {
-      isPlaying = !isPlaying;
-      const icon = document.getElementById("livePlayIcon");
-      const btn = document.getElementById("livePlayBtn");
-      const bars = document.querySelectorAll(".waveform-bar");
-
-      if (isPlaying) {
-        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
-        btn.classList.add("playing");
-        bars.forEach(b => b.classList.add("playing"));
-        simulateProgress();
-      } else {
-        icon.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
-        btn.classList.remove("playing");
-        bars.forEach(b => b.classList.remove("playing"));
-      }
-
-      // Sync global player
-      const globalIcon = document.getElementById("globalPlayIcon");
-      globalIcon.innerHTML = isPlaying
-        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
-        : '<polygon points="5,3 19,12 5,21"/>';
-
-      krmlTrack("live_play_toggle", { playing: isPlaying });
-    }
-
-    function togglePlay() {
-      toggleLivePlay();
-    }
-
-    let progressInterval = null;
-    function simulateProgress() {
-      if (progressInterval) clearInterval(progressInterval);
-      if (!isPlaying) return;
-      progressInterval = setInterval(() => {
-        const fill = document.getElementById("progressFill");
-        const current = parseFloat(fill.style.width) || 38;
-        const next = (current + 0.05) % 100;
-        fill.style.width = next + "%";
-      }, 500);
+    // iPhones and iPads don't let a page set the volume, so the slider is hidden there
+    function setUpVolume() {
+      const probe = new Audio();
+      probe.volume = 0.5;
+      if (probe.volume !== 0.5) document.getElementById("volumeWrap").hidden = true;
+      krmlPlayer.setVolume(document.getElementById("volumeSlider").value / 100);
     }
 
     // ============================================================
@@ -1358,6 +1322,7 @@
     // ============================================================
     document.addEventListener("DOMContentLoaded", () => {
       buildWaveform();
+      setUpVolume();
       renderDayTabs();
       renderSchedule();
       renderShows();

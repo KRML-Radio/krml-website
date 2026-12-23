@@ -973,12 +973,6 @@
       overflow: hidden;
       margin-bottom: 6px;
     }
-    .phone-mock-bar-fill {
-      height: 100%;
-      width: 40%;
-      background: var(--color-gold);
-      border-radius: 999px;
-    }
     .phone-mock-controls {
       display: flex;
       align-items: center;
@@ -1427,6 +1421,8 @@
     :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
     /* No text under 12px */
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
+    /* Live player (data.js): LIVE shows only while sound is really playing */
+    [data-player-live][hidden] { display: none; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
@@ -1440,13 +1436,13 @@
        GLOBAL AUDIO PLAYER (desktop: rendered before nav as top bar)
   ============================================================ -->
   <div class="audio-player" id="audioPlayer" role="region" aria-label="Live audio player">
-    <button class="player-play-btn" id="playBtn" onclick="togglePlay()" aria-label="Play/pause">
-      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
     </button>
-    <a href="/listen/" class="player-info" onclick="krmlTrack('player_toggle',{source:'banner'})">
-      <div class="player-track" id="playerTrack">Coastal Mornings with Sam Tidewell</div>
+    <a href="/listen/" class="player-info" onclick="krmlTrack('player_info_click')">
+      <div class="player-track" data-player-line>Press play to listen live</div>
       <div class="player-meta">
         <span>Live from Monterey Bay</span> &middot; KRML 94.7
       </div>
@@ -1456,7 +1452,7 @@
       <a href="/discover/" class="player-action-btn" onclick="krmlTrack('player_artist')">Shows &amp; DJs</a>
       <a href="/go/" class="player-action-btn" onclick="krmlTrack('player_events')">Events</a>
     </div>
-    <div class="player-live-badge">
+    <div class="player-live-badge" data-player-live hidden>
       <span class="dot"></span>
       LIVE
     </div>
@@ -1641,10 +1637,10 @@
           <h2 class="section-title-std takewithyou-title" id="takewithyou-title">Leaving Monterey? Take KRML with you.</h2>
           <p class="takewithyou-desc">KRML streams live 24 hours a day. Add it to your home screen, follow the playlist or just keep the tab open.</p>
           <div class="takewithyou-actions">
-            <button class="takewithyou-action" onclick="krmlTrack('takewithyou_listen')">
+            <button type="button" class="takewithyou-action" data-krml-play="listen_anywhere">
               <span class="takewithyou-action-icon" aria-hidden="true">📻</span>
               <span class="takewithyou-action-text">
-                <strong>Listen Anywhere</strong>
+                <strong data-play-label>Listen Anywhere</strong>
                 <small>Stream KRML live on any device</small>
               </span>
             </button>
@@ -1667,10 +1663,10 @@
         <div class="takewithyou-visual">
           <div class="takewithyou-phone-mock" aria-hidden="true">
             <div class="phone-mock-player">
-              <div class="phone-mock-label">● Live · KRML 94.7</div>
-              <div class="phone-mock-track">Coastal Mornings</div>
-              <div class="phone-mock-artist">Sam Tidewell · Monterey Bay</div>
-              <div class="phone-mock-bar"><div class="phone-mock-bar-fill"></div></div>
+              <div class="phone-mock-label">Listen Live</div>
+              <div class="phone-mock-track">KRML 94.7</div>
+              <div class="phone-mock-artist">Monterey Bay</div>
+              <div class="phone-mock-bar"></div>
               <div class="phone-mock-controls">
                 <span class="phone-mock-btn">⏮</span>
                 <div class="phone-mock-play">
@@ -1841,22 +1837,6 @@
   ============================================================ -->
   <script src="/data.js"></script>
   <script>
-    // ============================================================
-    // PLAYER STATE
-    // ============================================================
-    let isPlaying = false;
-
-    function togglePlay() {
-      isPlaying = !isPlaying;
-      const icon = document.getElementById("playIcon");
-      if (isPlaying) {
-        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
-      } else {
-        icon.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
-      }
-      krmlTrack("player_toggle", { playing: isPlaying });
-    }
-
     // ============================================================
     // RENDER RIGHT NOW HERO FEED
     // ============================================================
