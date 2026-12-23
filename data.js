@@ -1367,13 +1367,109 @@ async function submitSiteForm(form, type, onSuccess) {
   }
 }
 
-// Analytics hook (stub for Cultural Pulse)
+// ── ANALYTICS (Umami Cloud) ──
+// Umami counts page views itself, so page_view is never forwarded. Of everything passed to
+// krmlTrack, only the names listed here go to Umami, and only as the plain name on the right:
+// no properties, names, emails or message text. Everything else stays in window.__krml_analytics.
+const KRML_UMAMI_SRC = "https://cloud.umami.is/script.js";
+const KRML_UMAMI_WEBSITE_ID = "32d69557-839c-40f7-a85a-312b70abbf41";
+const KRML_UMAMI_DOMAINS = "krml.com,www.krml.com"; // nothing is counted on other addresses
+const KRML_UMAMI_EVENTS = {
+  // Leaves for the Fourthwall membership checkout
+  membership_join_click: "join_click",
+  membership_tier_click: "join_click",
+  player_membership_click: "join_click",
+  watch_membership_click: "join_click",
+  meaning_cta_click: "join_click",
+  grand_opener_join_click: "join_click",
+  concierge_membership_click: "join_click",
+  // Looks at membership on this site
+  nav_membership_click: "membership_click",
+  drawer_membership_click: "membership_click",
+  membership_hero_cta: "membership_click",
+  membership_hero_archive: "membership_click",
+  final_cta_click: "membership_click",
+  watch_learn_more: "membership_click",
+  // Every button labeled RSVP. A button that says "tickets" would be "ticket_click"; there is none yet
+  grand_opener_rsvp_click: "rsvp_click",
+  event_ticket_click: "rsvp_click",
+  featured_ticket_click: "rsvp_click",
+  concierge_ticket_click: "rsvp_click",
+  newsletter_prompt_shown: "newsletter_prompt",
+  // Pressing play (not pause) and the listen buttons
+  player_toggle: "listen_click",
+  live_play_toggle: "listen_click",
+  hero_listen_click: "listen_click",
+  drawer_listen_click: "listen_click",
+  not_found_listen_click: "listen_click",
+  vibe_listen_click: "listen_click",
+  takewithyou_listen: "listen_click",
+  concierge_listen_anywhere: "listen_click",
+  merch_shop_click: "shop_click",
+  merch_alldrops_click: "shop_click",
+  event_add_to_calendar: "add_to_calendar",
+  // Only after the form was really sent
+  form_submit_success: "form_submit",
+};
+
+let krmlUmamiQueue = []; // clicks made before Umami has loaded; null once it has failed
+
+function getUmamiEventName(event, props) {
+  if (!Object.prototype.hasOwnProperty.call(KRML_UMAMI_EVENTS, event)) return "";
+  if (props && props.playing === false) return ""; // pause
+  const name = KRML_UMAMI_EVENTS[event];
+  // Curator Sessions has no checkout yet, so its button isn't a join
+  if (name === "join_click" && props && props.tier === "curator-sessions") return "membership_click";
+  return name;
+}
+
+// Umami may be blocked, slow or broken: nothing here may throw or hold up the page
+function sendToUmami(name) {
+  try {
+    if (window.umami && typeof window.umami.track === "function") {
+      Promise.resolve(window.umami.track(name)).catch(() => {});
+    } else if (krmlUmamiQueue && krmlUmamiQueue.length < 20) {
+      krmlUmamiQueue.push(name);
+    }
+  } catch (e) {}
+}
+
+function loadUmami() {
+  if (document.querySelector("script[data-website-id]")) return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = KRML_UMAMI_SRC;
+  s.setAttribute("data-website-id", KRML_UMAMI_WEBSITE_ID);
+  s.setAttribute("data-domains", KRML_UMAMI_DOMAINS);
+  s.setAttribute("data-exclude-search", "true");
+  s.setAttribute("data-exclude-hash", "true");
+  s.onload = () => {
+    const waiting = krmlUmamiQueue || [];
+    krmlUmamiQueue = null;
+    waiting.forEach(sendToUmami);
+  };
+  s.onerror = () => { krmlUmamiQueue = null; };
+  document.head.appendChild(s);
+}
+
+// Analytics hook: every interaction calls this; see KRML_UMAMI_EVENTS for what is sent on
 function krmlTrack(event, props = {}) {
   const payload = { event, timestamp: new Date().toISOString(), ...props };
-  if (typeof window !== "undefined" && window.__krml_analytics) {
-    window.__krml_analytics.push(payload);
-  }
-  // Future: flush to analytics endpoint
+  if (typeof window === "undefined") return;
+  if (window.__krml_analytics) window.__krml_analytics.push(payload);
+  const name = getUmamiEventName(event, props);
+  if (name) sendToUmami(name);
+}
+
+if (typeof document !== "undefined") {
+  // After the page has loaded, so a slow Umami can't hold it up; earlier clicks wait in the queue
+  if (document.readyState === "complete") loadUmami();
+  else window.addEventListener("load", loadUmami);
+  // The phone menu is the same markup on every page, so its two links are tracked here
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.mobile-drawer-listen, a.mobile-drawer-link[href='/membership/']");
+    if (a) krmlTrack(a.classList.contains("mobile-drawer-listen") ? "drawer_listen_click" : "drawer_membership_click");
+  });
 }
 
 if (typeof window !== "undefined") {

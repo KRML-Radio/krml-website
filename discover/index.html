@@ -795,7 +795,7 @@
         <div class="vibe-result-show">Your show: <span>${rec.label}</span></div>
         <div class="vibe-result-desc">${rec.note}</div>
         <div class="vibe-result-links">
-          <a href="/listen/" class="vibe-result-link" onclick="krmlTrack('vibe_card_click',{vibe:'${vibe}',show:'${rec.show}'})">Listen Now →</a>
+          <a href="/listen/" class="vibe-result-link" onclick="krmlTrack('vibe_listen_click',{vibe:'${vibe}',show:'${rec.show}'})">Listen Now →</a>
           ${airtime ? `<span class="vibe-result-link" style="opacity:0.5;cursor:default;">${airtime.day} · ${airtime.start}</span>` : ''}
         </div>
       `;
