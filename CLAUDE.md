@@ -33,7 +33,7 @@ krml.com/
 ├── culture/
 │   └── index.html           # SEO archive (/culture/?location=[location])
 ├── newsletter/index.html    # Bay Notes: what it is, Kit signup, archive link
-├── privacy/index.html       # Privacy policy ([Effective date] and [Analytics service] still highlighted)
+├── privacy/index.html       # Privacy policy ([Effective date] still highlighted)
 ├── accessibility-statement/index.html # Accessibility statement (copied from the WordPress page)
 ├── fcc-applications/index.html        # FCC public notice (regulatory: copy wording exactly)
 ├── blog/index.html          # All WordPress posts, newest first, ?category= filter (generated)
@@ -100,7 +100,7 @@ All mock data lives here **except events**. CMS-ready schemas for:
 
 Key utilities exported to `window`:
 - `KRML_DATA` — full data object
-- `krmlTrack(event, props)` — analytics stub (Cultural Pulse hooks)
+- `krmlTrack(event, props)` — analytics hook; sends the names in `KRML_UMAMI_EVENTS` to Umami
 - `getActiveRightNowItems(items)` — filters expired
 - `sortRightNow(items)` — P1 → P2 → P3, then by timestamp
 - `isLowEnergyMode(items)` — true if no editorial update in 3h
@@ -185,13 +185,18 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Don't hand-edit generated pages; change the template or the importer and re-run. Page-wide changes
   (nav, footer, CSS) must also go into the template.
 - `scripts/verify_wordpress_import.py` checks count, old addresses, wp-content and images.
-- Missing alt text is reported, never invented. Only YouTube, Vimeo, Spotify and SoundCloud embeds.
+- Wording corrected on this site only goes in `scripts/wordpress/text-fixes.json` (pairs of old and new text per
+  post); the importer reapplies it. So far: the author name in /larkin-poe/, which WordPress still lacks.
+- Alt text for images with none in WordPress is in `scripts/wordpress/alt-text.json` (short, factual, look at
+  the image, never guess who someone is); WordPress alt text wins. Images still without any are reported.
+- Only YouTube, Vimeo, Spotify and SoundCloud embeds.
 - Blog is linked from every footer, not from the top menu.
 
 ### Legal and regulatory pages
 - /privacy/, /accessibility-statement/ and /fcc-applications/ are linked from every footer.
 - /fcc-applications/ and /accessibility-statement/ copy the WordPress text exactly; check with
-  `scripts/compare_wordpress_page.py`. Don't rewrite their wording.
+  `scripts/compare_wordpress_page.py`. Don't rewrite their wording. The one expected difference is the contact
+  email on /accessibility-statement/: eng@krml.com here.
 
 ### `stay/index.html` — Hotel Concierge
 Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
@@ -254,19 +259,29 @@ Avoid: generic radio templates, stock imagery, tourist kitsch, cluttered event-b
 
 ---
 
-## Analytics Hooks (Cultural Pulse Foundation)
+## Analytics (Umami Cloud)
 
-All user interactions call `krmlTrack(eventName, props)`. Events tracked:
+`data.js` loads Umami once per page and counts only on krml.com and www.krml.com (decision 0009).
+- Umami counts page views itself: never forward `page_view`.
+- `KRML_UMAMI_EVENTS` in `data.js` lists the `krmlTrack` names that are sent and the Umami event each becomes:
+  `join_click` · `membership_click` · `rsvp_click` · `newsletter_prompt` · `listen_click` · `shop_click` ·
+  `add_to_calendar` · `form_submit`. Names not listed stay in the browser.
+- Every button labeled RSVP is `rsvp_click`. `ticket_click` is only for buttons that say tickets (none yet).
+- Only the event name is sent. Never send properties, names, emails or message text.
+- A new Join, listen, shop or RSVP button needs a `krmlTrack` name from that list.
+- The site must work with Umami blocked. Test with a stand-in for `umami.track`, never the live service.
+
+All user interactions call `krmlTrack(eventName, props)`. Events tracked in the page:
 - `page_view` · `player_toggle` · `player_save` · `player_artist` · `player_events`
 - `feed_item_click` · `events_filter` · `event_card_click` · `event_ticket_click`
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
-- `membership_join_click` · `membership_tier_click`
-- `takewithyou_listen` · `takewithyou_playlist` · `pwa_install`
+- `membership_join_click` · `membership_tier_click` · `player_membership_click` · `drawer_membership_click`
+- `drawer_listen_click` · `not_found_listen_click` · `vibe_listen_click` · `takewithyou_listen` · `takewithyou_playlist` · `pwa_install`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
-Future: flush `window.__krml_analytics` to a Cultural Pulse reporting endpoint.
+`window.__krml_analytics` holds everything tracked on the current page, for debugging.
 
 ---
 
