@@ -79,7 +79,7 @@ krml.com/
 
 ### `index.html` — Homepage
 Sections (in order):
-1. **GlobalAudioPlayer** — sticky bottom (mobile) / top bar (desktop). Mock state.
+1. **GlobalAudioPlayer** — sticky bottom (mobile) / top bar (desktop). Live (see Live player).
 2. **Navigation** — sticky, backdrop-blur, links to all primary routes
 3. **RightNowHero** — P1/P2/P3 urgency-tiered feed, low-energy mode banner
 4. **FeaturedSession** — video placeholder + artist/event CTAs
@@ -140,6 +140,17 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   These tools are installed on the CI runner only; the site itself stays dependency-free.
 - Links must be real files: GitHub Pages has no path routing, so use `/stay/?partner=slug` and
   `/culture/?location=slug` (404.html forwards the old path-style links).
+
+### Live player (decision 0010)
+- One player in `data.js` plays the AmperWave stream with the browser's own audio. Never add a second one,
+  a library or AmperWave's embedded player, and never start it without a press.
+- A play button is `<button type="button" data-krml-play="[where]">`. Its svg gets `data-player-icon`; if it has
+  visible text, wrap that in `data-play-label`, otherwise `data.js` sets its `aria-label`.
+- `data-player-line` is the bar's text line and `data-player-live` marks anything that says LIVE (keep it
+  `hidden` in the HTML). A page can follow the player through the `krml:player` event.
+- Nothing may contact AmperWave before a press, and stopping must disconnect. Song text goes in with
+  `textContent` only. Don't show sample songs, shows or progress as if they were live.
+- Every page has the player bar, blog posts through the template.
 
 ### Newsletter (Bay Notes) and forms
 - The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
@@ -267,17 +278,18 @@ Avoid: generic radio templates, stock imagery, tourist kitsch, cluttered event-b
   `join_click` · `membership_click` · `rsvp_click` · `newsletter_prompt` · `listen_click` · `shop_click` ·
   `add_to_calendar` · `form_submit`. Names not listed stay in the browser.
 - Every button labeled RSVP is `rsvp_click`. `ticket_click` is only for buttons that say tickets (none yet).
+- `listen_click` is one press of play (`player_play`), not stopping, retrying or links to /listen/.
 - Only the event name is sent. Never send properties, names, emails or message text.
 - A new Join, listen, shop or RSVP button needs a `krmlTrack` name from that list.
 - The site must work with Umami blocked. Test with a stand-in for `umami.track`, never the live service.
 
 All user interactions call `krmlTrack(eventName, props)`. Events tracked in the page:
-- `page_view` · `player_toggle` · `player_save` · `player_artist` · `player_events`
+- `page_view` · `player_play` · `player_stop` · `player_retry` · `player_error` · `player_info_click` · `player_save` · `player_artist` · `player_events`
 - `feed_item_click` · `events_filter` · `event_card_click` · `event_ticket_click`
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `player_membership_click` · `drawer_membership_click`
-- `drawer_listen_click` · `not_found_listen_click` · `vibe_listen_click` · `takewithyou_listen` · `takewithyou_playlist` · `pwa_install`
+- `not_found_listen_click` · `vibe_listen_click` · `takewithyou_playlist` · `pwa_install`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 

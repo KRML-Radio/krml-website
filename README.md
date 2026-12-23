@@ -83,6 +83,7 @@ axe-core@4.14.1` in a scratch folder next to a copy of `.github/scripts/a11y-che
 7. [Move the WordPress posts into the static site](docs/decisions/0007-wordpress-posts-as-static-pages.md)
 8. [Website forms send email through one Google Apps Script](docs/decisions/0008-forms-via-apps-script.md)
 9. [Umami Cloud for analytics](docs/decisions/0009-umami-for-analytics.md)
+10. [One live player in data.js](docs/decisions/0010-live-player.md)
 
 ## Copyright
 
