@@ -76,6 +76,12 @@ VOID = {"br", "hr", "img"}
 # DASH_FIXES as {"post-slug": [["exact text with the dash", "same words, new punctuation"], ...]} and
 # re-applied on every import; whatever is left is listed in the report for review.
 DASH_FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wordpress", "dash-fixes.json")
+# Wording corrected on this site only, not in WordPress: {"post-slug": [["exact text", "replacement"], ...]}.
+# Applied the same way as the dash fixes, to the text, title, description and excerpt.
+TEXT_FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wordpress", "text-fixes.json")
+# Alt text for images that have none in WordPress: {"/img/blog/file.jpg": "short factual description"}.
+# Used only while the WordPress alt text is empty; text written in WordPress always wins.
+ALT_TEXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wordpress", "alt-text.json")
 DASHES = re.compile(r"—|&mdash;|&#8212;|&#x2014;|\s–\s|&ndash;|\s&#8211;\s")
 # Template leftovers such as "[Author Name]" or "[Insert link]"
 PLACEHOLDER = re.compile(r"\[(?:[A-Z][A-Za-z]*\s?){1,4}(?:Name|Here|Link|URL|Date|Title|Photo|Image|Caption|TBD|TK|Insert[^\]]*)\]|\bTK\b|\bTBD\b|\blorem ipsum\b", re.I)
@@ -417,8 +423,9 @@ class PostContext:
         if not img:
             return ""
         alt = attrs.get("alt", "")
+        alt = self.imp.alt_for(img, alt)
         if not alt.strip():
-            self.imp.report.add("Images without alt text (left empty, not invented)",
+            self.imp.report.add("Images without alt text (add it to scripts/wordpress/alt-text.json)",
                                 f"{img['file']} in /{self.post['slug']}/")
         if self.first_image is None:
             self.first_image = img
@@ -444,7 +451,16 @@ class Importer:
         if os.path.exists(DASH_FIXES):
             with open(DASH_FIXES, encoding="utf-8") as fh:
                 self.dash_fixes = json.load(fh)
+        if os.path.exists(TEXT_FIXES):
+            with open(TEXT_FIXES, encoding="utf-8") as fh:
+                for slug, fixes in json.load(fh).items():
+                    self.dash_fixes[slug] = fixes + self.dash_fixes.get(slug, [])
         self.dash_fixes_used = set()
+        self.alt_text = {}
+        if os.path.exists(ALT_TEXT):
+            with open(ALT_TEXT, encoding="utf-8") as fh:
+                self.alt_text = json.load(fh)
+        self.alt_text_used = set()
         self.dash_left = []
 
     def load_state(self):
@@ -557,7 +573,9 @@ class Importer:
         for slug, fixes in self.dash_fixes.items():
             for old, _ in fixes:
                 if (slug, old) not in self.dash_fixes_used:
-                    self.report.add("Dash fixes that no longer match (the post changed; check by hand)", f"/{slug}/: {old[:80]}")
+                    self.report.add("Saved fixes that no longer match (the post changed; check dash-fixes.json and text-fixes.json)", f"/{slug}/: {old[:80]}")
+        for name in sorted(set(self.alt_text) - self.alt_text_used):
+            self.report.add("Saved alt text not used (WordPress has its own now, or the image is gone)", name)
         if self.args.dash_report:
             with open(self.args.dash_report, "w", encoding="utf-8") as fh:
                 json.dump(self.dash_left, fh, indent=1, ensure_ascii=False)
@@ -577,8 +595,15 @@ class Importer:
               f"{self.written['updated']} updated, {self.written['unchanged']} unchanged."
               + (" (dry run: nothing written)" if self.args.dry_run else ""))
 
+    def alt_for(self, img, alt):
+        """The WordPress alt text, or the saved one (scripts/wordpress/alt-text.json) when that is empty."""
+        if img and not alt.strip() and self.alt_text.get(img["file"]):
+            self.alt_text_used.add(img["file"])
+            return self.alt_text[img["file"]]
+        return alt
+
     def fix_dashes(self, slug, text, field):
-        """Apply the saved dash fixes for this post (scripts/wordpress/dash-fixes.json), then report
+        """Apply the saved fixes for this post (dash-fixes.json and text-fixes.json), then report
         any dash still left so it can be reviewed and added to the file."""
         for old, new in self.dash_fixes.get(slug, []):
             if old in text:
@@ -611,7 +636,7 @@ class Importer:
         cleaner.close()
         body = self.fix_dashes(slug, cleaner.result(), "text")
         for m in PLACEHOLDER.finditer(plain(body)):
-            self.report.add("Leftover placeholders (fix in WordPress)", f"/{slug}/: {m.group(0)}")
+            self.report.add("Leftover placeholders (fix in WordPress or scripts/wordpress/text-fixes.json)", f"/{slug}/: {m.group(0)}")
         if "wp-content" in body:
             self.report.add("Still references wp-content (check by hand)", f"/{slug}/")
         if ctx.removed_counts:
@@ -630,8 +655,9 @@ class Importer:
         if media and media.get("source_url"):
             featured = self.images.fetch(media["source_url"])
             featured_alt = self.fix_dashes(slug, media.get("alt_text", ""), "featured image alt text")
+            featured_alt = self.alt_for(featured, featured_alt)
             if featured and not featured_alt.strip():
-                self.report.add("Images without alt text (left empty, not invented)", f"{featured['file']} (featured) in /{slug}/")
+                self.report.add("Images without alt text (add it to scripts/wordpress/alt-text.json)", f"{featured['file']} (featured) in /{slug}/")
         title = self.fix_dashes(slug, plain(post["title"]["rendered"]), "title")
         yoast = post.get("yoast_head_json") or {}
         description = yoast.get("description") or plain(post["excerpt"]["rendered"])
