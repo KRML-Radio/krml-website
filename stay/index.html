@@ -402,6 +402,8 @@
     :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
     /* No text under 12px */
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
+    /* Live player (data.js): LIVE shows only while sound is really playing */
+    [data-player-live][hidden] { display: none; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .nav { height: var(--site-nav-h); padding: 0 var(--site-pad); display: flex; align-items: center; }
@@ -417,16 +419,16 @@
 <body>
 
   <div class="audio-player">
-    <button class="player-play-btn" onclick="togglePlay()" aria-label="Play/pause">
-      <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
     </button>
     <div class="player-info">
-      <div class="player-track" id="playerTrack">Loading...</div>
+      <div class="player-track" data-player-line>Press play to listen live</div>
       <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
     </div>
-    <div class="player-live">
+    <div class="player-live" data-player-live hidden>
       <span class="dot-live"></span> LIVE
     </div>
   </div>
@@ -504,9 +506,9 @@
       </div>
       <h1 class="page-title concierge-title" id="heroTitle">What's happening around you.</h1>
       <p class="concierge-subtitle" id="heroSubtitle">Live music, events, and culture from the Monterey Bay region, curated by KRML and updated daily.</p>
-      <button class="concierge-listen-btn" onclick="togglePlay()">
-        <span class="dot-live"></span>
-        Listen to KRML Live
+      <button type="button" class="concierge-listen-btn" data-krml-play="concierge">
+        <span class="dot-live" data-player-live hidden></span>
+        <span data-play-label>Listen to KRML Live</span>
       </button>
     </div>
   </div>
@@ -532,7 +534,7 @@
       <p class="takewithyou-title">Take KRML with you when you leave.</p>
       <p class="takewithyou-desc">Heading back home? KRML streams 24/7. Carry a piece of Monterey Bay wherever you go.</p>
       <div class="takewithyou-actions">
-        <button class="takewithyou-btn takewithyou-btn--primary" onclick="krmlTrack('concierge_listen_anywhere')">Listen Anywhere</button>
+        <button type="button" class="takewithyou-btn takewithyou-btn--primary" data-krml-play="listen_anywhere"><span data-play-label>Listen Anywhere</span></button>
         <button class="takewithyou-btn" onclick="krmlTrack('concierge_follow_playlist')">Follow Playlist</button>
       </div>
     </div>
@@ -696,27 +698,12 @@
         }).join("");
       });
 
-      // Player
-      document.getElementById("playerTrack").textContent = "Coastal Mornings with Sam Tidewell";
-
       // Service worker
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       }
 
       krmlTrack("concierge_page_view", { partner: slug });
-    }
-
-    let isPlaying = false;
-    function togglePlay() {
-      isPlaying = !isPlaying;
-      const icon = document.getElementById("playIcon");
-      if (isPlaying) {
-        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
-      } else {
-        icon.innerHTML = '<polygon points="5,3 19,12 5,21"/>';
-      }
-      krmlTrack("player_toggle", { playing: isPlaying });
     }
 
     document.addEventListener("DOMContentLoaded", init);

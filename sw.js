@@ -50,7 +50,8 @@ self.addEventListener("fetch", event => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Only handle same-origin requests
+  // Only handle same-origin requests. The live stream and the song feed (amperwave.net) are on other
+  // addresses, so they always go straight to the network and are never cached. Keep it that way.
   if (url.origin !== self.location.origin) return;
 
   // HTML pages: network-first, fall back to cache, then offline page
