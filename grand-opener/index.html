@@ -1079,7 +1079,7 @@
       const events = getUpcomingEvents().filter(e => getEventSeriesTag(e) === "Road to January 21");
       if (!events.length) {
         list.removeAttribute("role");
-        list.innerHTML = '<div class="road-empty" role="status">Road to January 21 events will appear here as they are announced. <a href="/newsletter/">Get Bay Notes</a> to hear first.</div>';
+        list.innerHTML = '<div class="road-empty" role="status">Road to January 21 events will appear here as they are announced. Get <a href="/newsletter/">Bay Notes</a> to hear first.</div>';
         return;
       }
       list.setAttribute("role", "list");

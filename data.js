@@ -1305,7 +1305,7 @@ if (typeof document !== "undefined") {
 function getEventsEmptyStateHTML(className = "events-empty") {
   return `<div class="${className}" role="status">
     <p class="${className}-title">New events are coming soon.</p>
-    <p class="${className}-desc"><a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Get Bay Notes</a> to hear first.</p>
+    <p class="${className}-desc">Get <a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Bay Notes</a> to hear first.</p>
   </div>`;
 }
 
