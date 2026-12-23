@@ -843,6 +843,8 @@
     :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
     /* No text under 12px */
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
+    /* Live player (data.js): LIVE shows only while sound is really playing */
+    [data-player-live][hidden] { display: none; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .legal { margin-left: max(0px, calc((100% - var(--site-max)) / 2)); margin-right: auto; padding-left: var(--site-pad); padding-right: var(--site-pad); max-width: calc(720px + 2 * var(--site-pad)); }
@@ -854,16 +856,16 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button class="player-play-btn" onclick="togglePlay()" aria-label="Play/pause">
-      <svg id="globalPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
     </button>
     <div class="player-info">
-      <div class="player-track">Coastal Mornings with Sam Tidewell</div>
+      <div class="player-track" data-player-line>Press play to listen live</div>
       <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
     </div>
-    <div class="player-live"><span class="dot"></span> LIVE</div>
+    <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
   </div>
 
   <!-- NAV -->
@@ -994,6 +996,7 @@
         <li><strong><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Pages</a>:</strong> hosts the Site and records technical information, such as IP addresses, in its server logs.</li>
         <li><strong><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Sheets</a>:</strong> supplies the event listings displayed on the Site and receives technical information when your browser loads them. Google also delivers the messages you send through the forms on the Site.</li>
         <li><strong><a href="https://umami.is/privacy" target="_blank" rel="noopener">Umami</a>:</strong> measures page views and clicks without advertising cookies.</li>
+        <li><strong><a href="https://www.amperwave.com/privacy-policy" target="_blank" rel="noopener">AmperWave</a>:</strong> provides our live audio stream and the name of the song that is playing. When you press play, your browser connects directly to AmperWave, which receives technical information such as your IP address. The Site does not contact AmperWave before then.</li>
       </ul>
       <p>Some event listings link to third-party websites to RSVP or purchase tickets. Information you provide on those websites is governed by their privacy policies, not this one.</p>
       <h2 id="cookies-and-similar-technologies">Cookies and Similar Technologies</h2>
@@ -1090,19 +1093,6 @@
 
   <script src="/data.js"></script>
   <script>
-    // ============================================================
-    // PLAYER
-    // ============================================================
-    let isPlaying = false;
-    function togglePlay() {
-      isPlaying = !isPlaying;
-      const icon = document.getElementById("globalPlayIcon");
-      icon.innerHTML = isPlaying
-        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
-        : '<polygon points="5,3 19,12 5,21"/>';
-      krmlTrack("player_toggle", { playing: isPlaying });
-    }
-
 
     document.addEventListener("DOMContentLoaded", () => {
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
