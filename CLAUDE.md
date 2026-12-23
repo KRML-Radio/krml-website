@@ -151,6 +151,15 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   `textContent` only. Don't show sample songs, shows or progress as if they were live.
 - Every page has the player bar, blog posts through the template.
 
+### Keeping KRML playing between pages (decision 0011)
+- While KRML plays, the page where play was pressed owns the audio and the next krml.com pages open in a
+  full-window frame above it. Nothing playing means normal page loads. All of it is in `data.js`.
+- Pages use plain links. Don't set `window.top`, `window.parent` or `history.back()` in a page, and don't move
+  to another website with `location`: use a link, which opens in a new tab while playing.
+- `krmlPlayer` works the same in the frame. Follow `krml:player` for the state, never read the audio element.
+- Every new page needs `data.js`, or the music stops when someone opens it.
+- After changing links, history, the player or Umami, test back, forward, refresh and pause on a later page.
+
 ### Newsletter (Bay Notes) and forms
 - The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
   (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"

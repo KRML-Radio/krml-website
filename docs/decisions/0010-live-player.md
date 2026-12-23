@@ -21,7 +21,7 @@ always on, a moving progress line and made-up show and song names.
 - AmperWave's embedded player is not used, because it loads advertising trackers.
 
 ## Consequences
-- Going to another page stops the music, because each page is a full page load. The visitor presses play again.
+- Going to another page stopped the music. Decision 0011 changes that.
 - iPhones don't let a page change the volume, so the slider is hidden there.
 - `sw.js` leaves other addresses alone, so the stream and the song feed are never cached.
 - If AmperWave changes either address, update the two constants at the top of the player in `data.js`.

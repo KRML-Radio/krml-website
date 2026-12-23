@@ -150,6 +150,8 @@ Then by hand, on a phone and a laptop:
   /accessibility-statement/, /blog/, two old post addresses, an unknown URL (404 page).
 - Press play on a phone and a computer: sound starts, LIVE and a song name appear, and stop is silent at
   once. Do it on the homepage, /listen/ and a blog post, on an iPhone (Safari) and an Android phone too.
+- Keep it playing: press play, open five pages (Listen Live and a blog post too), go back and forward, pause on
+  a later page, play again and refresh. Then lock the phone for a minute. Must be done on a real iPhone.
 - One form (e.g. the news tip, marked TEST) arrives at craig@krml.com.
 - Old links: /live-radio/, /krml-calendar/, /privacy-policy/, /culture/carmel/archives,
   /stay/post-ranch and /category/community-newsletters/paws-on-the-bay/ all land on the right page.
