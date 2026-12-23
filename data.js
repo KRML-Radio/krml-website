@@ -1396,15 +1396,8 @@ const KRML_UMAMI_EVENTS = {
   featured_ticket_click: "rsvp_click",
   concierge_ticket_click: "rsvp_click",
   newsletter_prompt_shown: "newsletter_prompt",
-  // Pressing play (not pause) and the listen buttons
-  player_toggle: "listen_click",
-  live_play_toggle: "listen_click",
-  hero_listen_click: "listen_click",
-  drawer_listen_click: "listen_click",
-  not_found_listen_click: "listen_click",
-  vibe_listen_click: "listen_click",
-  takewithyou_listen: "listen_click",
-  concierge_listen_anywhere: "listen_click",
+  // Pressing play on any page; not stop, not trying again, not links to /listen/
+  player_play: "listen_click",
   merch_shop_click: "shop_click",
   merch_alldrops_click: "shop_click",
   event_add_to_calendar: "add_to_calendar",
@@ -1416,7 +1409,6 @@ let krmlUmamiQueue = []; // clicks made before Umami has loaded; null once it ha
 
 function getUmamiEventName(event, props) {
   if (!Object.prototype.hasOwnProperty.call(KRML_UMAMI_EVENTS, event)) return "";
-  if (props && props.playing === false) return ""; // pause
   const name = KRML_UMAMI_EVENTS[event];
   // Curator Sessions has no checkout yet, so its button isn't a join
   if (name === "join_click" && props && props.tier === "curator-sessions") return "membership_click";
@@ -1465,15 +1457,211 @@ if (typeof document !== "undefined") {
   // After the page has loaded, so a slow Umami can't hold it up; earlier clicks wait in the queue
   if (document.readyState === "complete") loadUmami();
   else window.addEventListener("load", loadUmami);
-  // The phone menu is the same markup on every page, so its two links are tracked here
+  // The phone menu is the same markup on every page, so its Membership link is tracked here
   document.addEventListener("click", e => {
-    const a = e.target.closest && e.target.closest("a.mobile-drawer-listen, a.mobile-drawer-link[href='/membership/']");
-    if (a) krmlTrack(a.classList.contains("mobile-drawer-listen") ? "drawer_listen_click" : "drawer_membership_click");
+    if (e.target.closest && e.target.closest("a.mobile-drawer-link[href='/membership/']")) krmlTrack("drawer_membership_click");
   });
+}
+
+// ── LIVE PLAYER ──
+// One audio element for the whole page. Every button with data-krml-play starts and stops it, and
+// every part of the page that shows the player follows the same state:
+//   idle -> connecting -> playing, or error (press play to try again).
+// Nothing is requested from AmperWave until someone presses play. Stopping drops the connection,
+// so pressing play again starts at the live moment.
+// Markup: [data-krml-play] button, [data-player-icon] its svg, [data-play-label] its text if it has any,
+// [data-player-line] the bar's text line, [data-player-show] the small line above it on some pages,
+// [data-player-live] LIVE badges. Pages can also listen for the "krml:player" event.
+const KRML_STREAM_URL = "https://live.amperwave.net/direct/krml-krmlamaac-ibc1";
+const KRML_SONG_URL = "https://api-nowplaying.amperwave.net/api/v1/prtplus/nowplaying/1/2225/nowplaying.json";
+const KRML_SONG_EVERY_MS = 30000;
+const KRML_SONG_MAX_AGE_MS = 20 * 60000;   // an older entry isn't what's on now
+const KRML_CONNECT_TIMEOUT_MS = 20000;
+const KRML_PLAYER_LINES = {
+  idle: "Press play to listen live",
+  connecting: "Connecting…",
+  playing: "KRML 94.7 Live",
+  error: "No signal. Press play again.",
+};
+const KRML_PLAYER_BUTTONS = {
+  idle: "Play KRML 94.7 live",
+  connecting: "Cancel connecting to KRML 94.7",
+  playing: "Stop KRML 94.7 live",
+  error: "Try KRML 94.7 live again",
+};
+const KRML_PLAY_ICON = '<polygon points="5,3 19,12 5,21"/>';
+const KRML_PAUSE_ICON = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+
+let krmlAudio = null;
+let krmlVolume = 0.8;
+let krmlPlayerState = "idle";
+let krmlSong = null;          // { artist, title } or null
+let krmlSongTimer = null;
+let krmlSongRun = 0;          // answers from an earlier run are ignored
+let krmlConnectTimer = null;
+
+function krmlPlayerActive() {
+  return krmlPlayerState === "connecting" || krmlPlayerState === "playing";
+}
+
+function getSongLine() {
+  if (!krmlSong) return KRML_PLAYER_LINES.playing;
+  return krmlSong.artist ? krmlSong.artist + ", “" + krmlSong.title + "”" : krmlSong.title;
+}
+
+// Text always goes in through textContent, so nothing from the song feed can become HTML
+function renderKrmlPlayer() {
+  const state = krmlPlayerState;
+  const playing = state === "playing";
+  const each = (selector, fn) => document.querySelectorAll(selector).forEach(fn);
+  each("[data-krml-play]", button => {
+    const label = button.querySelector("[data-play-label]");
+    if (label) {
+      if (!label.dataset.playLabel) label.dataset.playLabel = label.textContent.trim();
+      label.textContent = { connecting: "Connecting…", playing: "Stop listening", error: "Try again" }[state] || label.dataset.playLabel;
+    } else {
+      button.setAttribute("aria-label", KRML_PLAYER_BUTTONS[state]);
+    }
+  });
+  each("[data-player-icon]", svg => { svg.innerHTML = playing ? KRML_PAUSE_ICON : KRML_PLAY_ICON; });
+  each("[data-player-live]", badge => { badge.hidden = !playing; });
+  each("[data-player-show]", el => { el.textContent = playing ? "Live · KRML 94.7" : "KRML 94.7"; });
+  each("[data-player-line]", el => { el.textContent = playing ? getSongLine() : KRML_PLAYER_LINES[state]; });
+  document.dispatchEvent(new CustomEvent("krml:player", { detail: { state, song: playing ? krmlSong : null } }));
+}
+
+function setKrmlPlayerState(state) {
+  if (state === krmlPlayerState) return;
+  krmlPlayerState = state;
+  clearTimeout(krmlConnectTimer);
+  if (state === "connecting") krmlConnectTimer = setTimeout(failKrmlPlayer, KRML_CONNECT_TIMEOUT_MS);
+  renderKrmlPlayer();
+  // Screen readers hear the state, not every song
+  const status = document.getElementById("krmlPlayerStatus");
+  if (status) status.textContent = { idle: "Stopped", connecting: "Connecting", playing: "Playing KRML 94.7 live", error: KRML_PLAYER_LINES.error }[state];
+}
+
+function getKrmlAudio() {
+  if (krmlAudio) return krmlAudio;
+  const audio = krmlAudio = new Audio();
+  audio.preload = "none";
+  audio.addEventListener("playing", () => {
+    if (!krmlPlayerActive()) return;
+    setKrmlPlayerState("playing");
+    if (!krmlSongRun) startSongUpdates();
+  });
+  audio.addEventListener("waiting", () => { if (krmlPlayerState === "playing") setKrmlPlayerState("connecting"); });
+  audio.addEventListener("error", () => { if (krmlPlayerActive()) failKrmlPlayer(); });
+  audio.addEventListener("ended", () => { if (krmlPlayerActive()) failKrmlPlayer(); });
+  // Paused by something else (headphones, a call, the lock screen): disconnect too, so it isn't behind later
+  audio.addEventListener("pause", () => {
+    if (!krmlPlayerActive() || !audio.paused) return;
+    if (audio.ended || audio.error) failKrmlPlayer();
+    else stopKrmlPlayer();
+  });
+  return audio;
+}
+
+function startKrmlPlayer(source) {
+  if (krmlPlayerActive()) return;
+  krmlTrack(krmlPlayerState === "error" ? "player_retry" : "player_play", { source: source || "" });
+  const audio = getKrmlAudio();
+  setKrmlPlayerState("connecting");
+  audio.src = KRML_STREAM_URL;
+  audio.volume = krmlVolume;
+  // AbortError only means someone pressed stop first
+  Promise.resolve(audio.play()).catch(err => {
+    if (!(err && err.name === "AbortError") && krmlPlayerActive()) failKrmlPlayer();
+  });
+}
+
+// Drops the connection. pause() alone would keep downloading and fall behind.
+function disconnectKrmlPlayer() {
+  stopSongUpdates();
+  if (!krmlAudio) return;
+  krmlAudio.pause();
+  krmlAudio.removeAttribute("src");
+  krmlAudio.load();
+}
+
+function stopKrmlPlayer() {
+  if (!krmlPlayerActive()) return;
+  krmlTrack("player_stop");
+  setKrmlPlayerState("idle");
+  disconnectKrmlPlayer();
+}
+
+function failKrmlPlayer() {
+  krmlTrack("player_error");
+  setKrmlPlayerState("error");
+  disconnectKrmlPlayer();
+}
+
+function setKrmlVolume(value) {
+  krmlVolume = Math.min(1, Math.max(0, Number(value) || 0));
+  if (krmlAudio) krmlAudio.volume = krmlVolume;
+}
+
+// Newest entry of the song feed, or null when it is empty, unreadable or too old
+function readSong(feed, now = Date.now()) {
+  const item = feed && Array.isArray(feed.performances) ? feed.performances[0] : null;
+  if (!item) return null;
+  const clean = v => typeof v === "string" ? cleanEventDashes(v.replace(/\s+/g, " ").trim(), false) : "";
+  const title = clean(item.title);
+  const started = Date.parse(item.time);
+  if (!title || (started && now - started > KRML_SONG_MAX_AGE_MS)) return null;
+  return { artist: clean(item.artist), title };
+}
+
+let krmlSongRuns = 0;
+function startSongUpdates() {
+  const run = krmlSongRun = ++krmlSongRuns;
+  const update = async () => {
+    let song = null;
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 10000);
+    try {
+      const res = await fetch(KRML_SONG_URL, { cache: "no-store", credentials: "omit", signal: abort.signal });
+      if (res.ok) song = readSong(await res.json());
+    } catch (e) {}
+    clearTimeout(timeout);
+    if (run !== krmlSongRun) return; // stopped meanwhile
+    krmlSong = song;
+    if (krmlPlayerState === "playing") renderKrmlPlayer();
+    krmlSongTimer = setTimeout(update, KRML_SONG_EVERY_MS);
+  };
+  update();
+}
+
+function stopSongUpdates() {
+  krmlSongRun = 0;
+  krmlSong = null;
+  clearTimeout(krmlSongTimer);
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("click", e => {
+    const button = e.target.closest && e.target.closest("[data-krml-play]");
+    if (!button) return;
+    if (krmlPlayerActive()) stopKrmlPlayer();
+    else startKrmlPlayer(button.dataset.krmlPlay);
+  });
+  // Leaving the page ends the stream; coming back with the Back button shows a stopped player
+  window.addEventListener("pagehide", stopKrmlPlayer);
+  const addPlayerStatus = () => {
+    const status = document.createElement("div");
+    status.id = "krmlPlayerStatus";
+    status.setAttribute("role", "status");
+    status.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
+    document.body.appendChild(status);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addPlayerStatus);
+  else addPlayerStatus();
 }
 
 if (typeof window !== "undefined") {
   window.__krml_analytics = [];
+  window.krmlPlayer = { start: startKrmlPlayer, stop: stopKrmlPlayer, setVolume: setKrmlVolume, getVolume: () => krmlVolume, getState: () => krmlPlayerState };
   window.KRML_DATA = KRML_DATA;
   window.krmlTrack = krmlTrack;
   window.getEventSourceCredit = getEventSourceCredit;
