@@ -85,7 +85,7 @@ Sections (in order):
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
-7. **TakeKRMLWithYou** — Listen Anywhere, Playlist, PWA install
+7. **TakeKRMLWithYou** — Listen Anywhere, PWA install
 8. **MerchDrop** — Single featured drop, editorial framing
 9. **MembershipCards** — Two tiers, emotional framing first
 10. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
@@ -101,6 +101,8 @@ Sections (in order):
 - The Listen Live schedule is built from `shows` in `data.js` (`getShowsOnDay`), the same list as Shows & DJs.
   Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
   empty, with the line "Between shows, it's KRML music."
+- Claims still waiting for an answer from Craig are listed in `docs/launch-plan.md` (1.4). The member quotes on
+  /membership/ are real (Craig, 2026-12-17) but stay `hidden` until that list is done.
 - `rightNowItems` is empty until the station writes real ones. `advertiserOfTheWeek` is `null` unless there is
   an advertiser this week, and goes back to `null` when the week is over.
 
@@ -303,7 +305,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `player_membership_click` · `drawer_membership_click`
-- `not_found_listen_click` · `vibe_listen_click` · `takewithyou_playlist` · `pwa_install`
+- `not_found_listen_click` · `vibe_listen_click` · `pwa_install`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 

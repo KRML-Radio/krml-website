@@ -254,30 +254,6 @@
     }
     @media (max-width: 640px) { .show-sponsor { text-align: left; } }
 
-    /* ── EDITORIAL STORIES ── */
-    .editorial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
-    @media (max-width: 768px) { .editorial-grid { grid-template-columns: 1fr; } }
-    .editorial-featured { grid-column: 1 / -1; }
-
-    .story-card {
-      background: white; border-radius: 12px; overflow: hidden;
-      border: 1px solid rgba(31,31,31,0.07);
-      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .story-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(31,31,31,0.10); }
-    .story-card.featured { display: grid; grid-template-columns: 1fr 1fr; }
-    @media (max-width: 640px) { .story-card.featured { grid-template-columns: 1fr; } }
-    .story-thumb { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; }
-    .story-card.featured .story-thumb { aspect-ratio: auto; min-height: 280px; }
-    .story-thumb-label { font-family: Georgia, serif; font-size: 72px; color: rgba(255,255,255,0.18); user-select: none; }
-    .story-body { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); justify-content: center; }
-    .story-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ocean); }
-    .story-headline { font-family: Georgia, serif; font-size: 20px; font-weight: normal; line-height: 1.3; }
-    .story-card.featured .story-headline { font-size: 28px; }
-    .story-dek { font-size: 13px; line-height: 1.6; opacity: 0.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .story-meta { font-size: 11px; opacity: 0.35; letter-spacing: 0.03em; }
-    .story-read-link { font-size: 12px; font-weight: 700; color: var(--color-ocean); text-decoration: none; letter-spacing: 0.04em; }
-
     /* ── VIBE FINDER ── */
     .vibe-finder {
       background: var(--color-charcoal); color: var(--color-sand);
@@ -511,7 +487,7 @@
     .discover-hero .hero-inner { max-width: calc(var(--site-max) - 2 * var(--site-pad)); }
     .tab-bar-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
     .discover-main { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .section-eyebrow.section-eyebrow, .schedule-day-label.schedule-day-label, .schedule-count.schedule-count, .show-time.show-time, .show-tag.show-tag, .show-sponsor-label.show-sponsor-label, .show-sponsor-name.show-sponsor-name, .show-coming-badge.show-coming-badge, .genre-tag.genre-tag, .artist-link.artist-link, .artist-local-badge.artist-local-badge, .people-section-label.people-section-label, .dj-role-tag.dj-role-tag, .dj-show-tag.dj-show-tag, .dj-ig.dj-ig, .story-kicker.story-kicker, .story-meta.story-meta) { font-size: 0.75rem; }
+    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .section-eyebrow.section-eyebrow, .schedule-day-label.schedule-day-label, .schedule-count.schedule-count, .show-time.show-time, .show-tag.show-tag, .show-sponsor-label.show-sponsor-label, .show-sponsor-name.show-sponsor-name, .show-coming-badge.show-coming-badge, .genre-tag.genre-tag, .artist-link.artist-link, .artist-local-badge.artist-local-badge, .people-section-label.people-section-label, .dj-role-tag.dj-role-tag, .dj-show-tag.dj-show-tag, .dj-ig.dj-ig) { font-size: 0.75rem; }
     /* contrast */ :is(.tab-btn.tab-btn, .section-eyebrow.section-eyebrow, .section-header.section-header > p, .sched-filter.sched-filter:not(.active), .schedule-count.schedule-count, .show-time.show-time, .show-desc.show-desc, .show-tag.show-tag, .show-sponsor-label.show-sponsor-label, .show-sponsor-name.show-sponsor-name, .show-coming-badge.show-coming-badge) { color: var(--color-text-muted, #6B6560); opacity: 1; }
     /* contrast */ :is(.strip-copy.strip-copy > p) { color: rgba(245,243,239,0.85); opacity: 1; }
     .show-row--coming { opacity: 1; }
@@ -620,7 +596,6 @@
       <button class="tab-btn active" data-tab="vibes" onclick="switchTab('vibes')">Shows &amp; Vibes</button>
       <button class="tab-btn" data-tab="artists" onclick="switchTab('artists')">Artists</button>
       <button class="tab-btn" data-tab="djs" onclick="switchTab('djs')">DJs</button>
-      <button class="tab-btn" data-tab="editorial" onclick="switchTab('editorial')">Editorial</button>
     </div>
   </div>
 
@@ -682,16 +657,6 @@
       <div class="dj-grid" id="dj-grid-hosts"></div>
       <div class="people-section-label">Station Team</div>
       <div class="dj-grid" id="dj-grid-team"></div>
-    </div>
-
-    <!-- ── TAB: EDITORIAL ── -->
-    <div class="tab-panel" id="tab-editorial">
-      <div class="section-header">
-        <div class="section-eyebrow">KRML Editorial</div>
-        <h2 class="section-title-std">Stories</h2>
-        <p>Long reads, DJ picks, scene reports, and notes from the peninsula. Culture as dispatch.</p>
-      </div>
-      <div class="editorial-grid" id="editorial-grid"></div>
     </div>
 
     <!-- MEMBERSHIP STRIP (shown on all tabs) -->
@@ -948,65 +913,10 @@
       document.getElementById('dj-grid-team').innerHTML  = team.map(djCardHtml).join('');
     }
 
-    // ── EDITORIAL STORIES (mock) ──
-    const STORIES = [
-      {
-        id: 'story-fog-acoustics',
-        kicker: 'Place',
-        headline: 'Why fog makes everything sound better',
-        dek: 'An investigation into Pacific Coast atmospheric density, the physics of sound over open water, and why KRML\'s signal feels different on grey mornings.',
-        date: 'May 9, 2026',
-        gradient: 'linear-gradient(135deg, #2a3f52 0%, #0f2233 100%)',
-        label: '◌',
-        featured: true,
-      },
-      {
-        id: 'story-big-sur-music',
-        kicker: 'Scene',
-        headline: 'The Henry Miller Library and 60 years of outdoor shows',
-        dek: 'How a converted garage in Big Sur became one of the most important small venues in California.',
-        date: 'Apr 28, 2026',
-        gradient: 'linear-gradient(135deg, #2d4a2d 0%, #1a2f1a 100%)',
-        label: '⌘',
-        featured: false,
-      },
-      {
-        id: 'story-monterey-sound',
-        kicker: 'History',
-        headline: '1967 and the Monterey sound that changed everything',
-        dek: 'Before Woodstock. Before Altamont. The festival that proved rock music mattered, staged at the county fairgrounds.',
-        date: 'Apr 20, 2026',
-        gradient: 'linear-gradient(135deg, #4a3d2a 0%, #2f2518 100%)',
-        label: '◉',
-        featured: false,
-      },
-    ];
-
-    function renderEditorial() {
-      document.getElementById('editorial-grid').innerHTML = STORIES.map((s, i) => {
-        const featuredClass = s.featured ? 'featured editorial-featured' : '';
-        return `
-          <div class="story-card ${featuredClass}" onclick="krmlTrack('editorial_click',{id:'${s.id}'})">
-            <div class="story-thumb" style="background:${s.gradient}">
-              <span class="story-thumb-label">${s.label}</span>
-            </div>
-            <div class="story-body">
-              <div class="story-kicker">${s.kicker}</div>
-              <div class="story-headline">${s.headline}</div>
-              <div class="story-dek">${s.dek}</div>
-              <div class="story-meta">${s.date}</div>
-              <a href="#" class="story-read-link" onclick="event.stopPropagation();krmlTrack('editorial_read',{id:'${s.id}'})">Read →</a>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
     // Init
     renderVibes();
     renderArtists();
     renderDJs();
-    renderEditorial();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js');
