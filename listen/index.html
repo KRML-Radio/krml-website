@@ -1248,6 +1248,7 @@
     document.addEventListener("krml:player", e => {
       const { state, song } = e.detail;
       const playing = state === "playing";
+      showVolume();
       document.getElementById("livePlayBtn").classList.toggle("playing", playing);
       document.querySelectorAll(".waveform-bar").forEach(b => b.classList.toggle("playing", playing));
       document.getElementById("liveLine").style.width = playing ? "100%" : "0";
@@ -1255,12 +1256,17 @@
       document.getElementById("heroTrackArtist").textContent = song && song.artist ? song.artist : "Monterey Bay, California";
     });
 
+    // The volume belongs to the player, which may already be playing
+    function showVolume() {
+      document.getElementById("volumeSlider").value = Math.round(krmlPlayer.getVolume() * 100);
+    }
+
     // iPhones and iPads don't let a page set the volume, so the slider is hidden there
     function setUpVolume() {
       const probe = new Audio();
       probe.volume = 0.5;
       if (probe.volume !== 0.5) document.getElementById("volumeWrap").hidden = true;
-      krmlPlayer.setVolume(document.getElementById("volumeSlider").value / 100);
+      showVolume();
     }
 
     // ============================================================

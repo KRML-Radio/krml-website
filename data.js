@@ -1489,6 +1489,11 @@ const KRML_PLAYER_BUTTONS = {
   playing: "Stop KRML 94.7 live",
   error: "Try KRML 94.7 live again",
 };
+// The page that owns the audio when this page is shown in its frame, otherwise null
+const KRML_OWNER = (() => {
+  try { return window.frameElement && window.frameElement.id === "krmlFrame" && window.parent.krmlFrame ? window.parent : null; }
+  catch (e) { return null; }
+})();
 const KRML_PLAY_ICON = '<polygon points="5,3 19,12 5,21"/>';
 const KRML_PAUSE_ICON = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
 
@@ -1507,6 +1512,11 @@ function krmlPlayerActive() {
 function getSongLine() {
   if (!krmlSong) return KRML_PLAYER_LINES.playing;
   return krmlSong.artist ? krmlSong.artist + ", “" + krmlSong.title + "”" : krmlSong.title;
+}
+
+// What the player shows now; pages in the frame (see KEEP PLAYING BETWEEN PAGES) follow this
+function getKrmlPlayerView() {
+  return { state: krmlPlayerState, song: krmlSong };
 }
 
 // Text always goes in through textContent, so nothing from the song feed can become HTML
@@ -1528,6 +1538,12 @@ function renderKrmlPlayer() {
   each("[data-player-show]", el => { el.textContent = playing ? "Live · KRML 94.7" : "KRML 94.7"; });
   each("[data-player-line]", el => { el.textContent = playing ? getSongLine() : KRML_PLAYER_LINES[state]; });
   document.dispatchEvent(new CustomEvent("krml:player", { detail: { state, song: playing ? krmlSong : null } }));
+  if (krmlFrame.page) krmlFrame.page.krmlFollowPlayer(getKrmlPlayerView());
+}
+
+function announceForScreenReaders(text) {
+  const status = document.getElementById("krmlPlayerStatus");
+  if (status) status.textContent = text;
 }
 
 function setKrmlPlayerState(state) {
@@ -1537,8 +1553,7 @@ function setKrmlPlayerState(state) {
   if (state === "connecting") krmlConnectTimer = setTimeout(failKrmlPlayer, KRML_CONNECT_TIMEOUT_MS);
   renderKrmlPlayer();
   // Screen readers hear the state, not every song
-  const status = document.getElementById("krmlPlayerStatus");
-  if (status) status.textContent = { idle: "Stopped", connecting: "Connecting", playing: "Playing KRML 94.7 live", error: KRML_PLAYER_LINES.error }[state];
+  announceForScreenReaders({ idle: "Stopped", connecting: "Connecting", playing: "Playing KRML 94.7 live", error: KRML_PLAYER_LINES.error }[state]);
 }
 
 function getKrmlAudio() {
@@ -1562,9 +1577,11 @@ function getKrmlAudio() {
   return audio;
 }
 
-function startKrmlPlayer(source) {
+// track is the krmlTrack of the page whose button was pressed
+function startKrmlPlayer(source, track = krmlTrack) {
   if (krmlPlayerActive()) return;
-  krmlTrack(krmlPlayerState === "error" ? "player_retry" : "player_play", { source: source || "" });
+  track(krmlPlayerState === "error" ? "player_retry" : "player_play", { source: source || "" });
+  stopOtherTabs();
   const audio = getKrmlAudio();
   setKrmlPlayerState("connecting");
   audio.src = KRML_STREAM_URL;
@@ -1575,9 +1592,21 @@ function startKrmlPlayer(source) {
   });
 }
 
+// Pressing play in one tab stops KRML in any other tab
+let krmlTabs = null;
+function stopOtherTabs() {
+  if (typeof BroadcastChannel !== "function") return;
+  if (!krmlTabs) {
+    krmlTabs = new BroadcastChannel("krml-player");
+    krmlTabs.onmessage = () => stopKrmlPlayer();
+  }
+  krmlTabs.postMessage("playing");
+}
+
 // Drops the connection. pause() alone would keep downloading and fall behind.
 function disconnectKrmlPlayer() {
   stopSongUpdates();
+  if (krmlTabs) { krmlTabs.close(); krmlTabs = null; }
   if (!krmlAudio) return;
   krmlAudio.pause();
   krmlAudio.removeAttribute("src");
@@ -1643,11 +1672,11 @@ if (typeof document !== "undefined") {
   document.addEventListener("click", e => {
     const button = e.target.closest && e.target.closest("[data-krml-play]");
     if (!button) return;
-    if (krmlPlayerActive()) stopKrmlPlayer();
-    else startKrmlPlayer(button.dataset.krmlPlay);
+    if (krmlPlayerActive()) window.krmlPlayer.stop();
+    else window.krmlPlayer.start(button.dataset.krmlPlay);
   });
-  // Leaving the page ends the stream; coming back with the Back button shows a stopped player
-  window.addEventListener("pagehide", stopKrmlPlayer);
+  // Leaving the site ends the stream; coming back with the Back button shows a stopped player
+  if (!KRML_OWNER) window.addEventListener("pagehide", stopKrmlPlayer);
   const addPlayerStatus = () => {
     const status = document.createElement("div");
     status.id = "krmlPlayerStatus";
@@ -1659,9 +1688,269 @@ if (typeof document !== "undefined") {
   else addPlayerStatus();
 }
 
+// ── KEEP PLAYING BETWEEN PAGES (decision 0011) ──
+// While KRML plays, the page where play was pressed stays open as the owner of the audio, and the next
+// krml.com pages load in a full-window frame above it. If nothing is playing, links load pages normally.
+// - Only the owner writes browser history: one pushState per page. The frame only ever uses
+//   location.replace, so back and forward behave the same in every browser.
+// - Each history entry has state.krml = { doc, id, owner }: the owner page it belongs to, and whether it is
+//   the owner page itself. Entries without it are the page's own.
+// - Links to other websites open in a new tab while playing, and never load in the frame.
+// - If a page can't be shown in the frame, it loads normally and the music stops.
+const KRML_FRAME_TIMEOUT_MS = 15000;
+const krmlFrame = {
+  doc: Math.random().toString(36).slice(2),
+  path: typeof location === "undefined" ? "" : location.pathname,
+  element: null,   // the iframe, or null when the owner page is showing
+  page: null,      // window of the page in the frame once it is ready
+  entry: null,     // id of the history entry on screen
+  scroll: {},      // entry id -> how far down the page was
+  timer: null,
+  lastFocus: null,
+  title: "",
+};
+
+// The originals: Umami wraps history.pushState, and the frame's page already counts its own view
+const setHistory = (method, state, url) => History.prototype[method].call(history, state, "", url);
+const isSamePage = (a, b) => a.pathname === b.pathname && a.search === b.search;
+
+function newFrameEntry(owner) {
+  krmlFrame.entry = Math.random().toString(36).slice(2);
+  return { doc: krmlFrame.doc, id: krmlFrame.entry, owner };
+}
+
+function saveFrameScroll() {
+  if (krmlFrame.element && !krmlFrame.page) return;       // still loading
+  if (krmlFrame.entry) krmlFrame.scroll[krmlFrame.entry] = (krmlFrame.page || window).scrollY;
+}
+
+function giveUpOnFrame(url) {
+  clearTimeout(krmlFrame.timer);
+  if (url && url !== location.href) location.assign(url);
+  else location.reload();
+}
+
+// Shows url in the frame. The address must already be, or be about to become, url.
+function loadInFrame(url) {
+  krmlFrame.page = null;
+  clearTimeout(krmlFrame.timer);
+  krmlFrame.timer = setTimeout(giveUpOnFrame, KRML_FRAME_TIMEOUT_MS);
+  if (krmlFrame.element) {
+    krmlFrame.element.contentWindow.location.replace(url);
+    return;
+  }
+  const el = krmlFrame.element = document.createElement("iframe");
+  el.id = "krmlFrame";
+  el.title = "KRML";
+  el.allow = "autoplay; fullscreen; encrypted-media; clipboard-write";
+  // Hidden until the page is ready, so there is no blank flash
+  el.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#F5F3EF;visibility:hidden";
+  el.addEventListener("load", onFrameLoad);
+  el.src = url;
+  document.body.appendChild(el);
+}
+
+// A link was followed (from the owner page or from the page in the frame)
+function openInFrame(url) {
+  try {
+    if (!krmlFrame.element) {
+      krmlFrame.title = document.title;
+      krmlFrame.lastFocus = document.activeElement;
+      setHistory("replaceState", { ...history.state, krml: newFrameEntry(true) });
+    }
+    const here = krmlFrame.page && krmlFrame.page.location;
+    saveFrameScroll();
+    if (here && url.href === here.href) { loadInFrame(url.href); return; } // the page's own link: load it again
+    if (here && url.hash && isSamePage(url, here)) here.replace(url.href);  // a #section on the same page
+    else loadInFrame(url.href);
+    setHistory("pushState", { krml: newFrameEntry(false) }, url.href);
+  } catch (e) {
+    giveUpOnFrame(url.href);
+  }
+}
+
+// Called by data.js in the frame when its page is ready
+function onFramePageReady(page) {
+  const first = !document.documentElement.hasAttribute("data-krml-framed");
+  clearTimeout(krmlFrame.timer);
+  krmlFrame.page = page;
+  syncFrameAddress(page);
+  if (first) {
+    // The owner page is taken off the screen, out of the tab order and away from screen readers
+    document.documentElement.setAttribute("data-krml-framed", "");
+    // A video left playing there would be heard without being seen
+    document.querySelectorAll("iframe[src]").forEach(f => {
+      if (/^https:\/\/([a-z-]+\.)*(youtube(-nocookie)?|vimeo|spotify|soundcloud)\.com\//.test(f.src)) f.replaceWith(f.cloneNode());
+    });
+    krmlFrame.element.style.visibility = "";
+  }
+  page.krmlFollowPlayer(getKrmlPlayerView());
+  const y = krmlFrame.scroll[krmlFrame.entry];
+  const target = !y && page.location.hash && page.document.getElementById(decodeURIComponent(page.location.hash.slice(1)));
+  if (y) page.scrollTo({ top: y, behavior: "instant" });
+  page.focus();
+  const start = target || page.document.body;
+  if (!start.hasAttribute("tabindex")) { start.tabIndex = -1; start.style.outline = "none"; }
+  start.focus({ preventScroll: true });
+  page.krmlAnnounce(page.document.title);
+}
+
+// Redirect pages move on by themselves, so the address and title follow the page that is really shown
+function syncFrameAddress(page) {
+  if (page.location.href !== location.href) setHistory("replaceState", history.state, page.location.href);
+  document.title = krmlFrame.element.title = page.document.title;
+}
+
+function onFrameLoad() {
+  let page = null, ours = false;
+  try {
+    page = krmlFrame.element.contentWindow;
+    if (page.location.href === "about:blank") return;
+    // A redirect page moves on by itself (the timer still runs); any other page must have the player
+    ours = !!page.document.querySelector('meta[http-equiv="refresh"]') || typeof page.krmlFollowPlayer === "function";
+  } catch (e) {}
+  if (!ours) { giveUpOnFrame(); return; }                // another website, an error, or a page without the player
+  if (krmlFrame.page) {                                  // images are in: put a long page back where it was
+    const y = krmlFrame.scroll[krmlFrame.entry];
+    if (y && page.scrollY < y) page.scrollTo({ top: y, behavior: "instant" });
+  }
+}
+
+// Back to the owner page itself
+function closeFrame() {
+  if (!krmlFrame.element) return;
+  clearTimeout(krmlFrame.timer);
+  const shown = document.documentElement.hasAttribute("data-krml-framed");
+  krmlFrame.element.remove();
+  krmlFrame.element = krmlFrame.page = null;
+  document.documentElement.removeAttribute("data-krml-framed");
+  document.title = krmlFrame.title;
+  renderKrmlPlayer();
+  if (!shown) return;
+  window.scrollTo({ top: krmlFrame.scroll[krmlFrame.entry] || 0, behavior: "instant" });
+  if (krmlFrame.lastFocus) krmlFrame.lastFocus.focus({ preventScroll: true });
+  setTimeout(() => announceForScreenReaders(document.title), 100);
+  // Seeing this page again is a page view, as it is for pages that load again in the frame
+  try { if (window.umami) window.umami.track(); } catch (e) {}
+}
+
+function onHistoryMove(e) {
+  const mark = e.state && e.state.krml;
+  const isOwner = mark ? mark.owner && mark.doc === krmlFrame.doc : location.pathname === krmlFrame.path;
+  if (isOwner && !krmlFrame.element) return;             // the page's own history: leave it to the page
+  saveFrameScroll();
+  krmlFrame.entry = mark ? mark.id : null;
+  if (isOwner) { closeFrame(); return; }
+  e.stopImmediatePropagation();                          // not for the owner page's scripts, nor its Umami
+  if (!krmlPlayerActive()) { location.reload(); return; } // the address has already changed
+  try {
+    const page = krmlFrame.page;
+    if (page && isSamePage(location, page.location)) {
+      page.History.prototype.replaceState.call(page.history, page.history.state, "", location.href);
+      page.scrollTo({ top: krmlFrame.scroll[krmlFrame.entry] || 0, behavior: "instant" });
+    } else {
+      if (!krmlFrame.element) krmlFrame.title = document.title;
+      loadInFrame(location.href);
+    }
+  } catch (err) {
+    giveUpOnFrame();
+  }
+}
+
+// Decides what a link does. Runs on the link itself, after the page's own click handlers.
+function followLink(e) {
+  const a = e.currentTarget;
+  const owner = KRML_OWNER || window;
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.hasAttribute("download") || (a.target && a.target !== "_self")) return;
+  const url = new URL(a.href, location.href);
+  if (!/^https?:$/.test(url.protocol)) return;           // mailto:, tel:, blob:
+  const playing = krmlPlayerActive();
+  if (!KRML_OWNER && !playing) return;                   // nothing playing: a normal page load
+  const isPage = url.origin === location.origin && /(\/|\.html|\/[^/.]*)$/.test(url.pathname);
+  if (!KRML_OWNER && url.hash && isPage && isSamePage(url, location)) return; // a #section on the owner page
+  if (KRML_OWNER && !playing && !(url.hash && isPage && isSamePage(url, location))) {
+    setLinkTarget(a, "_top");                            // stopped: go back to normal page loads
+  } else if (isPage) {
+    e.preventDefault();
+    owner.krmlFrame.open(url);
+  } else {
+    setLinkTarget(a, "_blank");
+  }
+}
+
+// Only for this click, and before the browser follows the link
+function setLinkTarget(a, target) {
+  const before = { target: a.getAttribute("target"), rel: a.getAttribute("rel") };
+  a.target = target;
+  if (target === "_blank") a.rel = "noopener";
+  setTimeout(() => ["target", "rel"].forEach(k => before[k] === null ? a.removeAttribute(k) : a.setAttribute(k, before[k])), 0);
+}
+
+if (typeof document !== "undefined") {
+  // Listening on the link itself means a stopPropagation() on the page can't hide the click
+  window.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (a) a.addEventListener("click", followLink, { once: true });
+  }, true);
+  // A form that would send the visitor to another website must not do that inside the frame
+  window.addEventListener("submit", e => {
+    if (e.defaultPrevented || !krmlPlayerActive() || e.target.target) return;
+    if (new URL(e.target.action, location.href).origin !== location.origin) e.target.target = "_blank";
+  });
+
+  if (KRML_OWNER) {
+    // This page is in the frame: it shows and controls the owner's player and has none of its own
+    window.krmlFollowPlayer = view => {
+      const before = krmlPlayerState;
+      krmlPlayerState = view.state;
+      krmlSong = view.song;
+      renderKrmlPlayer();
+      if (before !== view.state && window.krmlFrameReady) announceForScreenReaders({ idle: "Stopped", connecting: "Connecting", playing: "Playing KRML 94.7 live", error: KRML_PLAYER_LINES.error }[view.state]);
+    };
+    window.krmlAnnounce = text => setTimeout(() => { window.krmlFrameReady = true; announceForScreenReaders(text); }, 100);
+    window.krmlFollowPlayer(KRML_OWNER.krmlPlayer.getView());
+    // The blog's category filter writes its own address
+    history.pushState = (state, title, url) => {
+      KRML_OWNER.krmlFrame.pushed(new URL(url, location.href));
+      setHistory("replaceState", state, url);
+    };
+    const ready = () => setTimeout(() => {
+      KRML_OWNER.krmlFrame.ready(window);
+      new MutationObserver(() => KRML_OWNER.krmlFrame.sync(window)).observe(document.head, { childList: true, subtree: true, characterData: true });
+    }, 0);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+    else ready();
+  } else if (window.top === window) {
+    const style = document.createElement("style");
+    style.textContent = "html[data-krml-framed]{overflow:hidden}html[data-krml-framed] body>:not(#krmlFrame){display:none!important}";
+    document.head.appendChild(style);
+    krmlFrame.open = openInFrame;
+    krmlFrame.ready = onFramePageReady;
+    krmlFrame.sync = page => { if (page === krmlFrame.page) syncFrameAddress(page); };
+    krmlFrame.pushed = url => {
+      saveFrameScroll();
+      setHistory("pushState", { krml: newFrameEntry(false) }, url.href);
+    };
+    window.krmlFrame = krmlFrame;
+    // After a refresh this page is the real one at its address, whatever the entry said before
+    if (history.state && history.state.krml) {
+      const { krml, ...rest } = history.state;
+      setHistory("replaceState", Object.keys(rest).length ? rest : null);
+    }
+    window.addEventListener("popstate", onHistoryMove);
+  }
+}
+
 if (typeof window !== "undefined") {
   window.__krml_analytics = [];
-  window.krmlPlayer = { start: startKrmlPlayer, stop: stopKrmlPlayer, setVolume: setKrmlVolume, getVolume: () => krmlVolume, getState: () => krmlPlayerState };
+  window.krmlPlayer = KRML_OWNER ? {
+    start: source => KRML_OWNER.krmlPlayer.start(source, krmlTrack),
+    stop: () => KRML_OWNER.krmlPlayer.stop(),
+    setVolume: value => KRML_OWNER.krmlPlayer.setVolume(value),
+    getVolume: () => KRML_OWNER.krmlPlayer.getVolume(),
+    getState: () => KRML_OWNER.krmlPlayer.getState(),
+  } : { start: startKrmlPlayer, stop: stopKrmlPlayer, setVolume: setKrmlVolume, getVolume: () => krmlVolume, getState: () => krmlPlayerState, getView: getKrmlPlayerView };
   window.KRML_DATA = KRML_DATA;
   window.krmlTrack = krmlTrack;
   window.getEventSourceCredit = getEventSourceCredit;
