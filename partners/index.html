@@ -125,7 +125,7 @@
     .type-desc { font-size: 13px; line-height: 1.65; opacity: 0.55; margin-bottom: var(--space-4); }
     .type-features { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
     .type-features li { font-size: 12px; display: flex; align-items: flex-start; gap: 8px; }
-    .type-features li::before { content: ""; width: 12px; height: 1px; margin-top: 0.7em; background: var(--color-ocean); flex-shrink: 0; }
+    .type-features li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; margin-top: 0.5em; background: var(--color-ocean); flex-shrink: 0; }
 
     /* ── CURRENT PARTNERS ── */
     .current-partners { max-width: 1200px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
@@ -161,9 +161,10 @@
     /* CONTACT FORM */
     .contact-form { background: rgba(245,243,239,0.04); border: 1px solid rgba(245,243,239,0.08); border-radius: 16px; padding: var(--space-5); }
     .contact-form h3 { font-family: Georgia, serif; font-size: 20px; font-weight: normal; color: var(--color-sand); margin-bottom: var(--space-4); }
-    .cf-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-3); }
+    .cf-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-3); min-width: 0; }
     .cf-group label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,.7); }
     .cf-group input, .cf-group select, .cf-group textarea {
+      width: 100%; min-width: 0;
       padding: 10px 14px; border-radius: 8px;
       border: 1.5px solid rgba(245,243,239,0.12);
       background: rgba(245,243,239,0.04); color: var(--color-sand);
@@ -175,7 +176,7 @@
     .cf-group select option { background: var(--color-charcoal); }
     .cf-group textarea { resize: vertical; min-height: 80px; }
     .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-    @media (max-width: 480px) { .cf-row { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .cf-row { grid-template-columns: 1fr; gap: 0; } }
     .btn-contact { width: 100%; padding: 14px; background: var(--color-gold); color: var(--color-charcoal); border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: 0.02em; transition: all 0.15s; margin-top: var(--space-2); }
     .btn-contact:hover { background: #d4b078; transform: translateY(-1px); }
     /* Website forms: hidden trap field for bots, send status, privacy line */
@@ -563,7 +564,7 @@
         <div class="type-card venue">
           <div class="type-icon">🎭</div>
           <div class="type-name">Venue Partnership</div>
-          <div class="type-desc">Your events featured prominently in the Right Now feed, /go calendar, and on-air event listings.</div>
+          <div class="type-desc">Your events featured prominently in the Right Now feed, the Events calendar, and on-air event listings.</div>
           <ul class="type-features">
             <li>Priority placement in events feed</li>
             <li>On-air mentions before shows</li>
@@ -576,7 +577,7 @@
           <div class="type-name">Session Sponsorship</div>
           <div class="type-desc">Sponsor a Session, the live one-take recordings that become part of the permanent archive.</div>
           <ul class="type-features">
-            <li>Brand attribution on /watch page</li>
+            <li>Brand attribution on the Sessions page</li>
             <li>On-air announcement at recording</li>
             <li>Co-branded content cut</li>
             <li>Permanent archive credit</li>
