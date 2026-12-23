@@ -11,8 +11,9 @@ step, and each page has its own inline scripts, so swapping page contents in one
 While KRML plays, the page where play was pressed stays open and owns the audio. The next krml.com pages
 load in one full-window frame above it (`KEEP PLAYING BETWEEN PAGES` in `data.js`).
 - If nothing is playing, or after the visitor pauses, links are normal page loads.
-- Only the owner page writes browser history, one entry per page. The frame uses `location.replace`. Letting
-  the frame make its own entries was rejected: browsers mix the two histories in different ways.
+- Only the owner page writes browser history, one entry per page. Every page gets a new iframe, which adds no
+  entry. Letting the frame make its own entries was rejected: browsers mix the two histories in different ways.
+- The next page loads behind the one on screen and takes its place once it is ready, so the player doesn't blink.
 - The address and title always follow the page shown, so refresh, bookmarks and copied links work.
 - The page in the frame has no player of its own. Its bar and Listen Live show and control the owner's.
 - Links to other websites open in a new tab while KRML plays, and are never shown in the frame.
