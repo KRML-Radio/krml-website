@@ -160,6 +160,14 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Every new page needs `data.js`, or the music stops when someone opens it.
 - After changing links, history, the player or Umami, test back, forward, refresh and pause on a later page.
 
+### One KRML across open tabs (decision 0012)
+- One tab makes the sound and holds a Web Lock. The others show the same state over a BroadcastChannel, control it,
+  and take over when that tab closes or crashes. All of it is in `data.js`.
+- `krmlSoundHere` says whether this tab makes the sound. Check it before touching `krmlAudio`.
+- The state `tap` means the browser wants a press first: the bar shows "Tap to keep listening". Never show KRML as
+  playing when it is silent.
+- Test changes with two and three tabs: stop and volume from another tab, closing and refreshing the tab with the sound.
+
 ### Newsletter (Bay Notes) and forms
 - The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
   (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"

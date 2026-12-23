@@ -1261,7 +1261,12 @@
       krmlTrack("membership_join_click", { tier: tierId, billing });
       // Curator Sessions ("Inquire About a Session") has no destination yet; it only records the click.
       if (tierId === "soundtrack-club" || tierId === "inner-circle") {
-        window.location.href = "https://krml-94-7-shop.fourthwall.com/supporters";
+        // A real link, so KRML keeps playing: it opens in a new tab while the player is on (data.js)
+        const link = document.createElement("a");
+        link.href = "https://krml-94-7-shop.fourthwall.com/supporters";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
       }
     }
 

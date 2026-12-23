@@ -18,7 +18,7 @@ load in one full-window frame above it (`KEEP PLAYING BETWEEN PAGES` in `data.js
 - Links to other websites open in a new tab while KRML plays, and are never shown in the frame.
 - The covered page is hidden from view, the keyboard and screen readers, and its videos are stopped.
 - Umami in the frame counts that page. The owner doesn't count address changes, only its own return.
-- Pressing play in one tab stops KRML in another.
+- Several open tabs share one player: see decision 0012.
 - If a page isn't ready within 15 seconds, or isn't ours, it loads normally and the music stops.
 
 ## Consequences

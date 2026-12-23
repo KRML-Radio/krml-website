@@ -152,6 +152,8 @@ Then by hand, on a phone and a laptop:
   once. Do it on the homepage, /listen/ and a blog post, on an iPhone (Safari) and an Android phone too.
 - Keep it playing: press play, open five pages (Listen Live and a blog post too), go back and forward, pause on
   a later page, play again and refresh. Then lock the phone for a minute. Must be done on a real iPhone.
+- Two tabs: play in one, open another, and pause, play and change the volume from it. Close the tab with the sound: the
+  other goes on, or shows "Tap to keep listening". Do it in Safari on a Mac and an iPhone too.
 - One form (e.g. the news tip, marked TEST) arrives at craig@krml.com.
 - Old links: /live-radio/, /krml-calendar/, /privacy-policy/, /culture/carmel/archives,
   /stay/post-ranch and /category/community-newsletters/paws-on-the-bay/ all land on the right page.

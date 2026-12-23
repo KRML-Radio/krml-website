@@ -1466,7 +1466,8 @@ if (typeof document !== "undefined") {
 // ── LIVE PLAYER ──
 // One audio element for the whole page. Every button with data-krml-play starts and stops it, and
 // every part of the page that shows the player follows the same state:
-//   idle -> connecting -> playing, or error (press play to try again).
+//   idle -> connecting -> playing, or error (press play to try again), or tap (another tab made the sound and is
+//   gone, and the browser won't let this one start by itself).
 // Nothing is requested from AmperWave until someone presses play. Stopping drops the connection,
 // so pressing play again starts at the live moment.
 // Markup: [data-krml-play] button, [data-player-icon] its svg, [data-play-label] its text if it has any,
@@ -1477,17 +1478,28 @@ const KRML_SONG_URL = "https://api-nowplaying.amperwave.net/api/v1/prtplus/nowpl
 const KRML_SONG_EVERY_MS = 30000;
 const KRML_SONG_MAX_AGE_MS = 20 * 60000;   // an older entry isn't what's on now
 const KRML_CONNECT_TIMEOUT_MS = 20000;
+const KRML_TAKEOVER_TIMEOUT_MS = 8000;     // some browsers hold back a tab nobody has looked at, without saying so
 const KRML_PLAYER_LINES = {
   idle: "Press play to listen live",
   connecting: "Connecting…",
   playing: "KRML 94.7 Live",
   error: "No signal. Press play.",
+  tap: "Tap to keep listening",
 };
 const KRML_PLAYER_BUTTONS = {
   idle: "Play KRML 94.7 live",
   connecting: "Cancel connecting to KRML 94.7",
   playing: "Stop KRML 94.7 live",
   error: "Try KRML 94.7 live again",
+  tap: "Keep listening to KRML 94.7 live",
+};
+// What screen readers hear when the state changes
+const KRML_PLAYER_NEWS = {
+  idle: "Stopped",
+  connecting: "Connecting",
+  playing: "Playing KRML 94.7 live",
+  error: KRML_PLAYER_LINES.error,
+  tap: "KRML has stopped. Tap to keep listening.",
 };
 // The page that owns the audio when this page is shown in its frame, otherwise null
 const KRML_OWNER = (() => {
@@ -1500,6 +1512,8 @@ const KRML_PAUSE_ICON = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y
 let krmlAudio = null;
 let krmlVolume = 0.8;
 let krmlPlayerState = "idle";
+let krmlSoundHere = false;    // this tab makes the sound, or is about to; false when it follows another tab
+let krmlPlayRun = 0;          // answers from an earlier play() are ignored
 let krmlSong = null;          // { artist, title } or null
 let krmlSongTimer = null;
 let krmlSongRun = 0;          // answers from an earlier run are ignored
@@ -1528,7 +1542,7 @@ function renderKrmlPlayer() {
     const label = button.querySelector("[data-play-label]");
     if (label) {
       if (!label.dataset.playLabel) label.dataset.playLabel = label.textContent.trim();
-      label.textContent = { connecting: "Connecting…", playing: "Stop listening", error: "Try again" }[state] || label.dataset.playLabel;
+      label.textContent = { connecting: "Connecting…", playing: "Stop listening", error: "Try again", tap: KRML_PLAYER_LINES.tap }[state] || label.dataset.playLabel;
     } else {
       button.setAttribute("aria-label", KRML_PLAYER_BUTTONS[state]);
     }
@@ -1537,8 +1551,36 @@ function renderKrmlPlayer() {
   each("[data-player-live]", badge => { badge.hidden = !playing; });
   each("[data-player-show]", el => { el.textContent = playing ? "Live · KRML 94.7" : "KRML 94.7"; });
   each("[data-player-line]", el => { el.textContent = playing ? getSongLine() : KRML_PLAYER_LINES[state]; });
+  each(".audio-player", bar => showTapButton(bar, state === "tap"));
   document.dispatchEvent(new CustomEvent("krml:player", { detail: { state, song: playing ? krmlSong : null } }));
   if (krmlFrame.page) krmlFrame.page.krmlFollowPlayer(getKrmlPlayerView());
+}
+
+// The bar's text makes way for a real button when the browser needs a tap to go on
+function showTapButton(bar, show) {
+  const button = bar.querySelector(".krml-tap");
+  if (show === !!button) return;
+  bar.toggleAttribute("data-krml-tap", show);
+  if (!show) {
+    const hadFocus = button === document.activeElement;
+    button.remove();
+    if (hadFocus) bar.querySelector("[data-krml-play]").focus();
+    return;
+  }
+  if (!document.getElementById("krmlTapStyle")) {
+    const style = document.createElement("style");
+    style.id = "krmlTapStyle";
+    style.textContent = ".audio-player[data-krml-tap] .player-info{display:none}"
+      + ".krml-tap{margin-right:auto;padding:0 16px;min-height:40px;border:0;border-radius:999px;background:var(--color-gold,#C9A66B);color:var(--color-charcoal,#1F1F1F);font:600 .875rem/1.5 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Helvetica,Arial,sans-serif;white-space:nowrap;cursor:pointer}";
+    document.head.appendChild(style);
+  }
+  const tap = document.createElement("button");
+  tap.type = "button";
+  tap.className = "krml-tap";
+  tap.dataset.krmlPlay = "keep_listening";
+  tap.innerHTML = "<span data-play-label></span>";
+  tap.firstChild.textContent = tap.firstChild.dataset.playLabel = KRML_PLAYER_LINES.tap;
+  bar.querySelector(".player-info").after(tap);
 }
 
 function announceForScreenReaders(text) {
@@ -1550,63 +1592,68 @@ function setKrmlPlayerState(state) {
   if (state === krmlPlayerState) return;
   krmlPlayerState = state;
   clearTimeout(krmlConnectTimer);
-  if (state === "connecting") krmlConnectTimer = setTimeout(failKrmlPlayer, KRML_CONNECT_TIMEOUT_MS);
+  if (state === "connecting" && krmlSoundHere) krmlConnectTimer = setTimeout(failKrmlPlayer, KRML_CONNECT_TIMEOUT_MS);
   renderKrmlPlayer();
+  tellTabs();
   // Screen readers hear the state, not every song
-  announceForScreenReaders({ idle: "Stopped", connecting: "Connecting", playing: "Playing KRML 94.7 live", error: KRML_PLAYER_LINES.error }[state]);
+  announceForScreenReaders(KRML_PLAYER_NEWS[state]);
 }
 
 function getKrmlAudio() {
   if (krmlAudio) return krmlAudio;
   const audio = krmlAudio = new Audio();
   audio.preload = "none";
+  // Late events from sound this tab no longer makes must not touch the player: it may follow another tab by now
+  const active = () => krmlSoundHere && krmlPlayerActive();
   audio.addEventListener("playing", () => {
-    if (!krmlPlayerActive()) return;
+    if (!active()) return;
     setKrmlPlayerState("playing");
     if (!krmlSongRun) startSongUpdates();
   });
-  audio.addEventListener("waiting", () => { if (krmlPlayerState === "playing") setKrmlPlayerState("connecting"); });
-  audio.addEventListener("error", () => { if (krmlPlayerActive()) failKrmlPlayer(); });
-  audio.addEventListener("ended", () => { if (krmlPlayerActive()) failKrmlPlayer(); });
+  audio.addEventListener("waiting", () => { if (active() && krmlPlayerState === "playing") setKrmlPlayerState("connecting"); });
+  audio.addEventListener("error", () => { if (active()) failKrmlPlayer(); });
+  audio.addEventListener("ended", () => { if (active()) failKrmlPlayer(); });
   // Paused by something else (headphones, a call, the lock screen): disconnect too, so it isn't behind later
   audio.addEventListener("pause", () => {
-    if (!krmlPlayerActive() || !audio.paused) return;
+    if (!active() || !audio.paused) return;
     if (audio.ended || audio.error) failKrmlPlayer();
     else stopKrmlPlayer();
   });
   return audio;
 }
 
-// track is the krmlTrack of the page whose button was pressed
+// track is the krmlTrack of the page whose button was pressed. Going on after "Tap to keep listening" is the
+// same listen, so it isn't counted again.
 function startKrmlPlayer(source, track = krmlTrack) {
   if (krmlPlayerActive()) return;
-  track(krmlPlayerState === "error" ? "player_retry" : "player_play", { source: source || "" });
-  stopOtherTabs();
+  track({ error: "player_retry", tap: "player_resume" }[krmlPlayerState] || "player_play", { source: source || "" });
+  krmlSoundHere = true;
+  playKrmlHere(failKrmlPlayer);
+  claimKrmlSound();
+}
+
+// onRefused is called when the browser won't play without a tap
+function playKrmlHere(onRefused) {
+  const run = ++krmlPlayRun;
   const audio = getKrmlAudio();
   setKrmlPlayerState("connecting");
   audio.src = KRML_STREAM_URL;
   audio.volume = krmlVolume;
   // AbortError only means someone pressed stop first
   Promise.resolve(audio.play()).catch(err => {
-    if (!(err && err.name === "AbortError") && krmlPlayerActive()) failKrmlPlayer();
+    const name = err && err.name;
+    if (name === "AbortError" || run !== krmlPlayRun || !krmlSoundHere || !krmlPlayerActive()) return;
+    if (name === "NotAllowedError") onRefused();
+    else failKrmlPlayer();
   });
-}
-
-// Pressing play in one tab stops KRML in any other tab
-let krmlTabs = null;
-function stopOtherTabs() {
-  if (typeof BroadcastChannel !== "function") return;
-  if (!krmlTabs) {
-    krmlTabs = new BroadcastChannel("krml-player");
-    krmlTabs.onmessage = () => stopKrmlPlayer();
-  }
-  krmlTabs.postMessage("playing");
 }
 
 // Drops the connection. pause() alone would keep downloading and fall behind.
 function disconnectKrmlPlayer() {
+  krmlSoundHere = false;
+  krmlPlayRun++;
+  clearTimeout(krmlConnectTimer);
   stopSongUpdates();
-  if (krmlTabs) { krmlTabs.close(); krmlTabs = null; }
   if (!krmlAudio) return;
   krmlAudio.pause();
   krmlAudio.removeAttribute("src");
@@ -1616,19 +1663,179 @@ function disconnectKrmlPlayer() {
 function stopKrmlPlayer() {
   if (!krmlPlayerActive()) return;
   krmlTrack("player_stop");
-  setKrmlPlayerState("idle");
-  disconnectKrmlPlayer();
+  postToTabs({ type: "stop" });
+  goQuiet("idle");
 }
 
 function failKrmlPlayer() {
   krmlTrack("player_error");
-  setKrmlPlayerState("error");
-  disconnectKrmlPlayer();
+  goQuiet("error");
+}
+
+function goQuiet(state) {
+  setKrmlPlayerState(state);
+  leaveKrmlQueue();
+  if (krmlSoundHere) disconnectKrmlPlayer();
+  // Kept a moment, so the other tabs hear about it before the browser could offer them the sound
+  if (krmlTabs.lead) krmlTabs.timer = setTimeout(releaseKrmlSound, 1000);
 }
 
 function setKrmlVolume(value) {
+  applyKrmlVolume(value);
+  postToTabs({ type: "volume", volume: krmlVolume });
+}
+
+function applyKrmlVolume(value) {
   krmlVolume = Math.min(1, Math.max(0, Number(value) || 0));
   if (krmlAudio) krmlAudio.volume = krmlVolume;
+}
+
+// ── ONE KRML ACROSS OPEN TABS (decision 0012) ──
+// The tab that makes the sound (the lead) holds a Web Lock and tells the others what it does over a
+// BroadcastChannel. The others show the same player and send stop and volume to it. While KRML plays they wait
+// in line for the lock, so when the lead is closed or crashes the browser itself gives it to the next tab,
+// which goes on playing. Pressing play always takes the lock, because a press is what lets a tab make sound.
+// Pages in the frame aren't tabs: they follow their owner page. A browser without these two features (or an
+// address without https) plays KRML in each tab by itself.
+const KRML_SOUND_LOCK = "krml-sound";
+const krmlTabs = {
+  channel: null,   // null when tabs can't work together
+  lead: false,     // this tab holds the lock
+  release: null,   // gives the lock back
+  timer: null,
+  waiting: null,   // AbortController while in line for the lock
+  refused: false,  // the browser didn't let this tab start by itself; out of the line until KRML plays again
+  term: 0,         // goes up with every new lead, so late news from an earlier one is ignored
+};
+
+function postToTabs(message) {
+  if (krmlTabs.channel) krmlTabs.channel.postMessage(message);
+}
+
+function tellTabs() {
+  if (krmlTabs.lead) postToTabs({ type: "state", term: krmlTabs.term, state: krmlPlayerState, song: krmlSong, volume: krmlVolume });
+}
+
+function joinKrmlTabs() {
+  if (typeof BroadcastChannel !== "function" || !navigator.locks) return;
+  try {
+    krmlTabs.channel = new BroadcastChannel("krml-tabs");
+    krmlTabs.channel.onmessage = e => hearKrmlTab(e.data);
+    postToTabs({ type: "hello" });                       // the lead, if there is one, answers with its state
+  } catch (e) {
+    krmlTabs.channel = null;
+  }
+}
+
+function hearKrmlTab(message) {
+  if (message.type === "hello") {
+    tellTabs();
+  } else if (message.type === "volume") {
+    applyKrmlVolume(message.volume);
+    renderKrmlPlayer();
+  } else if (message.type === "stop") {
+    if (krmlPlayerActive()) goQuiet("idle");
+  } else if (message.type === "state" && !krmlSoundHere && !krmlTabs.lead && message.term >= krmlTabs.term) {
+    krmlTabs.term = message.term;
+    applyKrmlVolume(message.volume);
+    krmlSong = message.song;
+    if (message.state === krmlPlayerState) renderKrmlPlayer();
+    else setKrmlPlayerState(message.state);
+    if (message.state === "playing") krmlTabs.refused = false;
+    if (krmlPlayerActive()) waitForKrmlSound();
+    else if (message.state !== "tap") leaveKrmlQueue();
+  }
+}
+
+function leadKrmlTabs() {
+  krmlTabs.lead = true;
+  krmlTabs.term++;
+  return new Promise(resolve => { krmlTabs.release = resolve; });
+}
+
+function releaseKrmlSound() {
+  clearTimeout(krmlTabs.timer);
+  krmlTabs.lead = false;
+  if (krmlTabs.release) krmlTabs.release();
+  krmlTabs.release = null;
+}
+
+// Play was pressed here: take the sound over from whichever tab has it
+function claimKrmlSound() {
+  if (!krmlTabs.channel) return;
+  krmlTabs.refused = false;
+  leaveKrmlQueue();
+  if (krmlTabs.lead) { clearTimeout(krmlTabs.timer); return; } // stopped a moment ago in this same tab
+  navigator.locks.request(KRML_SOUND_LOCK, { steal: true }, () => {
+    if (!krmlSoundHere) return;                          // already stopped again
+    const held = leadKrmlTabs();
+    tellTabs();
+    return held;
+  }).catch(loseKrmlSound);
+}
+
+function waitForKrmlSound() {
+  if (krmlTabs.waiting || krmlTabs.refused || krmlTabs.lead) return;
+  const turn = krmlTabs.waiting = new AbortController();
+  navigator.locks.request(KRML_SOUND_LOCK, { signal: turn.signal }, () => {
+    if (krmlTabs.waiting !== turn) return;               // KRML was stopped, or play was pressed here
+    krmlTabs.waiting = null;
+    const held = leadKrmlTabs();
+    takeOverKrmlSound();
+    return held;
+  }).catch(err => { if (!turn.signal.aborted) loseKrmlSound(err); });
+}
+
+function leaveKrmlQueue() {
+  const turn = krmlTabs.waiting;
+  krmlTabs.waiting = null;
+  if (turn) turn.abort();
+}
+
+// The tab that made the sound is gone, and this one is next
+function takeOverKrmlSound() {
+  const refused = () => {
+    if (!krmlSoundHere || krmlPlayerState === "playing") return;
+    krmlTabs.refused = true;
+    disconnectKrmlPlayer();
+    setKrmlPlayerState("tap");
+    releaseKrmlSound();                                  // another open tab may be allowed to
+  };
+  krmlSoundHere = true;
+  krmlSong = null;
+  const before = krmlPlayerState;
+  playKrmlHere(refused);
+  if (before === "connecting") tellTabs();
+  clearTimeout(krmlConnectTimer);
+  krmlConnectTimer = setTimeout(refused, KRML_TAKEOVER_TIMEOUT_MS);
+}
+
+// Another tab took the lock, or the browser doesn't allow locks here
+function loseKrmlSound(err) {
+  if (!err || err.name !== "AbortError") {               // go on alone
+    krmlTabs.channel.close();
+    krmlTabs.channel = null;
+    return;
+  }
+  krmlTabs.lead = false;
+  krmlTabs.release = null;
+  clearTimeout(krmlTabs.timer);
+  if (krmlSoundHere) {
+    disconnectKrmlPlayer();
+    setKrmlPlayerState("idle");
+  }
+  postToTabs({ type: "hello" });
+}
+
+// This page is going away. Other tabs aren't told that KRML stopped: one of them goes on.
+function leaveKrmlTabs() {
+  if (krmlPlayerActive() && krmlSoundHere) krmlTrack("player_stop");
+  if (krmlSoundHere) disconnectKrmlPlayer();
+  leaveKrmlQueue();
+  releaseKrmlSound();
+  if (krmlTabs.channel) krmlTabs.channel.close();
+  krmlTabs.channel = null;
+  setKrmlPlayerState("idle");
 }
 
 // Newest entry of the song feed, or null when it is empty, unreadable or too old
@@ -1656,7 +1863,7 @@ function startSongUpdates() {
     clearTimeout(timeout);
     if (run !== krmlSongRun) return; // stopped meanwhile
     krmlSong = song;
-    if (krmlPlayerState === "playing") renderKrmlPlayer();
+    if (krmlPlayerState === "playing") { renderKrmlPlayer(); tellTabs(); }
     krmlSongTimer = setTimeout(update, KRML_SONG_EVERY_MS);
   };
   update();
@@ -1675,8 +1882,12 @@ if (typeof document !== "undefined") {
     if (krmlPlayerActive()) window.krmlPlayer.stop();
     else window.krmlPlayer.start(button.dataset.krmlPlay);
   });
-  // Leaving the site ends the stream; coming back with the Back button shows a stopped player
-  if (!KRML_OWNER) window.addEventListener("pagehide", stopKrmlPlayer);
+  // Leaving the site ends the stream; coming back with the Back button shows what other tabs play, or a stopped player
+  if (!KRML_OWNER) {
+    joinKrmlTabs();
+    window.addEventListener("pagehide", leaveKrmlTabs);
+    window.addEventListener("pageshow", e => { if (e.persisted) joinKrmlTabs(); });
+  }
   const addPlayerStatus = () => {
     const status = document.createElement("div");
     status.id = "krmlPlayerStatus";
@@ -1906,7 +2117,7 @@ if (typeof document !== "undefined") {
       krmlPlayerState = view.state;
       krmlSong = view.song;
       renderKrmlPlayer();
-      if (before !== view.state && window.krmlFrameReady) announceForScreenReaders({ idle: "Stopped", connecting: "Connecting", playing: "Playing KRML 94.7 live", error: KRML_PLAYER_LINES.error }[view.state]);
+      if (before !== view.state && window.krmlFrameReady) announceForScreenReaders(KRML_PLAYER_NEWS[view.state]);
     };
     window.krmlAnnounce = text => setTimeout(() => { window.krmlFrameReady = true; announceForScreenReaders(text); }, 100);
     window.krmlFollowPlayer(KRML_OWNER.krmlPlayer.getView());
