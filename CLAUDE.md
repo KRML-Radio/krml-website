@@ -166,7 +166,26 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   `hidden` in the HTML). A page can follow the player through the `krml:player` event.
 - Nothing may contact AmperWave before a press, and stopping must disconnect. Song text goes in with
   `textContent` only. Don't show sample songs, shows or progress as if they were live.
-- Every page has the player bar, blog posts through the template.
+- Every page has the player bar, blog posts through the template. It is the same everywhere: at the top from 768px
+  (57px high), fixed at the bottom on phones (64px, with that much padding under the page). Only the homepage has
+  the three shortcut links in it.
+
+### Keeping KRML playing between pages (decision 0011)
+- While KRML plays, the page where play was pressed owns the audio and the next krml.com pages open in a
+  full-window frame above it. Nothing playing means normal page loads. All of it is in `data.js`.
+- Pages use plain links. Don't set `window.top`, `window.parent` or `history.back()` in a page, and don't move
+  to another website with `location`: use a link, which opens in a new tab while playing.
+- `krmlPlayer` works the same in the frame. Follow `krml:player` for the state, never read the audio element.
+- Every new page needs `data.js`, or the music stops when someone opens it.
+- After changing links, history, the player or Umami, test back, forward, refresh and pause on a later page.
+
+### One KRML across open tabs (decision 0012)
+- One tab makes the sound and holds a Web Lock. The others show the same state over a BroadcastChannel, control it,
+  and take over when that tab closes or crashes. All of it is in `data.js`.
+- `krmlSoundHere` says whether this tab makes the sound. Check it before touching `krmlAudio`.
+- The state `tap` means the browser wants a press first: the bar shows "Tap to keep listening". Never show KRML as
+  playing when it is silent.
+- Test changes with two and three tabs: stop and volume from another tab, closing and refreshing the tab with the sound.
 
 ### Newsletter (Bay Notes) and forms
 - The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`

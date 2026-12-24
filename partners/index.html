@@ -36,7 +36,7 @@
       --space-5:40px; --space-6:64px; --space-7:96px;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--color-sand); color: var(--color-charcoal); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; padding-bottom: 80px; }
+    body { background: var(--color-sand); color: var(--color-charcoal); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
 
     /* ── NAV ── */
     .nav { position: sticky; top: 0; z-index: 100; background: rgba(245,243,239,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(31,31,31,0.08); padding: 0 var(--space-5); height: 56px; display: flex; align-items: center; justify-content: space-between; }
@@ -205,15 +205,22 @@
 
 
     /* ── AUDIO PLAYER ── */
-    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); border-top: 1px solid rgba(201,166,107,0.2); padding: 0 var(--space-5); height: 64px; display: flex; align-items: center; gap: var(--space-4); }
-    .player-play { width: 40px; height: 40px; border-radius: 50%; background: var(--color-gold); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.15s; }
-    .player-play:hover { transform: scale(1.05); }
-    .player-play svg { width: 16px; height: 16px; fill: var(--color-charcoal); }
-    .player-info { flex: 1; min-width: 0; }
-    .player-show { font-size: 12px; font-weight: 600; color: var(--color-gold); letter-spacing: 0.06em; text-transform: uppercase; }
-    .player-track { font-size: 13px; color: rgba(245,243,239,0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-freq { font-family: Georgia, serif; font-size: 20px; color: var(--color-gold); letter-spacing: -0.02em; opacity: 0.6; flex-shrink: 0; }
-    @media (max-width: 640px) { .player-freq { display: none; } }
+    /* Live player bar: the same on every page, matched to the homepage */
+    body { padding-bottom: 64px; }
+    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); color: var(--color-sand); height: 64px; display: flex; align-items: center; padding: 0 16px; gap: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .audio-player { position: static; height: auto; padding: 8px 24px; border-top: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    }
+    .player-play-btn { width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: var(--color-gold); color: var(--color-charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 200ms ease, background 200ms ease; }
+    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light, #E2C48A); }
+    .player-info { flex: 1; min-width: 0; line-height: 1.5; }
+    .player-track { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta { font-size: 0.75rem; color: rgba(245,243,239,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta span { color: var(--color-gold); }
+    .player-live { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,.7); flex-shrink: 0; }
+    .player-live .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: krmlLiveDot 2s infinite; }
+    @keyframes krmlLiveDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
   
     /* ── MOBILE NAV OVERLAY ── */
     .mobile-overlay {
@@ -378,6 +385,7 @@
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
+    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .partners-hero { padding-left: var(--site-pad); padding-right: var(--site-pad); }
@@ -402,14 +410,16 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play" data-krml-play="bar" aria-label="Play KRML 94.7 live">
-      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="5,3 19,12 5,21"/>
+      </svg>
     </button>
     <div class="player-info">
-      <div class="player-show" data-player-show>KRML 94.7</div>
       <div class="player-track" data-player-line>Press play to listen live</div>
+      <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
     </div>
-    <div class="player-freq">94.7</div>
+    <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
   </div>
 
   <!-- NAV -->

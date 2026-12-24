@@ -333,35 +333,31 @@
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
+    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* SITE STANDARD END */
     .location-tabs[hidden], .archive-filters[hidden] { display: none; }
     .archive-empty { grid-column: 1 / -1; padding: var(--space-5, 40px) 0; font-size: .9375rem; line-height: 1.6; color: var(--color-text-muted); }
     .archive-empty-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; color: var(--color-charcoal); margin-bottom: var(--space-2, 8px); }
     .archive-empty a { color: var(--color-ocean); text-decoration: underline; text-underline-offset: 2px; }
     /* PLAYER */
-    .audio-player {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-      background: var(--color-charcoal); color: var(--color-sand);
-      height: var(--player-height); display: flex; align-items: center;
-      padding: 0 var(--space-3); gap: var(--space-3);
-      border-top: 1px solid rgba(255,255,255,0.1);
+    /* Live player bar: the same on every page, matched to the homepage */
+    body { padding-bottom: 64px; }
+    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); color: var(--color-sand); height: 64px; display: flex; align-items: center; padding: 0 16px; gap: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .audio-player { position: static; height: auto; padding: 8px 24px; border-top: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
     }
-    .player-play-btn {
-      width: 40px; height: 40px; border-radius: 50%; background: var(--color-gold);
-      color: var(--color-charcoal); display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: transform var(--transition);
-    }
-    .player-play-btn:hover { transform: scale(1.08); }
-    .player-info { flex: 1; min-width: 0; }
+    .player-play-btn { width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: var(--color-gold); color: var(--color-charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 200ms ease, background 200ms ease; }
+    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light, #E2C48A); }
+    .player-info { flex: 1; min-width: 0; line-height: 1.5; }
     .player-track { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-meta { font-size: 0.75rem; color: rgba(245,243,239,.7); }
+    .player-meta { font-size: 0.75rem; color: rgba(245,243,239,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .player-meta span { color: var(--color-gold); }
-    .player-live { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,.7); display: flex; align-items: center; gap: 5px; }
+    .player-live { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,.7); flex-shrink: 0; }
+    .player-live .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: krmlLiveDot 2s infinite; }
+    @keyframes krmlLiveDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
     .dot-live { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
-
-    :root { --player-height: 64px; }
-    body { padding-bottom: var(--player-height); }
 
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .nav-inner { max-width: var(--site-max); padding: 0 var(--site-pad); }
@@ -385,9 +381,7 @@
       <div class="player-track" data-player-line>Press play to listen live</div>
       <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
     </div>
-    <div class="player-live" data-player-live hidden>
-      <span class="dot-live"></span> LIVE
-    </div>
+    <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
   </div>
 
   <nav class="nav">
