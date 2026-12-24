@@ -823,7 +823,7 @@
     .post-meta{color:rgba(245,243,239,.75);font-size:.9375rem}
     .post-featured{max-width:960px;margin:var(--space-5) auto 0;padding:0 var(--space-3)}
     .post-featured img{display:block;width:100%;height:auto;border-radius:8px}
-    .post-body{max-width:720px;margin:0 auto;padding:var(--space-5) var(--space-3) var(--space-6);font-size:1.0625rem;line-height:1.75}
+    .post-body{max-width:720px;margin:0 auto;padding:var(--space-5) var(--space-3) var(--space-6);font-size:1.0625rem;line-height:1.75;overflow-wrap:anywhere}
     .post-body > * + *{margin-top:var(--space-3)}
     .post-body h2,.post-body h3,.post-body h4,.post-body h5,.post-body h6{font-family:var(--font-serif);font-weight:400;line-height:1.25;margin-top:var(--space-5)}
     .post-body h2{font-size:1.625rem}.post-body h3{font-size:1.375rem}.post-body h4,.post-body h5,.post-body h6{font-size:1.125rem}
@@ -926,6 +926,14 @@
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
+    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
+    @media (max-width: 767px), (max-height: 500px) {
+      body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
+      .grecaptcha-badge { position: static !important; margin: 0 auto; }
+    }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .post-body, .post-back { margin-left: max(0px, calc((100% - var(--site-max)) / 2)); margin-right: auto; padding-left: var(--site-pad); padding-right: var(--site-pad); max-width: calc(720px + 2 * var(--site-pad)); }
@@ -939,7 +947,7 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>

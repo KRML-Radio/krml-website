@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sessions | KRML 94.7 Monterey Bay</title>
-  <meta name="description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs. Watch the latest Session.">
+  <meta name="description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs.">
   <!-- Search and sharing -->
   <link rel="canonical" href="https://krml.com/watch/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KRML 94.7">
   <meta property="og:title" content="Sessions | KRML 94.7 Monterey Bay">
-  <meta property="og:description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs. Watch the latest Session.">
+  <meta property="og:description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs.">
   <meta property="og:url" content="https://krml.com/watch/">
   <meta property="og:image" content="https://krml.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sessions | KRML 94.7 Monterey Bay">
-  <meta name="twitter:description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs. Watch the latest Session.">
+  <meta name="twitter:description" content="Artists playing live at KRML in Monterey Bay: in the studio, one take, no overdubs.">
   <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
@@ -46,7 +46,6 @@
 
       --radius-sm:4px; --radius-md:8px; --radius-lg:16px;
       --transition: 200ms ease;
-      --player-height: 64px;
     }
 
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -56,9 +55,7 @@
       background:var(--color-charcoal);
       color:var(--color-sand);
       line-height:1.5;
-      padding-bottom:var(--player-height);
     }
-    @media(min-width:768px){body{padding-bottom:0}}
     a{color:inherit;text-decoration:none}
     button{cursor:pointer;border:none;background:none;font:inherit}
     img{display:block;max-width:100%}
@@ -70,28 +67,22 @@
     /* ============================================================
        AUDIO PLAYER
     ============================================================ */
-    .audio-player{
-      position:fixed;bottom:0;left:0;right:0;z-index:200;
-      background:#111;color:var(--color-sand);
-      height:var(--player-height);display:flex;align-items:center;
-      padding:0 var(--space-3);gap:var(--space-3);
-      border-top:1px solid rgba(255,255,255,.08);
+    /* Live player bar: the same on every page, matched to the homepage */
+    body { padding-bottom: 64px; }
+    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); color: var(--color-sand); height: 64px; display: flex; align-items: center; padding: 0 16px; gap: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .audio-player { position: static; height: auto; padding: 8px 24px; border-top: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
     }
-    @media(min-width:768px){
-      .audio-player{position:static;height:auto;padding:var(--space-2) var(--space-4);border-top:none;border-bottom:1px solid rgba(255,255,255,.08)}
-    }
-    .player-play-btn{
-      width:40px;height:40px;border-radius:50%;
-      background:var(--color-gold);color:var(--color-charcoal);
-      display:flex;align-items:center;justify-content:center;flex-shrink:0;
-      transition:transform var(--transition),background var(--transition);
-    }
-    .player-play-btn:hover{transform:scale(1.08);background:var(--color-gold-light)}
-    .player-info{flex:1;min-width:0}
-    .player-track{font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .player-meta{font-size:.75rem;color:rgba(245,243,239,.7)}
-    .player-meta span{color:var(--color-gold)}
-    .player-live{display:flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,243,239,.7);flex-shrink:0}
+    .player-play-btn { width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: var(--color-gold); color: var(--color-charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 200ms ease, background 200ms ease; }
+    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light, #E2C48A); }
+    .player-info { flex: 1; min-width: 0; line-height: 1.5; }
+    .player-track { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta { font-size: 0.75rem; color: rgba(245,243,239,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta span { color: var(--color-gold); }
+    .player-live { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,.7); flex-shrink: 0; }
+    .player-live .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: krmlLiveDot 2s infinite; }
+    @keyframes krmlLiveDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
     @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
     .dot{width:6px;height:6px;border-radius:50%;background:#e74c3c;animation:pulse 2s infinite}
 
@@ -734,11 +725,24 @@
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
+    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
+    @media (max-width: 767px), (max-height: 500px) {
+      body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
+      .grecaptcha-badge { position: static !important; margin: 0 auto; }
+    }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
+    [data-when-confirmed][hidden], [data-until-confirmed][hidden] { display: none; }
+    .sessions-empty a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 2px; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .featured-session, .sessions-section, .clips-section, .about-section, .membership-strip { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .featured-session, .sessions-section, .clips-section, .about-section, .membership-strip { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     /* min 12px */ :is(.page-eyebrow.page-eyebrow, .stat-label.stat-label, .video-session-label.video-session-label, .session-new-badge.session-new-badge, .session-related-label.session-related-label, .related-link-icon.related-link-icon, .session-card-new.session-card-new, .session-card-duration.session-card-duration, .session-card-show.session-card-show, .session-card-link.session-card-link, .clip-label.clip-label, .clip-duration.clip-duration, .membership-strip-label.membership-strip-label) { font-size: 0.75rem; }
+    /* contrast */ .about-form-input.about-form-input { border-color: rgba(245,243,239,.7); }
+    .about-form-input.about-form-input:focus { border-color: var(--color-gold); outline: 2px solid var(--color-gold); outline-offset: 2px; }
+    .sort-select:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -746,7 +750,7 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
@@ -841,7 +845,7 @@
           <h1 class="page-title">In the studio.<br>One take.</h1>
           <p class="page-desc">Artists playing live at KRML, with nothing polished away.</p>
         </div>
-        <div class="page-header-stats">
+        <div class="page-header-stats" data-when-confirmed="sessions" hidden>
           <div class="stat">
             <div class="stat-number" id="statSessions">…</div>
             <div class="stat-label">Sessions</div>
@@ -850,14 +854,25 @@
     </div>
   </header>
 
+  <!-- Sessions, filters and clips are hidden until KRML confirms them (KRML_CONFIRMED in data.js).
+       Until then this message shows instead. -->
+  <section class="sessions-section" data-until-confirmed="sessions" aria-labelledby="sessions-soon-title">
+    <div class="container">
+      <div class="sessions-empty">
+        <h2 class="sessions-empty-title" id="sessions-soon-title">Nothing to watch just yet.</h2>
+        <p>When a Session is ready, it goes up here. Get <a href="/newsletter/">Bay Notes</a> to hear first.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- FEATURED SESSION -->
-  <section class="featured-session" aria-labelledby="featured-session-title">
+  <section class="featured-session" aria-labelledby="featured-session-title" data-when-confirmed="sessions" hidden>
     <div class="container">
       <div class="featured-session-inner">
 
         <!-- Video -->
         <div class="video-player" onclick="handleVideoPlay('session-sara-watkins-2026')"
-             role="button" aria-label="Watch the Sara Watkins session" tabindex="0">
+             role="button" aria-label="Watch the Sara Watkins session" tabindex="0" onkeydown="pressCard(event, this)">
           <div class="video-player-bg"></div>
           <div class="video-player-grid" aria-hidden="true"></div>
           <div class="video-player-center">
@@ -926,14 +941,14 @@
   </section>
 
   <!-- FILTER BAR -->
-  <div class="filter-bar" role="group" aria-label="Session filters">
+  <div class="filter-bar" role="group" aria-label="Session filters" data-when-confirmed="sessions" hidden>
     <div class="container">
       <div class="filter-bar-inner">
-        <button class="filter-chip active" data-filter="all" onclick="setFilter('all',this)">All Sessions</button>
-        <button class="filter-chip" data-filter="folk" onclick="setFilter('folk',this)">Folk & Americana</button>
-        <button class="filter-chip" data-filter="bluegrass" onclick="setFilter('bluegrass',this)">Bluegrass</button>
-        <button class="filter-chip" data-filter="indie" onclick="setFilter('indie',this)">Indie & Alt</button>
-        <button class="filter-chip" data-filter="classical" onclick="setFilter('classical',this)">Classical</button>
+        <button class="filter-chip active" aria-pressed="true" data-filter="all" onclick="setFilter('all',this)">All Sessions</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="folk" onclick="setFilter('folk',this)">Folk & Americana</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="bluegrass" onclick="setFilter('bluegrass',this)">Bluegrass</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="indie" onclick="setFilter('indie',this)">Indie & Alt</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="classical" onclick="setFilter('classical',this)">Classical</button>
         <div class="filter-divider" aria-hidden="true"></div>
         <select class="sort-select" onchange="setSort(this.value)" aria-label="Sort sessions">
           <option value="newest">Newest First</option>
@@ -946,7 +961,7 @@
   </div>
 
   <!-- SESSIONS GRID -->
-  <section class="sessions-section" aria-labelledby="sessions-grid-title">
+  <section class="sessions-section" aria-labelledby="sessions-grid-title" data-when-confirmed="sessions" hidden>
     <div class="container">
       <h2 class="sr-only" id="sessions-grid-title">All Sessions</h2>
       <div class="sessions-grid" id="sessionsGrid" role="list"></div>
@@ -954,7 +969,7 @@
   </section>
 
   <!-- SHORT CLIPS -->
-  <section class="clips-section" aria-labelledby="clips-title">
+  <section class="clips-section" aria-labelledby="clips-title" data-when-confirmed="sessions" hidden>
     <div class="container">
       <div class="clips-section-header">
         <div>
@@ -1017,7 +1032,7 @@
             <p class="form-status" data-form-status role="alert" hidden></p>
             <p class="form-privacy">We only use what you send to reply and follow up. <a href="/privacy/">Privacy</a></p>
           </form>
-          <p id="sessionConfirm" role="status" style="display:none;font-size:.875rem;color:rgba(245,243,239,.7);margin-top:var(--space-3)">
+          <p id="sessionConfirm" tabindex="-1" style="display:none;font-size:.875rem;color:rgba(245,243,239,.7);margin-top:var(--space-3)">
             Got it. We'll be in touch if it's a good fit.
           </p>
         </div>
@@ -1128,7 +1143,7 @@
         id:"session-mccoury-2025b", title:"Del McCoury: Solo Acoustic",
         slug:"session-del-mccoury-2025-solo", artistId:"del-mccoury",
         description:"Del came back a week after the full band session and asked if he could do a solo set. Just him and a guitar. We said yes immediately.",
-        publishDate:"2025-11-15", relatedShowId:"long-strange-trip", relatedEventId:null,
+        publishDate:"2025-11-15", relatedShowId:"grateful-dead-hour", relatedEventId:null,
         featured:false, urgencyTier:"P3_FEATURED",
         _genres:["bluegrass","folk"], _duration:"16:42", _tracks:4
       }
@@ -1167,8 +1182,7 @@
 
     function setFilter(val, btn) {
       activeFilter = val;
-      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".filter-chip").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("active", b === btn)));
       renderSessions();
       krmlTrack("watch_filter", { filter: val });
     }
@@ -1220,7 +1234,7 @@
         return `
           <div class="session-card" role="listitem"
                onclick="handleVideoPlay('${session.id}')"
-               onkeydown="if(event.key==='Enter')handleVideoPlay('${session.id}')"
+               onkeydown="if(event.target===this)pressCard(event, this)"
                tabindex="0">
             <div class="session-card-thumb">
               <div class="session-card-thumb-bg thumb--${thumb}"></div>
@@ -1265,7 +1279,7 @@
       scroll.innerHTML = CLIPS.map(clip => `
         <div class="clip-card" role="listitem"
              onclick="handleVideoPlay('${clip.id}')"
-             title="${clip.label}">
+             tabindex="0" onkeydown="pressCard(event, this)">
           <div class="clip-thumb">
             <div class="clip-thumb-bg thumb--${clip.thumb}" style="position:absolute;inset:0"></div>
             <div class="clip-overlay"></div>
@@ -1281,6 +1295,13 @@
     // ============================================================
     // VIDEO PLAY (stub: swap in real embed)
     // ============================================================
+    // Clickable blocks: Enter and Space work like a click
+    function pressCard(e, card) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      card.click();
+    }
+
     function handleVideoPlay(id) {
       krmlTrack("session_video_play", { id });
       // TODO: open video modal or navigate to /watch/[slug]
@@ -1302,6 +1323,7 @@
       submitSiteForm(form, "session_inquiry", () => {
         form.style.display = "none";
         document.getElementById("sessionConfirm").style.display = "block";
+        document.getElementById("sessionConfirm").focus();
         krmlTrack("session_inquiry_submit", {});
       });
     }
@@ -1310,8 +1332,10 @@
     // INIT
     // ============================================================
     document.addEventListener("DOMContentLoaded", () => {
-      renderSessions();
-      renderClips();
+      if (KRML_CONFIRMED.sessions) {
+        renderSessions();
+        renderClips();
+      }
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
       krmlTrack("page_view", { page:"watch" });
     });

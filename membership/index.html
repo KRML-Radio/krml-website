@@ -281,12 +281,6 @@
     }
     .pricing-card--featured:hover{box-shadow:0 8px 32px rgba(201,166,107,.2)}
 
-    .pricing-card-badge{
-      position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-      background:var(--color-gold);color:var(--color-charcoal);
-      font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-      padding:4px 12px;border-radius:999px;white-space:nowrap;
-    }
     .pricing-card-name{
       font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-1);
     }
@@ -578,6 +572,7 @@
     }
     .faq-q{
       display:flex;justify-content:space-between;align-items:center;
+      width:100%;text-align:left;
       padding:var(--space-3);cursor:pointer;
       font-size:.9375rem;font-weight:600;
       transition:background var(--transition);
@@ -806,12 +801,20 @@
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
+    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
+    @media (max-width: 767px), (max-height: 500px) {
+      body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
+      .grecaptcha-badge { position: static !important; margin: 0 auto; }
+    }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .pricing-section, .archive-section, .meaning-section, .perks-section, .faq-section, .final-cta { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .pricing-section, .archive-section, .meaning-section, .perks-section, .faq-section, .final-cta { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     @media (max-width: 479px) { .ladder-step { padding: 0 var(--space-2, 8px); } .ladder-step-name { font-size: 1rem; } }
-    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .ladder-eyebrow.ladder-eyebrow, .ladder-step-job.ladder-step-job, .pricing-eyebrow.pricing-eyebrow, .pricing-save-pill.pricing-save-pill, .pricing-check.pricing-check, .pricing-card-badge.pricing-card-badge, .pricing-card-requires.pricing-card-requires, .archive-eyebrow.archive-eyebrow, .meaning-label.meaning-label, .perk-tier.perk-tier) { font-size: 0.75rem; }
+    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .ladder-eyebrow.ladder-eyebrow, .ladder-step-job.ladder-step-job, .pricing-eyebrow.pricing-eyebrow, .pricing-save-pill.pricing-save-pill, .pricing-check.pricing-check, .pricing-card-requires.pricing-card-requires, .archive-eyebrow.archive-eyebrow, .meaning-label.meaning-label, .perk-tier.perk-tier) { font-size: 0.75rem; }
     /* contrast */ :is(.pricing-card-requires.pricing-card-requires, .pricing-card-emotional.pricing-card-emotional, .pricing-card-interval.pricing-card-interval, .pricing-card-fine.pricing-card-fine) { color: rgba(245,243,239,0.85); opacity: 1; }
     .pricing-card--curator.pricing-card--curator :is(.pricing-card-emotional, .pricing-card-interval, .pricing-card-fine, .pricing-card-requires) { color: rgba(245,243,239,0.85); }
     /* PAGE LAYOUT END */
@@ -821,7 +824,7 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
@@ -1085,7 +1088,7 @@
   </section>
 
   <!-- MEMBER VOICES -->
-  <!-- Testimonials hidden during design revisions; restore after redesign. (Remove the "hidden" attribute on the next line.) -->
+  <!-- Member quotes: real, but keep them hidden until the check in docs/launch-plan.md (1.4) is done. Then remove the "hidden" attribute on the next line. -->
   <section class="voices-section" aria-labelledby="voices-title" hidden>
     <div class="container">
       <div class="voices-header">
@@ -1239,7 +1242,6 @@
         const annualNote = "Billed annually as $" + (tier.price * 10) + "/yr (2 months free)";
 
         return '<div class="pricing-card' + (isFeatured ? ' pricing-card--featured' : '') + '">'
-          + (isFeatured ? '<div class="pricing-card-badge">Most Popular</div>' : '')
           + '<div class="pricing-card-name">' + tier.name + '</div>'
           + '<div class="pricing-card-emotional">' + tier.emotionalJob + '</div>'
           + '<div class="pricing-card-price"><sup>$</sup>' + price + '</div>'
@@ -1261,7 +1263,12 @@
       krmlTrack("membership_join_click", { tier: tierId, billing });
       // Curator Sessions ("Inquire About a Session") has no destination yet; it only records the click.
       if (tierId === "soundtrack-club" || tierId === "inner-circle") {
-        window.location.href = "https://krml-94-7-shop.fourthwall.com/supporters";
+        // A real link, so KRML keeps playing: it opens in a new tab while the player is on (data.js)
+        const link = document.createElement("a");
+        link.href = "https://krml-94-7-shop.fourthwall.com/supporters";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
       }
     }
 

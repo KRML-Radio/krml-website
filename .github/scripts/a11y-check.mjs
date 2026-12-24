@@ -7,7 +7,13 @@ import { createRequire } from "module";
 import fs from "fs";
 
 const PAGES = ["/", "/go/", "/grand-opener/", "/membership/", "/newsletter/", "/privacy/", "/accessibility-statement/", "/fcc-applications/", "/listen/", "/404.html",
+  "/discover/", "/discover/#artists", "/discover/#djs", "/partners/", "/community/", "/shop/", "/culture/", "/stay/", "/stay/?partner=post-ranch", "/watch/",
   "/blog/", "/krmls-mystery-gardener-2-the-secret-society-beneath-your-garden/", "/the-krml-listening-room-six-songs-worth-your-ears/"];
+// What only shows after a click, run in the page before it is checked a second time
+const STEPS = {
+  "/discover/": ["document.querySelector('.vibe-option').click()"],
+  "/community/": ["openForm('sessions')", "openForm('news')"],
+};
 const WIDTHS = [390, 1280];
 const base = process.argv[2] || "http://127.0.0.1:8000";
 const axeSource = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
@@ -24,13 +30,19 @@ for (const path of PAGES) {
     await page.goto(base + path, { waitUntil: "networkidle2", timeout: 60000 });
     await new Promise(r => setTimeout(r, 1500)); // let the events feed and Kit form render
     await page.addScriptTag({ content: axeSource });
-    const violations = await page.evaluate(async () => (await axe.run(document, {
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-      exclude: [[".formkit-form"]], // Kit's own form markup isn't ours to fix
-    })).violations);
-    for (const v of violations) {
-      failures += v.nodes.length;
-      for (const n of v.nodes) console.log(`${path} @${width}px  ${v.id} (${v.impact})  ${n.target.join(" ")}\n    ${v.help}`);
+    for (const step of ["", ...(STEPS[path] || [])]) {
+      if (step) {
+        await page.evaluate(step);
+        await new Promise(r => setTimeout(r, 500));
+      }
+      const violations = await page.evaluate(async () => (await axe.run(document, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+        exclude: [[".formkit-form"]], // Kit's own form markup isn't ours to fix
+      })).violations);
+      for (const v of violations) {
+        failures += v.nodes.length;
+        for (const n of v.nodes) console.log(`${path} ${step} @${width}px  ${v.id} (${v.impact})  ${n.target.join(" ")}\n    ${v.help}`);
+      }
     }
     await page.close();
   }

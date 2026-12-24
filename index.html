@@ -787,21 +787,21 @@
       background-repeat: no-repeat;
       background-color: #3d1f3d;
     }
-    .vibe-card--long-strange-trip .vibe-card-bg {
+    .vibe-card--blues .vibe-card-bg {
       background-image: url('/img/bixby-bridge.jpg');
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
       background-color: #1a2f1a;
     }
-    .vibe-card--made-here .vibe-card-bg {
+    .vibe-card--vines .vibe-card-bg {
       background-image: url('/img/concours.jpg');
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
       background-color: #2f2418;
     }
-    .vibe-card--coastal-mornings .vibe-card-bg {
+    .vibe-card--marley .vibe-card-bg {
       background-image: url('/img/pebble-beach.jpg');
       background-size: cover;
       background-position: center center;
@@ -852,7 +852,7 @@
       inset: 0;
       background: repeating-radial-gradient(circle at 60% 30%, transparent 0, transparent 20px, rgba(255,255,255,0.5) 21px, transparent 22px);
     }
-    .vibe-card--long-strange-trip .vibe-card-pattern::before {
+    .vibe-card--blues .vibe-card-pattern::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -925,7 +925,7 @@
       flex-shrink: 0;
       font-size: 1.125rem;
     }
-    .takewithyou-action-icon, .takewithyou-action-text { display: block; }
+    .takewithyou-action-text { display: block; text-align: left; }
     .takewithyou-action-text strong {
       display: block;
       font-size: 0.875rem;
@@ -1390,7 +1390,16 @@
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
+    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
+    @media (max-width: 767px), (max-height: 500px) {
+      body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
+      .grecaptcha-badge { position: static !important; margin: 0 auto; }
+    }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
+    [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
     /* min 12px */ :is(.session-label.session-label, .vibe-card-tag.vibe-card-tag, .takewithyou-label.takewithyou-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
@@ -1403,7 +1412,7 @@
        GLOBAL AUDIO PLAYER (desktop: rendered before nav as top bar)
   ============================================================ -->
   <div class="audio-player" id="audioPlayer" role="region" aria-label="Live audio player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
@@ -1519,7 +1528,7 @@
         <!-- Low energy mode banner -->
         <div class="low-energy-banner" id="lowEnergyBanner">
           <span class="icon">◎</span>
-          Still happening around the Bay &nbsp;·&nbsp; <span id="lastUpdatedTime">Last updated 3h ago</span>
+          Still happening around the Bay
         </div>
 
         <!-- Feed renders here -->
@@ -1538,9 +1547,9 @@
   </section>
 
   <!-- ============================================================
-       FEATURED SESSION
+       FEATURED SESSION: hidden until KRML confirms it (KRML_CONFIRMED in data.js)
   ============================================================ -->
-  <section class="section session-section" aria-labelledby="session-title">
+  <section class="section session-section" aria-labelledby="session-title" data-when-confirmed="sessions" hidden>
     <div class="container">
       <div class="session-inner" id="featuredSession">
         <div class="session-video-placeholder">
@@ -1602,20 +1611,13 @@
         <div>
           <p class="takewithyou-label">Wherever You Are</p>
           <h2 class="section-title-std takewithyou-title" id="takewithyou-title">Leaving Monterey? Take KRML with you.</h2>
-          <p class="takewithyou-desc">KRML streams live 24 hours a day. Add it to your home screen, follow the playlist or just keep the tab open.</p>
+          <p class="takewithyou-desc">KRML streams live 24 hours a day. Add it to your home screen or just keep the tab open.</p>
           <div class="takewithyou-actions">
             <button type="button" class="takewithyou-action" data-krml-play="listen_anywhere">
               <span class="takewithyou-action-icon" aria-hidden="true">📻</span>
               <span class="takewithyou-action-text">
                 <strong data-play-label>Listen Anywhere</strong>
                 <small>Stream KRML live on any device</small>
-              </span>
-            </button>
-            <button class="takewithyou-action" onclick="krmlTrack('takewithyou_playlist')">
-              <span class="takewithyou-action-icon" aria-hidden="true">🎵</span>
-              <span class="takewithyou-action-text">
-                <strong>Follow the Playlist</strong>
-                <small>Curated weekly by KRML DJs</small>
               </span>
             </button>
             <button class="takewithyou-action" id="pwaInstallBtn" onclick="handlePWAInstall()" style="display:none">
@@ -1646,12 +1648,12 @@
             </div>
             <div class="phone-mock-items">
               <div class="phone-mock-item">
-                <strong>Tonight in Monterey</strong>
-                Free music · Cannery Row · 5pm
+                <strong>Events</strong>
+                What's on around the Bay
               </div>
               <div class="phone-mock-item">
-                <strong>Sara Watkins</strong>
-                Golden Bough · 7:30pm · 3 tickets left
+                <strong>Shows &amp; DJs</strong>
+                The people behind the music
               </div>
             </div>
           </div>
@@ -1793,7 +1795,6 @@
 
       if (lowEnergy) {
         banner.classList.add("visible");
-        document.getElementById("lastUpdatedTime").textContent = "Last updated 3h ago";
       }
 
       // Show up to 4 items in hero
@@ -1882,17 +1883,17 @@
       const grid = document.getElementById("vibesGrid");
       const FEATURED_IDS = ["sheroes-radio", "mornings-with-marley", "live-in-the-vines", "bixby-bridge-blues"];
       const vibeMap = {
-        "sheroes-radio":        { modifier: "sheroes",          tag: "Show" },
-        "mornings-with-marley": { modifier: "coastal-mornings", tag: "Show" },
-        "live-in-the-vines":    { modifier: "made-here",        tag: "Show" },
-        "bixby-bridge-blues":   { modifier: "long-strange-trip",tag: "Show" }
+        "sheroes-radio":        { modifier: "sheroes", tag: "Show" },
+        "mornings-with-marley": { modifier: "marley",  tag: "Show" },
+        "live-in-the-vines":    { modifier: "vines",   tag: "Show" },
+        "bixby-bridge-blues":   { modifier: "blues",   tag: "Show" }
       };
       const shows = FEATURED_IDS.map(id => KRML_DATA.shows.find(s => s.id === id)).filter(Boolean);
 
       grid.innerHTML = shows.map(show => {
         const vm = vibeMap[show.id] || {};
         const nextAir = show.airTimes[0];
-        const timeStr = nextAir ? `${nextAir.day} · ${nextAir.start}` : "";
+        const timeStr = nextAir ? `${nextAir.day} · ${formatAirTime(nextAir.start)}` : "";
         return `
           <div class="vibe-card vibe-card--${vm.modifier}" role="listitem"
                onclick="krmlTrack('vibe_card_click', {showId:'${show.id}'})">

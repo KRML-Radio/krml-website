@@ -36,7 +36,7 @@
       --space-5:40px; --space-6:64px; --space-7:96px;
     }
     html { scroll-behavior: smooth; }
-    body { background: var(--color-sand); color: var(--color-charcoal); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; padding-bottom: 80px; }
+    body { background: var(--color-sand); color: var(--color-charcoal); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
 
     /* ── NAV ── */
     .nav { position: sticky; top: 0; z-index: 100; background: rgba(245,243,239,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(31,31,31,0.08); padding: 0 var(--space-5); height: 56px; display: flex; align-items: center; justify-content: space-between; }
@@ -177,7 +177,7 @@
     .strip-copy h3 { font-family: Georgia, serif; font-size: 22px; font-weight: normal; color: white; margin-bottom: var(--space-2); }
     .strip-copy p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5; }
     .btn-strip { background: white; color: var(--color-ocean); padding: 12px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: all 0.15s; flex-shrink: 0; }
-    .btn-strip:hover { background: var(--color-gold); color: white; }
+    .btn-strip:hover { background: var(--color-gold); color: var(--color-charcoal); }
 
     /* ── FOOTER ── */
 
@@ -194,15 +194,22 @@
 
 
     /* ── AUDIO PLAYER ── */
-    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); border-top: 1px solid rgba(201,166,107,0.2); padding: 0 var(--space-5); height: 64px; display: flex; align-items: center; gap: var(--space-4); }
-    .player-play { width: 40px; height: 40px; border-radius: 50%; background: var(--color-gold); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.15s; }
-    .player-play:hover { transform: scale(1.05); }
-    .player-play svg { width: 16px; height: 16px; fill: var(--color-charcoal); }
-    .player-info { flex: 1; min-width: 0; }
-    .player-show { font-size: 12px; font-weight: 600; color: var(--color-gold); letter-spacing: 0.06em; text-transform: uppercase; }
-    .player-track { font-size: 13px; color: rgba(245,243,239,0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-freq { font-family: Georgia, serif; font-size: 20px; color: var(--color-gold); letter-spacing: -0.02em; opacity: 0.6; flex-shrink: 0; }
-    @media (max-width: 640px) { .player-freq { display: none; } }
+    /* Live player bar: the same on every page, matched to the homepage */
+    body { padding-bottom: 64px; }
+    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); color: var(--color-sand); height: 64px; display: flex; align-items: center; padding: 0 16px; gap: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .audio-player { position: static; height: auto; padding: 8px 24px; border-top: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    }
+    .player-play-btn { width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: var(--color-gold); color: var(--color-charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 200ms ease, background 200ms ease; }
+    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light, #E2C48A); }
+    .player-info { flex: 1; min-width: 0; line-height: 1.5; }
+    .player-track { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta { font-size: 0.75rem; color: rgba(245,243,239,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta span { color: var(--color-gold); }
+    .player-live { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,.7); flex-shrink: 0; }
+    .player-live .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: krmlLiveDot 2s infinite; }
+    @keyframes krmlLiveDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
   
     /* ── MOBILE NAV OVERLAY ── */
     .mobile-overlay {
@@ -367,6 +374,14 @@
     :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
+    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
+    @media (max-width: 767px), (max-height: 500px) {
+      body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
+      .grecaptcha-badge { position: static !important; margin: 0 auto; }
+    }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .community-hero { padding-left: var(--site-pad); padding-right: var(--site-pad); }
@@ -382,6 +397,13 @@
     /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .form-disclaimer.form-disclaimer, .how-eyebrow.how-eyebrow, .section-eyebrow.section-eyebrow) { font-size: 0.75rem; }
     /* contrast */ :is(.submit-desc.submit-desc) { color: var(--color-text-muted, #6B6560); opacity: 1; }
     /* contrast */ :is(.hero-eyebrow.hero-eyebrow, .strip-copy.strip-copy > p) { color: rgba(245,243,239,0.85); opacity: 1; }
+    /* contrast */ :is(.form-group.form-group > label, .form-header.form-header > p, .form-disclaimer.form-disclaimer, .form-privacy.form-privacy, .form-success.form-success > p) { color: var(--color-text-muted, #6B6560); opacity: 1; }
+    .form-back.form-back { opacity: 1; }
+    /* contrast */ .form-group :is(input, textarea) { border-color: var(--color-text-muted, #6B6560); }
+    /* contrast */ .form-group :is(input, textarea)::placeholder { color: var(--color-text-muted, #6B6560); opacity: 1; }
+    .form-group :is(input, textarea):focus { border-color: var(--color-ocean); outline: 2px solid var(--color-ocean); outline-offset: 2px; }
+    .submit-card:focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 2px; }
+    .step-num { opacity: 0.6; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -389,14 +411,16 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play" data-krml-play="bar" aria-label="Play KRML 94.7 live">
-      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
+      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="5,3 19,12 5,21"/>
+      </svg>
     </button>
     <div class="player-info">
-      <div class="player-show" data-player-show>KRML 94.7</div>
       <div class="player-track" data-player-line>Press play to listen live</div>
+      <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
     </div>
-    <div class="player-freq">94.7</div>
+    <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
   </div>
 
   <!-- NAV -->
@@ -484,20 +508,20 @@
   <!-- SUBMIT CARDS -->
   <section class="submit-section" id="submit-top">
     <div class="submit-grid" id="submit-grid">
-      <div class="submit-card events" onclick="openForm('events')">
-        <div class="submit-icon">📅</div>
+      <div class="submit-card events" role="button" tabindex="0" onclick="openForm('events')" onkeydown="pressCard(event, this)">
+        <div class="submit-icon" aria-hidden="true">📅</div>
         <div class="submit-title">Submit an Event</div>
         <div class="submit-desc">Concerts, gallery openings, farmers markets, film screenings. If it's happening in Monterey Bay, it belongs on KRML.</div>
         <div class="submit-cta">Submit →</div>
       </div>
-      <div class="submit-card sessions" onclick="openForm('sessions')">
-        <div class="submit-icon">🎙</div>
+      <div class="submit-card sessions" role="button" tabindex="0" onclick="openForm('sessions')" onkeydown="pressCard(event, this)">
+        <div class="submit-icon" aria-hidden="true">🎙</div>
         <div class="submit-title">Pitch a Session</div>
         <div class="submit-desc">Sessions are live, one-take recordings at the station. We record one or two a month. If you're ready, pitch us.</div>
         <div class="submit-cta">Pitch →</div>
       </div>
-      <div class="submit-card news" onclick="openForm('news')">
-        <div class="submit-icon">📰</div>
+      <div class="submit-card news" role="button" tabindex="0" onclick="openForm('news')" onkeydown="pressCard(event, this)">
+        <div class="submit-icon" aria-hidden="true">📰</div>
         <div class="submit-title">Share Local News</div>
         <div class="submit-desc">A venue closing, a new record by a local band, something the bay should know about. Tips welcome.</div>
         <div class="submit-cta">Share →</div>
@@ -512,7 +536,7 @@
     <div class="form-panel" id="form-sessions">
       <button class="form-back" onclick="closeForm()">← Back</button>
       <div class="form-header">
-        <h2>Pitch a Session</h2>
+        <h2 tabindex="-1">Pitch a Session</h2>
         <p>Sessions are live, one-take recordings at the station. One or two artists per month. We're looking for people who can hold a room with nothing but the music.</p>
       </div>
       <form class="form-card" id="session-form-card" onsubmit="submitForm(event, 'sessions')">
@@ -553,8 +577,8 @@
         <p class="form-status" data-form-status role="alert" hidden></p>
         <p class="form-privacy">We only use what you send to reply and follow up. <a href="/privacy/">Privacy</a></p>
       </form>
-      <div class="form-success" id="sessions-success">
-        <div class="success-icon">✓</div>
+      <div class="form-success" id="sessions-success" tabindex="-1">
+        <div class="success-icon" aria-hidden="true">✓</div>
         <h3>Pitch received.</h3>
         <p>We listen to every submission. If your sound fits what we're making, we'll reach out within a few weeks to talk about scheduling.</p>
         <button class="btn-hero-primary" onclick="closeForm()" style="margin:0 auto;">← Back to Get Involved</button>
@@ -565,7 +589,7 @@
     <div class="form-panel" id="form-news">
       <button class="form-back" onclick="closeForm()">← Back</button>
       <div class="form-header">
-        <h2>Share Local News</h2>
+        <h2 tabindex="-1">Share Local News</h2>
         <p>A tip about a venue, a local artist you think we should know about, or something happening in the bay. Anonymous tips welcome.</p>
       </div>
       <form class="form-card" id="news-form-card" onsubmit="submitForm(event, 'news')">
@@ -598,8 +622,8 @@
         <p class="form-status" data-form-status role="alert" hidden></p>
         <p class="form-privacy">We may use your tip in our coverage and contact you about it. <a href="/privacy/">Privacy</a></p>
       </form>
-      <div class="form-success" id="news-success">
-        <div class="success-icon">✓</div>
+      <div class="form-success" id="news-success" tabindex="-1">
+        <div class="success-icon" aria-hidden="true">✓</div>
         <h3>Tip received. Thank you.</h3>
         <p>We'll look into it. If it's a good fit for the Right Now feed or something we should follow up on, we will.</p>
         <button class="btn-hero-primary" onclick="closeForm()" style="margin:0 auto;">← Back to Get Involved</button>
@@ -726,6 +750,13 @@
     // ── FORM FLOW ──
     let activeForm = null;
 
+    // The cards are clickable blocks: Enter and Space work like a click
+    function pressCard(e, card) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      card.click();
+    }
+
     function openForm(type) {
       // Event submissions go through KRML's Google Form
       if (type === 'events') {
@@ -737,6 +768,7 @@
       document.getElementById('submit-top').style.display = 'none';
       document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('visible'));
       document.getElementById('form-' + type).classList.add('visible');
+      document.querySelector('#form-' + type + ' h2').focus({ preventScroll: true });
       window.scrollTo({ top: document.querySelector('.form-section').offsetTop - 80, behavior: 'smooth' });
       krmlTrack('community_form_open', { type });
     }
@@ -753,6 +785,7 @@
         });
       }
       document.getElementById('submit-top').style.display = '';
+      if (activeForm) document.querySelector('.submit-card.' + activeForm).focus({ preventScroll: true });
       activeForm = null;
       window.scrollTo({ top: document.getElementById('submit-top').offsetTop - 80, behavior: 'smooth' });
     }
@@ -764,7 +797,9 @@
       const formType = { sessions: 'session_pitch', news: 'news_tip' }[type];
       submitSiteForm(document.getElementById(cardId), formType, () => {
         document.getElementById(cardId).style.display = 'none';
-        document.getElementById(type + '-success').classList.add('visible');
+        const done = document.getElementById(type + '-success');
+        done.classList.add('visible');
+        done.focus();
         krmlTrack('community_form_submit', { type });
       });
     }

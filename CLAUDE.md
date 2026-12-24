@@ -25,7 +25,7 @@ Every homepage section drives one of: **Listen · Watch · Go · Join · Shop ·
 ```
 krml.com/
 ├── index.html               # Homepage — Cultural OS, Right Now feed, all major sections
-├── data.js                  # Mock data (except events) + utilities + events feed loader
+├── data.js                  # Shows, people, shop, membership, partners + utilities + events feed loader
 ├── manifest.json            # PWA manifest
 ├── sw.js                    # Service worker — offline fallback for dead zones
 ├── stay/
@@ -82,17 +82,32 @@ Sections (in order):
 1. **GlobalAudioPlayer** — sticky bottom (mobile) / top bar (desktop). Live (see Live player).
 2. **Navigation** — sticky, backdrop-blur, links to all primary routes
 3. **RightNowHero** — P1/P2/P3 urgency-tiered feed, low-energy mode banner
-4. **FeaturedSession** — video placeholder + artist/event CTAs
+4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
-7. **TakeKRMLWithYou** — Listen Anywhere, Playlist, PWA install
+7. **TakeKRMLWithYou** — Listen Anywhere, PWA install
 8. **MerchDrop** — Single featured drop, editorial framing
 9. **MembershipCards** — Two tiers, emotional framing first
 10. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
 11. **Footer**
 
+### Real content only
+- Never add sample or invented shows, hosts, events, playlists, numbers, quotes or activity, not even as a
+  placeholder. Leave the list empty: pages hide an empty block or show a short honest message.
+- `KRML_CONFIRMED` at the top of `data.js` hides what KRML hasn't confirmed yet: `sessions` (homepage, /watch/,
+  Shows & DJs) and `otherWaysToListen` (Mobile App and Alexa / Sonos on Listen Live). Change `false` to `true` to
+  bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
+  message shown until then with `data-until-confirmed="name"`.
+- The Listen Live schedule is built from `shows` in `data.js` (`getShowsOnDay`), the same list as Shows & DJs.
+  Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
+  empty, with the line "Between shows, it's KRML music."
+- Claims still waiting for an answer from the station are listed in `docs/launch-plan.md` (1.4). The member quotes on
+  /membership/ are real but stay `hidden` until that list is done.
+- `rightNowItems` is empty until the station writes real ones. `advertiserOfTheWeek` is `null` unless there is
+  an advertiser this week, and goes back to `null` when the week is over.
+
 ### `data.js` — Content Models + Utilities
-All mock data lives here **except events**. CMS-ready schemas for:
+All content lives here **except events**. CMS-ready schemas for:
 - `shows` · `djs` · `artists` · `venues`
 - `sessions` · `rightNowItems` · `merchDrops`
 - `membershipTiers` · `partners`
@@ -103,6 +118,8 @@ Key utilities exported to `window`:
 - `getActiveRightNowItems(items)` — filters expired
 - `sortRightNow(items)` — P1 → P2 → P3, then by timestamp
 - `isLowEnergyMode(items)` — true if no editorial update in 3h
+- `getShowsOnDay(dayName)` — the shows and features on air that day, earliest first
+- `formatAirTime(time)` — "17:00" as "5pm"
 - `getUrgencyLabel(tier)` — "Now" / "Today" / "This Week"
 - `formatEventTime(isoString)` — "Fri May 15 · 7:30pm"
 - `loadEvents()` — fetches the Content-Sheet events feed once per page; resolves to `KRML_DATA.events` (empty on failure, never sample events)
@@ -145,11 +162,32 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   a library or AmperWave's embedded player, and never start it without a press.
 - A play button is `<button type="button" data-krml-play="[where]">`. Its svg gets `data-player-icon`; if it has
   visible text, wrap that in `data-play-label`, otherwise `data.js` sets its `aria-label`.
+- Screen readers hear the bar's button as "Play KRML" or "Pause KRML", on every page (`KRML_PLAYER_BUTTONS`).
 - `data-player-line` is the bar's text line and `data-player-live` marks anything that says LIVE (keep it
   `hidden` in the HTML). A page can follow the player through the `krml:player` event.
 - Nothing may contact AmperWave before a press, and stopping must disconnect. Song text goes in with
   `textContent` only. Don't show sample songs, shows or progress as if they were live.
-- Every page has the player bar, blog posts through the template.
+- Every page has the player bar, blog posts through the template. It is the same everywhere: at the top from 768px
+  (57px high), fixed at the bottom on phones (64px, with that much padding under the page). Only the homepage has
+  the three shortcut links in it.
+
+### Keeping KRML playing between pages (decision 0011)
+- While KRML plays, the page where play was pressed owns the audio and the next krml.com pages open in a
+  full-window frame above it. Nothing playing means normal page loads. All of it is in `data.js`.
+- Pages use plain links. Don't set `window.top`, `window.parent` or `history.back()` in a page, and don't move
+  to another website with `location`: use a link, which opens in a new tab while playing.
+- `krmlPlayer` works the same in the frame. Follow `krml:player` for the state, never read the audio element.
+- Every new page needs `data.js`, or the music stops when someone opens it.
+- `KRML_KEEP_PLAYING = false` in `data.js` turns this and the sharing between tabs off.
+- After changing links, history, the player or Umami, test back, forward, refresh and pause on a later page.
+
+### One KRML across open tabs (decision 0012)
+- One tab makes the sound and holds a Web Lock. The others show the same state over a BroadcastChannel, control it,
+  and take over when that tab closes or crashes. All of it is in `data.js`.
+- `krmlSoundHere` says whether this tab makes the sound. Check it before touching `krmlAudio`.
+- The state `tap` means the browser wants a press first: the bar shows "Tap to keep listening". Never show KRML as
+  playing when it is silent.
+- Test changes with two and three tabs: stop and volume from another tab, closing and refreshing the tab with the sound.
 
 ### Newsletter (Bay Notes) and forms
 - The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
@@ -158,6 +196,8 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Every page has the Bay Notes band above the footer (the homepage uses its `#newsletter` section) and a
   Privacy link next to each signup. Every footer links Blog, Privacy, Accessibility and FCC Applications. RSVP links carry `data-rsvp`; clicking one offers
   Bay Notes once per visit.
+- The Kit form adds Google's reCAPTCHA badge. On phones it sits at the end of the page, under the footer (SITE STANDARD block),
+  so it never covers the page or the player. Don't hide it.
 - /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
 - Never add a form that "thanks" people without sending anything.
 - The session pitch and news tip (/community/), session inquiry (/watch/) and partner contact (/partners/)
@@ -221,7 +261,7 @@ Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no pat
 ### `culture/index.html` — SEO Archive
 - Location tabs: All · Monterey · Carmel · Big Sur · Pacific Grove · Marina
 - Type filters: Events · Sessions · DJ Picks · Surf · Notes
-- Paginated archive grid
+- Paginated archive grid of passed `rightNowItems`. While there are none, a short message shows and the tabs and filters are hidden
 - Reads location from `/culture/?location=carmel` (404.html forwards old `/culture/carmel/archives` links)
 
 ### `sw.js` — Service Worker
@@ -240,7 +280,7 @@ Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no pat
 
 **Low-energy mode** (no editorial update in 3h):
 - Feed mix shifts to 40% evergreen / 30% upcoming events / 20% automated / 10% highlights
-- Banner: "Still happening around the Bay · Last updated Xh ago"
+- Banner: "Still happening around the Bay". Don't show an update time unless it is the real one
 - Should feel intentional, not stale.
 
 **Expired items** leave the homepage but persist in `/culture/?location=[location]`.
@@ -288,7 +328,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `player_membership_click` · `drawer_membership_click`
-- `not_found_listen_click` · `vibe_listen_click` · `takewithyou_playlist` · `pwa_install`
+- `not_found_listen_click` · `vibe_listen_click` · `pwa_install`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
@@ -300,7 +340,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 
 1. **All CSS in `<style>` blocks** at the top of each HTML file, organized by section
 2. **All JS in `<script>` blocks** at the bottom of each HTML file
-3. **Mock data in `data.js`** — this is the CMS layer, edit content here (events come from the Content-Sheet feed instead)
+3. **Content in `data.js`** — this is the CMS layer, edit content here (events come from the Content-Sheet feed instead). Real content only
 4. **Images go in the repository root** alongside HTML files
 5. **Maintain the design system** — use CSS variables, do not hardcode colors
 6. **Responsive breakpoints:** 640px, 768px, 1024px (mobile-first)
@@ -326,6 +366,12 @@ Follow this from now on, on every change.
 - Event text from the Content-Sheet is cleaned when it loads (`cleanEventDashes` in `data.js`).
 - Don't change the wording of /privacy/, /fcc-applications/ or /accessibility-statement/.
 - CI: the "HTML validation" job runs `python3 .github/scripts/check_dashes.py`; run it locally too.
+
+### Accessibility (WCAG 2.1 AA)
+- CI runs axe on every page type, listed in `.github/scripts/a11y-check.mjs`. Add new pages there, and anything that
+  only shows after a click to `STEPS`.
+- Never fade text with `opacity`. Quieter text is `--color-text-muted` on light and `rgba(245,243,239,.7)` or lighter on dark.
+- Anything clickable is a link or a button that works with Enter and Space. A filter or tab button sets `aria-pressed`.
 
 ### The theme is locked
 Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or

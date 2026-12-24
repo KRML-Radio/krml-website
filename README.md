@@ -37,7 +37,11 @@ then open http://localhost:8000. Any static file server works; pages use root pa
 
 - **Events:** add or change rows in the Content-Sheet and set Status to *Published* (or
   *Cancelled*). The site picks them up on the next page load. Don't edit events in `data.js`.
-- **Everything else:** `data.js`.
+- **Everything else:** `data.js`. Real, confirmed content only. `KRML_CONFIRMED` at the top hides what KRML
+  still has to confirm (Sessions, and the Mobile App and Alexa / Sonos options): change `false` to `true` to
+  bring one back.
+- **Player:** KRML keeps playing between pages and across tabs. `KRML_KEEP_PLAYING` in `data.js` turns that off
+  (decision 0011).
 - **Newsletter:** Bay Notes runs on Kit. The form id and archive link are constants at the top of
   the newsletter section in `data.js`.
 - **Blog posts:** written in WordPress until the switch. To bring new or edited posts over, run
@@ -61,7 +65,7 @@ Every pull request runs (`.github/workflows/pr-checks.yml`):
 - HTML validation (Nu HTML Checker, errors only), plus the em dash check (`python3 .github/scripts/check_dashes.py`)
 - internal link check (`python3 .github/scripts/check_links.py`, runs locally too)
 - gitleaks secret scan
-- axe accessibility check on the main pages, the legal pages, /blog/ and two posts
+- axe accessibility check (WCAG 2.1 AA) on every section page, the legal pages, /blog/ and two posts
 
 These tools run in CI only; the site itself has no dependencies. A nightly workflow backs up
 the events feed to the `events-backup` branch (creating it on the first run) and opens an issue if
@@ -84,6 +88,8 @@ axe-core@4.14.1` in a scratch folder next to a copy of `.github/scripts/a11y-che
 8. [Website forms send email through one Google Apps Script](docs/decisions/0008-forms-via-apps-script.md)
 9. [Umami Cloud for analytics](docs/decisions/0009-umami-for-analytics.md)
 10. [One live player in data.js](docs/decisions/0010-live-player.md)
+11. [KRML keeps playing between pages](docs/decisions/0011-keep-playing-between-pages.md)
+12. [One KRML across open tabs](docs/decisions/0012-one-player-across-tabs.md)
 
 ## Copyright
 
