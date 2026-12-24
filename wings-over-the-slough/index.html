@@ -929,6 +929,11 @@
     /* Live player (data.js): LIVE shows only while sound is really playing */
     [data-player-live][hidden] { display: none; }
     .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
+    @media (max-width: 767px), (max-height: 500px) {
+      body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
+      .grecaptcha-badge { position: static !important; margin: 0 auto; }
+    }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .post-body, .post-back { margin-left: max(0px, calc((100% - var(--site-max)) / 2)); margin-right: auto; padding-left: var(--site-pad); padding-right: var(--site-pad); max-width: calc(720px + 2 * var(--site-pad)); }

@@ -194,6 +194,8 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Every page has the Bay Notes band above the footer (the homepage uses its `#newsletter` section) and a
   Privacy link next to each signup. Every footer links Blog, Privacy, Accessibility and FCC Applications. RSVP links carry `data-rsvp`; clicking one offers
   Bay Notes once per visit.
+- The Kit form adds Google's reCAPTCHA badge. On phones it sits at the end of the page, under the footer (SITE STANDARD block),
+  so it never covers the page or the player. Don't hide it.
 - /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
 - Never add a form that "thanks" people without sending anything.
 - The session pitch and news tip (/community/), session inquiry (/watch/) and partner contact (/partners/)
