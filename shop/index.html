@@ -500,7 +500,7 @@
       text-transform: uppercase; text-decoration: none; white-space: nowrap;
       transition: all 0.15s; flex-shrink: 0;
     }
-    .btn-strip:hover { background: var(--color-gold); color: white; }
+    .btn-strip:hover { background: var(--color-gold); color: var(--color-charcoal); }
 
     /* ── FOOTER ── */
 
@@ -714,6 +714,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .shop-hero { padding-left: var(--site-pad); padding-right: var(--site-pad); }
@@ -728,6 +730,8 @@
     /* contrast */ :is(.filter-label.filter-label, .section-label.section-label, .products-count.products-count, .product-desc.product-desc) { color: var(--color-text-muted, #6B6560); opacity: 1; }
     /* contrast */ :is(.shop-hero-meta-item.shop-hero-meta-item > strong, .fw-note.fw-note, .strip-copy.strip-copy > p) { color: rgba(245,243,239,0.85); opacity: 1; }
     .shop-hero-meta-item { opacity: 1; color: rgba(245,243,239,0.75); } .fourthwall-badge { opacity: 1; }
+    .empty-state.empty-state { opacity: 1; }
+    /* contrast */ :is(.filter-chip.filter-chip:not(.active), .empty-state.empty-state > :is(h3, p)) { color: var(--color-text-muted, #6B6560); opacity: 1; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -735,7 +739,7 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
@@ -839,11 +843,11 @@
   <div class="filter-bar">
     <div class="filter-bar-inner">
       <span class="filter-label">Filter</span>
-      <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">All Drops</button>
-      <button class="filter-chip" data-filter="show_based" onclick="setFilter('show_based')">Show Merch</button>
-      <button class="filter-chip" data-filter="session_based" onclick="setFilter('session_based')">Session Editions</button>
+      <button class="filter-chip active" aria-pressed="true" data-filter="all" onclick="setFilter('all')">All Drops</button>
+      <button class="filter-chip" aria-pressed="false" data-filter="show_based" onclick="setFilter('show_based')">Show Merch</button>
+      <button class="filter-chip" aria-pressed="false" data-filter="session_based" onclick="setFilter('session_based')">Session Editions</button>
       <div class="filter-divider"></div>
-      <button class="filter-chip" data-filter="limited" onclick="setFilter('limited')">Limited Only</button>
+      <button class="filter-chip" aria-pressed="false" data-filter="limited" onclick="setFilter('limited')">Limited Only</button>
     </div>
   </div>
 
@@ -859,7 +863,7 @@
     <section class="products-section" id="all-drops">
       <div class="products-header">
         <h2 class="section-title-std">All Drops</h2>
-        <span class="products-count" id="products-count">4 items</span>
+        <span class="products-count" id="products-count" role="status">4 items</span>
       </div>
       <div class="products-grid" id="products-grid"></div>
     </section>
@@ -1014,7 +1018,7 @@
     function setFilter(filter) {
       activeFilter = filter;
       document.querySelectorAll('.filter-chip').forEach(c => {
-        c.classList.toggle('active', c.dataset.filter === filter);
+        c.setAttribute('aria-pressed', c.classList.toggle('active', c.dataset.filter === filter));
       });
       renderProducts();
       krmlTrack('shop_filter', { filter });

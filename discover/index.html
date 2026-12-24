@@ -290,7 +290,7 @@
     .strip-copy h3 { font-family: Georgia, serif; font-size: 22px; font-weight: normal; color: white; margin-bottom: var(--space-2); }
     .strip-copy p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5; }
     .btn-strip { background: white; color: var(--color-ocean); padding: 12px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: all 0.15s; flex-shrink: 0; }
-    .btn-strip:hover { background: var(--color-gold); color: white; }
+    .btn-strip:hover { background: var(--color-gold); color: var(--color-charcoal); }
 
     /* ── FOOTER ── */
 
@@ -493,6 +493,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .discover-hero { padding-left: var(--site-pad); padding-right: var(--site-pad); }
@@ -503,6 +505,8 @@
     /* contrast */ :is(.tab-btn.tab-btn, .section-eyebrow.section-eyebrow, .section-header.section-header > p, .sched-filter.sched-filter:not(.active), .schedule-count.schedule-count, .show-time.show-time, .show-desc.show-desc, .show-tag.show-tag, .show-sponsor-label.show-sponsor-label, .show-sponsor-name.show-sponsor-name, .show-coming-badge.show-coming-badge) { color: var(--color-text-muted, #6B6560); opacity: 1; }
     /* contrast */ :is(.strip-copy.strip-copy > p) { color: rgba(245,243,239,0.85); opacity: 1; }
     .show-row--coming { opacity: 1; }
+    /* contrast */ :is(.genre-tag.genre-tag, .artist-bio.artist-bio, .people-section-label.people-section-label) { color: var(--color-text-muted, #6B6560); opacity: 1; }
+    /* contrast */ :is(.dj-role-tag.dj-role-tag, .dj-ig.dj-ig) { color: var(--color-gold); opacity: 1; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -510,7 +514,7 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
@@ -607,9 +611,9 @@
   <!-- TAB BAR -->
   <div class="tab-bar">
     <div class="tab-bar-inner">
-      <button class="tab-btn active" data-tab="vibes" onclick="switchTab('vibes')">Shows &amp; Vibes</button>
-      <button class="tab-btn" data-tab="artists" onclick="switchTab('artists')">Artists</button>
-      <button class="tab-btn" data-tab="djs" onclick="switchTab('djs')">DJs</button>
+      <button class="tab-btn active" aria-pressed="true" data-tab="vibes" onclick="switchTab('vibes')">Shows &amp; Vibes</button>
+      <button class="tab-btn" aria-pressed="false" data-tab="artists" onclick="switchTab('artists')">Artists</button>
+      <button class="tab-btn" aria-pressed="false" data-tab="djs" onclick="switchTab('djs')">DJs</button>
     </div>
   </div>
 
@@ -623,14 +627,14 @@
         <h2 class="section-title-std">What do you need <em>right now?</em></h2>
         <p>Pick a feeling. We'll find the show.</p>
         <div class="vibe-options">
-          <button class="vibe-option" data-vibe="morning" onclick="selectVibe(this,'morning')">Morning ritual</button>
-          <button class="vibe-option" data-vibe="latework" onclick="selectVibe(this,'latework')">Late-night work</button>
-          <button class="vibe-option" data-vibe="drive" onclick="selectVibe(this,'drive')">Long drive</button>
-          <button class="vibe-option" data-vibe="discover" onclick="selectVibe(this,'discover')">Find something new</button>
-          <button class="vibe-option" data-vibe="local" onclick="selectVibe(this,'local')">Know the bay</button>
-          <button class="vibe-option" data-vibe="deep" onclick="selectVibe(this,'deep')">Go deep</button>
+          <button class="vibe-option" aria-pressed="false" data-vibe="morning" onclick="selectVibe(this,'morning')">Morning ritual</button>
+          <button class="vibe-option" aria-pressed="false" data-vibe="latework" onclick="selectVibe(this,'latework')">Late-night work</button>
+          <button class="vibe-option" aria-pressed="false" data-vibe="drive" onclick="selectVibe(this,'drive')">Long drive</button>
+          <button class="vibe-option" aria-pressed="false" data-vibe="discover" onclick="selectVibe(this,'discover')">Find something new</button>
+          <button class="vibe-option" aria-pressed="false" data-vibe="local" onclick="selectVibe(this,'local')">Know the bay</button>
+          <button class="vibe-option" aria-pressed="false" data-vibe="deep" onclick="selectVibe(this,'deep')">Go deep</button>
         </div>
-        <div class="vibe-result" id="vibe-result"></div>
+        <div class="vibe-result" id="vibe-result" aria-live="polite"></div>
       </div>
 
       <div class="section-header">
@@ -640,9 +644,9 @@
       </div>
 
       <div class="schedule-filters">
-        <button class="sched-filter active" onclick="filterSchedule('all', this)">All Programming</button>
-        <button class="sched-filter" onclick="filterSchedule('show', this)">Weekly Shows</button>
-        <button class="sched-filter" onclick="filterSchedule('segment', this)">Daily Features</button>
+        <button class="sched-filter active" aria-pressed="true" onclick="filterSchedule('all', this)">All Programming</button>
+        <button class="sched-filter" aria-pressed="false" onclick="filterSchedule('show', this)">Weekly Shows</button>
+        <button class="sched-filter" aria-pressed="false" onclick="filterSchedule('segment', this)">Daily Features</button>
       </div>
 
       <div id="schedule-container"></div>
@@ -749,7 +753,7 @@
     // ── TAB SWITCHING ──
     function switchTab(name) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('visible'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-pressed', b.classList.toggle('active', b.dataset.tab === name)));
       document.querySelectorAll('.hero-pill').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(name) || (name === 'vibes' && b.textContent.includes('Vibes'))));
       document.getElementById('tab-' + name).classList.add('visible');
       krmlTrack('discover_tab', { tab: name });
@@ -766,8 +770,7 @@
     };
 
     function selectVibe(btn, vibe) {
-      document.querySelectorAll('.vibe-option').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
+      document.querySelectorAll('.vibe-option').forEach(b => b.setAttribute('aria-pressed', b.classList.toggle('selected', b === btn)));
       const rec = VIBE_MAP[vibe];
       const show = KRML_DATA.shows.find(s => s.id === rec.show);
       const airtime = show ? show.airTimes[0] : null;
@@ -777,7 +780,7 @@
         <div class="vibe-result-desc">${rec.note}</div>
         <div class="vibe-result-links">
           <a href="/listen/" class="vibe-result-link" onclick="krmlTrack('vibe_listen_click',{vibe:'${vibe}',show:'${rec.show}'})">Listen Now →</a>
-          ${airtime ? `<span class="vibe-result-link" style="opacity:0.5;cursor:default;">${airtime.day} · ${formatAirTime(airtime.start)}</span>` : ''}
+          ${airtime ? `<span class="vibe-result-link" style="color:rgba(245,243,239,0.85);cursor:default;">${airtime.day} · ${formatAirTime(airtime.start)}</span>` : ''}
         </div>
       `;
       el.classList.add('visible');
@@ -797,8 +800,7 @@
     function renderVibes() { renderSchedule('all'); }
 
     function filterSchedule(type, btn) {
-      document.querySelectorAll('.sched-filter').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('.sched-filter').forEach(b => b.setAttribute('aria-pressed', b.classList.toggle('active', b === btn)));
       renderSchedule(type);
     }
 
@@ -871,7 +873,7 @@
         return `
           <div class="artist-card" onclick="krmlTrack('artist_card_click',{id:'${artist.id}'})">
             <div class="artist-thumb" style="background:${gradient}">
-              <span class="artist-initial">${initial}</span>
+              <span class="artist-initial" aria-hidden="true">${initial}</span>
               ${artist.localFlag ? '<span class="artist-local-badge">Local</span>' : ''}
             </div>
             <div class="artist-info">
@@ -883,7 +885,7 @@
               <div class="artist-links">
                 ${hasEvents ? `<a href="/go/" class="artist-link">Upcoming →</a>` : ''}
                 ${hasSessions ? `<a href="/watch/" class="artist-link">Session →</a>` : ''}
-                ${artist.externalLinks && artist.externalLinks.website ? `<a href="${artist.externalLinks.website}" class="artist-link" target="_blank" rel="noopener">Website →</a>` : ''}
+                ${artist.externalLinks && artist.externalLinks.website ? `<a href="${artist.externalLinks.website}" class="artist-link" target="_blank" rel="noopener" aria-label="Website: ${artist.name}">Website →</a>` : ''}
               </div>
             </div>
           </div>

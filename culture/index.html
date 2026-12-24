@@ -339,6 +339,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     .location-tabs[hidden], .archive-filters[hidden] { display: none; }
     .archive-empty { grid-column: 1 / -1; padding: var(--space-5, 40px) 0; font-size: .9375rem; line-height: 1.6; color: var(--color-text-muted); }
@@ -377,7 +379,7 @@
 <body>
 
   <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
@@ -469,23 +471,23 @@
   <div class="archive-content">
 
     <!-- Location Tabs -->
-    <div class="location-tabs" role="tablist" id="locationTabs">
-      <button class="location-tab active" data-location="all" onclick="filterByLocation('all', this)" role="tab">All Locations</button>
-      <button class="location-tab" data-location="monterey" onclick="filterByLocation('monterey', this)" role="tab">Monterey</button>
-      <button class="location-tab" data-location="carmel" onclick="filterByLocation('carmel', this)" role="tab">Carmel</button>
-      <button class="location-tab" data-location="big-sur" onclick="filterByLocation('big-sur', this)" role="tab">Big Sur</button>
-      <button class="location-tab" data-location="pacific-grove" onclick="filterByLocation('pacific-grove', this)" role="tab">Pacific Grove</button>
-      <button class="location-tab" data-location="marina" onclick="filterByLocation('marina', this)" role="tab">Marina</button>
+    <div class="location-tabs" role="group" aria-label="Filter by place" id="locationTabs">
+      <button class="location-tab active" data-location="all" onclick="filterByLocation('all', this)" aria-pressed="true">All Locations</button>
+      <button class="location-tab" data-location="monterey" onclick="filterByLocation('monterey', this)" aria-pressed="false">Monterey</button>
+      <button class="location-tab" data-location="carmel" onclick="filterByLocation('carmel', this)" aria-pressed="false">Carmel</button>
+      <button class="location-tab" data-location="big-sur" onclick="filterByLocation('big-sur', this)" aria-pressed="false">Big Sur</button>
+      <button class="location-tab" data-location="pacific-grove" onclick="filterByLocation('pacific-grove', this)" aria-pressed="false">Pacific Grove</button>
+      <button class="location-tab" data-location="marina" onclick="filterByLocation('marina', this)" aria-pressed="false">Marina</button>
     </div>
 
     <!-- Type Filters -->
     <div class="archive-filters" id="typeFilters" role="group" aria-label="Filter by type">
-      <button class="filter-btn active" data-type="all" onclick="filterByType('all', this)">All</button>
-      <button class="filter-btn" data-type="event_highlight" onclick="filterByType('event_highlight', this)">Events</button>
-      <button class="filter-btn" data-type="session_drop" onclick="filterByType('session_drop', this)">Sessions</button>
-      <button class="filter-btn" data-type="dj_pick" onclick="filterByType('dj_pick', this)">DJ Picks</button>
-      <button class="filter-btn" data-type="surf_report" onclick="filterByType('surf_report', this)">Surf</button>
-      <button class="filter-btn" data-type="cultural_note" onclick="filterByType('cultural_note', this)">Notes</button>
+      <button class="filter-btn active" aria-pressed="true" data-type="all" onclick="filterByType('all', this)">All</button>
+      <button class="filter-btn" aria-pressed="false" data-type="event_highlight" onclick="filterByType('event_highlight', this)">Events</button>
+      <button class="filter-btn" aria-pressed="false" data-type="session_drop" onclick="filterByType('session_drop', this)">Sessions</button>
+      <button class="filter-btn" aria-pressed="false" data-type="dj_pick" onclick="filterByType('dj_pick', this)">DJ Picks</button>
+      <button class="filter-btn" aria-pressed="false" data-type="surf_report" onclick="filterByType('surf_report', this)">Surf</button>
+      <button class="filter-btn" aria-pressed="false" data-type="cultural_note" onclick="filterByType('cultural_note', this)">Notes</button>
     </div>
 
     <!-- Archive Grid -->
@@ -582,8 +584,7 @@
     function filterByType(type, btn) {
       currentType = type;
       page = 0;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".filter-btn").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("active", b === btn)));
       renderArchive();
       krmlTrack("archive_filter_type", { type });
     }
@@ -591,8 +592,7 @@
     function filterByLocation(loc, btn) {
       currentLocation = loc;
       page = 0;
-      document.querySelectorAll(".location-tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".location-tab").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("active", b === btn)));
       if (loc !== "all") {
         document.getElementById("archiveTitle").textContent =
           `${loc.charAt(0).toUpperCase() + loc.slice(1).replace(/-/g," ")} · Cultural Archive`;
@@ -675,7 +675,7 @@
       if (pages <= 1) { container.innerHTML = ""; return; }
       let html = `<button class="pagination-btn" onclick="goPage(${page - 1})" ${page === 0 ? "disabled" : ""}>← Prev</button>`;
       for (let i = 0; i < pages; i++) {
-        html += `<button class="pagination-btn ${i === page ? "active" : ""}" onclick="goPage(${i})">${i + 1}</button>`;
+        html += `<button class="pagination-btn ${i === page ? "active" : ""}" aria-label="Page ${i + 1}" ${i === page ? 'aria-current="page"' : ""} onclick="goPage(${i})">${i + 1}</button>`;
       }
       html += `<button class="pagination-btn" onclick="goPage(${page + 1})" ${page >= pages - 1 ? "disabled" : ""}>Next →</button>`;
       container.innerHTML = html;

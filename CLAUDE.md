@@ -162,6 +162,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   a library or AmperWave's embedded player, and never start it without a press.
 - A play button is `<button type="button" data-krml-play="[where]">`. Its svg gets `data-player-icon`; if it has
   visible text, wrap that in `data-play-label`, otherwise `data.js` sets its `aria-label`.
+- Screen readers hear the bar's button as "Play KRML" or "Pause KRML", on every page (`KRML_PLAYER_BUTTONS`).
 - `data-player-line` is the bar's text line and `data-player-live` marks anything that says LIVE (keep it
   `hidden` in the HTML). A page can follow the player through the `krml:player` event.
 - Nothing may contact AmperWave before a press, and stopping must disconnect. Song text goes in with
@@ -364,6 +365,12 @@ Follow this from now on, on every change.
 - Event text from the Content-Sheet is cleaned when it loads (`cleanEventDashes` in `data.js`).
 - Don't change the wording of /privacy/, /fcc-applications/ or /accessibility-statement/.
 - CI: the "HTML validation" job runs `python3 .github/scripts/check_dashes.py`; run it locally too.
+
+### Accessibility (WCAG 2.1 AA)
+- CI runs axe on every page type, listed in `.github/scripts/a11y-check.mjs`. Add new pages there, and anything that
+  only shows after a click to `STEPS`.
+- Never fade text with `opacity`. Quieter text is `--color-text-muted` on light and `rgba(245,243,239,.7)` or lighter on dark.
+- Anything clickable is a link or a button that works with Enter and Space. A filter or tab button sets `aria-pressed`.
 
 ### The theme is locked
 Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or

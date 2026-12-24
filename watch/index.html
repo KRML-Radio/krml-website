@@ -731,6 +731,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     [data-when-confirmed][hidden], [data-until-confirmed][hidden] { display: none; }
     .sessions-empty a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 2px; }
@@ -738,6 +740,9 @@
     .featured-session, .sessions-section, .clips-section, .about-section, .membership-strip { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .featured-session, .sessions-section, .clips-section, .about-section, .membership-strip { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     /* min 12px */ :is(.page-eyebrow.page-eyebrow, .stat-label.stat-label, .video-session-label.video-session-label, .session-new-badge.session-new-badge, .session-related-label.session-related-label, .related-link-icon.related-link-icon, .session-card-new.session-card-new, .session-card-duration.session-card-duration, .session-card-show.session-card-show, .session-card-link.session-card-link, .clip-label.clip-label, .clip-duration.clip-duration, .membership-strip-label.membership-strip-label) { font-size: 0.75rem; }
+    /* contrast */ .about-form-input.about-form-input { border-color: rgba(245,243,239,.7); }
+    .about-form-input.about-form-input:focus { border-color: var(--color-gold); outline: 2px solid var(--color-gold); outline-offset: 2px; }
+    .sort-select:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -745,7 +750,7 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
@@ -867,7 +872,7 @@
 
         <!-- Video -->
         <div class="video-player" onclick="handleVideoPlay('session-sara-watkins-2026')"
-             role="button" aria-label="Watch the Sara Watkins session" tabindex="0">
+             role="button" aria-label="Watch the Sara Watkins session" tabindex="0" onkeydown="pressCard(event, this)">
           <div class="video-player-bg"></div>
           <div class="video-player-grid" aria-hidden="true"></div>
           <div class="video-player-center">
@@ -939,11 +944,11 @@
   <div class="filter-bar" role="group" aria-label="Session filters" data-when-confirmed="sessions" hidden>
     <div class="container">
       <div class="filter-bar-inner">
-        <button class="filter-chip active" data-filter="all" onclick="setFilter('all',this)">All Sessions</button>
-        <button class="filter-chip" data-filter="folk" onclick="setFilter('folk',this)">Folk & Americana</button>
-        <button class="filter-chip" data-filter="bluegrass" onclick="setFilter('bluegrass',this)">Bluegrass</button>
-        <button class="filter-chip" data-filter="indie" onclick="setFilter('indie',this)">Indie & Alt</button>
-        <button class="filter-chip" data-filter="classical" onclick="setFilter('classical',this)">Classical</button>
+        <button class="filter-chip active" aria-pressed="true" data-filter="all" onclick="setFilter('all',this)">All Sessions</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="folk" onclick="setFilter('folk',this)">Folk & Americana</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="bluegrass" onclick="setFilter('bluegrass',this)">Bluegrass</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="indie" onclick="setFilter('indie',this)">Indie & Alt</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="classical" onclick="setFilter('classical',this)">Classical</button>
         <div class="filter-divider" aria-hidden="true"></div>
         <select class="sort-select" onchange="setSort(this.value)" aria-label="Sort sessions">
           <option value="newest">Newest First</option>
@@ -1027,7 +1032,7 @@
             <p class="form-status" data-form-status role="alert" hidden></p>
             <p class="form-privacy">We only use what you send to reply and follow up. <a href="/privacy/">Privacy</a></p>
           </form>
-          <p id="sessionConfirm" role="status" style="display:none;font-size:.875rem;color:rgba(245,243,239,.7);margin-top:var(--space-3)">
+          <p id="sessionConfirm" tabindex="-1" style="display:none;font-size:.875rem;color:rgba(245,243,239,.7);margin-top:var(--space-3)">
             Got it. We'll be in touch if it's a good fit.
           </p>
         </div>
@@ -1177,8 +1182,7 @@
 
     function setFilter(val, btn) {
       activeFilter = val;
-      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".filter-chip").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("active", b === btn)));
       renderSessions();
       krmlTrack("watch_filter", { filter: val });
     }
@@ -1230,7 +1234,7 @@
         return `
           <div class="session-card" role="listitem"
                onclick="handleVideoPlay('${session.id}')"
-               onkeydown="if(event.key==='Enter')handleVideoPlay('${session.id}')"
+               onkeydown="if(event.target===this)pressCard(event, this)"
                tabindex="0">
             <div class="session-card-thumb">
               <div class="session-card-thumb-bg thumb--${thumb}"></div>
@@ -1275,7 +1279,7 @@
       scroll.innerHTML = CLIPS.map(clip => `
         <div class="clip-card" role="listitem"
              onclick="handleVideoPlay('${clip.id}')"
-             title="${clip.label}">
+             tabindex="0" onkeydown="pressCard(event, this)">
           <div class="clip-thumb">
             <div class="clip-thumb-bg thumb--${clip.thumb}" style="position:absolute;inset:0"></div>
             <div class="clip-overlay"></div>
@@ -1291,6 +1295,13 @@
     // ============================================================
     // VIDEO PLAY (stub: swap in real embed)
     // ============================================================
+    // Clickable blocks: Enter and Space work like a click
+    function pressCard(e, card) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      card.click();
+    }
+
     function handleVideoPlay(id) {
       krmlTrack("session_video_play", { id });
       // TODO: open video modal or navigate to /watch/[slug]
@@ -1312,6 +1323,7 @@
       submitSiteForm(form, "session_inquiry", () => {
         form.style.display = "none";
         document.getElementById("sessionConfirm").style.display = "block";
+        document.getElementById("sessionConfirm").focus();
         krmlTrack("session_inquiry_submit", {});
       });
     }

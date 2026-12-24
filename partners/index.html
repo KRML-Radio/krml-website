@@ -391,6 +391,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .partners-hero { padding-left: var(--site-pad); padding-right: var(--site-pad); }
@@ -408,6 +410,9 @@
     /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .spotlight-kicker-label.spotlight-kicker-label, .spotlight-kicker-week.spotlight-kicker-week, .spotlight-meta-label.spotlight-meta-label, .section-eyebrow.section-eyebrow, .partner-category.partner-category, .partner-perk.partner-perk, .partner-link.partner-link, .cf-group.cf-group > label) { font-size: 0.75rem; }
     /* contrast */ :is(.section-eyebrow.section-eyebrow, .section-header.section-header > p, .type-desc.type-desc, .partner-desc.partner-desc) { color: var(--color-text-muted, #6B6560); opacity: 1; }
     /* contrast */ :is(.spotlight-kicker-week.spotlight-kicker-week, .spotlight-meta-label.spotlight-meta-label) { color: rgba(245,243,239,0.85); opacity: 1; }
+    /* contrast */ .cf-group :is(input, select, textarea) { border-color: rgba(245,243,239,.7); }
+    /* contrast */ .cf-group :is(input, textarea)::placeholder { color: rgba(245,243,239,.7); opacity: 1; }
+    .cf-group :is(input, select, textarea):focus { border-color: var(--color-gold); outline: 2px solid var(--color-gold); outline-offset: 2px; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -415,7 +420,7 @@
 
   <!-- AUDIO PLAYER -->
   <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>
@@ -708,7 +713,7 @@
         <p class="form-privacy">We only use what you send to reply and follow up. <a href="/privacy/">Privacy</a></p>
       </form>
 
-      <div class="contact-success" id="contact-success">
+      <div class="contact-success" id="contact-success" tabindex="-1">
         <div style="font-size:48px;margin-bottom:16px;">✓</div>
         <h3>We'll be in touch.</h3>
         <p>Usually within 2 business days. No auto-replies. A real person will read this and respond.</p>
@@ -814,13 +819,13 @@
       const catLabel = PARTNER_TYPE_LABELS[p.partnerType] || p.partnerType;
       return `
         <div class="partner-card">
-          <div class="partner-thumb" style="background:${gradient}">${initial}</div>
+          <div class="partner-thumb" aria-hidden="true" style="background:${gradient}">${initial}</div>
           <div class="partner-info">
             <div class="partner-category ${catClass}">${catLabel} · ${p.location}</div>
             <div class="partner-name">${p.name}</div>
             <div class="partner-desc">${p.description}</div>
             ${p.memberPerks && p.memberPerks[0] ? `<div class="partner-perk">Members: ${p.memberPerks[0]}</div>` : ''}
-            ${p.website ? `<a href="${p.website}" class="partner-link" target="_blank" rel="noopener">Website →</a>` : ''}
+            ${p.website ? `<a href="${p.website}" class="partner-link" target="_blank" rel="noopener" aria-label="Website: ${p.name}">Website →</a>` : ''}
           </div>
         </div>
       `;
@@ -832,7 +837,9 @@
       const form = document.getElementById('contact-form-card');
       submitSiteForm(form, 'partner_contact', () => {
         form.style.display = 'none';
-        document.getElementById('contact-success').classList.add('visible');
+        const done = document.getElementById('contact-success');
+        done.classList.add('visible');
+        done.focus();
         krmlTrack('partner_contact_submit', {});
       });
     }

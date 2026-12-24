@@ -1396,6 +1396,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phone menu: small text readable */
+    .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
@@ -1410,7 +1412,7 @@
        GLOBAL AUDIO PLAYER (desktop: rendered before nav as top bar)
   ============================================================ -->
   <div class="audio-player" id="audioPlayer" role="region" aria-label="Live audio player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML 94.7 live">
+    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
       <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <polygon points="5,3 19,12 5,21"/>
       </svg>

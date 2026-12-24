@@ -1135,6 +1135,17 @@ const KRML_NEWSLETTER_ARCHIVE_URL = "https://krml.kit.com/profile";
 // "Submit an event" Google Form (opens in a new tab)
 const KRML_SUBMIT_EVENT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform";
 
+// Phone menu and keyboard: focus goes into the menu when it opens and back to its button when it closes.
+// Runs after the page's own openMobileNav and closeMobileNav.
+function followMenuFocus(e) {
+  const menu = document.getElementById("mobile-overlay");
+  const opener = document.querySelector(".site-nav-menu");
+  if (!menu || !opener) return;
+  const closing = e.type === "keydown" ? e.key === "Escape" : e.target === menu || !!e.target.closest(".mobile-drawer-close");
+  if (e.type === "click" && opener.contains(e.target)) menu.querySelector(".mobile-drawer-close").focus({ preventScroll: true });
+  else if (closing && (menu.contains(document.activeElement) || e.target === menu)) opener.focus({ preventScroll: true });
+}
+
 // Fills every <div data-newsletter-slot> with the Kit signup form.
 // Kit's script replaces each <script data-uid="…"> it finds with the form.
 function mountNewsletterForms(root) {
@@ -1367,13 +1378,13 @@ const KRML_PLAYER_LINES = {
   tap: "Tap to keep listening",
 };
 const KRML_PLAYER_BUTTONS = {
-  idle: "Play KRML 94.7 live",
-  connecting: "Cancel connecting to KRML 94.7",
-  playing: "Stop KRML 94.7 live",
-  error: "Try KRML 94.7 live again",
-  tap: "Keep listening to KRML 94.7 live",
+  idle: "Play KRML",
+  connecting: "Pause KRML",
+  playing: "Pause KRML",
+  error: "Play KRML",
+  tap: "Play KRML",
 };
-// What screen readers hear when the state changes
+// Screen readers hear one of two names for the bar's button: Play KRML or Pause KRML. This says what happened
 const KRML_PLAYER_NEWS = {
   idle: "Stopped",
   connecting: "Connecting",
@@ -2062,6 +2073,8 @@ if (typeof window !== "undefined") {
   window.getAddToCalendarHTML = getAddToCalendarHTML;
   window.downloadEventICS = downloadEventICS;
   window.mountNewsletterForms = mountNewsletterForms;
+  document.addEventListener("click", followMenuFocus);
+  document.addEventListener("keydown", followMenuFocus);
   window.showNewsletterPrompt = showNewsletterPrompt;
   window.submitSiteForm = submitSiteForm;
 }
