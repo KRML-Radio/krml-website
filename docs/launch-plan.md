@@ -58,7 +58,7 @@ WordPress keeps publishing until the switch, so bring the latest posts and pages
 5. After the switch WordPress no longer answers at krml.com. If it stays reachable elsewhere, the
    import takes `--wp-url <its new address>`.
 
-### 1.4 Confirm with Craig before launch
+### 1.4 Confirm with the station before launch
 Not changed on the site yet. Correct or remove whatever turns out not to be true.
 - [ ] **Partners:** Post Ranch Inn and Carmel Valley Ranch aren't on krml.com's partners page. Are they partners?
       Also their perks, the 15% Sunset Center discount and the "KRML Partner" labels on Events.
@@ -76,9 +76,8 @@ Not changed on the site yet. Correct or remove whatever turns out not to be true
       open? Hidden by the same switch.
 - [ ] **The five Sessions** (Sara Watkins, Del McCoury Band, Del McCoury solo, The Bird and The Bee, Monterey
       Symphony): did they happen, and where are the videos? None has one. Hidden by `sessions` in `KRML_CONFIRMED`.
-- [ ] **Member quotes:** Craig said on 2026-12-17 that all six are real. Aaron K. mentions a Del McCoury session and
-      Carmen L. mentions Rosa's playlists from Made Here, a show and host not found on krml.com. Can both stay as
-      they are? All six are hidden on /membership/ until then.
+- [ ] **Member quotes:** two of the six mention a session or show that isn't confirmed. Can they stay as they are? All six
+      are hidden on /membership/ until then.
 
 ## 2. Preview host for pull requests (optional, recommended)
 GitHub Pages only serves `main`. To look at a pull request before merging, connect a preview
@@ -175,6 +174,7 @@ Then by hand, on a phone and a laptop:
   once. Do it on the homepage, /listen/ and a blog post, on an iPhone (Safari) and an Android phone too.
 - Keep it playing: press play, open five pages (Listen Live and a blog post too), go back and forward, pause on
   a later page, play again and refresh. Then lock the phone for a minute. Must be done on a real iPhone.
+  (Playing through five pages, the screen lock and switching apps passed on an iPhone on 2026-12-23. Repeat on krml.com.)
 - Two tabs: play in one, open another, and pause, play and change the volume from it. Close the tab with the sound: the
   other goes on, or shows "Tap to keep listening". Do it in Safari on a Mac and an iPhone too.
 - One form (e.g. the news tip, marked TEST) arrives at craig@krml.com.

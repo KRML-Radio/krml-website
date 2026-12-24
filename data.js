@@ -1364,6 +1364,8 @@ if (typeof document !== "undefined") {
 // Markup: [data-krml-play] button, [data-player-icon] its svg, [data-play-label] its text if it has any,
 // [data-player-line] the bar's text line, [data-player-show] the small line above it on some pages,
 // [data-player-live] LIVE badges. Pages can also listen for the "krml:player" event.
+// false: every link is a normal page load again, which stops the music, and each tab plays by itself (decision 0011)
+const KRML_KEEP_PLAYING = true;
 const KRML_STREAM_URL = "https://live.amperwave.net/direct/krml-krmlamaac-ibc1";
 const KRML_SONG_URL = "https://api-nowplaying.amperwave.net/api/v1/prtplus/nowplaying/1/2225/nowplaying.json";
 const KRML_SONG_EVERY_MS = 30000;
@@ -1608,7 +1610,7 @@ function tellTabs() {
 }
 
 function joinKrmlTabs() {
-  if (typeof BroadcastChannel !== "function" || !navigator.locks) return;
+  if (!KRML_KEEP_PLAYING || typeof BroadcastChannel !== "function" || !navigator.locks) return;
   try {
     krmlTabs.channel = new BroadcastChannel("krml-tabs");
     krmlTabs.channel.onmessage = e => hearKrmlTab(e.data);
@@ -1981,6 +1983,7 @@ function followLink(e) {
   const playing = krmlPlayerActive();
   if (!KRML_OWNER && !playing) return;                   // nothing playing: a normal page load
   const isPage = url.origin === location.origin && /(\/|\.html|\/[^/.]*)$/.test(url.pathname);
+  if (!KRML_KEEP_PLAYING && isPage) return;              // turned off: a normal page load
   if (!KRML_OWNER && url.hash && isPage && isSamePage(url, location)) return; // a #section on the owner page
   if (KRML_OWNER && !playing && !(url.hash && isPage && isSamePage(url, location))) {
     setLinkTarget(a, "_top");                            // stopped: go back to normal page loads

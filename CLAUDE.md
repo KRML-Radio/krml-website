@@ -101,8 +101,8 @@ Sections (in order):
 - The Listen Live schedule is built from `shows` in `data.js` (`getShowsOnDay`), the same list as Shows & DJs.
   Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
   empty, with the line "Between shows, it's KRML music."
-- Claims still waiting for an answer from Craig are listed in `docs/launch-plan.md` (1.4). The member quotes on
-  /membership/ are real (Craig, 2026-12-17) but stay `hidden` until that list is done.
+- Claims still waiting for an answer from the station are listed in `docs/launch-plan.md` (1.4). The member quotes on
+  /membership/ are real but stay `hidden` until that list is done.
 - `rightNowItems` is empty until the station writes real ones. `advertiserOfTheWeek` is `null` unless there is
   an advertiser this week, and goes back to `null` when the week is over.
 
@@ -178,6 +178,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   to another website with `location`: use a link, which opens in a new tab while playing.
 - `krmlPlayer` works the same in the frame. Follow `krml:player` for the state, never read the audio element.
 - Every new page needs `data.js`, or the music stops when someone opens it.
+- `KRML_KEEP_PLAYING = false` in `data.js` turns this and the sharing between tabs off.
 - After changing links, history, the player or Umami, test back, forward, refresh and pause on a later page.
 
 ### One KRML across open tabs (decision 0012)

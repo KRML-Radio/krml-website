@@ -6,6 +6,7 @@
 ## Context
 Every page is a full page load, so the music stopped at every link. The site has no framework or build
 step, and each page has its own inline scripts, so swapping page contents in one document would clash.
+A radio station's site should keep playing while people read, check events or shop.
 
 ## Decision
 While KRML plays, the page where play was pressed stays open and owns the audio. The next krml.com pages
@@ -21,6 +22,19 @@ load in one full-window frame above it (`KEEP PLAYING BETWEEN PAGES` in `data.js
 - Umami in the frame counts that page. The owner doesn't count address changes, only its own return.
 - Several open tabs share one player: see decision 0012.
 - If a page isn't ready within 15 seconds, or isn't ours, it loads normally and the music stops.
+
+## Browser limits
+- Nothing plays until someone presses play. A new tab, or a page after a refresh, needs a press of its own.
+- A tab nobody has clicked in usually can't take over the sound by itself. It shows "Tap to keep listening".
+- Pausing disconnects from the stream, so play always starts at the live moment. Because of that, playing again from a
+  phone's lock screen may not work. Open the page and press play there.
+- iPhones don't let a page set the volume.
+- A phone may stop a page in the background, for example when it is short of memory.
+
+## Turning it off
+Set `KRML_KEEP_PLAYING` to `false` in `data.js` (just above `KRML_STREAM_URL`) and merge it through a pull request.
+The player stays on every page, but every link is a normal page load again, which stops the music, and each tab plays by
+itself. Pages already open change after a refresh.
 
 ## Consequences
 - A refresh stops the music, and so does leaving krml.com in the same tab.
