@@ -53,9 +53,32 @@ WordPress keeps publishing until the switch, so bring the latest posts and pages
    Any difference in the FCC notice must be copied over exactly before switching. The accessibility
    statement has one expected difference: the contact email is eng@krml.com here and jasmine@krml.com on
    WordPress. The script reports it and exits 1; anything else it lists must be copied over.
-3. Open a pull request with the result and let it merge.
-4. After the switch WordPress no longer answers at krml.com. If it stays reachable elsewhere, the
+3. Finish the list in 1.4, and compare the show times in `data.js` with https://krml.com/krml-calendar/ once more.
+4. Open a pull request with the result and let it merge.
+5. After the switch WordPress no longer answers at krml.com. If it stays reachable elsewhere, the
    import takes `--wp-url <its new address>`.
+
+### 1.4 Confirm with Craig before launch
+Not changed on the site yet. Correct or remove whatever turns out not to be true.
+- [ ] **Partners:** Post Ranch Inn and Carmel Valley Ranch aren't on krml.com's partners page. Are they partners?
+      Also their perks, the 15% Sunset Center discount and the "KRML Partner" labels on Events.
+- [ ] **Membership:** "About half our members are former Monterey Bay residents", the member playlists and the
+      yearly gathering.
+- [ ] **How Sessions work:** "since 2022", "one or two a month" and members seeing them 48 hours early.
+- [ ] **Shop:** "Organic cotton, heavy ceramic, hand-finished", "Ships from Monterey Bay", "We don't restock" and
+      "DJ designed".
+- [ ] **Smaller promises:** hotel page "updated daily", submissions read "within 24 hours", partner replies "within
+      2 business days".
+- [ ] **"Innovation on the Edge":** listed as coming soon, but not on krml.com.
+- [ ] **Mobile app:** krml.com mentions "our new App". Is it out, and where do people get it? Hidden by
+      `otherWaysToListen` in `KRML_CONFIRMED` (top of `data.js`).
+- [ ] **Alexa / Sonos:** krml.com mentions Alexa, Google and Siri, but not Sonos or TuneIn. What should people say or
+      open? Hidden by the same switch.
+- [ ] **The five Sessions** (Sara Watkins, Del McCoury Band, Del McCoury solo, The Bird and The Bee, Monterey
+      Symphony): did they happen, and where are the videos? None has one. Hidden by `sessions` in `KRML_CONFIRMED`.
+- [ ] **Member quotes:** Craig said on 2026-12-17 that all six are real. Aaron K. mentions a Del McCoury session and
+      Carmen L. mentions Rosa's playlists from Made Here, a show and host not found on krml.com. Can both stay as
+      they are? All six are hidden on /membership/ until then.
 
 ## 2. Preview host for pull requests (optional, recommended)
 GitHub Pages only serves `main`. To look at a pull request before merging, connect a preview

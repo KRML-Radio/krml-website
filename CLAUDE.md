@@ -25,7 +25,7 @@ Every homepage section drives one of: **Listen · Watch · Go · Join · Shop ·
 ```
 krml.com/
 ├── index.html               # Homepage — Cultural OS, Right Now feed, all major sections
-├── data.js                  # Mock data (except events) + utilities + events feed loader
+├── data.js                  # Shows, people, shop, membership, partners + utilities + events feed loader
 ├── manifest.json            # PWA manifest
 ├── sw.js                    # Service worker — offline fallback for dead zones
 ├── stay/
@@ -82,17 +82,32 @@ Sections (in order):
 1. **GlobalAudioPlayer** — sticky bottom (mobile) / top bar (desktop). Live (see Live player).
 2. **Navigation** — sticky, backdrop-blur, links to all primary routes
 3. **RightNowHero** — P1/P2/P3 urgency-tiered feed, low-energy mode banner
-4. **FeaturedSession** — video placeholder + artist/event CTAs
+4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
-7. **TakeKRMLWithYou** — Listen Anywhere, Playlist, PWA install
+7. **TakeKRMLWithYou** — Listen Anywhere, PWA install
 8. **MerchDrop** — Single featured drop, editorial framing
 9. **MembershipCards** — Two tiers, emotional framing first
 10. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
 11. **Footer**
 
+### Real content only
+- Never add sample or invented shows, hosts, events, playlists, numbers, quotes or activity, not even as a
+  placeholder. Leave the list empty: pages hide an empty block or show a short honest message.
+- `KRML_CONFIRMED` at the top of `data.js` hides what KRML hasn't confirmed yet: `sessions` (homepage, /watch/,
+  Shows & DJs) and `otherWaysToListen` (Mobile App and Alexa / Sonos on Listen Live). Change `false` to `true` to
+  bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
+  message shown until then with `data-until-confirmed="name"`.
+- The Listen Live schedule is built from `shows` in `data.js` (`getShowsOnDay`), the same list as Shows & DJs.
+  Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
+  empty, with the line "Between shows, it's KRML music."
+- Claims still waiting for an answer from Craig are listed in `docs/launch-plan.md` (1.4). The member quotes on
+  /membership/ are real (Craig, 2026-12-17) but stay `hidden` until that list is done.
+- `rightNowItems` is empty until the station writes real ones. `advertiserOfTheWeek` is `null` unless there is
+  an advertiser this week, and goes back to `null` when the week is over.
+
 ### `data.js` — Content Models + Utilities
-All mock data lives here **except events**. CMS-ready schemas for:
+All content lives here **except events**. CMS-ready schemas for:
 - `shows` · `djs` · `artists` · `venues`
 - `sessions` · `rightNowItems` · `merchDrops`
 - `membershipTiers` · `partners`
@@ -103,6 +118,8 @@ Key utilities exported to `window`:
 - `getActiveRightNowItems(items)` — filters expired
 - `sortRightNow(items)` — P1 → P2 → P3, then by timestamp
 - `isLowEnergyMode(items)` — true if no editorial update in 3h
+- `getShowsOnDay(dayName)` — the shows and features on air that day, earliest first
+- `formatAirTime(time)` — "17:00" as "5pm"
 - `getUrgencyLabel(tier)` — "Now" / "Today" / "This Week"
 - `formatEventTime(isoString)` — "Fri May 15 · 7:30pm"
 - `loadEvents()` — fetches the Content-Sheet events feed once per page; resolves to `KRML_DATA.events` (empty on failure, never sample events)
@@ -221,7 +238,7 @@ Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no pat
 ### `culture/index.html` — SEO Archive
 - Location tabs: All · Monterey · Carmel · Big Sur · Pacific Grove · Marina
 - Type filters: Events · Sessions · DJ Picks · Surf · Notes
-- Paginated archive grid
+- Paginated archive grid of passed `rightNowItems`. While there are none, a short message shows and the tabs and filters are hidden
 - Reads location from `/culture/?location=carmel` (404.html forwards old `/culture/carmel/archives` links)
 
 ### `sw.js` — Service Worker
@@ -240,7 +257,7 @@ Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no pat
 
 **Low-energy mode** (no editorial update in 3h):
 - Feed mix shifts to 40% evergreen / 30% upcoming events / 20% automated / 10% highlights
-- Banner: "Still happening around the Bay · Last updated Xh ago"
+- Banner: "Still happening around the Bay". Don't show an update time unless it is the real one
 - Should feel intentional, not stale.
 
 **Expired items** leave the homepage but persist in `/culture/?location=[location]`.
@@ -288,7 +305,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `player_membership_click` · `drawer_membership_click`
-- `not_found_listen_click` · `vibe_listen_click` · `takewithyou_playlist` · `pwa_install`
+- `not_found_listen_click` · `vibe_listen_click` · `pwa_install`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
@@ -300,7 +317,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 
 1. **All CSS in `<style>` blocks** at the top of each HTML file, organized by section
 2. **All JS in `<script>` blocks** at the bottom of each HTML file
-3. **Mock data in `data.js`** — this is the CMS layer, edit content here (events come from the Content-Sheet feed instead)
+3. **Content in `data.js`** — this is the CMS layer, edit content here (events come from the Content-Sheet feed instead). Real content only
 4. **Images go in the repository root** alongside HTML files
 5. **Maintain the design system** — use CSS variables, do not hardcode colors
 6. **Responsive breakpoints:** 640px, 768px, 1024px (mobile-first)

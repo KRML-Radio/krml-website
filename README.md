@@ -37,7 +37,9 @@ then open http://localhost:8000. Any static file server works; pages use root pa
 
 - **Events:** add or change rows in the Content-Sheet and set Status to *Published* (or
   *Cancelled*). The site picks them up on the next page load. Don't edit events in `data.js`.
-- **Everything else:** `data.js`.
+- **Everything else:** `data.js`. Real, confirmed content only. `KRML_CONFIRMED` at the top hides what KRML
+  still has to confirm (Sessions, and the Mobile App and Alexa / Sonos options): change `false` to `true` to
+  bring one back.
 - **Newsletter:** Bay Notes runs on Kit. The form id and archive link are constants at the top of
   the newsletter section in `data.js`.
 - **Blog posts:** written in WordPress until the switch. To bring new or edited posts over, run

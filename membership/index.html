@@ -281,12 +281,6 @@
     }
     .pricing-card--featured:hover{box-shadow:0 8px 32px rgba(201,166,107,.2)}
 
-    .pricing-card-badge{
-      position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-      background:var(--color-gold);color:var(--color-charcoal);
-      font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-      padding:4px 12px;border-radius:999px;white-space:nowrap;
-    }
     .pricing-card-name{
       font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-1);
     }
@@ -578,6 +572,7 @@
     }
     .faq-q{
       display:flex;justify-content:space-between;align-items:center;
+      width:100%;text-align:left;
       padding:var(--space-3);cursor:pointer;
       font-size:.9375rem;font-weight:600;
       transition:background var(--transition);
@@ -811,7 +806,7 @@
     .pricing-section, .archive-section, .meaning-section, .perks-section, .faq-section, .final-cta { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .pricing-section, .archive-section, .meaning-section, .perks-section, .faq-section, .final-cta { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     @media (max-width: 479px) { .ladder-step { padding: 0 var(--space-2, 8px); } .ladder-step-name { font-size: 1rem; } }
-    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .ladder-eyebrow.ladder-eyebrow, .ladder-step-job.ladder-step-job, .pricing-eyebrow.pricing-eyebrow, .pricing-save-pill.pricing-save-pill, .pricing-check.pricing-check, .pricing-card-badge.pricing-card-badge, .pricing-card-requires.pricing-card-requires, .archive-eyebrow.archive-eyebrow, .meaning-label.meaning-label, .perk-tier.perk-tier) { font-size: 0.75rem; }
+    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .ladder-eyebrow.ladder-eyebrow, .ladder-step-job.ladder-step-job, .pricing-eyebrow.pricing-eyebrow, .pricing-save-pill.pricing-save-pill, .pricing-check.pricing-check, .pricing-card-requires.pricing-card-requires, .archive-eyebrow.archive-eyebrow, .meaning-label.meaning-label, .perk-tier.perk-tier) { font-size: 0.75rem; }
     /* contrast */ :is(.pricing-card-requires.pricing-card-requires, .pricing-card-emotional.pricing-card-emotional, .pricing-card-interval.pricing-card-interval, .pricing-card-fine.pricing-card-fine) { color: rgba(245,243,239,0.85); opacity: 1; }
     .pricing-card--curator.pricing-card--curator :is(.pricing-card-emotional, .pricing-card-interval, .pricing-card-fine, .pricing-card-requires) { color: rgba(245,243,239,0.85); }
     /* PAGE LAYOUT END */
@@ -1085,7 +1080,7 @@
   </section>
 
   <!-- MEMBER VOICES -->
-  <!-- Testimonials hidden during design revisions; restore after redesign. (Remove the "hidden" attribute on the next line.) -->
+  <!-- Member quotes: real, but keep them hidden until the check in docs/launch-plan.md (1.4) is done. Then remove the "hidden" attribute on the next line. -->
   <section class="voices-section" aria-labelledby="voices-title" hidden>
     <div class="container">
       <div class="voices-header">
@@ -1239,7 +1234,6 @@
         const annualNote = "Billed annually as $" + (tier.price * 10) + "/yr (2 months free)";
 
         return '<div class="pricing-card' + (isFeatured ? ' pricing-card--featured' : '') + '">'
-          + (isFeatured ? '<div class="pricing-card-badge">Most Popular</div>' : '')
           + '<div class="pricing-card-name">' + tier.name + '</div>'
           + '<div class="pricing-card-emotional">' + tier.emotionalJob + '</div>'
           + '<div class="pricing-card-price"><sup>$</sup>' + price + '</div>'

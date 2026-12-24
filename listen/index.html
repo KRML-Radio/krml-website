@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Listen Live | KRML 94.7 Monterey Bay</title>
-  <meta name="description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find your show, DJs and playlists.">
+  <meta name="description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find your show.">
   <!-- Search and sharing -->
   <link rel="canonical" href="https://krml.com/listen/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KRML 94.7">
   <meta property="og:title" content="Listen Live | KRML 94.7 Monterey Bay">
-  <meta property="og:description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find your show, DJs and playlists.">
+  <meta property="og:description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find your show.">
   <meta property="og:url" content="https://krml.com/listen/">
   <meta property="og:image" content="https://krml.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Listen Live | KRML 94.7 Monterey Bay">
-  <meta name="twitter:description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find your show, DJs and playlists.">
+  <meta name="twitter:description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find your show.">
   <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
@@ -366,11 +366,8 @@
       font-family: var(--font-serif); font-size: .5rem; letter-spacing: .04em;
       color: rgba(245,243,239,.7); text-align: center;
     }
-    .schedule-show-cover--coastal { background: linear-gradient(135deg, #0f2830, #2F5D62); }
-    .schedule-show-cover--sheroes { background: linear-gradient(135deg, #3d1f3d, #6b3f6b); }
-    .schedule-show-cover--made { background: linear-gradient(135deg, #2f2418, #6b5030); }
-    .schedule-show-cover--lst { background: linear-gradient(135deg, #1a2f1a, #4a6b3a); }
-    .schedule-show-cover--afternoon { background: linear-gradient(135deg, #1a2028, #3a4a6b); }
+    .schedule-show-cover--show { background: linear-gradient(135deg, #0f2830, #2F5D62); }
+    .schedule-show-cover--feature { background: linear-gradient(135deg, #1a2028, #3a4a6b); }
     .schedule-show-info { flex: 1; min-width: 0; }
     .schedule-show-name {
       font-family: var(--font-serif); font-size: .9375rem; margin-bottom: 2px;
@@ -406,10 +403,7 @@
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
-    .dj-photo--lucia  { background: linear-gradient(160deg, #3d1f3d 0%, #8a4a8a 100%); }
-    .dj-photo--pete   { background: linear-gradient(160deg, #1a2f1a 0%, #4a7a3a 100%); }
-    .dj-photo--rosa   { background: linear-gradient(160deg, #2f2418 0%, #8a6a40 100%); }
-    .dj-photo--sam    { background: linear-gradient(160deg, #0f2830 0%, #3a7a80 100%); }
+    .dj-photo { background: linear-gradient(160deg, #0f2830 0%, #3a7a80 100%); }
     .dj-initials {
       font-family: var(--font-serif); font-size: 2.5rem; letter-spacing: .05em;
       color: rgba(245,243,239,.7);
@@ -418,14 +412,6 @@
     .dj-photo-img {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: top;
-    }
-    .dj-on-air-badge {
-      position: absolute; top: var(--space-2); right: var(--space-2);
-      display: flex; align-items: center; gap: 4px;
-      background: rgba(31,31,31,.85); border-radius: 999px;
-      font-size: .5625rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      color: var(--color-gold); padding: 3px 7px;
-      backdrop-filter: blur(4px);
     }
     .dj-body { padding: var(--space-3); }
     .dj-name { font-family: var(--font-serif); font-size: 1rem; margin-bottom: 2px; }
@@ -450,10 +436,7 @@
     }
     .show-card-bg { position: absolute; inset: 0; transition: transform 400ms ease; }
     .show-card:hover .show-card-bg { transform: scale(1.04); }
-    .show-card--coastal .show-card-bg { background: linear-gradient(160deg, #0f2830, #2F5D62); }
-    .show-card--sheroes .show-card-bg { background: linear-gradient(160deg, #3d1f3d, #6b3f6b); }
-    .show-card--made    .show-card-bg { background: linear-gradient(160deg, #2f2418, #6b5030); }
-    .show-card--lst     .show-card-bg { background: linear-gradient(160deg, #1a2f1a, #4a6b3a); }
+    .show-card-bg { background: linear-gradient(160deg, #0f2830, #2F5D62); }
     .show-card-overlay {
       position: absolute; inset: 0;
       background: linear-gradient(to top, rgba(15,20,25,.92) 0%, rgba(15,20,25,.15) 60%);
@@ -469,39 +452,6 @@
     }
     .show-card-host { font-size: .75rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-1); }
     .show-card-time { font-size: .75rem; color: rgba(245,243,239,.7); }
-
-    /* ============================================================
-       PLAYLISTS
-    ============================================================ */
-    .playlists-section { background: var(--color-fog); }
-    .playlists-grid { display: grid; gap: var(--space-3); }
-    @media (min-width: 640px) { .playlists-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 1024px) { .playlists-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .playlist-card {
-      background: var(--color-sand); border: 1px solid var(--color-border);
-      border-radius: var(--radius-md); padding: var(--space-3);
-      display: flex; gap: var(--space-3); align-items: flex-start;
-      transition: border-color var(--transition), box-shadow var(--transition);
-      cursor: pointer;
-    }
-    .playlist-card:hover { border-color: var(--color-ocean); box-shadow: 0 4px 16px rgba(47,93,98,.1); }
-    .playlist-cover {
-      width: 60px; height: 60px; border-radius: var(--radius-sm); flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem;
-    }
-    .playlist-cover--coast   { background: linear-gradient(135deg, #0f2830, #2F5D62); }
-    .playlist-cover--sunday  { background: linear-gradient(135deg, #3d1f3d, #8a4a8a); }
-    .playlist-cover--big-sur { background: linear-gradient(135deg, #1a2f1a, #4a7a3a); }
-    .playlist-cover--harvest { background: linear-gradient(135deg, #2f2418, #8a6a40); }
-    .playlist-cover--fog     { background: linear-gradient(135deg, #1a2028, #3a4a6b); }
-    .playlist-cover--gold    { background: linear-gradient(135deg, #4a3010, #c9a66b); }
-    .playlist-info { flex: 1; min-width: 0; }
-    .playlist-name { font-family: var(--font-serif); font-size: .9375rem; margin-bottom: 3px; }
-    .playlist-curator { font-size: .75rem; color: var(--color-text-muted); margin-bottom: 4px; }
-    .playlist-meta { font-size: .75rem; color: var(--color-text-muted); }
-    .playlist-meta span { color: var(--color-ocean); font-weight: 600; }
 
     /* ============================================================
        TAKE WITH YOU CTA strip
@@ -719,6 +669,8 @@
     .section { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .section { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     @media (max-width: 639px) { .shows-grid { grid-template-columns: 1fr 1fr; } .show-card { aspect-ratio: 4/5; } }
+    .schedule-note { margin-top: var(--space-3, 16px); font-size: .875rem; color: var(--color-text-muted); }
+    [data-when-confirmed][hidden] { display: none; }
     .shows-more { margin-top: var(--space-4, 24px); } .shows-more .section-header__link { display: inline-flex; }
     /* min 12px */ :is(.live-hero-eyebrow.live-hero-eyebrow, .live-now-label.live-now-label, .current-show-label.current-show-label, .next-up-label.next-up-label, .schedule-live-pill.schedule-live-pill, .schedule-show-cover.schedule-show-cover > span, .schedule-tag.schedule-tag, .show-card-label.show-card-label) { font-size: 0.75rem; }
     /* PAGE LAYOUT END */
@@ -871,8 +823,8 @@
               </div>
             </div>
 
-            <!-- Stream options -->
-            <div class="stream-options">
+            <!-- Stream options: hidden until KRML confirms them (KRML_CONFIRMED in data.js) -->
+            <div class="stream-options" data-when-confirmed="otherWaysToListen" hidden>
               <button class="stream-btn active" onclick="selectStream('web', this)">Web Player</button>
               <button class="stream-btn" onclick="selectStream('mobile', this)">Mobile App</button>
               <button class="stream-btn" onclick="selectStream('alexa', this)">Alexa / Sonos</button>
@@ -904,6 +856,7 @@
       </div>
       <div class="schedule-day-tabs" role="tablist" id="dayTabs"></div>
       <div class="schedule-list" id="scheduleList" role="list"></div>
+      <p class="schedule-note">Between shows, it's KRML music. All times are Pacific.</p>
     </div>
   </section>
 
@@ -929,19 +882,6 @@
         <h2 class="section-header__title" id="djs-title">The DJs</h2>
       </div>
       <div class="djs-grid" id="djsGrid" role="list"></div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       PLAYLISTS
-  ============================================================ -->
-  <section class="section playlists-section" aria-labelledby="playlists-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-header__title" id="playlists-title">Playlists</h2>
-        <span class="section-header__link" style="color:var(--color-text-muted);font-style:italic;font-weight:400">Curated by KRML DJs</span>
-      </div>
-      <div class="playlists-grid" id="playlistsGrid" role="list"></div>
     </div>
   </section>
 
@@ -1026,65 +966,21 @@
   <script src="/data.js"></script>
   <script>
     // ============================================================
-    // SCHEDULE DATA
-    // Full weekly schedule: keyed by day index (0=Sun)
+    // SCHEDULE: built from the shows list in data.js, the same list as Shows & DJs
     // ============================================================
-    const SCHEDULE = {
-      1: [ // Monday
-        { time: "12:00am", end: "5:00am", show: "Overnight Mix", dj: "Auto", tags: ["ambient","overnight"], cover: "afternoon", live: false },
-        { time: "7:00am",  end: "10:00am", show: "Coastal Mornings", dj: "Sam Tidewell", tags: ["morning","folk","ambient"], cover: "coastal", live: true },
-        { time: "10:00am", end: "12:00pm", show: "Made Here", dj: "Rosa Nakamura", tags: ["local","discovery"], cover: "made", live: false },
-        { time: "12:00pm", end: "3:00pm",  show: "Afternoon Drive", dj: "Auto", tags: ["mixed","daytime"], cover: "afternoon", live: false },
-        { time: "3:00pm",  end: "7:00pm",  show: "Drive Time", dj: "Auto", tags: ["drive","rock","classic"], cover: "afternoon", live: false },
-        { time: "7:00pm",  end: "12:00am", show: "Evening Mix", dj: "Auto", tags: ["evening","jazz","soul"], cover: "lst", live: false }
-      ],
-      2: [ // Tuesday
-        { time: "7:00am",  end: "10:00am", show: "Coastal Mornings", dj: "Sam Tidewell", tags: ["morning","folk"], cover: "coastal", live: false },
-        { time: "10:00am", end: "2:00pm",  show: "Midday", dj: "Auto", tags: ["mixed"], cover: "afternoon", live: false },
-        { time: "2:00pm",  end: "6:00pm",  show: "Afternoon", dj: "Auto", tags: ["rock","classic"], cover: "afternoon", live: false },
-        { time: "6:00pm",  end: "10:00pm", show: "Evening", dj: "Auto", tags: ["evening"], cover: "lst", live: false }
-      ],
-      3: [ // Wednesday
-        { time: "7:00am",  end: "10:00am", show: "Coastal Mornings", dj: "Sam Tidewell", tags: ["morning","folk"], cover: "coastal", live: false },
-        { time: "6:00pm",  end: "8:00pm",  show: "Made Here", dj: "Rosa Nakamura", tags: ["local","makers","food"], cover: "made", live: false },
-        { time: "8:00pm",  end: "12:00am", show: "Evening Mix", dj: "Auto", tags: ["evening"], cover: "lst", live: false }
-      ],
-      4: [ // Thursday
-        { time: "7:00am",  end: "10:00am", show: "Coastal Mornings", dj: "Sam Tidewell", tags: ["morning"], cover: "coastal", live: false },
-        { time: "10:00am", end: "6:00pm",  show: "Daytime Mix", dj: "Auto", tags: ["mixed"], cover: "afternoon", live: false },
-        { time: "6:00pm",  end: "12:00am", show: "Evening", dj: "Auto", tags: ["evening"], cover: "lst", live: false }
-      ],
-      5: [ // Friday
-        { time: "7:00am",  end: "10:00am", show: "Coastal Mornings", dj: "Sam Tidewell", tags: ["morning"], cover: "coastal", live: false },
-        { time: "10:00am", end: "6:00pm",  show: "Friday Mix", dj: "Auto", tags: ["mixed","upbeat"], cover: "afternoon", live: false },
-        { time: "8:00pm",  end: "11:00pm", show: "Long Strange Trip", dj: "Pete Holloway", tags: ["psychedelic","jam","late-night"], cover: "lst", live: false }
-      ],
-      6: [ // Saturday
-        { time: "8:00am",  end: "10:00am", show: "Weekend Morning", dj: "Auto", tags: ["morning","easy"], cover: "coastal", live: false },
-        { time: "10:00am", end: "2:00pm",  show: "Sheroes", dj: "Lucía Reyes", tags: ["feminist","soul","rock"], cover: "sheroes", live: false },
-        { time: "2:00pm",  end: "8:00pm",  show: "Saturday Afternoon", dj: "Auto", tags: ["mixed"], cover: "afternoon", live: false },
-        { time: "8:00pm",  end: "12:00am", show: "Evening Mix", dj: "Auto", tags: ["evening"], cover: "lst", live: false }
-      ],
-      0: [ // Sunday
-        { time: "9:00am",  end: "12:00pm", show: "Sunday Morning", dj: "Auto", tags: ["folk","ambient","easy"], cover: "coastal", live: false },
-        { time: "12:00pm", end: "6:00pm",  show: "Sunday Afternoon", dj: "Auto", tags: ["americana","mixed"], cover: "made", live: false },
-        { time: "6:00pm",  end: "10:00pm", show: "Sunday Evening", dj: "Auto", tags: ["jazz","soul"], cover: "lst", live: false }
-      ]
-    };
-
     const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
     const DAYS_FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    let activeDay = new Date().getDay();
+    const TODAY = DAYS.indexOf(pacificParts(new Date()).weekday); // the station's day, wherever the listener is
+    let activeDay = TODAY;
 
     function renderDayTabs() {
       const tabs = document.getElementById("dayTabs");
-      const today = new Date().getDay();
       tabs.innerHTML = DAYS.map((d, i) => `
         <button class="day-tab ${i === activeDay ? "active" : ""}"
                 data-day="${i}"
                 onclick="selectDay(${i}, this)"
                 role="tab" aria-selected="${i === activeDay}">
-          ${d}${i === today ? " · Today" : ""}
+          ${d}${i === TODAY ? " · Today" : ""}
         </button>
       `).join("");
     }
@@ -1101,29 +997,30 @@
       krmlTrack("schedule_day_select", { day: DAYS[day] });
     }
 
-    function renderSchedule() {
-      const list = document.getElementById("scheduleList");
-      const items = SCHEDULE[activeDay] || [];
-      const today = new Date().getDay();
-      const nowHour = new Date().getHours();
+    // Up to two capital letters for the square: "Pub Talk" -> "PT"
+    function showInitials(name) {
+      return (name.match(/\b[A-Z]/g) || [name[0]]).slice(0, 2).join("");
+    }
 
-      list.innerHTML = items.map((item, idx) => {
-        const startHour = parseInt(item.time);
+    function renderSchedule() {
+      document.getElementById("scheduleList").innerHTML = getShowsOnDay(DAYS_FULL[activeDay]).map(({ show, start, end, note }) => {
+        const host = KRML_DATA.djs.find(d => show.hostIds.includes(d.id));
+        const line = [host ? "with " + host.name : "", note].filter(Boolean).join(" · ");
         return `
           <div class="schedule-item" role="listitem"
-               onclick="krmlTrack('schedule_item_click', {show:'${item.show}'})">
+               onclick="krmlTrack('schedule_item_click', {show:'${show.id}'})">
             <div class="schedule-time">
-              <strong>${item.time}</strong>
-              <span>–${item.end}</span>
+              <strong>${formatAirTime(start)}</strong>
+              <span>–${formatAirTime(end)}</span>
             </div>
-            <div class="schedule-show-cover schedule-show-cover--${item.cover}">
-              <span aria-hidden="true" style="font-family:var(--font-serif);font-size:.875rem;color:var(--color-sand);text-align:center">${item.show.split(" ").slice(0,2).map(w => w[0]).join("")}</span>
+            <div class="schedule-show-cover schedule-show-cover--${show.type === "show" ? "show" : "feature"}">
+              <span aria-hidden="true" style="font-family:var(--font-serif);font-size:.875rem;color:var(--color-sand);text-align:center">${showInitials(show.name)}</span>
             </div>
             <div class="schedule-show-info">
-              <div class="schedule-show-name">${item.show}</div>
-              <div class="schedule-show-dj">${item.dj === "Auto" ? "KRML Programming" : "with " + item.dj}</div>
+              <div class="schedule-show-name">${escapeHTML(show.name)}</div>
+              ${line ? `<div class="schedule-show-dj">${escapeHTML(line)}</div>` : ""}
               <div class="schedule-show-tags">
-                ${item.tags.map(t => `<span class="schedule-tag">${t}</span>`).join("")}
+                ${show.vibeTags.slice(0, 3).map(t => `<span class="schedule-tag">${t}</span>`).join("")}
               </div>
             </div>
           </div>
@@ -1136,14 +1033,12 @@
     // ============================================================
     function renderShows() {
       const grid = document.getElementById("showsGrid");
-      const modifiers = { "sheroes":"sheroes", "long-strange-trip":"lst", "made-here":"made", "coastal-mornings":"coastal" };
       // Four shows here; the full list is on Shows & DJs
       grid.innerHTML = KRML_DATA.shows.slice(0, 4).map(show => {
-        const mod = modifiers[show.id] || "coastal";
         const dj = KRML_DATA.djs.find(d => show.hostIds.includes(d.id));
         const airTime = show.airTimes[0];
         return `
-          <div class="show-card show-card--${mod}" role="listitem"
+          <div class="show-card" role="listitem"
                onclick="krmlTrack('show_card_click', {show:'${show.id}'})">
             <div class="show-card-bg"></div>
             <div class="show-card-overlay"></div>
@@ -1151,7 +1046,7 @@
               <div class="show-card-label">Show</div>
               <div class="show-card-title">${show.name}</div>
               <div class="show-card-host">${dj ? "with " + dj.name : ""}</div>
-              <div class="show-card-time">${airTime ? airTime.day + " · " + airTime.start : ""}</div>
+              <div class="show-card-time">${airTime ? airTime.day + " · " + formatAirTime(airTime.start) : ""}</div>
             </div>
           </div>
         `;
@@ -1170,20 +1065,15 @@
 
     function renderDJs() {
       const grid = document.getElementById("djsGrid");
-      const photoClass = { "dj-lucia":"lucia", "dj-pete":"pete", "dj-rosa":"rosa", "dj-sam":"sam" };
-      const initials = { "dj-lucia":"LR", "dj-pete":"PH", "dj-rosa":"RN", "dj-sam":"ST" };
-      const isOnAir = ["dj-sam"]; // mock: Sam is live now (Coastal Mornings)
 
       grid.innerHTML = KRML_DATA.djs.map(dj => {
         const show = KRML_DATA.shows.find(s => dj.showIds.includes(s.id));
-        const live = isOnAir.includes(dj.id);
         return `
           <div class="dj-card" role="listitem"
                onclick="krmlTrack('dj_card_click', {dj:'${dj.id}'})">
-            <div class="dj-photo dj-photo--${photoClass[dj.id] || "sam"}">
-              <div class="dj-initials">${initials[dj.id] || djInitials(dj.name)}</div>
+            <div class="dj-photo">
+              <div class="dj-initials">${djInitials(dj.name)}</div>
               ${dj.photo ? `<img class="dj-photo-img" src="${escapeHTML(dj.photo)}" alt="${escapeHTML(dj.name)}" width="400" height="400" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-              ${live ? '<div class="dj-on-air-badge"><span class="dot" style="width:4px;height:4px"></span>On Air</div>' : ""}
             </div>
             <div class="dj-body">
               <div class="dj-name">${dj.name}</div>
@@ -1196,36 +1086,6 @@
           </div>
         `;
       }).join("");
-    }
-
-    // ============================================================
-    // PLAYLISTS (mock)
-    // ============================================================
-    const PLAYLISTS = [
-      { id:"coast-morning", name:"Coastal Mornings Mix", curator:"Sam Tidewell", cover:"coast", tracks:42, updated:"This week", emoji:"🌊" },
-      { id:"sheroes-picks", name:"Sheroes Essentials", curator:"Lucía Reyes", cover:"sunday", tracks:67, updated:"Last week", emoji:"⚡" },
-      { id:"big-sur-soundtrack", name:"Big Sur Soundtrack", curator:"KRML Editors", cover:"big-sur", tracks:28, updated:"Monthly", emoji:"🌲" },
-      { id:"harvest-moon", name:"Harvest Moon (Americana)", curator:"Rosa Nakamura", cover:"harvest", tracks:35, updated:"This month", emoji:"🌕" },
-      { id:"fog-belt", name:"Fog Belt (Late Night)", curator:"Pete Holloway", cover:"fog", tracks:51, updated:"This week", emoji:"🌫️" },
-      { id:"golden-hour", name:"Golden Hour on the Row", curator:"KRML Editors", cover:"gold", tracks:22, updated:"Last month", emoji:"🌅" }
-    ];
-
-    function renderPlaylists() {
-      const grid = document.getElementById("playlistsGrid");
-      grid.innerHTML = PLAYLISTS.map(pl => `
-        <div class="playlist-card" role="listitem"
-             onclick="krmlTrack('playlist_click', {id:'${pl.id}'})">
-          <div class="playlist-cover playlist-cover--${pl.cover}"
-               style="color:rgba(245,243,239,.7);font-size:1.5rem;display:flex;align-items:center;justify-content:center">
-            ${pl.emoji}
-          </div>
-          <div class="playlist-info">
-            <div class="playlist-name">${pl.name}</div>
-            <div class="playlist-curator">by ${pl.curator}</div>
-            <div class="playlist-meta">${pl.tracks} tracks · Updated <span>${pl.updated}</span></div>
-          </div>
-        </div>
-      `).join("");
     }
 
     // ============================================================
@@ -1288,7 +1148,6 @@
       renderSchedule();
       renderShows();
       renderDJs();
-      renderPlaylists();
 
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("/sw.js").catch(() => {});

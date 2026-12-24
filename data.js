@@ -1,4 +1,14 @@
-// KRML Mock Data: Monterey Bay Cultural OS
+// KRML site content (shows, people, shop, membership, partners) and shared code.
+// Only put real, confirmed content here. Never add samples: leave a list empty instead.
+
+// ── WAITING FOR KRML TO CONFIRM ──
+// These are hidden on every page. To bring one back, change false to true. Nothing else is needed.
+// Pages mark the parts with data-when-confirmed="name" (shown when true) and
+// data-until-confirmed="name" (shown while false).
+const KRML_CONFIRMED = {
+  sessions: false,          // the Sessions on the homepage, /watch/ and Shows & DJs (check videoUrl first: none has a video)
+  otherWaysToListen: false  // Mobile App and Alexa / Sonos on Listen Live
+};
 
 const KRML_DATA = {
 
@@ -120,7 +130,7 @@ const KRML_DATA = {
     {
       id: "surf-report", name: "Surfrider Surf Report", slug: "surf-report",
       description: "Your essential daily forecast for the open water. Latest swell direction, tide charts, and ocean conditions, ensuring our community of boaters and surfers knows when the Bay is firing. 100% focused on protecting the breaks and preserving the Monterey Bay.",
-      hostIds: [], airTimes: [{ day: "Weekdays", start: "08:45", end: "09:00" }],
+      hostIds: [], airTimes: [{ day: "Weekdays", start: "08:45", end: "08:50" }],
       coverImage: null, vibeTags: ["surf", "ocean", "conditions", "daily"],
       featured: false, type: "segment", sponsor: { name: "Surfrider Foundation Monterey County" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -136,7 +146,7 @@ const KRML_DATA = {
     {
       id: "concert-calendar", name: "KRML Concert Calendar", slug: "concert-calendar",
       description: "Your backstage pass to the rhythm of the Central Coast. From Santa Cruz to Monterey, spotlighting the legendary sets you can't afford to miss at the Golden State Theatre, The Catalyst Club, and Felton Music Hall.",
-      hostIds: [], airTimes: [{ day: "Weekdays", start: "12:45", end: "13:00" }, { day: "Daily", start: "17:45", end: "18:00", note: "except Thursdays" }],
+      hostIds: [], airTimes: [{ day: "Weekdays", start: "12:45", end: "12:50" }, { day: "Daily", start: "17:45", end: "17:50", note: "except Thursdays", except: ["Thursday"] }],
       coverImage: null, vibeTags: ["events", "concerts", "local", "listings"],
       featured: false, type: "segment", sponsor: { name: "Golden State Theatre, The Catalyst Club & Felton Music Hall" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -144,7 +154,7 @@ const KRML_DATA = {
     {
       id: "local-music-spotlight", name: "Local Music Spotlight", slug: "local-music-spotlight",
       description: "A daily discovery of our awesome local music scene, featuring artists and bands from a multitude of genres, from breakout Santa Cruz hardcore bands like Scowl to the diverse melodic voices that define our region.",
-      hostIds: [], airTimes: [{ day: "Weekdays", start: "14:15", end: "14:30" }],
+      hostIds: [], airTimes: [{ day: "Weekdays", start: "14:15", end: "14:20" }],
       coverImage: null, vibeTags: ["local-music", "discovery", "emerging"],
       featured: false, type: "segment", sponsor: { name: "Monterey Regional Airport" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -152,7 +162,7 @@ const KRML_DATA = {
     {
       id: "box-office-banter", name: "Box Office Banter", slug: "box-office-banter",
       description: "An engaging look into the world of theater, arts, and cultural events. Honoring Carmel's storied legacy as a legendary artist colony, keeping you connected to the vibrant creative scene at the Sunset Cultural Center with exclusive previews and insights.",
-      hostIds: [], airTimes: [{ day: "Monday", start: "16:15", end: "16:30" }],
+      hostIds: [], airTimes: [{ day: "Monday", start: "16:15", end: "16:20" }],
       coverImage: null, vibeTags: ["arts", "theater", "culture", "carmel"],
       featured: false, type: "segment", sponsor: { name: "Sunset Cultural Center" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -160,7 +170,7 @@ const KRML_DATA = {
     {
       id: "meals-and-feels", name: "Meals and Feels", slug: "meals-and-feels",
       description: "Highlighting the stellar work of Meals on Wheels on the Monterey Peninsula. This amazing Pacific Grove team delivers a weekly serving of nutritious notes, deep community connection, and heartfelt compassion from the folks dedicated to nourishing our neighbors.",
-      hostIds: [], airTimes: [{ day: "Tuesday", start: "14:45", end: "15:00" }],
+      hostIds: [], airTimes: [{ day: "Tuesday", start: "14:45", end: "14:50" }],
       coverImage: null, vibeTags: ["community", "nonprofit", "local"],
       featured: false, type: "segment", sponsor: { name: "Meals on Wheels Monterey Peninsula" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -168,7 +178,7 @@ const KRML_DATA = {
     {
       id: "new-music-tasting", name: "KRML New Music Tasting Flight", slug: "new-music-tasting",
       description: "Discover fresh sounds and emerging artists. A blend of genres and styles, showcasing the latest tracks making waves in the music world and in rotation here on KRML.",
-      hostIds: [], airTimes: [{ day: "Tuesday", start: "16:00", end: "16:15" }],
+      hostIds: [], airTimes: [{ day: "Tuesday", start: "16:00", end: "16:05" }],
       coverImage: null, vibeTags: ["new-music", "discovery", "emerging"],
       featured: false, type: "segment", sponsor: null, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -176,7 +186,7 @@ const KRML_DATA = {
     {
       id: "more-than-a-mouthful", name: "More Than a Mouthful", slug: "more-than-a-mouthful",
       description: "Featuring renowned Chef Todd Fisher, we cut into the world of gastronomy: food trends, cooking tips, and what's fresh at The Meatery in Seaside. A delicious mix of entertainment, education, and mouth-watering conversation.",
-      hostIds: ["todd-fisher"], airTimes: [{ day: "Wednesday", start: "12:15", end: "12:30" }],
+      hostIds: ["todd-fisher"], airTimes: [{ day: "Wednesday", start: "12:15", end: "12:20" }],
       coverImage: null, vibeTags: ["food", "chefs", "local", "gastronomy"],
       featured: false, type: "segment", sponsor: { name: "The Meatery" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -184,7 +194,7 @@ const KRML_DATA = {
     {
       id: "wine-down-wednesdays", name: "Wine Down Wednesdays", slug: "wine-down-wednesdays",
       description: "With Kim Stemler of the Monterey County Vintners and Growers Association, exploring how the storied winemaking history of Santa Cruz and Monterey has evolved into a world-class scene featuring local wineries like Scheid, CRU, and Wrath.",
-      hostIds: ["kim-stemler"], airTimes: [{ day: "Wednesday", start: "16:15", end: "16:30" }],
+      hostIds: ["kim-stemler"], airTimes: [{ day: "Wednesday", start: "16:15", end: "16:20" }],
       coverImage: null, vibeTags: ["wine", "local", "food-drink", "culture"],
       featured: false, type: "segment", sponsor: { name: "Monterey Beach Hotel" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -192,7 +202,7 @@ const KRML_DATA = {
     {
       id: "friday-found-treasures", name: "Friday Found Treasures", slug: "friday-found-treasures",
       description: "Celebrating the Monterey Bay region's extraordinary culinary excellence alongside Mark C. Anderson of Edible Monterey Bay. Diving deep into the area's vibrant food scene, uncovering hidden gems and showcasing the bold trends that make our local gastronomy truly world-class.",
-      hostIds: ["mark-anderson"], airTimes: [{ day: "Friday", start: "12:15", end: "12:30" }],
+      hostIds: ["mark-anderson"], airTimes: [{ day: "Friday", start: "12:15", end: "12:20" }],
       coverImage: null, vibeTags: ["food", "local", "culinary", "discovery"],
       featured: false, type: "segment", sponsor: { name: "Edible Monterey Bay" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -200,7 +210,7 @@ const KRML_DATA = {
     {
       id: "canna-conversation", name: "Canna Conversation", slug: "canna-conversation",
       description: "Curious about cannabis? Tune in as we chat about the ever-changing cannabis industry and highlight the best in the biz, Big Sur Canna Botanicals. Latest trends, benefits, products, and specials in the evolving landscape of cannabis.",
-      hostIds: [], airTimes: [{ day: "Friday", start: "16:20", end: "16:35" }],
+      hostIds: [], airTimes: [{ day: "Friday", start: "16:20", end: "16:25" }],
       coverImage: null, vibeTags: ["cannabis", "local", "wellness"],
       featured: false, type: "segment", sponsor: { name: "Big Sur Canna Botanicals" }, comingSoon: false,
       relatedArtistIds: [], relatedEventIds: [], relatedMerchIds: []
@@ -390,148 +400,10 @@ const KRML_DATA = {
     }
   ],
 
-  rightNowItems: [
-    {
-      id: "rn-sara-tonight",
-      title: "Sara Watkins Tonight: 3 Tickets Left",
-      slug: "sara-watkins-tonight",
-      type: "event_highlight",
-      description: "Golden Bough Playhouse, 7:30pm. Solo set. If you've been waiting, stop waiting.",
-      timestamp: "2026-05-13T14:00:00",
-      expirationTime: "2026-05-15T22:00:00",
-      urgencyTier: "P1_FLASH",
-      priority: "now",
-      autoGenerated: false,
-      editorialOverride: true,
-      relatedEventId: null,
-      relatedArtistId: "sara-watkins",
-      relatedVenueId: "golden-bough-playhouse",
-      relatedSessionId: null,
-      relatedMerchId: null,
-      locationTags: ["carmel"],
-      vibeTags: ["folk", "intimate", "urgent"]
-    },
-    {
-      id: "rn-free-friday",
-      title: "Free Live Music on Cannery Row, Starts 5pm",
-      slug: "free-friday-cannery-row",
-      type: "event_highlight",
-      description: "KRML is broadcasting live from the Cannery Row Bandstand. Free entry, bring a jacket.",
-      timestamp: "2026-05-13T10:00:00",
-      expirationTime: "2026-05-15T21:00:00",
-      urgencyTier: "P1_FLASH",
-      priority: "now",
-      autoGenerated: false,
-      editorialOverride: false,
-      relatedEventId: null,
-      relatedArtistId: null,
-      relatedVenueId: "cannery-row-bandstand",
-      relatedSessionId: null,
-      relatedMerchId: null,
-      locationTags: ["monterey"],
-      vibeTags: ["free", "outdoor", "community"]
-    },
-    {
-      id: "rn-surf-report",
-      title: "Surf Report: Chest-High Sets at Asilomar",
-      slug: "surf-asilomar-0513",
-      type: "surf_report",
-      description: "NW swell 4–6ft, 14 seconds. Offshore winds this morning. Goes onshore by noon.",
-      timestamp: "2026-05-13T06:30:00",
-      expirationTime: "2026-05-13T20:00:00",
-      urgencyTier: "P2_DAILY",
-      priority: "today",
-      autoGenerated: true,
-      editorialOverride: false,
-      relatedEventId: null,
-      relatedArtistId: null,
-      relatedVenueId: null,
-      relatedSessionId: null,
-      relatedMerchId: null,
-      locationTags: ["pacific-grove", "asilomar"],
-      vibeTags: ["surf", "morning", "conditions"]
-    },
-    {
-      id: "rn-sara-session",
-      title: "New Session: Sara Watkins",
-      slug: "session-sara-watkins-2026",
-      type: "session_drop",
-      description: "She came in this morning before her show. Three songs, one take each.",
-      timestamp: "2026-05-13T12:00:00",
-      expirationTime: "2026-05-20T00:00:00",
-      urgencyTier: "P2_DAILY",
-      priority: "today",
-      autoGenerated: false,
-      editorialOverride: true,
-      relatedEventId: null,
-      relatedArtistId: "sara-watkins",
-      relatedVenueId: null,
-      relatedSessionId: "session-sara-watkins-2026",
-      relatedMerchId: null,
-      locationTags: ["monterey"],
-      vibeTags: ["folk", "session", "video"]
-    },
-    {
-      id: "rn-del-weekend",
-      title: "Del McCoury, This Saturday at Sunset Center",
-      slug: "del-mccoury-sunset-center",
-      type: "event_highlight",
-      description: "Bluegrass royalty on the peninsula's best stage. Saturday, 8pm. Tickets still available.",
-      timestamp: "2026-05-13T09:00:00",
-      expirationTime: "2026-05-16T23:00:00",
-      urgencyTier: "P2_DAILY",
-      priority: "today",
-      autoGenerated: false,
-      editorialOverride: false,
-      relatedEventId: null,
-      relatedArtistId: "del-mccoury",
-      relatedVenueId: "sunset-center",
-      relatedSessionId: null,
-      relatedMerchId: null,
-      locationTags: ["carmel"],
-      vibeTags: ["bluegrass", "americana", "headline"]
-    },
-    {
-      id: "rn-big-sur-series",
-      title: "Big Sur Summer Series Opens May 23",
-      slug: "miller-library-summer-series",
-      type: "festival",
-      description: "The Henry Miller Library redwood stage returns for summer. First show of the season.",
-      timestamp: "2026-05-12T16:00:00",
-      expirationTime: "2026-05-23T22:00:00",
-      urgencyTier: "P3_FEATURED",
-      priority: "this_week",
-      autoGenerated: false,
-      editorialOverride: false,
-      relatedEventId: null,
-      relatedArtistId: null,
-      relatedVenueId: "henry-miller-library",
-      relatedSessionId: null,
-      relatedMerchId: null,
-      locationTags: ["big-sur"],
-      vibeTags: ["outdoor", "summer", "redwoods", "festival"]
-    },
-    {
-      id: "rn-coastal-mornings-dj-pick",
-      title: "Sam's Pick: Listening for Fog by Nils Frahm",
-      slug: "dj-pick-sam-frahm-0513",
-      type: "dj_pick",
-      description: "\"Put this on at 7am with the window cracked. Let me know if you make it past the second track without crying.\" (Sam)",
-      timestamp: "2026-05-13T07:15:00",
-      expirationTime: "2026-05-14T07:00:00",
-      urgencyTier: "P2_DAILY",
-      priority: "today",
-      autoGenerated: false,
-      editorialOverride: false,
-      relatedEventId: null,
-      relatedArtistId: "nils-frahm",
-      relatedVenueId: null,
-      relatedSessionId: null,
-      relatedMerchId: null,
-      locationTags: [],
-      vibeTags: ["morning", "ambient", "fog", "dj-pick"]
-    }
-  ],
+  // What's happening right now, written by the station. Empty = the homepage and /stay/ hide the block
+  // and /culture/ says the archive is empty. Each item: { id, title, type, description, timestamp,
+  // expirationTime, urgencyTier, autoGenerated, locationTags, vibeTags }.
+  rightNowItems: [],
 
   merchDrops: [
     {
@@ -662,18 +534,9 @@ const KRML_DATA = {
     }
   ],
 
-  advertiserOfTheWeek: {
-    id: "carmel-valley-ranch-spotlight",
-    name: "Carmel Valley Ranch",
-    category: "resort",
-    tagline: "Farm-to-table dining above Carmel Valley. Vineyard views, wood-fired kitchen, spa.",
-    message: "This week on KRML, we're spotlighting Carmel Valley Ranch, an expansive resort hidden in the sun-drenched valley behind Carmel. Book a stay, visit the spa, or come for dinner at Lucia.",
-    week: "2026-05-11",
-    url: "https://carmelvalleyranch.com",
-    cta: "Explore the Ranch",
-    location: "Carmel Valley",
-    logo: null
-  },
+  // The homepage "This Week" strip and the /partners/ spotlight. null = both are hidden. Set it back to
+  // null when the week is over. Fields: { name, category, tagline, message, week, url, cta, location }.
+  advertiserOfTheWeek: null,
 
   partners: [
     {
@@ -750,6 +613,23 @@ function sortRightNow(items) {
     }
     return new Date(b.timestamp) - new Date(a.timestamp);
   });
+}
+
+// "17:00" -> "5pm", "08:45" -> "8:45am" (airTimes in the shows list)
+function formatAirTime(time) {
+  const [h, m] = time.split(":").map(Number);
+  return (h % 12 || 12) + (m ? ":" + String(m).padStart(2, "0") : "") + (h >= 12 ? "pm" : "am");
+}
+
+// Everything on air on one day ("Monday"), earliest first: [{ show, start, end, note }]
+function getShowsOnDay(dayName) {
+  const weekday = dayName !== "Saturday" && dayName !== "Sunday";
+  return KRML_DATA.shows
+    .filter(show => !show.comingSoon)
+    .flatMap(show => show.airTimes
+      .filter(a => (a.day === dayName || a.day === "Daily" || (a.day === "Weekdays" && weekday)) && !(a.except || []).includes(dayName))
+      .map(a => ({ show, start: a.start, end: a.end, note: a.except ? "" : a.note || "" })))
+    .sort((a, b) => a.start.localeCompare(b.start));
 }
 
 // Utility: get venue by id
@@ -1657,6 +1537,12 @@ if (typeof document !== "undefined") {
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addPlayerStatus);
   else addPlayerStatus();
+}
+
+// Show or hide the parts of this page that wait for confirmation (KRML_CONFIRMED at the top)
+if (typeof document !== "undefined") {
+  document.querySelectorAll("[data-when-confirmed]").forEach(el => { el.hidden = !KRML_CONFIRMED[el.dataset.whenConfirmed]; });
+  document.querySelectorAll("[data-until-confirmed]").forEach(el => { el.hidden = KRML_CONFIRMED[el.dataset.untilConfirmed]; });
 }
 
 if (typeof window !== "undefined") {
