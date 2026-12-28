@@ -719,19 +719,7 @@
     }
 
   
-    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
-    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
-    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
-    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; } }
-    @media (min-width: 1024px) { .krml-newsletter-inner { grid-template-columns: minmax(0, 1fr) 600px; } }
-    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
-    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
-    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
-    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
-    [data-newsletter-slot] { min-height: 48px; }
-    /* Kit gives its card min-width 600px from 800px, which is wider than some columns. Without it, a narrow card puts the photo above the form */
-    [data-newsletter-slot] .formkit-form { min-width: 0 !important; max-width: 100% !important; margin-left: auto; margin-right: auto; }
+    /* ── Bay Notes prompt after an RSVP click (built by data.js) ── */
     .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
     .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
     .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
@@ -741,25 +729,6 @@
 
   
 
-    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
-    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
-    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
-    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; } }
-    @media (min-width: 1024px) { .krml-newsletter-inner { grid-template-columns: minmax(0, 1fr) 600px; } }
-    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
-    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
-    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
-    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
-    [data-newsletter-slot] { min-height: 48px; }
-    /* Kit gives its card min-width 600px from 800px, which is wider than some columns. Without it, a narrow card puts the photo above the form */
-    [data-newsletter-slot] .formkit-form { min-width: 0 !important; max-width: 100% !important; margin-left: auto; margin-right: auto; }
-    .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
-    .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
-    .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
-    .nl-prompt-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 4px; }
-    .nl-prompt-title { font-family: var(--font-serif, Georgia, serif); font-size: 1.125rem; line-height: 1.35; margin: 0 40px 12px 0; }
-    .nl-prompt-legal { font-size: 0.75rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
 
     /* ============================================================
        PAGE: privacy
@@ -915,10 +884,23 @@
     @media (min-width: 1024px) { .site-nav-links { gap: 12px; } .site-nav-links a, .site-nav-links + .site-nav-cta { font-size: 0.875rem; } }
     @media (min-width: 1280px) { .site-nav-inner { gap: 20px; } .site-nav-links { gap: 24px; } .site-nav-links a, .site-nav-links + .site-nav-cta { font-size: 1rem; } .site-nav-links + .site-nav-cta { padding: 10px 20px; } }
 
-    /* Footer and Bay Notes band: same edges as the page */
+    /* Footer: same edges as the page */
     .site-footer-container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    .krml-newsletter-band { padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    .krml-newsletter-inner { max-width: calc(var(--site-max) - 2 * var(--site-pad)); }
+
+    /* Bay Notes signup, the last section before the footer: the homepage design on every page. The card is the Kit form, mounted by data.js.
+       .bay-notes--line adds a hairline on top where the section above is light too. */
+    .bay-notes { padding: var(--space-6, 64px) var(--site-pad); background: var(--color-surface, #F0EDE8); color: var(--color-charcoal); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); line-height: 1.5; text-align: center; }
+    @media (min-width: 768px) { .bay-notes { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
+    .bay-notes--line { border-top: 1px solid var(--color-border, #D8D4CE); }
+    .bay-notes-inner { max-width: 700px; margin: 0 auto; }
+    .bay-notes-title.section-title-std { margin: 0 0 var(--space-2, 8px); color: inherit; }
+    .bay-notes-desc { max-width: 480px; margin: 0 auto var(--space-4, 24px); font-size: 0.9375rem; color: var(--color-text-muted, #6B6560); }
+    .newsletter-privacy { margin: 8px 0 0; font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); }
+    .newsletter-privacy a, .nl-prompt-legal a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] button { font-family: inherit; line-height: 1.5; }
+    /* Kit gives its card min-width 600px from 800px, which is wider than some columns. Without it, a narrow card puts the photo above the form */
+    [data-newsletter-slot] .formkit-form { min-width: 0 !important; max-width: 100% !important; margin-left: auto; margin-right: auto; }
 
     /* Headlines: one page title size and one section title size, as on the homepage */
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
@@ -929,7 +911,7 @@
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
     :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
     /* No text under 12px */
-    :is(.mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
+    :is(.mobile-drawer-listen-text.mobile-drawer-listen-text > span, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
     @media (max-width: 767px), (max-height: 500px) {
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
@@ -1068,17 +1050,12 @@
   </main>
 
   <!-- BAY NOTES NEWSLETTER (Kit form, mounted by data.js) -->
-  <section class="krml-newsletter-band" aria-labelledby="bayNotesBandTitle">
-    <div class="krml-newsletter-inner">
-      <div>
-        <p class="krml-newsletter-eyebrow">Bay Notes</p>
-        <h2 class="krml-newsletter-title" id="bayNotesBandTitle">The week around Monterey Bay, in your inbox.</h2>
-        <p class="krml-newsletter-desc">One email a week from KRML: shows worth catching, new sessions, and what's on around the Bay. <a href="/newsletter/">About Bay Notes</a></p>
-      </div>
-      <div>
-        <div data-newsletter-slot></div>
-        <p class="krml-newsletter-legal">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
-      </div>
+  <section class="bay-notes bay-notes--line" id="newsletter" aria-labelledby="bayNotesTitle">
+    <div class="bay-notes-inner">
+      <h2 class="section-title-std bay-notes-title" id="bayNotesTitle">Monterey in your inbox.</h2>
+      <p class="bay-notes-desc">A weekly note on what's worth your time. Music, events, sessions, and whatever's good right now. No noise.</p>
+      <div data-newsletter-slot></div>
+      <p class="newsletter-privacy">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a> · <a href="/newsletter/">About Bay Notes</a></p>
     </div>
   </section>
 

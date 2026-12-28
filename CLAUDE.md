@@ -88,7 +88,7 @@ Sections (in order):
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
 7. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
 8. **MembershipCards** — Two tiers, emotional framing first
-9. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
+9. **Bay Notes signup** (`#newsletter`) — the Kit form, the same section as on every page
 10. **Footer**
 
 ### Real content only
@@ -204,7 +204,10 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
   (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"
   Google Form URL are constants at the top of the newsletter section in `data.js`.
-- Every page has the Bay Notes band above the footer (the homepage uses its `#newsletter` section) and a
+- Every page has one Bay Notes signup, `<section class="bay-notes" id="newsletter">`, above the footer (on /newsletter/ right under the
+  title). It is the homepage design: centered heading, one line, the Kit card at 700px at most, the privacy line. The HTML is the same on
+  every page and its CSS is in the SITE STANDARD block. Add `bay-notes--line` where the section above is light, so the two look separate.
+- The signup after an RSVP click (`.nl-prompt`, built by `data.js`) is separate. There is a
   Privacy link next to each signup. Every footer links Blog, Privacy, Accessibility and FCC Applications. RSVP links carry `data-rsvp`; clicking one offers
   Bay Notes once per visit.
 - The Kit form adds Google's reCAPTCHA badge. On phones it sits at the end of the page, under the footer (SITE STANDARD block),
