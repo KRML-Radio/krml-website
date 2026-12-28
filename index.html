@@ -791,150 +791,6 @@
     }
 
     /* ============================================================
-       TAKE KRML WITH YOU
-    ============================================================ */
-    .takewithyou-section {
-      background: var(--color-ocean);
-      color: var(--color-sand);
-    }
-    .takewithyou-inner {
-      display: grid;
-      gap: var(--space-5);
-      align-items: center;
-    }
-    @media (min-width: 768px) {
-      .takewithyou-inner { grid-template-columns: 1fr 1fr; }
-    }
-    .takewithyou-label {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(245,243,239,.9);
-      margin-bottom: var(--space-2);
-    }
-    .takewithyou-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      line-height: 1.15;
-      margin-bottom: var(--space-3);
-    }
-    .takewithyou-desc {
-      font-size: 0.9375rem;
-      color: rgba(245,243,239,.9);
-      line-height: 1.65;
-      margin-bottom: var(--space-4);
-    }
-    .takewithyou-actions {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-    .takewithyou-action {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      background: rgba(245,243,239,0.1);
-      border: 1px solid rgba(245,243,239,0.2);
-      border-radius: var(--radius-md);
-      padding: var(--space-3);
-      transition: all var(--transition);
-      cursor: pointer;
-    }
-    .takewithyou-action:hover {
-      background: rgba(245,243,239,0.16);
-      border-color: rgba(245,243,239,0.35);
-    }
-    .takewithyou-action-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      background: rgba(245,243,239,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 1.125rem;
-    }
-    .takewithyou-action-text { display: block; text-align: left; }
-    .takewithyou-action-text strong {
-      display: block;
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-bottom: 1px;
-      color: var(--color-sand);
-    }
-    .takewithyou-action-text small {
-      font-size: 0.75rem;
-      color: rgba(245,243,239,.9);
-    }
-    .takewithyou-visual {
-      display: none;
-    }
-    @media (min-width: 768px) { .takewithyou-visual { display: block; } }
-    .takewithyou-phone-mock {
-      width: 220px;
-      margin: 0 auto;
-      background: var(--color-charcoal);
-      border-radius: 28px;
-      padding: var(--space-3);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
-      border: 6px solid rgba(255,255,255,0.08);
-    }
-    .phone-mock-player {
-      background: rgba(245,243,239,0.06);
-      border-radius: var(--radius-md);
-      padding: var(--space-3);
-      margin-bottom: var(--space-2);
-    }
-    .phone-mock-label {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      margin-bottom: 6px;
-    }
-    .phone-mock-track { font-size: 0.75rem; font-weight: 600; color: var(--color-sand); }
-    .phone-mock-artist { font-size: 0.6875rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-2); }
-    .phone-mock-bar {
-      height: 2px;
-      background: rgba(245,243,239,0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-    .phone-mock-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-3);
-    }
-    .phone-mock-play {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--color-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .phone-mock-btn { font-size: 0.75rem; color: rgba(245,243,239,.7); }
-    .phone-mock-items {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .phone-mock-item {
-      background: rgba(245,243,239,0.05);
-      border-radius: var(--radius-sm);
-      padding: 8px;
-      font-size: 0.6875rem;
-      color: rgba(245,243,239,.7);
-    }
-    .phone-mock-item strong { display: block; color: var(--color-sand); font-size: 0.75rem; }
-
-    /* ============================================================
        SHOP PREVIEW
     ============================================================ */
     .merch-section { background: var(--color-fog); }
@@ -1343,7 +1199,7 @@
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    /* min 12px */ :is(.session-label.session-label, .vibe-card-tag.vibe-card-tag, .takewithyou-label.takewithyou-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
+    /* min 12px */ :is(.session-label.session-label, .vibe-card-tag.vibe-card-tag, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT END */
   </style>
@@ -1562,66 +1418,6 @@
         <a href="/listen/" class="section-header__link" onclick="krmlTrack('vibes_explore_click')">See all shows →</a>
       </div>
       <div class="vibes-grid" id="vibesGrid" role="list"></div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       TAKE KRML WITH YOU
-  ============================================================ -->
-  <section class="section takewithyou-section" aria-labelledby="takewithyou-title">
-    <div class="container">
-      <div class="takewithyou-inner">
-        <div>
-          <p class="takewithyou-label">Wherever You Are</p>
-          <h2 class="section-title-std takewithyou-title" id="takewithyou-title">Leaving Monterey? Take KRML with you.</h2>
-          <p class="takewithyou-desc">KRML streams live 24 hours a day. Add it to your home screen or just keep the tab open.</p>
-          <div class="takewithyou-actions">
-            <button type="button" class="takewithyou-action" data-krml-play="listen_anywhere">
-              <span class="takewithyou-action-icon" aria-hidden="true">📻</span>
-              <span class="takewithyou-action-text">
-                <strong data-play-label>Listen Anywhere</strong>
-                <small>Stream KRML live on any device</small>
-              </span>
-            </button>
-            <button class="takewithyou-action" id="pwaInstallBtn" onclick="handlePWAInstall()" style="display:none">
-              <span class="takewithyou-action-icon" aria-hidden="true">📲</span>
-              <span class="takewithyou-action-text">
-                <strong>Add to Home Screen</strong>
-                <small>One tap to KRML, no app store needed</small>
-              </span>
-            </button>
-          </div>
-        </div>
-        <div class="takewithyou-visual">
-          <div class="takewithyou-phone-mock" aria-hidden="true">
-            <div class="phone-mock-player">
-              <div class="phone-mock-label">Listen Live</div>
-              <div class="phone-mock-track">KRML 94.7</div>
-              <div class="phone-mock-artist">Monterey Bay</div>
-              <div class="phone-mock-bar"></div>
-              <div class="phone-mock-controls">
-                <span class="phone-mock-btn">⏮</span>
-                <div class="phone-mock-play">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#1F1F1F">
-                    <polygon points="5,3 19,12 5,21"/>
-                  </svg>
-                </div>
-                <span class="phone-mock-btn">⏭</span>
-              </div>
-            </div>
-            <div class="phone-mock-items">
-              <div class="phone-mock-item">
-                <strong>Events</strong>
-                What's on around the Bay
-              </div>
-              <div class="phone-mock-item">
-                <strong>Shows &amp; Schedule</strong>
-                Your week on KRML
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1959,27 +1755,6 @@
           </div>
         `;
       }).join("");
-    }
-
-    // ============================================================
-    // PWA INSTALL
-    // ============================================================
-    let deferredPWAPrompt = null;
-
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredPWAPrompt = e;
-      document.getElementById("pwaInstallBtn").style.display = "flex";
-    });
-
-    function handlePWAInstall() {
-      if (deferredPWAPrompt) {
-        deferredPWAPrompt.prompt();
-        deferredPWAPrompt.userChoice.then(result => {
-          krmlTrack("pwa_install", { outcome: result.outcome });
-          deferredPWAPrompt = null;
-        });
-      }
     }
 
     // ============================================================

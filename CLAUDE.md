@@ -86,11 +86,10 @@ Sections (in order):
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
-7. **TakeKRMLWithYou** — Listen Anywhere, PWA install
-8. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
-9. **MembershipCards** — Two tiers, emotional framing first
-10. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
-11. **Footer**
+7. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
+8. **MembershipCards** — Two tiers, emotional framing first
+9. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
+10. **Footer**
 
 ### Real content only
 - Never add sample or invented shows, hosts, events, playlists, numbers, quotes or activity, not even as a
@@ -363,7 +362,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `drawer_membership_click`
-- `not_found_listen_click` · `vibe_listen_click` · `pwa_install`
+- `not_found_listen_click` · `vibe_listen_click`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
