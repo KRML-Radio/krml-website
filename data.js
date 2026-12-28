@@ -1376,11 +1376,11 @@ function getMerchPhotoHTML(drop) {
   return `<span class="merch-photo${drop.imageOnWhite ? " merch-photo--on-white" : ""}"><img src="${escapeHTML(drop.images[0])}" alt="" width="${width}" height="${height}" loading="lazy" decoding="async" style="--fit:${drop.imageScale || 1}"></span>`;
 }
 
-// Friendly empty state used on /go/, the homepage and /stay/
-function getEventsEmptyStateHTML(className = "events-empty") {
+// Friendly empty state used on /go/, the homepage and /stay/. The homepage has the Bay Notes line beside its title instead
+function getEventsEmptyStateHTML(className = "events-empty", withNewsletter = true) {
   return `<div class="${className}" role="status">
     <p class="${className}-title">New events are coming soon.</p>
-    <p class="${className}-desc">Get <a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Bay Notes</a> to hear first.</p>
+    ${withNewsletter ? `<p class="${className}-desc">Get <a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Bay Notes</a> to hear first.</p>` : ""}
   </div>`;
 }
 

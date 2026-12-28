@@ -532,6 +532,14 @@
        EVENTS
     ============================================================ */
     .events-section { background: var(--color-surface); }
+    /* The Bay Notes line: under the title on phones, beside it with a dot when it all fits on one row */
+    .events-header { gap: var(--space-1) var(--space-2); }
+    .events-more { order: 1; flex-basis: 100%; font-family: var(--font-serif); color: var(--color-text-muted); }
+    .events-more-dot { display: none; margin-right: var(--space-2); }
+    @media (min-width: 600px) {
+      .events-more { order: 0; flex-basis: auto; margin-right: auto; }
+      .events-more-dot { display: inline; }
+    }
     .events-toggle {
       display: flex;
       gap: 4px;
@@ -591,8 +599,7 @@
     .events-empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: var(--space-5) var(--space-3);
-      color: var(--color-text-muted);
+      padding: var(--space-4) var(--space-3);
       background: var(--color-fog);
       border-radius: var(--radius-lg);
     }
@@ -600,9 +607,8 @@
       font-family: var(--font-serif);
       font-size: 1.25rem;
       color: var(--color-charcoal);
-      margin-bottom: var(--space-1);
     }
-    .events-empty-desc a {
+    .events-more a {
       color: var(--color-ocean);
       font-weight: 600;
       text-decoration: underline;
@@ -1242,8 +1248,9 @@
   ============================================================ -->
   <section class="section events-section" aria-labelledby="events-title">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header events-header">
         <h2 class="section-header__title" id="events-title">Events</h2>
+        <p class="events-more"><span class="events-more-dot" aria-hidden="true">·</span>Get <a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Bay Notes</a> to hear first.</p>
         <a href="/go" class="section-header__link" onclick="krmlTrack('events_seeall_click')">See all events →</a>
       </div>
       <!-- Shown when something is on in the next 7 days (renderEvents) -->
@@ -1479,7 +1486,7 @@
 
       if (upcoming.length === 0) {
         grid.removeAttribute("role"); // a status message, not a list
-        grid.innerHTML = getEventsEmptyStateHTML("events-empty");
+        grid.innerHTML = getEventsEmptyStateHTML("events-empty", false);
         return;
       }
       grid.setAttribute("role", "list");
