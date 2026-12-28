@@ -65,19 +65,58 @@ Not changed on the site yet. Correct or remove whatever turns out not to be true
 - [ ] **Membership:** "About half our members are former Monterey Bay residents", the member playlists and the
       yearly gathering.
 - [ ] **How Sessions work:** "since 2022", "one or two a month" and members seeing them 48 hours early.
-- [ ] **Shop:** "Organic cotton, heavy ceramic, hand-finished", "Ships from Monterey Bay", "We don't restock" and
-      "DJ designed".
+- [ ] **Shop:** "Organic cotton, heavy ceramic, hand-finished", "Ships from Monterey Bay", "We don't restock", "DJ designed",
+      and members getting drops 48 hours early with a discount on limited editions. Hidden by `shopClaims` in
+      `KRML_CONFIRMED`.
+- [x] **Homepage hero photo** (`img/hero-mcway-falls.jpg`): McWay Falls, Big Sur, California, by Piotr Musiol,
+      https://unsplash.com/photos/PWDAU3wIUco. Unsplash License (https://unsplash.com/license): free for commercial use, no
+      credit required.
+- [ ] **Homepage hero contrast:** these parts still fail WCAG AA over the photo, which the owner chose to show without shade
+      (measured 2026-12-27). Lowest contrast at the brightest spot behind each part, and how much of that area is too
+      bright. Small text needs 4.5, large text and controls 3. The automated accessibility check can't measure text
+      over the photo, so it passes and won't warn about these. Everything inside the see-through boxes passes.
+
+      | Part | 1920 | 1440 | 1024 | 768 | 390 |
+      |---|---|---|---|---|---|
+      | "Listen Live" label | ok | ok | ok | ok | 1.96 (2%) |
+      | Headline | 1.10 (3%) | 1.10 (2%) | 1.09 (3%) | 1.36 (3%) | 1.42 (<1%) |
+      | "On Air Now" label | 2.52 (2%) | 2.34 (7%) | 1.83 (6%) | 3.84 (<1%) | 3.93 (<1%) |
+      | Play button edge | 1.19 (3%) | 1.00 (12%) | 1.12 (4%) | 1.04 (14%) | 1.15 (2%) |
+      | Sound bars | 2.86 (<1%) | ok | 2.94 (<1%) | 1.31 (3%) | 1.13 (16%) |
+
+- [ ] **Homepage shop card contrast:** the text over the Bixby Creek Bridge photo, which the owner also chose to show without
+      shade (measured 2026-12-27, same way as the hero). The headline needs 3, the smaller line 4.5. The misses are small bright
+      spots between the bridge's arches. The automated accessibility check can't measure this text either.
+
+      | Text | 1920 | 1440 | 1024 | 768 | 390 |
+      |---|---|---|---|---|---|
+      | Headline | 2.33 (<1%) | 2.33 (<1%) | 2.92 (<1%) | 2.84 (<1%) | ok |
+      | "Tees, hoodies, mugs..." | ok | ok | ok | 2.95 (<1%) | 4.04 (<1%) |
+
+      Between these sizes the smaller line drops to 2.52 (2%) at 1023px. At 320px the headline is 2.95 and the smaller line 3.62
+      (both <1%).
+
 - [ ] **Smaller promises:** hotel page "updated daily", submissions read "within 24 hours", partner replies "within
       2 business days".
-- [ ] **"Innovation on the Edge":** listed as coming soon, but not on krml.com.
+- [ ] **"Innovation on the Edge":** planned as coming soon, but not on krml.com. Hidden by `innovationOnTheEdge` in
+      `KRML_CONFIRMED`.
 - [ ] **Mobile app:** krml.com mentions "our new App". Is it out, and where do people get it? Hidden by
       `otherWaysToListen` in `KRML_CONFIRMED` (top of `data.js`).
 - [ ] **Alexa / Sonos:** krml.com mentions Alexa, Google and Siri, but not Sonos or TuneIn. What should people say or
       open? Hidden by the same switch.
 - [ ] **The five Sessions** (Sara Watkins, Del McCoury Band, Del McCoury solo, The Bird and The Bee, Monterey
       Symphony): did they happen, and where are the videos? None has one. Hidden by `sessions` in `KRML_CONFIRMED`.
+- [ ] **Artists** (Sara Watkins, Del McCoury Band, The Bird and The Bee, Monterey Symphony): are these the artists KRML
+      wants to feature, and are the short texts right? Hidden by `artists` in `KRML_CONFIRMED`.
 - [ ] **Member quotes:** two of the six mention a session or show that isn't confirmed. Can they stay as they are? All six
       are hidden on /membership/ until then.
+
+### 1.5 Test on real phones
+- [ ] **Player on a real iPhone and an Android phone**, with the live station, before launch: play, pause, song title, music
+      continuing between pages, and two minutes with the screen locked.
+- [ ] **A web address that opens on a phone** (needed for the test above). Find out who owns the `krml-website` Vercel project,
+      then either reconnect it to `KRML-Radio/krml-website` (`main`) or take the old May 2026 version down. Check that the
+      plan allows business use first.
 
 ## 2. Preview host for pull requests (optional, recommended)
 GitHub Pages only serves `main`. To look at a pull request before merging, connect a preview
@@ -164,7 +203,7 @@ dig krml.com +short AAAA       # the four 2606:50c0:… addresses
 dig www.krml.com +short        # krml-radio.github.io. then the same IPs
 dig krml.com +short MX         # unchanged Google MX records
 curl -sI https://krml.com/ | head -5           # served by GitHub ("server: GitHub.com")
-curl -sI https://krml.com/live-radio/          # 200, redirect page to /listen/
+curl -sI https://krml.com/live-radio/          # 200, redirect page to /#listen
 ```
 Then by hand, on a phone and a laptop:
 - Homepage, /go/ (events load or show "coming soon"), /listen/, /membership/ Join → Fourthwall,
@@ -172,13 +211,13 @@ Then by hand, on a phone and a laptop:
   /accessibility-statement/, /blog/, two old post addresses, an unknown URL (404 page).
 - Press play on a phone and a computer: sound starts, LIVE and a song name appear, and stop is silent at
   once. Do it on the homepage, /listen/ and a blog post, on an iPhone (Safari) and an Android phone too.
-- Keep it playing: press play, open five pages (Listen Live and a blog post too), go back and forward, pause on
+- Keep it playing: press play, open five pages (Shows & Schedule and a blog post too), go back and forward, pause on
   a later page, play again and refresh. Then lock the phone for a minute. Must be done on a real iPhone.
   (Playing through five pages, the screen lock and switching apps passed on an iPhone on 2026-12-23. Repeat on krml.com.)
 - Two tabs: play in one, open another, and pause, play and change the volume from it. Close the tab with the sound: the
   other goes on, or shows "Tap to keep listening". Do it in Safari on a Mac and an iPhone too.
 - One form (e.g. the news tip, marked TEST) arrives at craig@krml.com.
-- Old links: /live-radio/, /krml-calendar/, /privacy-policy/, /culture/carmel/archives,
+- Old links: /live-radio/, /shows/, /our-team/, /discover/#djs, /krml-calendar/, /privacy-policy/, /culture/carmel/archives,
   /stay/post-ranch and /category/community-newsletters/paws-on-the-bay/ all land on the right page.
 - Send a test email to a krml.com address to confirm mail still arrives.
 - Umami: visit a few pages without an ad blocker, press a Join button, and check that the visits and a
@@ -200,10 +239,11 @@ Redirect pages (meta refresh + canonical + noindex) exist in this repo for:
 
 | Old URL | New page |
 |---|---|
-| /live-radio/ | /listen/ |
+| /live-radio/ | /#listen |
 | /privacy-policy/ | /privacy/ |
-| /shows/ | /discover/ |
-| /our-team/ | /discover/#djs |
+| /shows/ | /listen/ |
+| /our-team/ | /listen/#djs |
+| /discover/ (this site, before 2026-12-27) | /listen/, keeping #djs |
 | /krml-calendar/ | /go/ |
 | /archives/, /archive/ | /culture/ |
 | /contact/ | /community/ |

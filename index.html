@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Local Radio and Live Music | KRML 94.7 Monterey Bay</title>
-  <meta name="description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
+  <title>Listen Live | KRML 94.7 Monterey Bay</title>
+  <meta name="description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find local events and good reasons to leave the house.">
   <!-- Search and sharing -->
   <link rel="canonical" href="https://krml.com/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KRML 94.7">
-  <meta property="og:title" content="Local Radio and Live Music | KRML 94.7 Monterey Bay">
-  <meta property="og:description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
+  <meta property="og:title" content="Listen Live | KRML 94.7 Monterey Bay">
+  <meta property="og:description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find local events and good reasons to leave the house.">
   <meta property="og:url" content="https://krml.com/">
   <meta property="og:image" content="https://krml.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Local Radio and Live Music | KRML 94.7 Monterey Bay">
-  <meta name="twitter:description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
+  <meta name="twitter:title" content="Listen Live | KRML 94.7 Monterey Bay">
+  <meta name="twitter:description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find local events and good reasons to leave the house.">
   <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
@@ -261,224 +261,166 @@
       transition: transform var(--transition), opacity var(--transition);
     }
 
-    /* ============================================================
-       GLOBAL AUDIO PLAYER: bottom sticky on mobile, top on desktop
-    ============================================================ */
-    .audio-player {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 200;
-      background: var(--color-charcoal);
-      color: var(--color-sand);
-      height: var(--player-height-mobile);
-      display: flex;
-      align-items: center;
-      padding: 0 var(--space-3);
-      gap: var(--space-3);
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-    @media (min-width: 768px) {
-      .audio-player {
-        position: static;
-        height: auto;
-        padding: var(--space-2) var(--space-4);
-        border-top: none;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-      }
-      body { padding-bottom: 0; }
-    }
-    .player-play-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--color-gold);
-      color: var(--color-charcoal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform var(--transition), background var(--transition);
-    }
-    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light); }
-    .player-play-btn svg { width: 16px; height: 16px; }
-    .player-info {
-      flex: 1;
-      min-width: 0;
-      text-decoration: none;
-      color: inherit;
-    }
-    .player-info:hover .player-track { text-decoration: underline; }
-    .player-track {
-      font-size: 0.875rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .player-meta {
-      font-size: 0.75rem;
-      color: rgba(245,243,239,.7);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .player-meta span { color: var(--color-gold); }
-    .player-actions {
-      display: none;
-      gap: var(--space-2);
-      align-items: center;
-    }
-    @media (min-width: 640px) { .player-actions { display: flex; } }
-    .player-action-btn {
-      font-size: 0.75rem;
-      color: rgba(245,243,239,0.7);
-      padding: 4px 10px;
-      border: 1px solid rgba(245,243,239,0.2);
-      border-radius: 999px;
-      transition: all var(--transition);
-    }
-    .player-action-btn:hover {
-      color: var(--color-sand);
-      border-color: rgba(245,243,239,0.5);
-    }
-    .player-live-badge {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(245,243,239,.7);
-      flex-shrink: 0;
-    }
-    .player-live-badge .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #e74c3c;
-      animation: pulse 2s infinite;
-    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
 
     /* ============================================================
-       HERO: RIGHT NOW
+       LIVE HERO: the big player (it follows the shared player in data.js)
     ============================================================ */
-    .hero {
-      position: relative;
-      min-height: 70vh;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      background: var(--color-charcoal);
+    /* HERO PHOTO: to swap it, change these lines. Then check the text contrast again. */
+    .live-hero {
+      --hero-photo: url('/img/hero-mcway-falls.jpg');
+      --hero-position: 27% center;  /* phones: the waterfall on the right, the headline on the trees */
     }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('/img/sunset-bay.jpg');
+    @media (min-width: 600px) { .live-hero { --hero-position: 22% center; } }  /* tablets */
+    @media (min-width: 900px) { .live-hero { --hero-position: center 50%; } }  /* computers: the photo's full width */
+    /* The see-through background of the "Now and next" card and the three small boxes: one color and border for all */
+    .live-hero { --hero-box-color: rgba(10,25,30,.6); --hero-box-border: 1px solid rgba(245,243,239,.12); }
+    .current-show-card, .hero-box { background: var(--hero-box-color); border: var(--hero-box-border); }
+    /* A small box reaches past its text by --hero-box-x, so the text keeps its place */
+    .hero-box { --hero-box-x: 10px; padding: 8px var(--hero-box-x); border-radius: 12px; }
+    @media (min-width: 768px) { .hero-box { --hero-box-x: 14px; } }
+    .live-hero {
+      background: var(--color-charcoal);
+      color: var(--color-white);
+      padding: var(--space-5) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .live-hero-bg {
+      position: absolute; inset: 0;
+      background-image: var(--hero-photo);
       background-size: cover;
-      background-position: center center;
+      background-position: var(--hero-position);
       background-repeat: no-repeat;
       background-color: #0f2830;
     }
-    .hero-bg-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(15,40,48,0.20) 0%,
-        rgba(15,40,48,0.55) 55%,
-        rgba(15,40,48,0.88) 100%
-      );
+    .live-hero-content { position: relative; z-index: 1; }
+    .live-hero-intro { margin-bottom: var(--space-4); max-width: 640px; }
+    @media (min-width: 768px) { .live-hero { padding: var(--space-6) 0; } .live-hero-intro { margin-bottom: var(--space-5); } }
+    .live-hero-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: var(--space-2); }
+    .live-hero-title { font-family: var(--font-serif); font-weight: normal; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: var(--space-2); }
+    .live-hero-sub { font-size: 1rem; line-height: 1.6; width: fit-content; max-width: calc(100% + 2 * var(--hero-box-x) + 2px); margin: 12px calc(-1 * var(--hero-box-x) - 1px) 0; }
+    .live-hero-inner {
+      display: grid; gap: var(--space-5);
     }
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      padding: var(--space-6) 0 var(--space-5);
-      width: 100%;
+    @media (min-width: 900px) {
+      .live-hero-inner { grid-template-columns: 1fr 380px; align-items: start; }
     }
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      margin-bottom: var(--space-3);
-    }
-    .hero-eyebrow .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #e74c3c;
-      animation: pulse 2s infinite;
-    }
-    .hero-eyebrow span {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+
+    .live-hero-inner > * { min-width: 0; } /* a long song title can't push the page wider */
+
+    /* Left: now playing + big play */
+    .live-now-label .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: pulse 2s infinite; }
+    .live-now-label {
+      display: flex; align-items: center; gap: var(--space-2);
+      font-size: .75rem; font-weight: 700; letter-spacing: .12em;
       text-transform: uppercase;
-      color: rgba(245,243,239,0.7);
-    }
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.25rem, 6vw, 4rem);
-      line-height: 1.05;
-      color: var(--color-sand);
-      letter-spacing: -0.02em;
-      margin-bottom: var(--space-5);
-      max-width: 640px;
-    }
-    .hero-feed {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
       margin-bottom: var(--space-4);
     }
-    @media (min-width: 768px) {
-      .hero-feed { flex-direction: row; gap: var(--space-3); }
+    .live-player-main {
+      display: flex; align-items: flex-start; gap: var(--space-4); /* the button stays put when a long title wraps */
+      margin-bottom: var(--space-4);
     }
-    .hero-feed-item {
-      flex: 1;
-      background: rgba(245,243,239,0.08);
-      border: 1px solid rgba(245,243,239,0.12);
-      border-radius: var(--radius-md);
-      padding: var(--space-3);
-      transition: background var(--transition), border-color var(--transition);
-      cursor: pointer;
+    .live-play-btn {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--color-gold); color: var(--color-charcoal);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition), background var(--transition);
+      box-shadow: 0 0 0 0 rgba(201,166,107,.4);
     }
-    .hero-feed-item:hover {
-      background: rgba(245,243,239,0.14);
-      border-color: rgba(245,243,239,0.24);
+    .live-play-btn.playing {
+      animation: ring 2s infinite;
     }
-    .hero-feed-item--p1 { border-left: 3px solid var(--color-urgency-flash); }
-    .hero-feed-item--p2 { border-left: 3px solid var(--color-gold); }
-    .hero-feed-item--p3 { border-left: 3px solid rgba(245,243,239,0.3); }
-    .feed-item-tier {
-      font-size: 0.625rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
+    @keyframes ring {
+      0%   { box-shadow: 0 0 0 0   rgba(201,166,107,.4); }
+      70%  { box-shadow: 0 0 0 20px rgba(201,166,107,0); }
+      100% { box-shadow: 0 0 0 0   rgba(201,166,107,0); }
     }
-    .feed-item-tier--p1 { color: #e88080; }
-    .feed-item-tier--p2 { color: var(--color-gold); }
-    .feed-item-tier--p3 { color: rgba(245,243,239,.7); }
-    .feed-item-title {
-      font-family: var(--font-serif);
-      font-size: 0.9375rem;
-      line-height: 1.3;
-      color: var(--color-sand);
+    .live-play-btn:hover { transform: scale(1.06); background: var(--color-gold-light); }
+    .live-play-btn svg { width: 28px; height: 28px; }
+    /* The width follows the text size and fits "Press play to listen live", so the box never changes size. Longer lines end in "..." */
+    .live-track-info { --track-size: clamp(1.25rem, 3vw, 1.875rem); flex: 0 1 auto; width: calc(11.9 * var(--track-size) + 2 * var(--hero-box-x) + 2px); min-width: 0; margin: -9px 0 -9px calc(-1 * var(--hero-box-x) - 1px); }
+    .live-track-info > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 379px) { .live-track-info { margin-right: -10px; } .live-track-info > .live-track-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 2.3em; white-space: normal; } } /* the smallest phones: always two lines */
+    .live-show-name {
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
       margin-bottom: 4px;
     }
-    .feed-item-desc {
-      font-size: 0.8125rem;
-      color: rgba(245,243,239,.7);
-      line-height: 1.45;
+    .live-track-title {
+      font-family: var(--font-serif);
+      font-size: var(--track-size);
+      line-height: 1.15; margin-bottom: 4px;
     }
-    .hero-ctas {
-      display: flex;
-      gap: var(--space-2);
-      flex-wrap: wrap;
+    .live-track-artist {
+      font-size: .9375rem;
     }
+
+    /* Waveform visualizer */
+    .waveform {
+      display: flex; align-items: center; gap: 3px;
+      height: 32px;
+    }
+    .waveform-bar {
+      width: 3px; border-radius: 999px;
+      background: var(--color-white); opacity: .7;
+      transform-origin: bottom;
+    }
+    .waveform-bar.playing { animation: wave var(--dur, .8s) ease-in-out infinite alternate; }
+    @keyframes wave {
+      from { transform: scaleY(.2); opacity: .4; }
+      to   { transform: scaleY(1);  opacity: .9; }
+    }
+
+    /* Sound bars and volume, side by side */
+    .live-controls { display: flex; align-items: center; gap: var(--space-3); }
+    @media (max-width: 379px) { .waveform-bar:nth-child(n+25) { display: none; } } /* the smallest phones: fewer bars, so the volume fits beside them */
+    .volume-wrap { display: flex; align-items: center; gap: var(--space-2); --hero-box-color: rgba(10,25,30,.81); } /* darker than the other boxes: the thin line and the gold knob need it over the white waves */
+    .volume-wrap[hidden] { display: none; }
+    .volume-icon { width: 16px; height: 16px; flex-shrink: 0; }
+    .volume-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 80px; height: 3px; border-radius: 999px;
+      background: rgba(255,255,255,.4); outline: none; cursor: pointer;
+    }
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--color-gold); cursor: pointer;
+    }
+
+    /* Stream quality picker */
+    .stream-options {
+      display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap;
+    }
+    .stream-btn {
+      font-size: .75rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1.5px solid rgba(245,243,239,.2); color: var(--color-white);
+      transition: all var(--transition);
+    }
+    .stream-btn.active {
+      border-color: var(--color-white);
+    }
+    .stream-btn:hover { border-color: rgba(245,243,239,.5); }
+
+    /* Right: now and next */
+    .current-show-card {
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+    }
+    .now-next-title { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.3; margin-bottom: var(--space-2); }
+    .now-next-list { list-style: none; }
+    .now-next-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid rgba(245,243,239,.12); }
+    .now-next-when { font-size: .8125rem; line-height: 1.5; }
+    .now-next-when strong { display: block; font-weight: 600; }
+    .now-next-name { font-family: var(--font-serif); font-size: 1rem; line-height: 1.35; }
+    .now-next-host { font-size: .8125rem; }
+    .now-next-more { display: inline-block; margin-top: var(--space-2); font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .now-next-more:hover { text-decoration-thickness: 2px; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -512,29 +454,6 @@
       color: var(--color-white);
     }
     .btn--ocean:hover { background: #245058; }
-
-    /* Low energy mode banner */
-    .hero-lede {
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: rgba(245,243,239,.8);
-      max-width: 560px;
-      margin: calc(var(--space-3) - var(--space-5)) 0 var(--space-5);
-    }
-    .low-energy-banner {
-      display: none;
-      align-items: center;
-      gap: var(--space-2);
-      background: rgba(245,243,239,0.06);
-      border: 1px solid rgba(245,243,239,0.1);
-      border-radius: var(--radius-sm);
-      padding: var(--space-2) var(--space-3);
-      margin-bottom: var(--space-3);
-      font-size: 0.8125rem;
-      color: rgba(245,243,239,.7);
-    }
-    .low-energy-banner.visible { display: flex; }
-    .low-energy-banner .icon { font-size: 1em; }
 
     /* ============================================================
        FEATURED SESSION
@@ -613,6 +532,14 @@
        EVENTS
     ============================================================ */
     .events-section { background: var(--color-surface); }
+    /* The Bay Notes line: under the title on phones, beside it with a dot when it all fits on one row */
+    .events-header { gap: var(--space-1) var(--space-2); }
+    .events-more { order: 1; flex-basis: 100%; font-family: var(--font-serif); color: var(--color-text-muted); }
+    .events-more-dot { display: none; margin-right: var(--space-2); }
+    @media (min-width: 600px) {
+      .events-more { order: 0; flex-basis: auto; margin-right: auto; }
+      .events-more-dot { display: inline; }
+    }
     .events-toggle {
       display: flex;
       gap: 4px;
@@ -622,6 +549,11 @@
       margin-bottom: var(--space-4);
       width: fit-content;
     }
+    .events-toggle[hidden] { display: none; }
+    .events-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+    .events-note { font-size: 0.9375rem; color: var(--color-text-muted); }
+    .events-note:not(:empty) { margin-bottom: var(--space-3); }
+    .events-toggle-btn:focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 2px; }
     .events-toggle-btn {
       font-size: 0.8125rem;
       font-weight: 500;
@@ -667,8 +599,7 @@
     .events-empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: var(--space-5) var(--space-3);
-      color: var(--color-text-muted);
+      padding: var(--space-4) var(--space-3);
       background: var(--color-fog);
       border-radius: var(--radius-lg);
     }
@@ -676,9 +607,8 @@
       font-family: var(--font-serif);
       font-size: 1.25rem;
       color: var(--color-charcoal);
-      margin-bottom: var(--space-1);
     }
-    .events-empty-desc a {
+    .events-more a {
       color: var(--color-ocean);
       font-weight: 600;
       text-decoration: underline;
@@ -756,297 +686,43 @@
     .event-card-ticket:hover { text-decoration: underline; }
 
     /* ============================================================
-       VIBES / EXPLORE
-    ============================================================ */
-    .vibes-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-3);
-    }
-    @media (min-width: 768px) {
-      .vibes-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .vibe-card {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      aspect-ratio: 3/4;
-      position: relative;
-      cursor: pointer;
-      background: var(--color-charcoal);
-    }
-    .vibe-card-bg {
-      position: absolute;
-      inset: 0;
-      transition: transform 400ms ease;
-    }
-    .vibe-card:hover .vibe-card-bg { transform: scale(1.04); }
-    .vibe-card--sheroes .vibe-card-bg {
-      background-image: url('/img/carmel-beach.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: #3d1f3d;
-    }
-    .vibe-card--blues .vibe-card-bg {
-      background-image: url('/img/bixby-bridge.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: #1a2f1a;
-    }
-    .vibe-card--vines .vibe-card-bg {
-      background-image: url('/img/concours.jpg');
-      background-size: cover;
-      background-position: center bottom;
-      background-repeat: no-repeat;
-      background-color: #2f2418;
-    }
-    .vibe-card--marley .vibe-card-bg {
-      background-image: url('/img/pebble-beach.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: #0f2830;
-    }
-    .vibe-card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15,20,25,0.9) 0%, rgba(15,20,25,0.2) 60%);
-    }
-    .vibe-card-content {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: var(--space-3);
-    }
-    .vibe-card-tag {
-      font-size: 0.625rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      margin-bottom: 4px;
-    }
-    .vibe-card-title {
-      font-family: var(--font-serif);
-      font-size: 1.0625rem;
-      color: var(--color-sand);
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-    .vibe-card-time {
-      font-size: 0.75rem;
-      color: rgba(245,243,239,.7);
-    }
-    .vibe-card-pattern {
-      position: absolute;
-      inset: 0;
-      opacity: 0.06;
-    }
-
-    /* Decorative abstract patterns for vibe cards */
-    .vibe-card--sheroes .vibe-card-pattern::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-radial-gradient(circle at 60% 30%, transparent 0, transparent 20px, rgba(255,255,255,0.5) 21px, transparent 22px);
-    }
-    .vibe-card--blues .vibe-card-pattern::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-conic-gradient(rgba(255,255,255,0.3) 0deg 1deg, transparent 1deg 30deg);
-    }
-
-    /* ============================================================
-       TAKE KRML WITH YOU
-    ============================================================ */
-    .takewithyou-section {
-      background: var(--color-ocean);
-      color: var(--color-sand);
-    }
-    .takewithyou-inner {
-      display: grid;
-      gap: var(--space-5);
-      align-items: center;
-    }
-    @media (min-width: 768px) {
-      .takewithyou-inner { grid-template-columns: 1fr 1fr; }
-    }
-    .takewithyou-label {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(245,243,239,.9);
-      margin-bottom: var(--space-2);
-    }
-    .takewithyou-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      line-height: 1.15;
-      margin-bottom: var(--space-3);
-    }
-    .takewithyou-desc {
-      font-size: 0.9375rem;
-      color: rgba(245,243,239,.9);
-      line-height: 1.65;
-      margin-bottom: var(--space-4);
-    }
-    .takewithyou-actions {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-    .takewithyou-action {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      background: rgba(245,243,239,0.1);
-      border: 1px solid rgba(245,243,239,0.2);
-      border-radius: var(--radius-md);
-      padding: var(--space-3);
-      transition: all var(--transition);
-      cursor: pointer;
-    }
-    .takewithyou-action:hover {
-      background: rgba(245,243,239,0.16);
-      border-color: rgba(245,243,239,0.35);
-    }
-    .takewithyou-action-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      background: rgba(245,243,239,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 1.125rem;
-    }
-    .takewithyou-action-text { display: block; text-align: left; }
-    .takewithyou-action-text strong {
-      display: block;
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-bottom: 1px;
-      color: var(--color-sand);
-    }
-    .takewithyou-action-text small {
-      font-size: 0.75rem;
-      color: rgba(245,243,239,.9);
-    }
-    .takewithyou-visual {
-      display: none;
-    }
-    @media (min-width: 768px) { .takewithyou-visual { display: block; } }
-    .takewithyou-phone-mock {
-      width: 220px;
-      margin: 0 auto;
-      background: var(--color-charcoal);
-      border-radius: 28px;
-      padding: var(--space-3);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
-      border: 6px solid rgba(255,255,255,0.08);
-    }
-    .phone-mock-player {
-      background: rgba(245,243,239,0.06);
-      border-radius: var(--radius-md);
-      padding: var(--space-3);
-      margin-bottom: var(--space-2);
-    }
-    .phone-mock-label {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      margin-bottom: 6px;
-    }
-    .phone-mock-track { font-size: 0.75rem; font-weight: 600; color: var(--color-sand); }
-    .phone-mock-artist { font-size: 0.6875rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-2); }
-    .phone-mock-bar {
-      height: 2px;
-      background: rgba(245,243,239,0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-    .phone-mock-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-3);
-    }
-    .phone-mock-play {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--color-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .phone-mock-btn { font-size: 0.75rem; color: rgba(245,243,239,.7); }
-    .phone-mock-items {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .phone-mock-item {
-      background: rgba(245,243,239,0.05);
-      border-radius: var(--radius-sm);
-      padding: 8px;
-      font-size: 0.6875rem;
-      color: rgba(245,243,239,.7);
-    }
-    .phone-mock-item strong { display: block; color: var(--color-sand); font-size: 0.75rem; }
-
-    /* ============================================================
-       MERCH DROP
+       SHOP PREVIEW
     ============================================================ */
     .merch-section { background: var(--color-fog); }
-    .merch-inner {
-      display: grid;
-      gap: var(--space-5);
-      align-items: center;
+    .merch-inner { display: grid; gap: var(--space-4); }
+    .merch-panel {
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+      min-height: 420px; padding: var(--space-4);
+      border-radius: var(--radius-lg); color: var(--color-sand);
+      background: url('/img/shop-bixby-bridge.jpg') center bottom / cover no-repeat #0f2830;
     }
+    /* The bridge deck stays above the headline: a little larger where the headline needs more lines, higher up on wide cards */
+    @media (max-width: 389px) { .merch-panel { background-size: auto 132%; background-position: 75% 100%; } }
+    @media (min-width: 480px) { .merch-panel { background-position: center 82%; } }
+    @media (min-width: 640px) { .merch-panel { background-position: center 62%; } }
+    @media (min-width: 1024px) { .merch-panel { background-position: center bottom; } }
+    @media (min-width: 1024px) and (max-width: 1199px) { .merch-panel { background-size: auto 132%; } }
+    .merch-title { color: var(--color-sand); margin-bottom: var(--space-2); }
+    .merch-desc { font-size: 1rem; line-height: 1.6; margin-bottom: var(--space-4); }
+    .merch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); list-style: none; }
+    .merch-card { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; border-radius: var(--radius-lg); }
+    .merch-photo { display: block; position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate; background: var(--color-sand); border-radius: var(--radius-lg); }
+    .merch-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--fit, 1)); transition: transform 300ms ease; }
+    .merch-photo--on-white img { mix-blend-mode: multiply; } /* the photo's own white background turns into the sand */
+    .merch-name { flex: 1; margin-top: var(--space-2); font-family: var(--font-serif); font-size: 1rem; line-height: 1.35; }
+    .merch-price { margin-top: 4px; font-size: 0.9375rem; font-weight: 600; }
+    .merch-card:is(:hover, :focus-visible) .merch-photo img { transform: scale(calc(var(--fit, 1) * 1.04)); }
+    .merch-card:focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .merch-photo img { transition: none; }
+      .merch-card:is(:hover, :focus-visible) .merch-photo img { transform: scale(var(--fit, 1)); }
+    }
+    @media (max-width: 359px) { .merch-panel { min-height: 500px; } }
     @media (min-width: 768px) {
-      .merch-inner { grid-template-columns: 1fr 1fr; }
+      .merch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    .merch-image {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      background: var(--color-sand);
-      border-radius: var(--radius-lg);
-    }
-    .merch-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-      line-height: 1.15;
-      margin-bottom: var(--space-2);
-    }
-    .merch-desc {
-      font-size: 0.9375rem;
-      color: var(--color-text-muted);
-      line-height: 1.65;
-      margin-bottom: var(--space-3);
-    }
-    .merch-price {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: var(--space-4);
-    }
-    .merch-principle {
-      font-size: 0.8125rem;
-      font-style: italic;
-      color: var(--color-text-muted);
-      border-left: 2px solid var(--color-gold);
-      padding-left: var(--space-2);
-      margin-bottom: var(--space-4);
+    @media (min-width: 1024px) {
+      .merch-inner { grid-template-columns: 5fr 7fr; }
     }
 
     /* ============================================================
@@ -1162,57 +838,8 @@
     }
 
     /* ============================================================
-       EMAIL CAPTURE
-    ============================================================ */
-    .email-section { background: var(--color-surface); }
-    .email-inner { max-width: 480px; margin: 0 auto; text-align: center; }
-    .email-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      margin-bottom: var(--space-2);
-    }
-    .email-desc {
-      font-size: 0.9375rem;
-      color: var(--color-text-muted);
-      margin-bottom: var(--space-4);
-    }
-    .email-form {
-      display: flex;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-    }
-    .email-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 10px 16px;
-      border: 1.5px solid var(--color-border);
-      border-radius: 999px;
-      font-size: 0.9375rem;
-      font-family: var(--font-sans);
-      background: var(--color-sand);
-      color: var(--color-charcoal);
-      outline: none;
-      transition: border-color var(--transition);
-    }
-    .email-input:focus { border-color: var(--color-ocean); }
-    .email-input::placeholder { color: var(--color-text-muted); }
-
-    /* ============================================================
        FOOTER
     ============================================================ */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     /* ============================================================
        UTILITIES
@@ -1308,17 +935,7 @@
     }
 
   
-    /* ── Bay Notes newsletter (Kit form) + privacy link ── */
-    .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
-    .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
-    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
-    .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
-    .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
-    .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
-    .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-    .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
-    [data-newsletter-slot] { min-height: 48px; }
-    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    /* ── Bay Notes prompt after an RSVP click (built by data.js) ── */
     .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
     .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
     .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
@@ -1350,33 +967,79 @@
     .mobile-drawer-link[aria-current="page"] { color: var(--color-gold); }
       /* SITE STANDARD START: the homepage is the reference. Keep this block identical on every page
        and in scripts/wordpress/page.html.tmpl (see CLAUDE.md, "Before you finish any change"). */
-    :root { --site-max: 1200px; --site-pad: var(--space-3, 16px); --site-nav-h: 60px; }
-    @media (min-width: 768px) { :root { --site-pad: var(--space-4, 24px); } }
+    :root { --site-max: 1200px; --site-pad: var(--space-3, 16px); --site-nav-h: 72px; }
+    @media (min-width: 768px) { :root { --site-pad: var(--space-4, 24px); --site-nav-h: 88px; } }
+    html { scroll-padding-top: var(--site-nav-h); } /* links to a section stop under the top bar */
     .site-wrap { width: 100%; max-width: var(--site-max); margin: 0 auto; padding-left: var(--site-pad); padding-right: var(--site-pad); }
     .container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
 
-    /* Menu */
-    .site-nav { position: sticky; top: 0; z-index: 100; height: var(--site-nav-h); background: rgba(245,243,239,0.95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border, #D8D4CE); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); }
-    .site-nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 16px); }
+    /* Top bar: one dark row with logo, player and menu, as wide as the window (the page below keeps --site-max). The player is inside it, but fixed to the bottom on phones,
+       so .site-nav must never get a filter, backdrop-filter or transform: that would trap the player in the row. */
+    .site-nav { position: sticky; top: 0; z-index: 100; height: var(--site-nav-h); background: var(--color-charcoal); color: var(--color-sand); border-bottom: 1px solid rgba(255,255,255,0.1); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); }
+    .site-nav-inner { max-width: none; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 16px); }
+    .site-nav a:focus-visible, .site-nav button:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
+    .site-nav .site-nav-cta:focus-visible, .site-nav .player-play-btn:focus-visible, .site-nav .krml-tap:focus-visible { outline-color: var(--color-sand); border-radius: 999px; }
     .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
-    .site-nav-logo-img { height: 32px; width: auto; display: block; object-fit: contain; }
-    .site-nav-logo-text { display: none; font-family: var(--font-serif, Georgia, serif); font-size: 1.375rem; letter-spacing: 0.08em; color: var(--color-charcoal); }
+    .site-nav-logo-img { height: 52px; width: auto; display: block; object-fit: contain; }
+    .site-nav-logo-text { display: none; font-family: var(--font-serif, Georgia, serif); font-size: 1.375rem; letter-spacing: 0.08em; color: var(--color-sand); }
     .site-nav-logo-text span { color: var(--color-gold); }
-    .site-nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: var(--space-3, 16px); align-items: center; }
-    .site-nav-links a { font-size: 0.8125rem; font-weight: 500; line-height: 1.5; letter-spacing: normal; text-transform: none; color: var(--color-text-muted, #6B6560); text-decoration: none; padding: var(--space-1, 4px) 0; white-space: nowrap; transition: color 200ms ease; }
-    .site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--color-charcoal); }
-    .site-nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-    .site-nav-cta { display: flex; align-items: center; margin-left: auto; background: var(--color-gold); color: var(--color-charcoal); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; padding: 7px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: opacity 200ms ease; }
+    .site-nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: var(--space-3, 16px); align-items: center; flex-shrink: 0; }
+    .site-nav-links a, .site-nav-back { display: block; font-size: 0.8125rem; font-weight: 500; line-height: 1.5; letter-spacing: normal; text-transform: none; color: rgba(245,243,239,0.8); text-decoration: none; padding: var(--space-1, 4px) 0; white-space: nowrap; transition: color 200ms ease; }
+    .site-nav-back { flex-shrink: 0; margin-left: auto; }
+    .site-nav-links a:hover, .site-nav-links a[aria-current="page"], .site-nav-back:hover { color: var(--color-sand); }
+    .site-nav-links a[aria-current="page"], .site-nav-cta[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+    .site-nav-cta { display: flex; align-items: center; flex-shrink: 0; margin-left: auto; background: var(--color-gold); color: var(--color-charcoal); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; padding: 7px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: opacity 200ms ease; }
     .site-nav-cta:hover { opacity: 0.85; }
-    .site-nav-links + .site-nav-cta { margin-left: 0; }
-    .site-nav-menu { display: flex; flex-direction: column; gap: 5px; padding: var(--space-2, 8px); background: none; border: 0; cursor: pointer; }
-    .site-nav-menu span { display: block; width: 20px; height: 1.5px; background: var(--color-charcoal); }
-    @media (min-width: 768px) { .site-nav-links { display: flex; } .site-nav-menu { display: none; } }
+    .site-nav-menu { display: flex; flex-direction: column; flex-shrink: 0; gap: 5px; margin-right: -8px; padding: var(--space-2, 8px); background: none; border: 0; cursor: pointer; }
+    .site-nav-menu span { display: block; width: 20px; height: 1.5px; background: var(--color-sand); }
 
-    /* Footer and Bay Notes band: same edges as the page */
+    /* Player: fixed at the bottom on phones, part of the row from 768px. The menu links need 1024px */
+    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; padding: 0 16px; gap: 16px; background: var(--color-charcoal); color: var(--color-sand); border-top: 1px solid rgba(255,255,255,0.1); }
+    .player-play-btn { width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: var(--color-gold); color: var(--color-charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 200ms ease, background 200ms ease; }
+    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light, #E2C48A); }
+    .player-play-btn svg { width: 16px; height: 16px; }
+    .player-info { flex: 1; min-width: 0; line-height: 1.5; color: inherit; text-decoration: none; }
+    .player-info:hover .player-track { text-decoration: underline; }
+    .player-track { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta { font-size: 0.75rem; color: var(--color-gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-live { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,0.8); flex-shrink: 0; }
+    .player-live .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: krmlLiveDot 2s infinite; }
+    @keyframes krmlLiveDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    /* LIVE shows only while sound is really playing: beside the text on phones, in place of the second line from 768px */
+    [data-player-live][hidden], .player-meta .player-live { display: none; }
+    @media (min-width: 768px) {
+      .audio-player { position: static; flex: 1 1 0; min-width: 0; height: auto; padding: 0; gap: 12px; border-top: 0; }
+      .site-nav-logo-img { height: 68px; }
+      .player-play-btn { width: 48px; height: 48px; }
+      .player-play-btn svg { width: 20px; height: 20px; }
+      .player-info { flex: 0 1 auto; max-width: 560px; }
+      .player-track { font-size: 1rem; }
+      .player-meta, .player-meta .player-live { font-size: 0.8125rem; }
+      .audio-player > .player-live { display: none; }
+      .player-meta .player-live:not([hidden]) { display: flex; }
+      .player-meta .player-live:not([hidden]) + .player-place { display: none; }
+    }
+    @media (min-width: 1024px) { .site-nav-links { display: flex; } .site-nav-links + .site-nav-cta { margin-left: 0; } .site-nav-menu { display: none; } }
+    @media (min-width: 1024px) { .site-nav-links { gap: 12px; } .site-nav-links a, .site-nav-links + .site-nav-cta { font-size: 0.875rem; } }
+    @media (min-width: 1280px) { .site-nav-inner { gap: 20px; } .site-nav-links { gap: 24px; } .site-nav-links a, .site-nav-links + .site-nav-cta { font-size: 1rem; } .site-nav-links + .site-nav-cta { padding: 10px 20px; } }
+
+    /* Footer: same edges as the page */
     .site-footer-container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    .krml-newsletter-band { padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    .krml-newsletter-inner { max-width: calc(var(--site-max) - 2 * var(--site-pad)); }
+
+    /* Bay Notes signup, the last section before the footer: the homepage design on every page. The card is the Kit form, mounted by data.js.
+       .bay-notes--line adds a hairline on top where the section above is light too. */
+    .bay-notes { padding: var(--space-6, 64px) var(--site-pad); background: var(--color-surface, #F0EDE8); color: var(--color-charcoal); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); line-height: 1.5; text-align: center; }
+    @media (min-width: 768px) { .bay-notes { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
+    .bay-notes--line { border-top: 1px solid var(--color-border, #D8D4CE); }
+    .bay-notes-inner { max-width: 700px; margin: 0 auto; }
+    .bay-notes-title.section-title-std { margin: 0 0 var(--space-2, 8px); color: inherit; }
+    .bay-notes-desc { max-width: 480px; margin: 0 auto var(--space-4, 24px); font-size: 0.9375rem; color: var(--color-text-muted, #6B6560); }
+    .newsletter-privacy { margin: 8px 0 0; font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); }
+    .newsletter-privacy a, .nl-prompt-legal a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    [data-newsletter-slot] { min-height: 48px; }
+    [data-newsletter-slot] button { font-family: inherit; line-height: 1.5; }
+    /* Kit gives its card min-width 600px from 800px, which is wider than some columns. Without it, a narrow card puts the photo above the form */
+    [data-newsletter-slot] .formkit-form { min-width: 0 !important; max-width: 100% !important; margin-left: auto; margin-right: auto; }
 
     /* Headlines: one page title size and one section title size, as on the homepage */
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
@@ -1387,10 +1050,7 @@
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
     :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
     /* No text under 12px */
-    :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
-    /* Live player (data.js): LIVE shows only while sound is really playing */
-    [data-player-live][hidden] { display: none; }
-    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    :is(.mobile-drawer-listen-text.mobile-drawer-listen-text > span, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
     @media (max-width: 767px), (max-height: 500px) {
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
@@ -1402,37 +1062,12 @@
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    /* min 12px */ :is(.session-label.session-label, .vibe-card-tag.vibe-card-tag, .takewithyou-label.takewithyou-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
+    /* min 12px */ :is(.session-label.session-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
+    [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT END */
   </style>
 </head>
 <body>
-
-  <!-- ============================================================
-       GLOBAL AUDIO PLAYER (desktop: rendered before nav as top bar)
-  ============================================================ -->
-  <div class="audio-player" id="audioPlayer" role="region" aria-label="Live audio player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
-      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <polygon points="5,3 19,12 5,21"/>
-      </svg>
-    </button>
-    <a href="/listen/" class="player-info" onclick="krmlTrack('player_info_click')">
-      <div class="player-track" data-player-line>Press play to listen live</div>
-      <div class="player-meta">
-        <span>Live from Monterey Bay</span> &middot; KRML 94.7
-      </div>
-    </a>
-    <div class="player-actions">
-      <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="player-action-btn" onclick="krmlTrack('player_membership_click')">Membership</a>
-      <a href="/discover/" class="player-action-btn" onclick="krmlTrack('player_artist')">Shows &amp; DJs</a>
-      <a href="/go/" class="player-action-btn" onclick="krmlTrack('player_events')">Events</a>
-    </div>
-    <div class="player-live-badge" data-player-live hidden>
-      <span class="dot"></span>
-      LIVE
-    </div>
-  </div>
 
   <!-- ============================================================
        NAVIGATION
@@ -1440,11 +1075,22 @@
   <nav class="site-nav" aria-label="Main">
     <div class="site-wrap site-nav-inner">
       <a href="/" class="site-nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="site-nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="site-nav-logo-text">KRML <span>94.7</span></span></a>
+      <div class="audio-player" role="region" aria-label="Live audio player">
+        <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
+          <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="5,3 19,12 5,21"/>
+          </svg>
+        </button>
+        <a href="/listen/" class="player-info" onclick="krmlTrack('player_info_click')">
+          <div class="player-track" data-player-line>KRML 94.7</div>
+          <div class="player-meta"><span class="player-live" data-player-live hidden><span class="dot"></span> LIVE</span><span class="player-place">Live from Monterey Bay</span></div>
+        </a>
+        <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
+      </div>
       <ul class="site-nav-links">
-        <li><a href="/listen/">Listen Live</a></li>
+        <li><a href="/listen/">Shows &amp; Schedule</a></li>
         <li><a href="/go/">Events</a></li>
         <li><a href="/watch/">Sessions</a></li>
-        <li><a href="/discover/">Shows &amp; DJs</a></li>
         <li><a href="/grand-opener/">Grand Opener</a></li>
         <li><a href="/shop/">Shop</a></li>
       </ul>
@@ -1466,7 +1112,7 @@
       </div>
       <nav class="mobile-drawer-nav">
         <a href="/listen/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Listen Live
+          Shows &amp; Schedule
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -1475,10 +1121,6 @@
         </a>
         <a href="/watch/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Sessions
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
-        </a>
-        <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Shows &amp; DJs
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -1498,7 +1140,7 @@
         <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Become a member (from $9/mo)
         </a>
-        <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
+        <a href="/#listen" class="mobile-drawer-listen" onclick="closeMobileNav()">
           <div class="mobile-drawer-listen-dot"></div>
           <div class="mobile-drawer-listen-text">
             <strong>On Air Now</strong>
@@ -1511,36 +1153,66 @@
   </div>
 
   <!-- ============================================================
-       HERO: RIGHT NOW IN MONTEREY BAY
+       LISTEN LIVE: the big player, /#listen
   ============================================================ -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-bg"></div>
-    <div class="hero-bg-overlay"></div>
-    <div class="hero-content">
+  <section class="live-hero" id="listen" aria-labelledby="listen-title">
+    <div class="live-hero-bg"></div>
+    <div class="live-hero-content">
       <div class="container">
-        <div class="hero-eyebrow" id="heroEyebrow">
-          <span class="dot"></span>
-          <span>Right Now in Monterey Bay</span>
+        <div class="live-hero-intro">
+          <p class="live-hero-eyebrow">Listen Live</p>
+          <h1 class="page-title live-hero-title" id="listen-title">Good company from the coast.</h1>
+          <p class="live-hero-sub hero-box">Hear KRML live, see who's on next and find the show you caught halfway down Highway 1.</p>
         </div>
-        <h1 class="page-title hero-title" id="hero-title">What's happening here, right now.</h1>
-          <p class="hero-lede">Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz.</p>
+        <div class="live-hero-inner">
 
-        <!-- Low energy mode banner -->
-        <div class="low-energy-banner" id="lowEnergyBanner">
-          <span class="icon">◎</span>
-          Still happening around the Bay
-        </div>
+          <!-- Left: player -->
+          <div>
+            <div class="live-now-label">
+              <span class="dot" data-player-live hidden></span>
+              On Air Now
+            </div>
 
-        <!-- Feed renders here -->
-        <div class="hero-feed" id="heroFeed" role="list"></div>
+            <div class="live-player-main">
+              <button type="button" class="live-play-btn" id="livePlayBtn" data-krml-play="home_hero" aria-label="Play KRML">
+                <svg data-player-icon viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5,3 19,12 5,21"/>
+                </svg>
+              </button>
+              <div class="live-track-info hero-box">
+                <div class="live-show-name" id="heroShowName" data-player-show>KRML 94.7</div>
+                <div class="live-track-title" id="heroTrackTitle">Press play to listen live</div>
+                <div class="live-track-artist" id="heroTrackArtist">Monterey Bay, California</div>
+              </div>
+            </div>
 
-        <div class="hero-ctas">
-          <a href="/listen" class="btn btn--primary" onclick="krmlTrack('hero_listen_click')">
-            ▶ Listen Live
-          </a>
-          <a href="/go" class="btn btn--outline-light" onclick="krmlTrack('hero_go_click')">
-            See all events
-          </a>
+            <!-- Sound bars and volume -->
+            <div class="live-controls">
+              <div class="waveform" id="waveform" aria-hidden="true"></div>
+              <div class="volume-wrap hero-box" id="volumeWrap">
+                <svg class="volume-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4zm13 3a4 4 0 0 0-2-3.46v6.92A4 4 0 0 0 17 12z"/></svg>
+                <input type="range" class="volume-slider" id="volumeSlider"
+                       min="0" max="100" value="80"
+                       oninput="krmlPlayer.setVolume(this.value / 100)"
+                       aria-label="Volume">
+              </div>
+            </div>
+
+            <!-- Stream options: hidden until KRML confirms them (KRML_CONFIRMED in data.js) -->
+            <div class="stream-options" data-when-confirmed="otherWaysToListen" hidden>
+              <button class="stream-btn active" onclick="selectStream('web', this)">Web Player</button>
+              <button class="stream-btn" onclick="selectStream('mobile', this)">Mobile App</button>
+              <button class="stream-btn" onclick="selectStream('alexa', this)">Alexa / Sonos</button>
+            </div>
+          </div>
+
+          <!-- Right: filled from the shows list in data.js (renderNowNext) -->
+          <div class="current-show-card">
+            <h2 class="now-next-title" id="now-next-title">Now and next</h2>
+            <ol class="now-next-list" id="nowNext" aria-labelledby="now-next-title"></ol>
+            <a href="/listen/" class="now-next-more" onclick="krmlTrack('schedule_link_click')">See the full schedule →</a>
+          </div>
+
         </div>
       </div>
     </div>
@@ -1576,108 +1248,35 @@
   ============================================================ -->
   <section class="section events-section" aria-labelledby="events-title">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header events-header">
         <h2 class="section-header__title" id="events-title">Events</h2>
+        <p class="events-more"><span class="events-more-dot" aria-hidden="true">·</span>Get <a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Bay Notes</a> to hear first.</p>
         <a href="/go" class="section-header__link" onclick="krmlTrack('events_seeall_click')">See all events →</a>
       </div>
-      <div class="events-toggle" role="group" aria-label="Event filter">
-        <button class="events-toggle-btn active" data-filter="tonight" onclick="filterEvents('tonight', this)">Tonight</button>
-        <button class="events-toggle-btn" data-filter="weekend" onclick="filterEvents('weekend', this)">Weekend</button>
-        <button class="events-toggle-btn" data-filter="week" onclick="filterEvents('week', this)">This Week</button>
+      <!-- Shown when something is on in the next 7 days (renderEvents) -->
+      <div class="events-toggle" id="eventsToggle" role="group" aria-label="When" hidden>
+        <button type="button" class="events-toggle-btn" aria-pressed="false" data-filter="tonight" onclick="filterEvents('tonight')">Tonight</button>
+        <button type="button" class="events-toggle-btn" aria-pressed="false" data-filter="weekend" onclick="filterEvents('weekend')">Weekend</button>
+        <button type="button" class="events-toggle-btn" aria-pressed="false" data-filter="week" onclick="filterEvents('week')">This Week</button>
       </div>
+      <p class="events-label" id="eventsLabel" hidden>Coming up</p>
+      <p class="events-note" id="eventsNote" role="status"></p>
       <div class="grid-3" id="eventsGrid" role="list"></div>
     </div>
   </section>
 
   <!-- ============================================================
-       EXPLORE KRML / VIBES
-  ============================================================ -->
-  <section class="section" aria-labelledby="vibes-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-header__title" id="vibes-title">Find your show</h2>
-        <a href="/discover" class="section-header__link" onclick="krmlTrack('vibes_explore_click')">See all shows →</a>
-      </div>
-      <div class="vibes-grid" id="vibesGrid" role="list"></div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       TAKE KRML WITH YOU
-  ============================================================ -->
-  <section class="section takewithyou-section" aria-labelledby="takewithyou-title">
-    <div class="container">
-      <div class="takewithyou-inner">
-        <div>
-          <p class="takewithyou-label">Wherever You Are</p>
-          <h2 class="section-title-std takewithyou-title" id="takewithyou-title">Leaving Monterey? Take KRML with you.</h2>
-          <p class="takewithyou-desc">KRML streams live 24 hours a day. Add it to your home screen or just keep the tab open.</p>
-          <div class="takewithyou-actions">
-            <button type="button" class="takewithyou-action" data-krml-play="listen_anywhere">
-              <span class="takewithyou-action-icon" aria-hidden="true">📻</span>
-              <span class="takewithyou-action-text">
-                <strong data-play-label>Listen Anywhere</strong>
-                <small>Stream KRML live on any device</small>
-              </span>
-            </button>
-            <button class="takewithyou-action" id="pwaInstallBtn" onclick="handlePWAInstall()" style="display:none">
-              <span class="takewithyou-action-icon" aria-hidden="true">📲</span>
-              <span class="takewithyou-action-text">
-                <strong>Add to Home Screen</strong>
-                <small>One tap to KRML, no app store needed</small>
-              </span>
-            </button>
-          </div>
-        </div>
-        <div class="takewithyou-visual">
-          <div class="takewithyou-phone-mock" aria-hidden="true">
-            <div class="phone-mock-player">
-              <div class="phone-mock-label">Listen Live</div>
-              <div class="phone-mock-track">KRML 94.7</div>
-              <div class="phone-mock-artist">Monterey Bay</div>
-              <div class="phone-mock-bar"></div>
-              <div class="phone-mock-controls">
-                <span class="phone-mock-btn">⏮</span>
-                <div class="phone-mock-play">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#1F1F1F">
-                    <polygon points="5,3 19,12 5,21"/>
-                  </svg>
-                </div>
-                <span class="phone-mock-btn">⏭</span>
-              </div>
-            </div>
-            <div class="phone-mock-items">
-              <div class="phone-mock-item">
-                <strong>Events</strong>
-                What's on around the Bay
-              </div>
-              <div class="phone-mock-item">
-                <strong>Shows &amp; DJs</strong>
-                The people behind the music
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       MERCH DROP
+       SHOP PREVIEW
   ============================================================ -->
   <section class="section merch-section" aria-labelledby="merch-title">
     <div class="container">
       <div class="merch-inner">
-        <img class="merch-image" src="https://imgproxy.fourthwall.dev/e815Y8gZERYppMw0AtoNK7sLLWuYg-r-4JBAbjlBTdE/w:1200/sm:1/enc/REtJvWx9OVAeR1ow/jftS2tyZaACL4qtS/Z6A3tYdVhrhFpyea/mxLigRUipX-JRHrO/NtK15k6aJqoeGU6A/qVwcvMW-Vl0uPS2i/_jcQZ3gHhQqmLebg/3ntlv6FZHD872doz/VMyrqo9DEfeEeSMa/fGIFnk5-4cXNBO1q/lYRVOPiUjRozkqyf/gYsB9ACeQPQ4Gu0D/tjsM9KeCM6YuGVJN/VHGtnJj2FORJWcF5/98xIq2Oset8.png" alt="KRML T's" loading="lazy">
-        <div>
-          <h2 class="section-title-std merch-title" id="merch-title">KRML T's</h2>
-          <p class="merch-desc">Show your love for the Locals' Radio Station. Serving Monterey Bay and beyond.</p>
-          <p class="merch-price">$28</p>
-          <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
-            <a href="https://krml-94-7-shop.fourthwall.com/products/krml-ts" class="btn btn--primary" target="_blank" rel="noopener" onclick="krmlTrack('merch_shop_click', {itemId:'krml-ts'})">Buy the T-shirt</a>
-            <a href="/shop" class="btn btn--outline" onclick="krmlTrack('merch_alldrops_click')">See the shop →</a>
-          </div>
+        <div class="merch-panel">
+          <h2 class="section-title-std merch-title" id="merch-title">A piece of the coast to take home.</h2>
+          <p class="merch-desc">Tees, hoodies, mugs and more from the Locals' Radio Station.</p>
+          <a href="/shop/" class="btn btn--primary" onclick="krmlTrack('merch_alldrops_click')">Shop all KRML merch</a>
         </div>
+        <ul class="merch-grid" id="merchGrid"></ul>
       </div>
     </div>
   </section>
@@ -1711,17 +1310,14 @@
   </section>
 
   <!-- ============================================================
-       EMAIL CAPTURE
+       BAY NOTES SIGNUP
   ============================================================ -->
-  <section class="section email-section" id="newsletter" aria-labelledby="email-title">
-    <div class="container">
-      <div class="email-inner">
-        <h2 class="section-title-std email-title" id="email-title">Monterey in your inbox.</h2>
-        <p class="email-desc">A weekly note on what's worth your time. Music, events, sessions, and whatever's good right now. No noise.</p>
-        <!-- Bay Notes signup: Kit form mounted by data.js -->
-        <div class="email-kit" data-newsletter-slot></div>
-        <p class="newsletter-privacy">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a> · <a href="/newsletter/">About Bay Notes</a></p>
-      </div>
+  <section class="bay-notes" id="newsletter" aria-labelledby="bayNotesTitle">
+    <div class="bay-notes-inner">
+      <h2 class="section-title-std bay-notes-title" id="bayNotesTitle">Monterey in your inbox.</h2>
+      <p class="bay-notes-desc">A weekly note on what's worth your time. Music, events, sessions, and whatever's good right now. No noise.</p>
+      <div data-newsletter-slot></div>
+      <p class="newsletter-privacy">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a> · <a href="/newsletter/">About Bay Notes</a></p>
     </div>
   </section>
 
@@ -1738,8 +1334,8 @@
         <div>
           <p class="site-footer-title">Listen</p>
           <ul class="site-footer-links">
-            <li><a href="/listen/">Listen Live</a></li>
-            <li><a href="/discover/">Shows &amp; DJs</a></li>
+            <li><a href="/#listen">Listen Live</a></li>
+            <li><a href="/listen/">Shows &amp; Schedule</a></li>
             <li><a href="/watch/">Sessions</a></li>
           </ul>
         </div>
@@ -1776,53 +1372,100 @@
   <script src="/data.js"></script>
   <script>
     // ============================================================
-    // RENDER RIGHT NOW HERO FEED
+    // NOW AND NEXT: from the shows list in data.js, in Pacific time
     // ============================================================
-    function renderHeroFeed() {
-      const feed = document.getElementById("heroFeed");
-      const banner = document.getElementById("lowEnergyBanner");
-      const items = getActiveRightNowItems(KRML_DATA.rightNowItems);
-      const sorted = sortRightNow(items);
-      const lowEnergy = isLowEnergyMode(KRML_DATA.rightNowItems);
+    let nowNextShown = "";
 
-      // No current Right Now items: hide the Right Now label, banner and feed (headline and CTAs stay)
-      if (sorted.length === 0) {
-        document.getElementById("heroEyebrow").style.display = "none";
-        banner.classList.remove("visible");
-        feed.style.display = "none";
-        return;
-      }
-
-      if (lowEnergy) {
-        banner.classList.add("visible");
-      }
-
-      // Show up to 4 items in hero
-      const display = sorted.slice(0, 4);
-      feed.innerHTML = display.map(item => {
-        const tierClass = item.urgencyTier === "P1_FLASH" ? "p1" :
-                          item.urgencyTier === "P2_DAILY" ? "p2" : "p3";
-        const tierLabel = getUrgencyLabel(item.urgencyTier);
+    function renderNowNext() {
+      const now = new Date();
+      const html = getNowAndNext(4, now).map(({ show, start, end, note, startsAt, day }) => {
+        const host = getShowHost(show);
+        const line = [host ? "with " + host.name : "", note].filter(Boolean).join(" · ");
+        const [label, time] = startsAt <= now ? ["On now", "until " + formatAirTime(end)] :
+          [day === 0 ? "" : day === 1 ? "Tomorrow" : pacificParts(startsAt).weekday, formatAirTime(start)];
         return `
-          <div class="hero-feed-item hero-feed-item--${tierClass}" role="listitem"
-               onclick="krmlTrack('feed_item_click', {id:'${item.id}', tier:'${item.urgencyTier}'})">
-            <div class="feed-item-tier feed-item-tier--${tierClass}">${tierLabel}</div>
-            <div class="feed-item-title">${item.title}</div>
-            <div class="feed-item-desc">${item.description}</div>
-          </div>
+          <li class="now-next-item">
+            <div class="now-next-when">${label ? `<strong>${label}</strong> ` : ""}${time}</div>
+            <div>
+              <div class="now-next-name">${escapeHTML(show.name)}</div>
+              ${line ? `<div class="now-next-host">${escapeHTML(line)}</div>` : ""}
+            </div>
+          </li>
         `;
       }).join("");
+      if (html !== nowNextShown) document.getElementById("nowNext").innerHTML = nowNextShown = html;
+    }
+
+    // Shows start and end on the minute, so look again at the start of each one
+    function keepNowNextFresh() {
+      renderNowNext();
+      setTimeout(keepNowNextFresh, 60000 - Date.now() % 60000 + 50);
+    }
+    // A phone that was asleep catches up at once
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) renderNowNext(); });
+
+    // ============================================================
+    // WAVEFORM VISUALIZER
+    // ============================================================
+    function buildWaveform() {
+      const waveform = document.getElementById("waveform");
+      const bars = 32;
+      waveform.innerHTML = Array.from({length: bars}, (_, i) => {
+        const h = 10 + Math.random() * 22;
+        const dur = (0.5 + Math.random() * 0.7).toFixed(2);
+        const delay = (Math.random() * 0.4).toFixed(2);
+        return `<div class="waveform-bar" style="height:${h}px;--dur:${dur}s;animation-delay:${delay}s"></div>`;
+      }).join("");
+    }
+
+    // ============================================================
+    // LIVE PLAYER: the shared player is in data.js, this page only follows it
+    // ============================================================
+    document.addEventListener("krml:player", e => {
+      const { state, song } = e.detail;
+      const playing = state === "playing";
+      showVolume();
+      document.getElementById("livePlayBtn").classList.toggle("playing", playing);
+      document.querySelectorAll(".waveform-bar").forEach(b => b.classList.toggle("playing", playing));
+      document.getElementById("heroTrackTitle").textContent = song ? song.title : state === "idle" ? "Press play to listen live" : KRML_PLAYER_LINES[state];
+      document.getElementById("heroTrackArtist").textContent = song && song.artist ? song.artist : "Monterey Bay, California";
+    });
+
+    // The volume belongs to the player, which may already be playing
+    function showVolume() {
+      document.getElementById("volumeSlider").value = Math.round(krmlPlayer.getVolume() * 100);
+    }
+
+    // iPhones and iPads don't let a page set the volume, so the slider is hidden there
+    function setUpVolume() {
+      const probe = new Audio();
+      probe.volume = 0.5;
+      if (probe.volume !== 0.5) document.getElementById("volumeWrap").hidden = true;
+      showVolume();
+    }
+
+    // ============================================================
+    // STREAM SELECTOR
+    // ============================================================
+    function selectStream(type, btn) {
+      document.querySelectorAll(".stream-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      krmlTrack("stream_select", { type });
+      if (type === "mobile") {
+        alert("The KRML mobile app is coming soon. For now, open krml.com in your mobile browser and tap 'Add to Home Screen'.");
+      }
+      if (type === "alexa") {
+        alert("Say \"Alexa, play KRML\" or add KRML to your Sonos via TuneIn.");
+      }
     }
 
     // ============================================================
     // RENDER EVENTS GRID
     // ============================================================
-    let currentFilter = "tonight";
+    let currentFilter = null; // set by the first render: the first button with events
 
-    function filterEvents(filter, btn) {
+    function filterEvents(filter) {
       currentFilter = filter;
-      document.querySelectorAll(".events-toggle-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
       renderEvents();
       krmlTrack("events_filter", { filter });
     }
@@ -1831,20 +1474,25 @@
     function renderEvents() {
       const grid = document.getElementById("eventsGrid");
       const upcoming = getUpcomingEvents();
+      const first = getFirstEventsFilter(); // null: nothing in the next 7 days, so the buttons can't help
+      const filter = first && (currentFilter || first);
+      const inWindow = first ? getEventsInWindow(filter) : [];
+      const isOn = hasEventsOn(inWindow);
+
+      document.getElementById("eventsToggle").hidden = !first;
+      document.querySelectorAll(".events-toggle-btn").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("active", b.dataset.filter === filter)));
+      document.getElementById("eventsLabel").hidden = !!first || !upcoming.length;
+      document.getElementById("eventsNote").textContent = first && !isOn ? `Nothing on ${EVENT_FILTER_WORDS[filter]}. Here's what's coming up.` : "";
 
       if (upcoming.length === 0) {
         grid.removeAttribute("role"); // a status message, not a list
-        grid.innerHTML = getEventsEmptyStateHTML("events-empty");
+        grid.innerHTML = getEventsEmptyStateHTML("events-empty", false);
         return;
       }
       grid.setAttribute("role", "list");
 
-      let filtered = getEventsInWindow(currentFilter);
-      if (filtered.length === 0) {
-        filtered = upcoming.slice(0, 3); // nothing in this window: show what's next
-      }
-
-      grid.innerHTML = filtered.slice(0, 6).map(event => {
+      const shown = isOn ? inWindow.slice(0, 6) : upcoming.slice(0, 3);
+      grid.innerHTML = shown.map(event => {
         const tierClass = event.urgencyTier === "P2_DAILY" ? "p2" : "";
         const audience = getEventAudienceLabel(event);
         return `
@@ -1877,37 +1525,19 @@
     }
 
     // ============================================================
-    // RENDER VIBES GRID
+    // RENDER SHOP PREVIEW (products and prices come from data.js)
     // ============================================================
-    function renderVibes() {
-      const grid = document.getElementById("vibesGrid");
-      const FEATURED_IDS = ["sheroes-radio", "mornings-with-marley", "live-in-the-vines", "bixby-bridge-blues"];
-      const vibeMap = {
-        "sheroes-radio":        { modifier: "sheroes", tag: "Show" },
-        "mornings-with-marley": { modifier: "marley",  tag: "Show" },
-        "live-in-the-vines":    { modifier: "vines",   tag: "Show" },
-        "bixby-bridge-blues":   { modifier: "blues",   tag: "Show" }
-      };
-      const shows = FEATURED_IDS.map(id => KRML_DATA.shows.find(s => s.id === id)).filter(Boolean);
-
-      grid.innerHTML = shows.map(show => {
-        const vm = vibeMap[show.id] || {};
-        const nextAir = show.airTimes[0];
-        const timeStr = nextAir ? `${nextAir.day} · ${formatAirTime(nextAir.start)}` : "";
-        return `
-          <div class="vibe-card vibe-card--${vm.modifier}" role="listitem"
-               onclick="krmlTrack('vibe_card_click', {showId:'${show.id}'})">
-            <div class="vibe-card-bg"></div>
-            <div class="vibe-card-pattern"></div>
-            <div class="vibe-card-overlay"></div>
-            <div class="vibe-card-content">
-              <div class="vibe-card-tag">${vm.tag || "KRML"}</div>
-              <div class="vibe-card-title">${show.name}</div>
-              <div class="vibe-card-time">${timeStr}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
+    function renderMerch() {
+      const PREVIEW_IDS = ["krml-ts", "warm-krml-hoodie", "krmls-pride-embroidered-cap", "krml-serves-the-tea-or-coffee", "krml-94-7-hardcover-bound-notebook-the-locals-journal", "krml-sticker"];
+      const drops = PREVIEW_IDS.map(id => KRML_DATA.merchDrops.find(d => d.id === id)).filter(Boolean);
+      document.getElementById("merchGrid").innerHTML = drops.map(drop => `
+        <li>
+          <a class="merch-card" href="${drop.externalStoreUrl}" target="_blank" rel="noopener" onclick="krmlTrack('merch_shop_click', {id:'${drop.id}', source:'home'})">
+            ${getMerchPhotoHTML(drop)}
+            <span class="merch-name">${escapeHTML(drop.name)}</span>
+            <span class="merch-price">${formatMerchPrice(drop)}</span>
+          </a>
+        </li>`).join("");
     }
 
     // ============================================================
@@ -1934,30 +1564,6 @@
     }
 
     // ============================================================
-    // EMAIL CAPTURE
-    // ============================================================
-    // ============================================================
-    // PWA INSTALL
-    // ============================================================
-    let deferredPWAPrompt = null;
-
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredPWAPrompt = e;
-      document.getElementById("pwaInstallBtn").style.display = "flex";
-    });
-
-    function handlePWAInstall() {
-      if (deferredPWAPrompt) {
-        deferredPWAPrompt.prompt();
-        deferredPWAPrompt.userChoice.then(result => {
-          krmlTrack("pwa_install", { outcome: result.outcome });
-          deferredPWAPrompt = null;
-        });
-      }
-    }
-
-    // ============================================================
     // MOBILE MENU (stub: expand for full nav)
     // ============================================================
     function toggleMenu() { openMobileNav(); }
@@ -1966,9 +1572,11 @@
     // INIT
     // ============================================================
     document.addEventListener("DOMContentLoaded", () => {
-      renderHeroFeed();
+      buildWaveform();
+      setUpVolume();
+      keepNowNextFresh();
       loadEvents().then(renderEvents);
-      renderVibes();
+      renderMerch();
       renderMembership();
 
       // Advertiser strip

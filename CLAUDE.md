@@ -24,10 +24,12 @@ Every homepage section drives one of: **Listen · Watch · Go · Join · Shop ·
 
 ```
 krml.com/
-├── index.html               # Homepage — Cultural OS, Right Now feed, all major sections
+├── index.html               # Homepage — the big live player, Now and next, all major sections
 ├── data.js                  # Shows, people, shop, membership, partners + utilities + events feed loader
 ├── manifest.json            # PWA manifest
 ├── sw.js                    # Service worker — offline fallback for dead zones
+├── listen/index.html        # Shows & Schedule: this week, mood picker, the people of KRML
+├── discover/index.html      # Redirect to /listen/ (decision 0014)
 ├── stay/
 │   └── index.html           # Hotel concierge white-label page (/stay/?partner=[partnerSlug])
 ├── culture/
@@ -52,10 +54,9 @@ krml.com/
 ```
 
 **Planned routes** (static directories to add):
-- `/listen/` — Live player, shows, DJs
+- `/listen/` — Shows & Schedule: the week, every show, the people (the live player is on the homepage)
 - `/watch/` — KRML Sessions, clips
 - `/go/` — Events, venues, local guide
-- `/discover/` — Artists, vibes, editorial
 - `/community/` — Submissions, local involvement
 - `/membership/` — Soundtrack Club
 - `/partners/` — Advertisers, sponsors, hotels
@@ -79,30 +80,32 @@ krml.com/
 
 ### `index.html` — Homepage
 Sections (in order):
-1. **GlobalAudioPlayer** — sticky bottom (mobile) / top bar (desktop). Live (see Live player).
-2. **Navigation** — sticky, backdrop-blur, links to all primary routes
-3. **RightNowHero** — P1/P2/P3 urgency-tiered feed, low-energy mode banner
+1. **GlobalAudioPlayer** — in the top bar, fixed at the bottom on phones. Live (see Live player).
+2. **Navigation** — the sticky dark top bar, links to all primary routes
+3. **Listen Live** (`#listen`) — the big player and the "Now and next" card (decision 0014)
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
-6. **VibesGrid** — Show cards as cultural entry points (not demographics)
-7. **TakeKRMLWithYou** — Listen Anywhere, PWA install
-8. **MerchDrop** — Single featured drop, editorial framing
-9. **MembershipCards** — Two tiers, emotional framing first
-10. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
-11. **Footer**
+6. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
+7. **MembershipCards** — Two tiers, emotional framing first
+8. **Bay Notes signup** (`#newsletter`) — the Kit form, the same section as on every page
+9. **Footer**
 
 ### Real content only
 - Never add sample or invented shows, hosts, events, playlists, numbers, quotes or activity, not even as a
   placeholder. Leave the list empty: pages hide an empty block or show a short honest message.
 - `KRML_CONFIRMED` at the top of `data.js` hides what KRML hasn't confirmed yet: `sessions` (homepage, /watch/,
-  Shows & DJs) and `otherWaysToListen` (Mobile App and Alexa / Sonos on Listen Live). Change `false` to `true` to
-  bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
+  links to them), `otherWaysToListen` (Mobile App and Alexa / Sonos in the homepage player) `artists` (the Artists
+  section on Shows & Schedule), `innovationOnTheEdge` (that show, under Coming soon) and `shopClaims` (shipping, materials, restock, "DJ designed" and member early access on /shop/). Change `false` to `true` to bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
   message shown until then with `data-until-confirmed="name"`.
-- The Listen Live schedule is built from `shows` in `data.js` (`getShowsOnDay`), the same list as Shows & DJs.
+- The schedule on /listen/ and the homepage's "Now and next" are built from `shows` in `data.js`.
   Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
   empty, with the line "Between shows, it's KRML music."
 - Claims still waiting for an answer from the station are listed in `docs/launch-plan.md` (1.4). The member quotes on
   /membership/ are real but stay `hidden` until that list is done.
+- `merchDrops` lists every product in the Fourthwall store. Names, prices, descriptions and photos come from its product
+  page (last checked 2026-12-27), and `price` is the starting price. `priceFrom: true` shows it as "From $28", for products whose larger sizes cost more. A price change is made there **and** in `data.js`.
+  Photos are the store's 720px versions, `imageScale` evens out their size and `imageOnWhite` blends in a white background.
+  /shop/ hides its filter bar while there is nothing to filter.
 - `rightNowItems` is empty until the station writes real ones. `advertiserOfTheWeek` is `null` unless there is
   an advertiser this week, and goes back to `null` when the week is over.
 
@@ -117,15 +120,17 @@ Key utilities exported to `window`:
 - `krmlTrack(event, props)` — analytics hook; sends the names in `KRML_UMAMI_EVENTS` to Umami
 - `getActiveRightNowItems(items)` — filters expired
 - `sortRightNow(items)` — P1 → P2 → P3, then by timestamp
-- `isLowEnergyMode(items)` — true if no editorial update in 3h
 - `getShowsOnDay(dayName)` — the shows and features on air that day, earliest first
+- `getNowAndNext(limit, now)` — what is on air now, then the next shows, in Pacific time (homepage)
+- `getShowHost(show)` — the host from `djs`, if there is one
 - `formatAirTime(time)` — "17:00" as "5pm"
 - `getUrgencyLabel(tier)` — "Now" / "Today" / "This Week"
 - `formatEventTime(isoString)` — "Fri May 15 · 7:30pm"
 - `loadEvents()` — fetches the Content-Sheet events feed once per page; resolves to `KRML_DATA.events` (empty on failure, never sample events)
 - `getUpcomingEvents()` / `getEventsInWindow(filter)` — hides past events; Tonight / Weekend / This Week windows in Pacific time
 - `escapeHTML(value)` — use for every feed value put into HTML
-- `getEventsEmptyStateHTML()` — "New events are coming soon" state for /go/, the homepage and /stay/
+- `getEventsEmptyStateHTML()` — "New events are coming soon" state for /go/, the homepage and /stay/. The homepage keeps its Bay Notes
+  line beside the "Events" title, with or without events, so it passes `false` to leave it out of the box
 - `getEventSourceCredit(event)` — "Listing from [name] · View full listing" for events with an optional `source: { name, url }`; empty string otherwise
 
 ### Events — Content-Sheet "Website" feed (not data.js)
@@ -139,6 +144,9 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   End time, Venue, Address, Audience, RSVP link, Capacity, Series, Image link, Image rights OK,
   Source, Source link
 - Dates: "Fri Jan 8, 2027", 2027-01-08 or 1/8/2027. Times are Pacific. Blank Start time = all-day.
+- Tonight, Weekend (Friday to Sunday) and This Week show on the homepage and /go/ only when something is on in the next
+  7 days, and start on the first one with events (`getFirstEventsFilter`). Otherwise the next three events show under
+  "Coming up". An empty choice says so and shows the next three. Cancelled events are listed but don't count as on.
 - Series becomes a tag (e.g. "Road to January 21"). Image is used only if Image rights OK is TRUE.
 - Source credit ("Listing from …") only for Good Times, Santa Cruz Works and Partner venue rows.
 - Only http/https links are used; every value is rendered as plain text.
@@ -167,9 +175,12 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   `hidden` in the HTML). A page can follow the player through the `krml:player` event.
 - Nothing may contact AmperWave before a press, and stopping must disconnect. Song text goes in with
   `textContent` only. Don't show sample songs, shows or progress as if they were live.
-- Every page has the player bar, blog posts through the template. It is the same everywhere: at the top from 768px
-  (57px high), fixed at the bottom on phones (64px, with that much padding under the page). Only the homepage has
-  the three shortcut links in it.
+- The homepage hero is the big player: `data-krml-play="home_hero"`, section id `listen`. It only follows the shared player.
+- Every page has the player, blog posts through the template: one `.audio-player` inside the top bar (`.site-nav`),
+  between the logo and the menu links. On phones it is fixed at the bottom instead (64px, with that much padding
+  under the page). See "The top bar" below.
+- Before play the bar says "KRML 94.7" and "Live from Monterey Bay". While playing, the first line is the song. From
+  768px the LIVE badge takes the place of the second line. On phones it sits beside the text. The text links to /listen/.
 
 ### Keeping KRML playing between pages (decision 0011)
 - While KRML plays, the page where play was pressed owns the audio and the next krml.com pages open in a
@@ -193,11 +204,16 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - The newsletter is Kit. Put `<div data-newsletter-slot></div>` where a signup should appear; `data.js`
   (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"
   Google Form URL are constants at the top of the newsletter section in `data.js`.
-- Every page has the Bay Notes band above the footer (the homepage uses its `#newsletter` section) and a
+- Every page has one Bay Notes signup, `<section class="bay-notes" id="newsletter">`, above the footer (on /newsletter/ right under the
+  title). It is the homepage design: centered heading, one line, the Kit card at 700px at most, the privacy line. The HTML is the same on
+  every page and its CSS is in the SITE STANDARD block. Add `bay-notes--line` where the section above is light, so the two look separate.
+- The signup after an RSVP click (`.nl-prompt`, built by `data.js`) is separate. There is a
   Privacy link next to each signup. Every footer links Blog, Privacy, Accessibility and FCC Applications. RSVP links carry `data-rsvp`; clicking one offers
   Bay Notes once per visit.
 - The Kit form adds Google's reCAPTCHA badge. On phones it sits at the end of the page, under the footer (SITE STANDARD block),
   so it never covers the page or the player. Don't hide it.
+- Kit gives its card a 600px minimum width from 800px. The site removes it, so the card always fits its column: photo beside
+  the form when there is 600px, above it when there isn't. Check signup changes with the real form loaded.
 - /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
 - Never add a form that "thanks" people without sending anything.
 - The session pitch and news tip (/community/), session inquiry (/watch/) and partner contact (/partners/)
@@ -207,20 +223,36 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   not the page, picks the recipient. Each form has a hidden `website` trap field and a Privacy line.
   Never put names, emails or messages in `krmlTrack`.
 
+### The top bar (decision 0013)
+- One charcoal row, 88px high from 768px and 72px on phones (`--site-nav-h`), on every page, and it stays at the top while scrolling: logo, play button,
+  player text, menu links, Membership.
+- Sizes: logo 68px (52px on phones), play button 48px, player lines 16px and 13px. Menu links and Membership 16px from
+  1280px, 14px from 1024px. The player at the bottom on phones keeps a 40px button and 14px and 12px text.
+- It is as wide as the window: logo and player at the far left, links and Membership at the far right, 24px from the edges
+  (16px on phones). Only the bar does this. The page below keeps its 1200px width.
+- From 1024px the full row. From 768px to 1023px the links are in the slide-out menu. Under 768px the bar has the logo,
+  Membership and the menu button, and the player is at the bottom of the screen.
+- Never give `.site-nav` a `filter`, `backdrop-filter` or `transform`: the phone player would stick to the bar.
+- Anything that sticks under the bar uses `top: var(--site-nav-h)`. `scroll-padding-top` keeps headings out from under it.
+- /stay/ and /culture/ have the same bar with a back link (`.site-nav-back`) instead of the menu.
+
 ### Navigation and naming (keep these consistent)
-- **Menu**, the same on every page and on phone and desktop: Listen Live (`/listen/`) · Events (`/go/`) ·
-  Sessions (`/watch/`) · Shows & DJs (`/discover/`) · Grand Opener (`/grand-opener/`) · Shop (`/shop/`) ·
+- **Menu**, the same on every page and on phone and desktop: Shows & Schedule (`/listen/`) · Events (`/go/`) ·
+  Sessions (`/watch/`) · Grand Opener (`/grand-opener/`) · Shop (`/shop/`) ·
   Membership (`/membership/`, the gold button). The menu markup (`nav.site-nav`) is identical on every page; the current page's link gets `aria-current="page"`
   (the mobile drawer uses `aria-current` only). /stay/ and /culture/ keep their simple back link instead.
 - **Footer**: one `<footer class="site-footer">` on every page, in the homepage footer's design. Columns:
-  Listen (Listen Live, Shows & DJs, Sessions) · Around the Bay (Events, Blog, Bay Notes Newsletter, Archive) ·
+  Listen (Listen Live, Shows & Schedule, Sessions) · Around the Bay (Events, Blog, Bay Notes Newsletter, Archive) ·
   KRML (Membership, Shop, Get Involved, Partner With Us, Hotel Concierge); bottom line: Privacy, Accessibility,
   FCC Applications. Hotel Concierge is there because nothing else links to /stay/.
 - Menu or footer changes go into every page **and** `scripts/wordpress/page.html.tmpl` (then re-run the importer).
+- **Links:** anything that promises live listening ("Listen live", the slide-out menu's listen block) goes to `/#listen`.
+  Links about shows, times or DJs go to `/listen/`, the people to `/listen/#djs` and one show to `/listen/#show-[id]`.
+  Nothing links to /discover/. The player text in the top bar links to /listen/.
 - **The naming rule:** menus and buttons say plainly what you'll get ("See all events", "Watch the session",
   "Become a member"). The personality goes in the headline and the line under it.
 - **One name for each thing:** Events, Sessions, Membership, Bay Notes (the newsletter only; the posts are the
-  Blog), Shows & DJs, Get Involved (/community/), Partner With Us (/partners/). "Soundtrack Club" is used only as
+  Blog), Shows & Schedule, Get Involved (/community/), Partner With Us (/partners/). "Soundtrack Club" is used only as
   the name of the $9 membership tier. Don't use "Cultural OS", "daily interface", "cultural interface" or
   "memory objects" in site text.
 - **Titles:** browser titles follow "Page name | KRML 94.7 Monterey Bay". Each page has one h1, a small plain
@@ -248,6 +280,14 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   `scripts/compare_wordpress_page.py`. Don't rewrite their wording. The one expected difference is the contact
   email on /accessibility-statement/: eng@krml.com here.
 
+### `listen/index.html` — Shows & Schedule
+- Order: page title, This week, mood picker, The people of KRML (`#djs`), then Artists (hidden until confirmed).
+- Every show in `data.js` appears here with its full description, tags and sponsor. Rows open with a real button, and
+  sponsor names show without opening. A show marked `comingSoon` is listed under every day, unless its
+  `whenConfirmed` name is still `false` in `KRML_CONFIRMED`. With none, the block doesn't show.
+- The people come from `djs`, grouped by `category`: `dj` (On Air), `host` (Hosts), `team` (Station Team).
+- The mood picker's `VIBE_MAP` names a show by id. If a show's time changes, check its note there too.
+
 ### `stay/index.html` — Hotel Concierge
 Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
 404.html forwards old `/stay/post-ranch` links there). Renders:
@@ -273,17 +313,14 @@ Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no pat
 
 ## Right Now Feed Logic
 
+Only /stay/ shows this feed now, and /culture/ keeps what has passed. The homepage no longer has it (decision 0014).
+
 **Urgency tiers:**
 - `P1_FLASH` — expires in under 4 hours. Dominates top of feed. Red accent.
 - `P2_DAILY` — expires at midnight. Main daily feed. Gold accent.
-- `P3_FEATURED` — 7-day stickiness. Fills low-energy mode. Muted accent.
+- `P3_FEATURED` — 7-day stickiness. Muted accent.
 
-**Low-energy mode** (no editorial update in 3h):
-- Feed mix shifts to 40% evergreen / 30% upcoming events / 20% automated / 10% highlights
-- Banner: "Still happening around the Bay". Don't show an update time unless it is the real one
-- Should feel intentional, not stale.
-
-**Expired items** leave the homepage but persist in `/culture/?location=[location]`.
+**Expired items** leave /stay/ but persist in `/culture/?location=[location]`.
 
 ---
 
@@ -323,12 +360,12 @@ Avoid: generic radio templates, stock imagery, tourist kitsch, cluttered event-b
 - The site must work with Umami blocked. Test with a stand-in for `umami.track`, never the live service.
 
 All user interactions call `krmlTrack(eventName, props)`. Events tracked in the page:
-- `page_view` · `player_play` · `player_stop` · `player_retry` · `player_error` · `player_info_click` · `player_events`
+- `page_view` · `player_play` · `player_stop` · `player_retry` · `player_error` · `player_info_click`
 - `feed_item_click` · `events_filter` · `event_card_click` · `event_ticket_click`
-- `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
+- `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
-- `membership_join_click` · `membership_tier_click` · `player_membership_click` · `drawer_membership_click`
-- `not_found_listen_click` · `vibe_listen_click` · `pwa_install`
+- `membership_join_click` · `membership_tier_click` · `drawer_membership_click`
+- `not_found_listen_click` · `vibe_listen_click`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
@@ -377,14 +414,23 @@ Follow this from now on, on every change.
 Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or
 the body font; photos, hero backgrounds, gradients, watermarks, logo, icons, the player bar, card
 style, corner radius or shadows; or section order. No redesign, decoration, animation or framework.
+The owner approved two changes to this, now part of the locked theme: the single dark top bar with the player in it
+(decision 0013), and the live player as the homepage hero with one Shows & Schedule page (decision 0014).
+
+The homepage hero photo (`img/hero-mcway-falls.jpg`) and its position are set in one labeled place, "HERO PHOTO" in `index.html`. All hero text is
+white and gold is only for the play button and the volume knob. The owner chose to show the photo without any shade: don't add one.
+Only the "Now and next" card and three small boxes (`.hero-box`: subtitle, now playing text, volume) have a see-through background. They
+share `--hero-box-color` and `--hero-box-border`, the volume box is darker, and everything inside them must pass AA.
+Long song titles end in "..." and the now playing box never changes size.
+Photo source and license are recorded in README.md.
 
 ### The homepage is the standard
 - Every page has the same block between `/* SITE STANDARD START */` and `/* SITE STANDARD END */` at
   the end of its `<style>` (and `scripts/wordpress/page.html.tmpl`): content width 1200px, side
-  padding 16px (24px from 768px), the menu (`.site-nav`, 60px), page title (`h1.page-title`), section
+  padding 16px (24px from 768px), the top bar (`.site-nav`, 88px, 72px on phones), page title (`h1.page-title`), section
   title (`h2.section-title-std`), button sizes and the 12px minimum. Change it in every page at once.
 - Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
-- Same content width and left edge for menu, hero, sections and footer; same headline sizes and
+- Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
   weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`).
 - Same button height, padding and shape for each button type; labels stay on one line.
 - Cards in a row have equal heights, with titles, text and links aligned.

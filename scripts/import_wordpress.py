@@ -88,7 +88,7 @@ PLACEHOLDER = re.compile(r"\[(?:[A-Z][A-Za-z]*\s?){1,4}(?:Name|Here|Link|URL|Dat
 TRACKING_PARAMS = re.compile(r"^(utm_[a-z]+|fbclid|gclid|mc_cid|mc_eid|_hs[a-z]+|mkt_tok)$", re.I)
 
 # The "Get the Mystery Gardener by email" heading and intro that sat above the WPForms signup.
-# The signup itself is dropped: every page already has the Bay Notes band above the footer.
+# The signup itself is dropped: every page already has the Bay Notes signup above the footer.
 SIGNUP_HEADING = re.compile(r"<h[1-6][^>]*>\s*Get the Mystery Gardener by email\s*</h[1-6]>", re.I)
 SIGNUP_INTRO = re.compile(r"<p[^>]*>\s*Seasonal Monterey Bay garden tips, delivered to (?:your inbox|you)\. No spam, no zucchini\.(?:\s*<br\s*/?>)*\s*</p>\s*(?:<p[^>]*>\s*</p>)?", re.I)
 WPFORMS = re.compile(r"<div[^>]*class=\"[^\"]*wpforms-container[\s\S]*?</form>\s*</div>(\s*<!--\s*\.wpforms-container\s*-->)?", re.I)
@@ -624,12 +624,12 @@ class Importer:
         ctx = PostContext(self, post)
 
         # Mystery Gardener email signup (WPForms): removed with its heading and intro; the page's
-        # usual Bay Notes band above the footer is the signup
+        # usual Bay Notes signup above the footer is the signup
         if WPFORMS.search(raw):
             raw = SIGNUP_HEADING.sub("", raw)
             raw = SIGNUP_INTRO.sub("", raw)
             raw = WPFORMS.sub("", raw)
-            self.report.add("WPForms signup removed (the Bay Notes band above the footer stays)", f"/{slug}/")
+            self.report.add("WPForms signup removed (the Bay Notes signup above the footer stays)", f"/{slug}/")
 
         cleaner = Cleaner(ctx)
         cleaner.feed(raw)
