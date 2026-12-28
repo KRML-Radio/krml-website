@@ -111,6 +111,13 @@ Not changed on the site yet. Correct or remove whatever turns out not to be true
 - [ ] **Member quotes:** two of the six mention a session or show that isn't confirmed. Can they stay as they are? All six
       are hidden on /membership/ until then.
 
+### 1.5 Test on real phones
+- [ ] **Player on a real iPhone and an Android phone**, with the live station, before launch: play, pause, song title, music
+      continuing between pages, and two minutes with the screen locked.
+- [ ] **A web address that opens on a phone** (needed for the test above). Find out who owns the `krml-website` Vercel project,
+      then either reconnect it to `KRML-Radio/krml-website` (`main`) or take the old May 2026 version down. Check that the
+      plan allows business use first.
+
 ## 2. Preview host for pull requests (optional, recommended)
 GitHub Pages only serves `main`. To look at a pull request before merging, connect a preview
 host to the repo. The site has no build step, so either host just serves the files.
