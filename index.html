@@ -1634,7 +1634,7 @@
     // RENDER SHOP PREVIEW (products and prices come from data.js)
     // ============================================================
     function renderMerch() {
-      const PREVIEW_IDS = ["krml-ts", "warm-krml-hoodie", "krmls-pride-embroidered-cap", "krml-serves-the-tea-or-coffee", "krml-tote-bag", "krml-sticker"];
+      const PREVIEW_IDS = ["krml-ts", "warm-krml-hoodie", "krmls-pride-embroidered-cap", "krml-serves-the-tea-or-coffee", "krml-94-7-hardcover-bound-notebook-the-locals-journal", "krml-sticker"];
       const drops = PREVIEW_IDS.map(id => KRML_DATA.merchDrops.find(d => d.id === id)).filter(Boolean);
       document.getElementById("merchGrid").innerHTML = drops.map(drop => `
         <li>
