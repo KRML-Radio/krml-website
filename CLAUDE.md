@@ -85,11 +85,10 @@ Sections (in order):
 3. **Listen Live** (`#listen`) — the big player and the "Now and next" card (decision 0014)
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
-6. **VibesGrid** — Show cards as cultural entry points (not demographics)
-7. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
-8. **MembershipCards** — Two tiers, emotional framing first
-9. **Bay Notes signup** (`#newsletter`) — the Kit form, the same section as on every page
-10. **Footer**
+6. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
+7. **MembershipCards** — Two tiers, emotional framing first
+8. **Bay Notes signup** (`#newsletter`) — the Kit form, the same section as on every page
+9. **Footer**
 
 ### Real content only
 - Never add sample or invented shows, hosts, events, playlists, numbers, quotes or activity, not even as a
@@ -362,7 +361,7 @@ Avoid: generic radio templates, stock imagery, tourist kitsch, cluttered event-b
 All user interactions call `krmlTrack(eventName, props)`. Events tracked in the page:
 - `page_view` · `player_play` · `player_stop` · `player_retry` · `player_error` · `player_info_click`
 - `feed_item_click` · `events_filter` · `event_card_click` · `event_ticket_click`
-- `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
+- `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `drawer_membership_click`
 - `not_found_listen_click` · `vibe_listen_click`

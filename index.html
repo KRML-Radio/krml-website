@@ -680,110 +680,6 @@
     .event-card-ticket:hover { text-decoration: underline; }
 
     /* ============================================================
-       VIBES / EXPLORE
-    ============================================================ */
-    .vibes-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-3);
-    }
-    @media (min-width: 768px) {
-      .vibes-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .vibe-card {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      aspect-ratio: 3/4;
-      position: relative;
-      cursor: pointer;
-      background: var(--color-charcoal);
-    }
-    .vibe-card-bg {
-      position: absolute;
-      inset: 0;
-      transition: transform 400ms ease;
-    }
-    .vibe-card:hover .vibe-card-bg { transform: scale(1.04); }
-    .vibe-card--sheroes .vibe-card-bg {
-      background-image: url('/img/carmel-beach.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: #3d1f3d;
-    }
-    .vibe-card--blues .vibe-card-bg {
-      background-image: url('/img/bixby-bridge.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: #1a2f1a;
-    }
-    .vibe-card--vines .vibe-card-bg {
-      background-image: url('/img/concours.jpg');
-      background-size: cover;
-      background-position: center bottom;
-      background-repeat: no-repeat;
-      background-color: #2f2418;
-    }
-    .vibe-card--marley .vibe-card-bg {
-      background-image: url('/img/pebble-beach.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: #0f2830;
-    }
-    .vibe-card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15,20,25,0.9) 0%, rgba(15,20,25,0.2) 60%);
-    }
-    .vibe-card-content {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: var(--space-3);
-    }
-    .vibe-card-tag {
-      font-size: 0.625rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      margin-bottom: 4px;
-    }
-    .vibe-card-title {
-      font-family: var(--font-serif);
-      font-size: 1.0625rem;
-      color: var(--color-sand);
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-    .vibe-card-time {
-      font-size: 0.75rem;
-      color: rgba(245,243,239,.7);
-    }
-    .vibe-card-pattern {
-      position: absolute;
-      inset: 0;
-      opacity: 0.06;
-    }
-
-    /* Decorative abstract patterns for vibe cards */
-    .vibe-card--sheroes .vibe-card-pattern::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-radial-gradient(circle at 60% 30%, transparent 0, transparent 20px, rgba(255,255,255,0.5) 21px, transparent 22px);
-    }
-    .vibe-card--blues .vibe-card-pattern::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-conic-gradient(rgba(255,255,255,0.3) 0deg 1deg, transparent 1deg 30deg);
-    }
-
-    /* ============================================================
        SHOP PREVIEW
     ============================================================ */
     .merch-section { background: var(--color-fog); }
@@ -1160,7 +1056,7 @@
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    /* min 12px */ :is(.session-label.session-label, .vibe-card-tag.vibe-card-tag, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
+    /* min 12px */ :is(.session-label.session-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT END */
   </style>
@@ -1359,19 +1255,6 @@
       <p class="events-label" id="eventsLabel" hidden>Coming up</p>
       <p class="events-note" id="eventsNote" role="status"></p>
       <div class="grid-3" id="eventsGrid" role="list"></div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       EXPLORE KRML / VIBES
-  ============================================================ -->
-  <section class="section" aria-labelledby="vibes-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-header__title" id="vibes-title">Find your show</h2>
-        <a href="/listen/" class="section-header__link" onclick="krmlTrack('vibes_explore_click')">See all shows →</a>
-      </div>
-      <div class="vibes-grid" id="vibesGrid" role="list"></div>
     </div>
   </section>
 
@@ -1651,40 +1534,6 @@
     }
 
     // ============================================================
-    // RENDER VIBES GRID
-    // ============================================================
-    function renderVibes() {
-      const grid = document.getElementById("vibesGrid");
-      const FEATURED_IDS = ["sheroes-radio", "mornings-with-marley", "live-in-the-vines", "bixby-bridge-blues"];
-      const vibeMap = {
-        "sheroes-radio":        { modifier: "sheroes", tag: "Show" },
-        "mornings-with-marley": { modifier: "marley",  tag: "Show" },
-        "live-in-the-vines":    { modifier: "vines",   tag: "Show" },
-        "bixby-bridge-blues":   { modifier: "blues",   tag: "Show" }
-      };
-      const shows = FEATURED_IDS.map(id => KRML_DATA.shows.find(s => s.id === id)).filter(Boolean);
-
-      grid.innerHTML = shows.map(show => {
-        const vm = vibeMap[show.id] || {};
-        const nextAir = show.airTimes[0];
-        const timeStr = nextAir ? `${nextAir.day} · ${formatAirTime(nextAir.start)}` : "";
-        return `
-          <div class="vibe-card vibe-card--${vm.modifier}" role="listitem"
-               onclick="krmlTrack('vibe_card_click', {showId:'${show.id}'})">
-            <div class="vibe-card-bg"></div>
-            <div class="vibe-card-pattern"></div>
-            <div class="vibe-card-overlay"></div>
-            <div class="vibe-card-content">
-              <div class="vibe-card-tag">${vm.tag || "KRML"}</div>
-              <div class="vibe-card-title">${show.name}</div>
-              <div class="vibe-card-time">${timeStr}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // ============================================================
     // RENDER MEMBERSHIP CARDS
     // ============================================================
     function renderMembership() {
@@ -1720,7 +1569,6 @@
       setUpVolume();
       keepNowNextFresh();
       loadEvents().then(renderEvents);
-      renderVibes();
       renderMerch();
       renderMembership();
 
