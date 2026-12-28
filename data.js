@@ -1269,7 +1269,6 @@ const KRML_UMAMI_EVENTS = {
   // Leaves for the Fourthwall membership checkout
   membership_join_click: "join_click",
   membership_tier_click: "join_click",
-  player_membership_click: "join_click",
   watch_membership_click: "join_click",
   meaning_cta_click: "join_click",
   grand_opener_join_click: "join_click",
@@ -1373,9 +1372,9 @@ const KRML_SONG_MAX_AGE_MS = 20 * 60000;   // an older entry isn't what's on now
 const KRML_CONNECT_TIMEOUT_MS = 20000;
 const KRML_TAKEOVER_TIMEOUT_MS = 8000;     // some browsers hold back a tab nobody has looked at, without saying so
 const KRML_PLAYER_LINES = {
-  idle: "Press play to listen live",
+  idle: "KRML 94.7",
   connecting: "Connecting…",
-  playing: "KRML 94.7 Live",
+  playing: "KRML 94.7",
   error: "No signal. Press play.",
   tap: "Tap to keep listening",
 };

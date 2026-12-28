@@ -79,8 +79,8 @@ krml.com/
 
 ### `index.html` — Homepage
 Sections (in order):
-1. **GlobalAudioPlayer** — sticky bottom (mobile) / top bar (desktop). Live (see Live player).
-2. **Navigation** — sticky, backdrop-blur, links to all primary routes
+1. **GlobalAudioPlayer** — in the top bar, fixed at the bottom on phones. Live (see Live player).
+2. **Navigation** — the sticky dark top bar, links to all primary routes
 3. **RightNowHero** — P1/P2/P3 urgency-tiered feed, low-energy mode banner
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
@@ -167,9 +167,11 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   `hidden` in the HTML). A page can follow the player through the `krml:player` event.
 - Nothing may contact AmperWave before a press, and stopping must disconnect. Song text goes in with
   `textContent` only. Don't show sample songs, shows or progress as if they were live.
-- Every page has the player bar, blog posts through the template. It is the same everywhere: at the top from 768px
-  (57px high), fixed at the bottom on phones (64px, with that much padding under the page). Only the homepage has
-  the three shortcut links in it.
+- Every page has the player, blog posts through the template: one `.audio-player` inside the top bar (`.site-nav`),
+  between the logo and the menu links. On phones it is fixed at the bottom instead (64px, with that much padding
+  under the page). See "The top bar" below.
+- Before play the bar says "KRML 94.7" and "Live from Monterey Bay". While playing, the first line is the song. From
+  768px the LIVE badge takes the place of the second line. On phones it sits beside the text. The text links to /listen/.
 
 ### Keeping KRML playing between pages (decision 0011)
 - While KRML plays, the page where play was pressed owns the audio and the next krml.com pages open in a
@@ -198,6 +200,8 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   Bay Notes once per visit.
 - The Kit form adds Google's reCAPTCHA badge. On phones it sits at the end of the page, under the footer (SITE STANDARD block),
   so it never covers the page or the player. Don't hide it.
+- Kit gives its card a 600px minimum width from 800px. The site removes it, so the card always fits its column: photo beside
+  the form when there is 600px, above it when there isn't. Check signup changes with the real form loaded.
 - /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
 - Never add a form that "thanks" people without sending anything.
 - The session pitch and news tip (/community/), session inquiry (/watch/) and partner contact (/partners/)
@@ -206,6 +210,17 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   thank-you only on success, and otherwise keeps the input and shows the right email address. The script,
   not the page, picks the recipient. Each form has a hidden `website` trap field and a Privacy line.
   Never put names, emails or messages in `krmlTrack`.
+
+### The top bar (decision 0013)
+- One charcoal row, 64px high (`--site-nav-h`), on every page, and it stays at the top while scrolling: logo, play button,
+  player text, menu links, Membership.
+- It is as wide as the window: logo and player at the far left, links and Membership at the far right, 24px from the edges
+  (16px on phones). Only the bar does this. The page below keeps its 1200px width.
+- From 1024px the full row. From 768px to 1023px the links are in the slide-out menu. Under 768px the bar has the logo,
+  Membership and the menu button, and the player is at the bottom of the screen.
+- Never give `.site-nav` a `filter`, `backdrop-filter` or `transform`: the phone player would stick to the bar.
+- Anything that sticks under the bar uses `top: var(--site-nav-h)`.
+- /stay/ and /culture/ have the same bar with a back link (`.site-nav-back`) instead of the menu.
 
 ### Navigation and naming (keep these consistent)
 - **Menu**, the same on every page and on phone and desktop: Listen Live (`/listen/`) · Events (`/go/`) ·
@@ -323,11 +338,11 @@ Avoid: generic radio templates, stock imagery, tourist kitsch, cluttered event-b
 - The site must work with Umami blocked. Test with a stand-in for `umami.track`, never the live service.
 
 All user interactions call `krmlTrack(eventName, props)`. Events tracked in the page:
-- `page_view` · `player_play` · `player_stop` · `player_retry` · `player_error` · `player_info_click` · `player_events`
+- `page_view` · `player_play` · `player_stop` · `player_retry` · `player_error` · `player_info_click`
 - `feed_item_click` · `events_filter` · `event_card_click` · `event_ticket_click`
 - `vibe_card_click` · `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
-- `membership_join_click` · `membership_tier_click` · `player_membership_click` · `drawer_membership_click`
+- `membership_join_click` · `membership_tier_click` · `drawer_membership_click`
 - `not_found_listen_click` · `vibe_listen_click` · `pwa_install`
 - `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
@@ -377,14 +392,15 @@ Follow this from now on, on every change.
 Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or
 the body font; photos, hero backgrounds, gradients, watermarks, logo, icons, the player bar, card
 style, corner radius or shadows; or section order. No redesign, decoration, animation or framework.
+The owner approved one change to this, the single dark top bar with the player in it (decision 0013). It is now part of the locked theme.
 
 ### The homepage is the standard
 - Every page has the same block between `/* SITE STANDARD START */` and `/* SITE STANDARD END */` at
   the end of its `<style>` (and `scripts/wordpress/page.html.tmpl`): content width 1200px, side
-  padding 16px (24px from 768px), the menu (`.site-nav`, 60px), page title (`h1.page-title`), section
+  padding 16px (24px from 768px), the top bar (`.site-nav`, 64px), page title (`h1.page-title`), section
   title (`h2.section-title-std`), button sizes and the 12px minimum. Change it in every page at once.
 - Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
-- Same content width and left edge for menu, hero, sections and footer; same headline sizes and
+- Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
   weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`).
 - Same button height, padding and shape for each button type; labels stay on one line.
 - Cards in a row have equal heights, with titles, text and links aligned.

@@ -90,6 +90,7 @@ axe-core@4.14.1` in a scratch folder next to a copy of `.github/scripts/a11y-che
 10. [One live player in data.js](docs/decisions/0010-live-player.md)
 11. [KRML keeps playing between pages](docs/decisions/0011-keep-playing-between-pages.md)
 12. [One KRML across open tabs](docs/decisions/0012-one-player-across-tabs.md)
+13. [One dark top bar with the player in it](docs/decisions/0013-one-top-bar.md)
 
 ## Copyright
 

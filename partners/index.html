@@ -192,35 +192,9 @@
 
     /* ── FOOTER ── */
 
-
-
-
-
-
-
-
-
-
-
-
-
     /* ── AUDIO PLAYER ── */
-    /* Live player bar: the same on every page, matched to the homepage */
     body { padding-bottom: 64px; }
-    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--color-charcoal); color: var(--color-sand); height: 64px; display: flex; align-items: center; padding: 0 16px; gap: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
-    @media (min-width: 768px) {
-      body { padding-bottom: 0; }
-      .audio-player { position: static; height: auto; padding: 8px 24px; border-top: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    }
-    .player-play-btn { width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: var(--color-gold); color: var(--color-charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 200ms ease, background 200ms ease; }
-    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light, #E2C48A); }
-    .player-info { flex: 1; min-width: 0; line-height: 1.5; }
-    .player-track { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-meta { font-size: 0.75rem; color: rgba(245,243,239,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-meta span { color: var(--color-gold); }
-    .player-live { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,.7); flex-shrink: 0; }
-    .player-live .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: krmlLiveDot 2s infinite; }
-    @keyframes krmlLiveDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
   
     /* ── MOBILE NAV OVERLAY ── */
     .mobile-overlay {
@@ -308,14 +282,16 @@
     /* ── Bay Notes newsletter (Kit form) + privacy link ── */
     .krml-newsletter-band { background: var(--color-fog); color: var(--color-charcoal); padding: 40px 16px; }
     .krml-newsletter-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 24px; align-items: center; }
-    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    @media (min-width: 768px) { .krml-newsletter-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; } }
+    @media (min-width: 1024px) { .krml-newsletter-inner { grid-template-columns: minmax(0, 1fr) 600px; } }
     .krml-newsletter-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ocean); margin: 0 0 8px; }
     .krml-newsletter-title { font-family: var(--font-serif, Georgia, "Times New Roman", serif); font-size: clamp(1.25rem, 3vw, 1.625rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
     .krml-newsletter-desc { font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-muted, #6B6560); margin: 0; }
     .krml-newsletter-desc a, .krml-newsletter-legal a, .nl-prompt-legal a, .newsletter-privacy a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     .krml-newsletter-legal, .newsletter-privacy { font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); margin: 8px 0 0; }
     [data-newsletter-slot] { min-height: 48px; }
-    [data-newsletter-slot] .formkit-form { max-width: 100% !important; }
+    /* Kit gives its card min-width 600px from 800px, which is wider than some columns. Without it, a narrow card puts the photo above the form */
+    [data-newsletter-slot] .formkit-form { min-width: 0 !important; max-width: 100% !important; margin-left: auto; margin-right: auto; }
     .newsletter-todo { border: 2px dashed var(--color-gold); background: var(--color-sand); padding: 12px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; }
     .nl-prompt { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 80px; max-width: 420px; margin-left: auto; background: var(--color-sand); color: var(--color-charcoal); border-radius: 16px; padding: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: calc(100vh - 120px); overflow: auto; }
     .nl-prompt-close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; line-height: 1; color: var(--color-charcoal); background: transparent; border: 0; cursor: pointer; }
@@ -345,28 +321,54 @@
     .mobile-drawer-link[aria-current="page"] { color: var(--color-gold); }
       /* SITE STANDARD START: the homepage is the reference. Keep this block identical on every page
        and in scripts/wordpress/page.html.tmpl (see CLAUDE.md, "Before you finish any change"). */
-    :root { --site-max: 1200px; --site-pad: var(--space-3, 16px); --site-nav-h: 60px; }
+    :root { --site-max: 1200px; --site-pad: var(--space-3, 16px); --site-nav-h: 64px; }
     @media (min-width: 768px) { :root { --site-pad: var(--space-4, 24px); } }
     .site-wrap { width: 100%; max-width: var(--site-max); margin: 0 auto; padding-left: var(--site-pad); padding-right: var(--site-pad); }
     .container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
 
-    /* Menu */
-    .site-nav { position: sticky; top: 0; z-index: 100; height: var(--site-nav-h); background: rgba(245,243,239,0.95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border, #D8D4CE); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); }
-    .site-nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 16px); }
+    /* Top bar: one dark row with logo, player and menu, as wide as the window (the page below keeps --site-max). The player is inside it, but fixed to the bottom on phones,
+       so .site-nav must never get a filter, backdrop-filter or transform: that would trap the player in the row. */
+    .site-nav { position: sticky; top: 0; z-index: 100; height: var(--site-nav-h); background: var(--color-charcoal); color: var(--color-sand); border-bottom: 1px solid rgba(255,255,255,0.1); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); }
+    .site-nav-inner { max-width: none; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 16px); }
+    .site-nav a:focus-visible, .site-nav button:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
+    .site-nav .site-nav-cta:focus-visible, .site-nav .player-play-btn:focus-visible, .site-nav .krml-tap:focus-visible { outline-color: var(--color-sand); border-radius: 999px; }
     .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
-    .site-nav-logo-img { height: 32px; width: auto; display: block; object-fit: contain; }
-    .site-nav-logo-text { display: none; font-family: var(--font-serif, Georgia, serif); font-size: 1.375rem; letter-spacing: 0.08em; color: var(--color-charcoal); }
+    .site-nav-logo-img { height: 40px; width: auto; display: block; object-fit: contain; }
+    .site-nav-logo-text { display: none; font-family: var(--font-serif, Georgia, serif); font-size: 1.375rem; letter-spacing: 0.08em; color: var(--color-sand); }
     .site-nav-logo-text span { color: var(--color-gold); }
-    .site-nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: var(--space-3, 16px); align-items: center; }
-    .site-nav-links a { font-size: 0.8125rem; font-weight: 500; line-height: 1.5; letter-spacing: normal; text-transform: none; color: var(--color-text-muted, #6B6560); text-decoration: none; padding: var(--space-1, 4px) 0; white-space: nowrap; transition: color 200ms ease; }
-    .site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--color-charcoal); }
-    .site-nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-    .site-nav-cta { display: flex; align-items: center; margin-left: auto; background: var(--color-gold); color: var(--color-charcoal); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; padding: 7px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: opacity 200ms ease; }
+    .site-nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: var(--space-3, 16px); align-items: center; flex-shrink: 0; }
+    .site-nav-links a, .site-nav-back { display: block; font-size: 0.8125rem; font-weight: 500; line-height: 1.5; letter-spacing: normal; text-transform: none; color: rgba(245,243,239,0.8); text-decoration: none; padding: var(--space-1, 4px) 0; white-space: nowrap; transition: color 200ms ease; }
+    .site-nav-back { flex-shrink: 0; margin-left: auto; }
+    .site-nav-links a:hover, .site-nav-links a[aria-current="page"], .site-nav-back:hover { color: var(--color-sand); }
+    .site-nav-links a[aria-current="page"], .site-nav-cta[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+    .site-nav-cta { display: flex; align-items: center; flex-shrink: 0; margin-left: auto; background: var(--color-gold); color: var(--color-charcoal); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; padding: 7px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: opacity 200ms ease; }
     .site-nav-cta:hover { opacity: 0.85; }
-    .site-nav-links + .site-nav-cta { margin-left: 0; }
-    .site-nav-menu { display: flex; flex-direction: column; gap: 5px; padding: var(--space-2, 8px); background: none; border: 0; cursor: pointer; }
-    .site-nav-menu span { display: block; width: 20px; height: 1.5px; background: var(--color-charcoal); }
-    @media (min-width: 768px) { .site-nav-links { display: flex; } .site-nav-menu { display: none; } }
+    .site-nav-menu { display: flex; flex-direction: column; flex-shrink: 0; gap: 5px; margin-right: -8px; padding: var(--space-2, 8px); background: none; border: 0; cursor: pointer; }
+    .site-nav-menu span { display: block; width: 20px; height: 1.5px; background: var(--color-sand); }
+
+    /* Player: fixed at the bottom on phones, part of the row from 768px. The menu links need 1024px */
+    .audio-player { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; padding: 0 16px; gap: 16px; background: var(--color-charcoal); color: var(--color-sand); border-top: 1px solid rgba(255,255,255,0.1); }
+    .player-play-btn { width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: var(--color-gold); color: var(--color-charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 200ms ease, background 200ms ease; }
+    .player-play-btn:hover { transform: scale(1.08); background: var(--color-gold-light, #E2C48A); }
+    .player-play-btn svg { width: 16px; height: 16px; }
+    .player-info { flex: 1; min-width: 0; line-height: 1.5; color: inherit; text-decoration: none; }
+    .player-info:hover .player-track { text-decoration: underline; }
+    .player-track { font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-meta { font-size: 0.75rem; color: var(--color-gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-live { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,243,239,0.8); flex-shrink: 0; }
+    .player-live .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: krmlLiveDot 2s infinite; }
+    @keyframes krmlLiveDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    /* LIVE shows only while sound is really playing: beside the text on phones, in place of the second line from 768px */
+    [data-player-live][hidden], .player-meta .player-live { display: none; }
+    @media (min-width: 768px) {
+      .audio-player { position: static; flex: 1 1 0; min-width: 0; height: auto; padding: 0; gap: 12px; border-top: 0; }
+      .player-info { flex: 0 1 auto; max-width: 560px; }
+      .audio-player > .player-live { display: none; }
+      .player-meta .player-live:not([hidden]) { display: flex; }
+      .player-meta .player-live:not([hidden]) + .player-place { display: none; }
+    }
+    @media (min-width: 1024px) { .site-nav-links { display: flex; } .site-nav-links + .site-nav-cta { margin-left: 0; } .site-nav-menu { display: none; } }
+    @media (min-width: 1200px) { .site-nav-inner, .site-nav-links { gap: 20px; } }
 
     /* Footer and Bay Notes band: same edges as the page */
     .site-footer-container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
@@ -382,10 +384,7 @@
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
     :is(.filter-btn, .events-toggle-btn, .calendar-view-btn, .toggle-btn) { padding: 6px 14px; border-radius: 999px; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
     /* No text under 12px */
-    :is(.player-live-badge.player-live-badge, .player-live.player-live, .mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
-    /* Live player (data.js): LIVE shows only while sound is really playing */
-    [data-player-live][hidden] { display: none; }
-    .player-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    :is(.mobile-drawer-listen-text.mobile-drawer-listen-text > span, .krml-newsletter-eyebrow.krml-newsletter-eyebrow, .site-footer-title.site-footer-title) { font-size: 0.75rem; }
     /* reCAPTCHA badge (from the Kit signup form): on phones it sits at the end of the page, not over it */
     @media (max-width: 767px), (max-height: 500px) {
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
@@ -418,24 +417,22 @@
 </head>
 <body>
 
-  <!-- AUDIO PLAYER -->
-  <div class="audio-player">
-    <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
-      <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <polygon points="5,3 19,12 5,21"/>
-      </svg>
-    </button>
-    <div class="player-info">
-      <div class="player-track" data-player-line>Press play to listen live</div>
-      <div class="player-meta"><span>Live from Monterey Bay</span> · KRML 94.7</div>
-    </div>
-    <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
-  </div>
-
   <!-- NAV -->
   <nav class="site-nav" aria-label="Main">
     <div class="site-wrap site-nav-inner">
       <a href="/" class="site-nav-logo"><img src="/img/krml-logo.png" width="180" height="177" alt="KRML 94.7" class="site-nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="site-nav-logo-text">KRML <span>94.7</span></span></a>
+      <div class="audio-player" role="region" aria-label="Live audio player">
+        <button type="button" class="player-play-btn" data-krml-play="bar" aria-label="Play KRML">
+          <svg data-player-icon width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="5,3 19,12 5,21"/>
+          </svg>
+        </button>
+        <a href="/listen/" class="player-info" onclick="krmlTrack('player_info_click')">
+          <div class="player-track" data-player-line>KRML 94.7</div>
+          <div class="player-meta"><span class="player-live" data-player-live hidden><span class="dot"></span> LIVE</span><span class="player-place">Live from Monterey Bay</span></div>
+        </a>
+        <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
+      </div>
       <ul class="site-nav-links">
         <li><a href="/listen/">Listen Live</a></li>
         <li><a href="/go/">Events</a></li>
