@@ -7,11 +7,11 @@ import { createRequire } from "module";
 import fs from "fs";
 
 const PAGES = ["/", "/go/", "/grand-opener/", "/membership/", "/newsletter/", "/privacy/", "/accessibility-statement/", "/fcc-applications/", "/listen/", "/404.html",
-  "/discover/", "/discover/#artists", "/discover/#djs", "/partners/", "/community/", "/shop/", "/culture/", "/stay/", "/stay/?partner=post-ranch", "/watch/",
+  "/partners/", "/community/", "/shop/", "/culture/", "/stay/", "/stay/?partner=post-ranch", "/watch/",
   "/blog/", "/krmls-mystery-gardener-2-the-secret-society-beneath-your-garden/", "/the-krml-listening-room-six-songs-worth-your-ears/"];
 // What only shows after a click, run in the page before it is checked a second time
 const STEPS = {
-  "/discover/": ["document.querySelector('.vibe-option').click()"],
+  "/listen/": ["document.querySelectorAll('.schedule-toggle').forEach(b => b.click())", "document.querySelector('.vibe-option').click()"],
   "/community/": ["openForm('sessions')", "openForm('news')"],
 };
 const WIDTHS = [390, 1280];

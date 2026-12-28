@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Local Radio and Live Music | KRML 94.7 Monterey Bay</title>
-  <meta name="description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
+  <title>Listen Live | KRML 94.7 Monterey Bay</title>
+  <meta name="description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find local events and good reasons to leave the house.">
   <!-- Search and sharing -->
   <link rel="canonical" href="https://krml.com/">
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KRML 94.7">
-  <meta property="og:title" content="Local Radio and Live Music | KRML 94.7 Monterey Bay">
-  <meta property="og:description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
+  <meta property="og:title" content="Listen Live | KRML 94.7 Monterey Bay">
+  <meta property="og:description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find local events and good reasons to leave the house.">
   <meta property="og:url" content="https://krml.com/">
   <meta property="og:image" content="https://krml.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="KRML 94.7 logo over Carmel Beach at sunset">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Local Radio and Live Music | KRML 94.7 Monterey Bay">
-  <meta name="twitter:description" content="Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz. Listen live, find events and watch Sessions.">
+  <meta name="twitter:title" content="Listen Live | KRML 94.7 Monterey Bay">
+  <meta name="twitter:description" content="Hear KRML 94.7 live from Monterey Bay, see who's on next and find local events and good reasons to leave the house.">
   <meta name="twitter:image" content="https://krml.com/img/share.jpg">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1F1F1F">
@@ -264,122 +264,170 @@
     @media (min-width: 768px) { body { padding-bottom: 0; } }
 
     /* ============================================================
-       HERO: RIGHT NOW
+       LIVE HERO: the big player (it follows the shared player in data.js)
     ============================================================ */
-    .hero {
-      position: relative;
-      min-height: 70vh;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
+    .live-hero {
       background: var(--color-charcoal);
+      color: var(--color-sand);
+      padding: var(--space-5) 0;
+      position: relative;
+      overflow: hidden;
     }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('/img/sunset-bay.jpg');
+    .live-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('/img/carmel-beach.jpg');
       background-size: cover;
-      background-position: center center;
+      background-position: center 60%;
       background-repeat: no-repeat;
       background-color: #0f2830;
     }
-    .hero-bg-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(15,40,48,0.20) 0%,
-        rgba(15,40,48,0.55) 55%,
-        rgba(15,40,48,0.88) 100%
-      );
+    .live-hero-bg::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(10,25,30,0.72) 0%, rgba(10,25,30,0.60) 50%, rgba(10,25,30,0.78) 100%);
     }
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      padding: var(--space-6) 0 var(--space-5);
-      width: 100%;
+    .live-hero-grain {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: .4;
     }
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      margin-bottom: var(--space-3);
+    .live-hero-content { position: relative; z-index: 1; }
+    .live-hero-intro { margin-bottom: var(--space-4); max-width: 640px; }
+    @media (min-width: 768px) { .live-hero { padding: var(--space-6) 0; } .live-hero-intro { margin-bottom: var(--space-5); } }
+    .live-hero-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-2); }
+    .live-hero-title { font-family: var(--font-serif); font-weight: normal; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-sand); margin-bottom: var(--space-2); }
+    .live-hero-sub { font-size: 1rem; line-height: 1.6; color: rgba(245,243,239,.8); }
+    .live-hero-inner {
+      display: grid; gap: var(--space-5);
     }
-    .hero-eyebrow .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #e74c3c;
-      animation: pulse 2s infinite;
+    @media (min-width: 900px) {
+      .live-hero-inner { grid-template-columns: 1fr 380px; align-items: start; }
     }
-    .hero-eyebrow span {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(245,243,239,0.7);
-    }
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.25rem, 6vw, 4rem);
-      line-height: 1.05;
-      color: var(--color-sand);
-      letter-spacing: -0.02em;
-      margin-bottom: var(--space-5);
-      max-width: 640px;
-    }
-    .hero-feed {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
+
+    /* Left: now playing + big play */
+    .live-now-label .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: pulse 2s infinite; }
+    .live-now-label {
+      display: flex; align-items: center; gap: var(--space-2);
+      font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(245,243,239,.7);
       margin-bottom: var(--space-4);
     }
-    @media (min-width: 768px) {
-      .hero-feed { flex-direction: row; gap: var(--space-3); }
+    .live-player-main {
+      display: flex; align-items: flex-start; gap: var(--space-4); /* the button stays put when a long title wraps */
+      margin-bottom: var(--space-4);
     }
-    .hero-feed-item {
-      flex: 1;
-      background: rgba(245,243,239,0.08);
-      border: 1px solid rgba(245,243,239,0.12);
-      border-radius: var(--radius-md);
-      padding: var(--space-3);
-      transition: background var(--transition), border-color var(--transition);
-      cursor: pointer;
+    .live-play-btn {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--color-gold); color: var(--color-charcoal);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition), background var(--transition);
+      box-shadow: 0 0 0 0 rgba(201,166,107,.4);
     }
-    .hero-feed-item:hover {
-      background: rgba(245,243,239,0.14);
-      border-color: rgba(245,243,239,0.24);
+    .live-play-btn.playing {
+      animation: ring 2s infinite;
     }
-    .hero-feed-item--p1 { border-left: 3px solid var(--color-urgency-flash); }
-    .hero-feed-item--p2 { border-left: 3px solid var(--color-gold); }
-    .hero-feed-item--p3 { border-left: 3px solid rgba(245,243,239,0.3); }
-    .feed-item-tier {
-      font-size: 0.625rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
+    @keyframes ring {
+      0%   { box-shadow: 0 0 0 0   rgba(201,166,107,.4); }
+      70%  { box-shadow: 0 0 0 20px rgba(201,166,107,0); }
+      100% { box-shadow: 0 0 0 0   rgba(201,166,107,0); }
     }
-    .feed-item-tier--p1 { color: #e88080; }
-    .feed-item-tier--p2 { color: var(--color-gold); }
-    .feed-item-tier--p3 { color: rgba(245,243,239,.7); }
-    .feed-item-title {
+    .live-play-btn:hover { transform: scale(1.06); background: var(--color-gold-light); }
+    .live-play-btn svg { width: 28px; height: 28px; }
+    .live-track-info { min-width: 0; overflow-wrap: anywhere; }
+    .live-show-name {
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--color-gold); margin-bottom: 4px;
+    }
+    .live-track-title {
       font-family: var(--font-serif);
-      font-size: 0.9375rem;
-      line-height: 1.3;
-      color: var(--color-sand);
-      margin-bottom: 4px;
+      font-size: clamp(1.25rem, 3vw, 1.875rem);
+      line-height: 1.15; margin-bottom: 4px;
     }
-    .feed-item-desc {
-      font-size: 0.8125rem;
-      color: rgba(245,243,239,.7);
-      line-height: 1.45;
+    .live-track-artist {
+      font-size: .9375rem; color: rgba(245,243,239,.7);
     }
-    .hero-ctas {
-      display: flex;
-      gap: var(--space-2);
+
+    /* Waveform visualizer */
+    .waveform {
+      display: flex; align-items: center; gap: 3px;
+      height: 32px; margin-bottom: var(--space-4);
+    }
+    .waveform-bar {
+      width: 3px; border-radius: 999px;
+      background: var(--color-gold); opacity: .7;
+      transform-origin: bottom;
+    }
+    .waveform-bar.playing { animation: wave var(--dur, .8s) ease-in-out infinite alternate; }
+    @keyframes wave {
+      from { transform: scaleY(.2); opacity: .4; }
+      to   { transform: scaleY(1);  opacity: .9; }
+    }
+
+    /* Progress + controls */
+    .live-controls {
+      display: flex; align-items: center; gap: var(--space-3);
       flex-wrap: wrap;
     }
+    .progress-bar {
+      flex: 1; min-width: 140px; height: 3px;
+      background: rgba(245,243,239,.15); border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      background: var(--color-gold);
+      transition: width .5s linear;
+    }
+    .live-time { font-size: .75rem; color: rgba(245,243,239,.7); white-space: nowrap; }
+    .volume-wrap { display: flex; align-items: center; gap: var(--space-2); }
+    .volume-wrap[hidden] { display: none; }
+    .volume-icon { font-size: .875rem; color: rgba(245,243,239,.7); }
+    .volume-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 80px; height: 3px; border-radius: 999px;
+      background: rgba(245,243,239,.15); outline: none; cursor: pointer;
+    }
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--color-gold); cursor: pointer;
+    }
+
+    /* Stream quality picker */
+    .stream-options {
+      display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap;
+    }
+    .stream-btn {
+      font-size: .75rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1.5px solid rgba(245,243,239,.2); color: rgba(245,243,239,.7);
+      transition: all var(--transition);
+    }
+    .stream-btn.active {
+      border-color: var(--color-gold); color: var(--color-gold);
+    }
+    .stream-btn:hover { border-color: rgba(245,243,239,.5); color: var(--color-sand); }
+
+    /* Right: now and next */
+    .current-show-card {
+      background: rgba(245,243,239,.07);
+      border: 1px solid rgba(245,243,239,.12);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+    }
+    .now-next-title { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.3; margin-bottom: var(--space-2); }
+    .now-next-list { list-style: none; }
+    .now-next-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid rgba(245,243,239,.12); }
+    .now-next-when { font-size: .8125rem; line-height: 1.5; color: rgba(245,243,239,.8); }
+    .now-next-when strong { display: block; font-weight: 600; color: var(--color-gold); }
+    .now-next-name { font-family: var(--font-serif); font-size: 1rem; line-height: 1.35; }
+    .now-next-host { font-size: .8125rem; color: rgba(245,243,239,.7); }
+    .now-next-more { display: inline-block; margin-top: var(--space-2); font-size: .875rem; font-weight: 600; color: var(--color-gold); }
+    .now-next-more:hover { text-decoration: underline; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -413,29 +461,6 @@
       color: var(--color-white);
     }
     .btn--ocean:hover { background: #245058; }
-
-    /* Low energy mode banner */
-    .hero-lede {
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: rgba(245,243,239,.8);
-      max-width: 560px;
-      margin: calc(var(--space-3) - var(--space-5)) 0 var(--space-5);
-    }
-    .low-energy-banner {
-      display: none;
-      align-items: center;
-      gap: var(--space-2);
-      background: rgba(245,243,239,0.06);
-      border: 1px solid rgba(245,243,239,0.1);
-      border-radius: var(--radius-sm);
-      padding: var(--space-2) var(--space-3);
-      margin-bottom: var(--space-3);
-      font-size: 0.8125rem;
-      color: rgba(245,243,239,.7);
-    }
-    .low-energy-banner.visible { display: flex; }
-    .low-energy-banner .icon { font-size: 1em; }
 
     /* ============================================================
        FEATURED SESSION
@@ -1324,6 +1349,7 @@
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
     /* min 12px */ :is(.session-label.session-label, .vibe-card-tag.vibe-card-tag, .takewithyou-label.takewithyou-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
+    [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -1348,10 +1374,9 @@
         <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
       </div>
       <ul class="site-nav-links">
-        <li><a href="/listen/">Listen Live</a></li>
+        <li><a href="/listen/">Shows &amp; Schedule</a></li>
         <li><a href="/go/">Events</a></li>
         <li><a href="/watch/">Sessions</a></li>
-        <li><a href="/discover/">Shows &amp; DJs</a></li>
         <li><a href="/grand-opener/">Grand Opener</a></li>
         <li><a href="/shop/">Shop</a></li>
       </ul>
@@ -1373,7 +1398,7 @@
       </div>
       <nav class="mobile-drawer-nav">
         <a href="/listen/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Listen Live
+          Shows &amp; Schedule
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/go/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -1382,10 +1407,6 @@
         </a>
         <a href="/watch/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Sessions
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
-        </a>
-        <a href="/discover/" class="mobile-drawer-link" onclick="closeMobileNav()">
-          Shows &amp; DJs
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
         </a>
         <a href="/grand-opener/" class="mobile-drawer-link" onclick="closeMobileNav()">
@@ -1405,7 +1426,7 @@
         <a href="https://krml-94-7-shop.fourthwall.com/supporters" class="mobile-drawer-cta" onclick="krmlTrack('membership_join_click',{source:'mobile_nav'})">
           Become a member (from $9/mo)
         </a>
-        <a href="/listen/" class="mobile-drawer-listen" onclick="closeMobileNav()">
+        <a href="/#listen" class="mobile-drawer-listen" onclick="closeMobileNav()">
           <div class="mobile-drawer-listen-dot"></div>
           <div class="mobile-drawer-listen-text">
             <strong>On Air Now</strong>
@@ -1418,36 +1439,73 @@
   </div>
 
   <!-- ============================================================
-       HERO: RIGHT NOW IN MONTEREY BAY
+       LISTEN LIVE: the big player, /#listen
   ============================================================ -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-bg"></div>
-    <div class="hero-bg-overlay"></div>
-    <div class="hero-content">
+  <section class="live-hero" id="listen" aria-labelledby="listen-title">
+    <div class="live-hero-bg"></div>
+    <div class="live-hero-grain" aria-hidden="true"></div>
+    <div class="live-hero-content">
       <div class="container">
-        <div class="hero-eyebrow" id="heroEyebrow">
-          <span class="dot"></span>
-          <span>Right Now in Monterey Bay</span>
+        <div class="live-hero-intro">
+          <p class="live-hero-eyebrow">Listen Live</p>
+          <h1 class="page-title live-hero-title" id="listen-title">Good company from the coast.</h1>
+          <p class="live-hero-sub">Hear KRML live, see who's on next and find the show you caught halfway down Highway 1.</p>
         </div>
-        <h1 class="page-title hero-title" id="hero-title">What's happening here, right now.</h1>
-          <p class="hero-lede">Local radio, live music and good reasons to leave the house, from Monterey to Santa Cruz.</p>
+        <div class="live-hero-inner">
 
-        <!-- Low energy mode banner -->
-        <div class="low-energy-banner" id="lowEnergyBanner">
-          <span class="icon">◎</span>
-          Still happening around the Bay
-        </div>
+          <!-- Left: player -->
+          <div>
+            <div class="live-now-label">
+              <span class="dot" data-player-live hidden></span>
+              On Air Now
+            </div>
 
-        <!-- Feed renders here -->
-        <div class="hero-feed" id="heroFeed" role="list"></div>
+            <div class="live-player-main">
+              <button type="button" class="live-play-btn" id="livePlayBtn" data-krml-play="home_hero" aria-label="Play KRML">
+                <svg data-player-icon viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5,3 19,12 5,21"/>
+                </svg>
+              </button>
+              <div class="live-track-info">
+                <div class="live-show-name" id="heroShowName" data-player-show>KRML 94.7</div>
+                <div class="live-track-title" id="heroTrackTitle">Press play to listen live</div>
+                <div class="live-track-artist" id="heroTrackArtist">Monterey Bay, California</div>
+              </div>
+            </div>
 
-        <div class="hero-ctas">
-          <a href="/listen" class="btn btn--primary" onclick="krmlTrack('hero_listen_click')">
-            ▶ Listen Live
-          </a>
-          <a href="/go" class="btn btn--outline-light" onclick="krmlTrack('hero_go_click')">
-            See all events
-          </a>
+            <!-- Waveform -->
+            <div class="waveform" id="waveform" aria-hidden="true"></div>
+
+            <!-- Live radio has no progress: the line is empty when stopped and full while playing -->
+            <div class="live-controls">
+              <div class="progress-bar" aria-hidden="true">
+                <div class="progress-fill" id="liveLine" style="width:0"></div>
+              </div>
+              <span class="live-time" data-player-live hidden>LIVE</span>
+              <div class="volume-wrap" id="volumeWrap">
+                <span class="volume-icon" aria-hidden="true">🔈</span>
+                <input type="range" class="volume-slider" id="volumeSlider"
+                       min="0" max="100" value="80"
+                       oninput="krmlPlayer.setVolume(this.value / 100)"
+                       aria-label="Volume">
+              </div>
+            </div>
+
+            <!-- Stream options: hidden until KRML confirms them (KRML_CONFIRMED in data.js) -->
+            <div class="stream-options" data-when-confirmed="otherWaysToListen" hidden>
+              <button class="stream-btn active" onclick="selectStream('web', this)">Web Player</button>
+              <button class="stream-btn" onclick="selectStream('mobile', this)">Mobile App</button>
+              <button class="stream-btn" onclick="selectStream('alexa', this)">Alexa / Sonos</button>
+            </div>
+          </div>
+
+          <!-- Right: filled from the shows list in data.js (renderNowNext) -->
+          <div class="current-show-card">
+            <h2 class="now-next-title" id="now-next-title">Now and next</h2>
+            <ol class="now-next-list" id="nowNext" aria-labelledby="now-next-title"></ol>
+            <a href="/listen/" class="now-next-more" onclick="krmlTrack('schedule_link_click')">See the full schedule →</a>
+          </div>
+
         </div>
       </div>
     </div>
@@ -1503,7 +1561,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-header__title" id="vibes-title">Find your show</h2>
-        <a href="/discover" class="section-header__link" onclick="krmlTrack('vibes_explore_click')">See all shows →</a>
+        <a href="/listen/" class="section-header__link" onclick="krmlTrack('vibes_explore_click')">See all shows →</a>
       </div>
       <div class="vibes-grid" id="vibesGrid" role="list"></div>
     </div>
@@ -1559,8 +1617,8 @@
                 What's on around the Bay
               </div>
               <div class="phone-mock-item">
-                <strong>Shows &amp; DJs</strong>
-                The people behind the music
+                <strong>Shows &amp; Schedule</strong>
+                Your week on KRML
               </div>
             </div>
           </div>
@@ -1645,8 +1703,8 @@
         <div>
           <p class="site-footer-title">Listen</p>
           <ul class="site-footer-links">
-            <li><a href="/listen/">Listen Live</a></li>
-            <li><a href="/discover/">Shows &amp; DJs</a></li>
+            <li><a href="/#listen">Listen Live</a></li>
+            <li><a href="/listen/">Shows &amp; Schedule</a></li>
             <li><a href="/watch/">Sessions</a></li>
           </ul>
         </div>
@@ -1683,42 +1741,92 @@
   <script src="/data.js"></script>
   <script>
     // ============================================================
-    // RENDER RIGHT NOW HERO FEED
+    // NOW AND NEXT: from the shows list in data.js, in Pacific time
     // ============================================================
-    function renderHeroFeed() {
-      const feed = document.getElementById("heroFeed");
-      const banner = document.getElementById("lowEnergyBanner");
-      const items = getActiveRightNowItems(KRML_DATA.rightNowItems);
-      const sorted = sortRightNow(items);
-      const lowEnergy = isLowEnergyMode(KRML_DATA.rightNowItems);
+    let nowNextShown = "";
 
-      // No current Right Now items: hide the Right Now label, banner and feed (headline and CTAs stay)
-      if (sorted.length === 0) {
-        document.getElementById("heroEyebrow").style.display = "none";
-        banner.classList.remove("visible");
-        feed.style.display = "none";
-        return;
-      }
-
-      if (lowEnergy) {
-        banner.classList.add("visible");
-      }
-
-      // Show up to 4 items in hero
-      const display = sorted.slice(0, 4);
-      feed.innerHTML = display.map(item => {
-        const tierClass = item.urgencyTier === "P1_FLASH" ? "p1" :
-                          item.urgencyTier === "P2_DAILY" ? "p2" : "p3";
-        const tierLabel = getUrgencyLabel(item.urgencyTier);
+    function renderNowNext() {
+      const now = new Date();
+      const html = getNowAndNext(4, now).map(({ show, start, end, note, startsAt, day }) => {
+        const host = getShowHost(show);
+        const line = [host ? "with " + host.name : "", note].filter(Boolean).join(" · ");
+        const [label, time] = startsAt <= now ? ["On now", "until " + formatAirTime(end)] :
+          [day === 0 ? "" : day === 1 ? "Tomorrow" : pacificParts(startsAt).weekday, formatAirTime(start)];
         return `
-          <div class="hero-feed-item hero-feed-item--${tierClass}" role="listitem"
-               onclick="krmlTrack('feed_item_click', {id:'${item.id}', tier:'${item.urgencyTier}'})">
-            <div class="feed-item-tier feed-item-tier--${tierClass}">${tierLabel}</div>
-            <div class="feed-item-title">${item.title}</div>
-            <div class="feed-item-desc">${item.description}</div>
-          </div>
+          <li class="now-next-item">
+            <div class="now-next-when">${label ? `<strong>${label}</strong> ` : ""}${time}</div>
+            <div>
+              <div class="now-next-name">${escapeHTML(show.name)}</div>
+              ${line ? `<div class="now-next-host">${escapeHTML(line)}</div>` : ""}
+            </div>
+          </li>
         `;
       }).join("");
+      if (html !== nowNextShown) document.getElementById("nowNext").innerHTML = nowNextShown = html;
+    }
+
+    // Shows start and end on the minute, so look again at the start of each one
+    function keepNowNextFresh() {
+      renderNowNext();
+      setTimeout(keepNowNextFresh, 60000 - Date.now() % 60000 + 50);
+    }
+    // A phone that was asleep catches up at once
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) renderNowNext(); });
+
+    // ============================================================
+    // WAVEFORM VISUALIZER
+    // ============================================================
+    function buildWaveform() {
+      const waveform = document.getElementById("waveform");
+      const bars = 32;
+      waveform.innerHTML = Array.from({length: bars}, (_, i) => {
+        const h = 10 + Math.random() * 22;
+        const dur = (0.5 + Math.random() * 0.7).toFixed(2);
+        const delay = (Math.random() * 0.4).toFixed(2);
+        return `<div class="waveform-bar" style="height:${h}px;--dur:${dur}s;animation-delay:${delay}s"></div>`;
+      }).join("");
+    }
+
+    // ============================================================
+    // LIVE PLAYER: the shared player is in data.js, this page only follows it
+    // ============================================================
+    document.addEventListener("krml:player", e => {
+      const { state, song } = e.detail;
+      const playing = state === "playing";
+      showVolume();
+      document.getElementById("livePlayBtn").classList.toggle("playing", playing);
+      document.querySelectorAll(".waveform-bar").forEach(b => b.classList.toggle("playing", playing));
+      document.getElementById("liveLine").style.width = playing ? "100%" : "0";
+      document.getElementById("heroTrackTitle").textContent = song ? song.title : state === "idle" ? "Press play to listen live" : KRML_PLAYER_LINES[state];
+      document.getElementById("heroTrackArtist").textContent = song && song.artist ? song.artist : "Monterey Bay, California";
+    });
+
+    // The volume belongs to the player, which may already be playing
+    function showVolume() {
+      document.getElementById("volumeSlider").value = Math.round(krmlPlayer.getVolume() * 100);
+    }
+
+    // iPhones and iPads don't let a page set the volume, so the slider is hidden there
+    function setUpVolume() {
+      const probe = new Audio();
+      probe.volume = 0.5;
+      if (probe.volume !== 0.5) document.getElementById("volumeWrap").hidden = true;
+      showVolume();
+    }
+
+    // ============================================================
+    // STREAM SELECTOR
+    // ============================================================
+    function selectStream(type, btn) {
+      document.querySelectorAll(".stream-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      krmlTrack("stream_select", { type });
+      if (type === "mobile") {
+        alert("The KRML mobile app is coming soon. For now, open krml.com in your mobile browser and tap 'Add to Home Screen'.");
+      }
+      if (type === "alexa") {
+        alert("Say \"Alexa, play KRML\" or add KRML to your Sonos via TuneIn.");
+      }
     }
 
     // ============================================================
@@ -1841,9 +1949,6 @@
     }
 
     // ============================================================
-    // EMAIL CAPTURE
-    // ============================================================
-    // ============================================================
     // PWA INSTALL
     // ============================================================
     let deferredPWAPrompt = null;
@@ -1873,7 +1978,9 @@
     // INIT
     // ============================================================
     document.addEventListener("DOMContentLoaded", () => {
-      renderHeroFeed();
+      buildWaveform();
+      setUpVolume();
+      keepNowNextFresh();
       loadEvents().then(renderEvents);
       renderVibes();
       renderMembership();

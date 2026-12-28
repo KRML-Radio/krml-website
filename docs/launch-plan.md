@@ -69,13 +69,16 @@ Not changed on the site yet. Correct or remove whatever turns out not to be true
       "DJ designed".
 - [ ] **Smaller promises:** hotel page "updated daily", submissions read "within 24 hours", partner replies "within
       2 business days".
-- [ ] **"Innovation on the Edge":** listed as coming soon, but not on krml.com.
+- [ ] **"Innovation on the Edge":** planned as coming soon, but not on krml.com. Hidden by `innovationOnTheEdge` in
+      `KRML_CONFIRMED`.
 - [ ] **Mobile app:** krml.com mentions "our new App". Is it out, and where do people get it? Hidden by
       `otherWaysToListen` in `KRML_CONFIRMED` (top of `data.js`).
 - [ ] **Alexa / Sonos:** krml.com mentions Alexa, Google and Siri, but not Sonos or TuneIn. What should people say or
       open? Hidden by the same switch.
 - [ ] **The five Sessions** (Sara Watkins, Del McCoury Band, Del McCoury solo, The Bird and The Bee, Monterey
       Symphony): did they happen, and where are the videos? None has one. Hidden by `sessions` in `KRML_CONFIRMED`.
+- [ ] **Artists** (Sara Watkins, Del McCoury Band, The Bird and The Bee, Monterey Symphony): are these the artists KRML
+      wants to feature, and are the short texts right? Hidden by `artists` in `KRML_CONFIRMED`.
 - [ ] **Member quotes:** two of the six mention a session or show that isn't confirmed. Can they stay as they are? All six
       are hidden on /membership/ until then.
 
@@ -164,7 +167,7 @@ dig krml.com +short AAAA       # the four 2606:50c0:… addresses
 dig www.krml.com +short        # krml-radio.github.io. then the same IPs
 dig krml.com +short MX         # unchanged Google MX records
 curl -sI https://krml.com/ | head -5           # served by GitHub ("server: GitHub.com")
-curl -sI https://krml.com/live-radio/          # 200, redirect page to /listen/
+curl -sI https://krml.com/live-radio/          # 200, redirect page to /#listen
 ```
 Then by hand, on a phone and a laptop:
 - Homepage, /go/ (events load or show "coming soon"), /listen/, /membership/ Join → Fourthwall,
@@ -172,13 +175,13 @@ Then by hand, on a phone and a laptop:
   /accessibility-statement/, /blog/, two old post addresses, an unknown URL (404 page).
 - Press play on a phone and a computer: sound starts, LIVE and a song name appear, and stop is silent at
   once. Do it on the homepage, /listen/ and a blog post, on an iPhone (Safari) and an Android phone too.
-- Keep it playing: press play, open five pages (Listen Live and a blog post too), go back and forward, pause on
+- Keep it playing: press play, open five pages (Shows & Schedule and a blog post too), go back and forward, pause on
   a later page, play again and refresh. Then lock the phone for a minute. Must be done on a real iPhone.
   (Playing through five pages, the screen lock and switching apps passed on an iPhone on 2026-12-23. Repeat on krml.com.)
 - Two tabs: play in one, open another, and pause, play and change the volume from it. Close the tab with the sound: the
   other goes on, or shows "Tap to keep listening". Do it in Safari on a Mac and an iPhone too.
 - One form (e.g. the news tip, marked TEST) arrives at craig@krml.com.
-- Old links: /live-radio/, /krml-calendar/, /privacy-policy/, /culture/carmel/archives,
+- Old links: /live-radio/, /shows/, /our-team/, /discover/#djs, /krml-calendar/, /privacy-policy/, /culture/carmel/archives,
   /stay/post-ranch and /category/community-newsletters/paws-on-the-bay/ all land on the right page.
 - Send a test email to a krml.com address to confirm mail still arrives.
 - Umami: visit a few pages without an ad blocker, press a Join button, and check that the visits and a
@@ -200,10 +203,11 @@ Redirect pages (meta refresh + canonical + noindex) exist in this repo for:
 
 | Old URL | New page |
 |---|---|
-| /live-radio/ | /listen/ |
+| /live-radio/ | /#listen |
 | /privacy-policy/ | /privacy/ |
-| /shows/ | /discover/ |
-| /our-team/ | /discover/#djs |
+| /shows/ | /listen/ |
+| /our-team/ | /listen/#djs |
+| /discover/ (this site, before 2026-12-27) | /listen/, keeping #djs |
 | /krml-calendar/ | /go/ |
 | /archives/, /archive/ | /culture/ |
 | /contact/ | /community/ |

@@ -24,10 +24,12 @@ Every homepage section drives one of: **Listen · Watch · Go · Join · Shop ·
 
 ```
 krml.com/
-├── index.html               # Homepage — Cultural OS, Right Now feed, all major sections
+├── index.html               # Homepage — the big live player, Now and next, all major sections
 ├── data.js                  # Shows, people, shop, membership, partners + utilities + events feed loader
 ├── manifest.json            # PWA manifest
 ├── sw.js                    # Service worker — offline fallback for dead zones
+├── listen/index.html        # Shows & Schedule: this week, mood picker, the people of KRML
+├── discover/index.html      # Redirect to /listen/ (decision 0014)
 ├── stay/
 │   └── index.html           # Hotel concierge white-label page (/stay/?partner=[partnerSlug])
 ├── culture/
@@ -52,10 +54,9 @@ krml.com/
 ```
 
 **Planned routes** (static directories to add):
-- `/listen/` — Live player, shows, DJs
+- `/listen/` — Shows & Schedule: the week, every show, the people (the live player is on the homepage)
 - `/watch/` — KRML Sessions, clips
 - `/go/` — Events, venues, local guide
-- `/discover/` — Artists, vibes, editorial
 - `/community/` — Submissions, local involvement
 - `/membership/` — Soundtrack Club
 - `/partners/` — Advertisers, sponsors, hotels
@@ -81,7 +82,7 @@ krml.com/
 Sections (in order):
 1. **GlobalAudioPlayer** — in the top bar, fixed at the bottom on phones. Live (see Live player).
 2. **Navigation** — the sticky dark top bar, links to all primary routes
-3. **RightNowHero** — P1/P2/P3 urgency-tiered feed, low-energy mode banner
+3. **Listen Live** (`#listen`) — the big player and the "Now and next" card (decision 0014)
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
@@ -95,10 +96,10 @@ Sections (in order):
 - Never add sample or invented shows, hosts, events, playlists, numbers, quotes or activity, not even as a
   placeholder. Leave the list empty: pages hide an empty block or show a short honest message.
 - `KRML_CONFIRMED` at the top of `data.js` hides what KRML hasn't confirmed yet: `sessions` (homepage, /watch/,
-  Shows & DJs) and `otherWaysToListen` (Mobile App and Alexa / Sonos on Listen Live). Change `false` to `true` to
-  bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
+  links to them), `otherWaysToListen` (Mobile App and Alexa / Sonos in the homepage player) `artists` (the Artists
+  section on Shows & Schedule) and `innovationOnTheEdge` (that show, under Coming soon). Change `false` to `true` to bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
   message shown until then with `data-until-confirmed="name"`.
-- The Listen Live schedule is built from `shows` in `data.js` (`getShowsOnDay`), the same list as Shows & DJs.
+- The schedule on /listen/ and the homepage's "Now and next" are built from `shows` in `data.js`.
   Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
   empty, with the line "Between shows, it's KRML music."
 - Claims still waiting for an answer from the station are listed in `docs/launch-plan.md` (1.4). The member quotes on
@@ -117,8 +118,9 @@ Key utilities exported to `window`:
 - `krmlTrack(event, props)` — analytics hook; sends the names in `KRML_UMAMI_EVENTS` to Umami
 - `getActiveRightNowItems(items)` — filters expired
 - `sortRightNow(items)` — P1 → P2 → P3, then by timestamp
-- `isLowEnergyMode(items)` — true if no editorial update in 3h
 - `getShowsOnDay(dayName)` — the shows and features on air that day, earliest first
+- `getNowAndNext(limit, now)` — what is on air now, then the next shows, in Pacific time (homepage)
+- `getShowHost(show)` — the host from `djs`, if there is one
 - `formatAirTime(time)` — "17:00" as "5pm"
 - `getUrgencyLabel(tier)` — "Now" / "Today" / "This Week"
 - `formatEventTime(isoString)` — "Fri May 15 · 7:30pm"
@@ -167,6 +169,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   `hidden` in the HTML). A page can follow the player through the `krml:player` event.
 - Nothing may contact AmperWave before a press, and stopping must disconnect. Song text goes in with
   `textContent` only. Don't show sample songs, shows or progress as if they were live.
+- The homepage hero is the big player: `data-krml-play="home_hero"`, section id `listen`. It only follows the shared player.
 - Every page has the player, blog posts through the template: one `.audio-player` inside the top bar (`.site-nav`),
   between the logo and the menu links. On phones it is fixed at the bottom instead (64px, with that much padding
   under the page). See "The top bar" below.
@@ -225,19 +228,22 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - /stay/ and /culture/ have the same bar with a back link (`.site-nav-back`) instead of the menu.
 
 ### Navigation and naming (keep these consistent)
-- **Menu**, the same on every page and on phone and desktop: Listen Live (`/listen/`) · Events (`/go/`) ·
-  Sessions (`/watch/`) · Shows & DJs (`/discover/`) · Grand Opener (`/grand-opener/`) · Shop (`/shop/`) ·
+- **Menu**, the same on every page and on phone and desktop: Shows & Schedule (`/listen/`) · Events (`/go/`) ·
+  Sessions (`/watch/`) · Grand Opener (`/grand-opener/`) · Shop (`/shop/`) ·
   Membership (`/membership/`, the gold button). The menu markup (`nav.site-nav`) is identical on every page; the current page's link gets `aria-current="page"`
   (the mobile drawer uses `aria-current` only). /stay/ and /culture/ keep their simple back link instead.
 - **Footer**: one `<footer class="site-footer">` on every page, in the homepage footer's design. Columns:
-  Listen (Listen Live, Shows & DJs, Sessions) · Around the Bay (Events, Blog, Bay Notes Newsletter, Archive) ·
+  Listen (Listen Live, Shows & Schedule, Sessions) · Around the Bay (Events, Blog, Bay Notes Newsletter, Archive) ·
   KRML (Membership, Shop, Get Involved, Partner With Us, Hotel Concierge); bottom line: Privacy, Accessibility,
   FCC Applications. Hotel Concierge is there because nothing else links to /stay/.
 - Menu or footer changes go into every page **and** `scripts/wordpress/page.html.tmpl` (then re-run the importer).
+- **Links:** anything that promises live listening ("Listen live", the slide-out menu's listen block) goes to `/#listen`.
+  Links about shows, times or DJs go to `/listen/`, the people to `/listen/#djs` and one show to `/listen/#show-[id]`.
+  Nothing links to /discover/. The player text in the top bar links to /listen/.
 - **The naming rule:** menus and buttons say plainly what you'll get ("See all events", "Watch the session",
   "Become a member"). The personality goes in the headline and the line under it.
 - **One name for each thing:** Events, Sessions, Membership, Bay Notes (the newsletter only; the posts are the
-  Blog), Shows & DJs, Get Involved (/community/), Partner With Us (/partners/). "Soundtrack Club" is used only as
+  Blog), Shows & Schedule, Get Involved (/community/), Partner With Us (/partners/). "Soundtrack Club" is used only as
   the name of the $9 membership tier. Don't use "Cultural OS", "daily interface", "cultural interface" or
   "memory objects" in site text.
 - **Titles:** browser titles follow "Page name | KRML 94.7 Monterey Bay". Each page has one h1, a small plain
@@ -265,6 +271,14 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   `scripts/compare_wordpress_page.py`. Don't rewrite their wording. The one expected difference is the contact
   email on /accessibility-statement/: eng@krml.com here.
 
+### `listen/index.html` — Shows & Schedule
+- Order: page title, This week, mood picker, The people of KRML (`#djs`), then Artists (hidden until confirmed).
+- Every show in `data.js` appears here with its full description, tags and sponsor. Rows open with a real button, and
+  sponsor names show without opening. A show marked `comingSoon` is listed under every day, unless its
+  `whenConfirmed` name is still `false` in `KRML_CONFIRMED`. With none, the block doesn't show.
+- The people come from `djs`, grouped by `category`: `dj` (On Air), `host` (Hosts), `team` (Station Team).
+- The mood picker's `VIBE_MAP` names a show by id. If a show's time changes, check its note there too.
+
 ### `stay/index.html` — Hotel Concierge
 Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
 404.html forwards old `/stay/post-ranch` links there). Renders:
@@ -290,17 +304,14 @@ Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no pat
 
 ## Right Now Feed Logic
 
+Only /stay/ shows this feed now, and /culture/ keeps what has passed. The homepage no longer has it (decision 0014).
+
 **Urgency tiers:**
 - `P1_FLASH` — expires in under 4 hours. Dominates top of feed. Red accent.
 - `P2_DAILY` — expires at midnight. Main daily feed. Gold accent.
-- `P3_FEATURED` — 7-day stickiness. Fills low-energy mode. Muted accent.
+- `P3_FEATURED` — 7-day stickiness. Muted accent.
 
-**Low-energy mode** (no editorial update in 3h):
-- Feed mix shifts to 40% evergreen / 30% upcoming events / 20% automated / 10% highlights
-- Banner: "Still happening around the Bay". Don't show an update time unless it is the real one
-- Should feel intentional, not stale.
-
-**Expired items** leave the homepage but persist in `/culture/?location=[location]`.
+**Expired items** leave /stay/ but persist in `/culture/?location=[location]`.
 
 ---
 
@@ -394,7 +405,8 @@ Follow this from now on, on every change.
 Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or
 the body font; photos, hero backgrounds, gradients, watermarks, logo, icons, the player bar, card
 style, corner radius or shadows; or section order. No redesign, decoration, animation or framework.
-The owner approved one change to this, the single dark top bar with the player in it (decision 0013). It is now part of the locked theme.
+The owner approved two changes to this, now part of the locked theme: the single dark top bar with the player in it
+(decision 0013), and the live player as the homepage hero with one Shows & Schedule page (decision 0014).
 
 ### The homepage is the standard
 - Every page has the same block between `/* SITE STANDARD START */` and `/* SITE STANDARD END */` at
