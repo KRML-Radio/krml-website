@@ -65,8 +65,9 @@ Not changed on the site yet. Correct or remove whatever turns out not to be true
 - [ ] **Membership:** "About half our members are former Monterey Bay residents", the member playlists and the
       yearly gathering.
 - [ ] **How Sessions work:** "since 2022", "one or two a month" and members seeing them 48 hours early.
-- [ ] **Shop:** "Organic cotton, heavy ceramic, hand-finished", "Ships from Monterey Bay", "We don't restock" and
-      "DJ designed".
+- [ ] **Shop:** "Organic cotton, heavy ceramic, hand-finished", "Ships from Monterey Bay", "We don't restock", "DJ designed",
+      and members getting drops 48 hours early with a discount on limited editions. Hidden by `shopClaims` in
+      `KRML_CONFIRMED`.
 - [ ] **Smaller promises:** hotel page "updated daily", submissions read "within 24 hours", partner replies "within
       2 business days".
 - [ ] **"Innovation on the Edge":** planned as coming soon, but not on krml.com. Hidden by `innovationOnTheEdge` in

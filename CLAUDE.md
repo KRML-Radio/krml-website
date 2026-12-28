@@ -87,7 +87,7 @@ Sections (in order):
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **VibesGrid** — Show cards as cultural entry points (not demographics)
 7. **TakeKRMLWithYou** — Listen Anywhere, PWA install
-8. **MerchDrop** — Single featured drop, editorial framing
+8. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
 9. **MembershipCards** — Two tiers, emotional framing first
 10. **EmailCapture** (`#newsletter`) — Bay Notes signup (Kit form)
 11. **Footer**
@@ -97,13 +97,17 @@ Sections (in order):
   placeholder. Leave the list empty: pages hide an empty block or show a short honest message.
 - `KRML_CONFIRMED` at the top of `data.js` hides what KRML hasn't confirmed yet: `sessions` (homepage, /watch/,
   links to them), `otherWaysToListen` (Mobile App and Alexa / Sonos in the homepage player) `artists` (the Artists
-  section on Shows & Schedule) and `innovationOnTheEdge` (that show, under Coming soon). Change `false` to `true` to bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
+  section on Shows & Schedule), `innovationOnTheEdge` (that show, under Coming soon) and `shopClaims` (shipping, materials, restock, "DJ designed" and member early access on /shop/). Change `false` to `true` to bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
   message shown until then with `data-until-confirmed="name"`.
 - The schedule on /listen/ and the homepage's "Now and next" are built from `shows` in `data.js`.
   Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
   empty, with the line "Between shows, it's KRML music."
 - Claims still waiting for an answer from the station are listed in `docs/launch-plan.md` (1.4). The member quotes on
   /membership/ are real but stay `hidden` until that list is done.
+- `merchDrops` lists every product in the Fourthwall store. Names, prices, descriptions and photos come from its product
+  page (last checked 2026-12-27), and `price` is the starting price. `priceFrom: true` shows it as "From $28", for products whose larger sizes cost more. A price change is made there **and** in `data.js`.
+  Photos are the store's 720px versions, `imageScale` evens out their size and `imageOnWhite` blends in a white background.
+  /shop/ hides its filter bar while there is nothing to filter.
 - `rightNowItems` is empty until the station writes real ones. `advertiserOfTheWeek` is `null` unless there is
   an advertiser this week, and goes back to `null` when the week is over.
 

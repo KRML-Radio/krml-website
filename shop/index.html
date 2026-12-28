@@ -195,14 +195,9 @@
     }
     .featured-drop-visual {
       aspect-ratio: 1/1;
-      background: linear-gradient(135deg, #2a3f42 0%, #1a2a2d 40%, #0d1a1c 100%);
+      background: var(--color-fog);
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
-    }
-    .featured-drop-visual::before {
-      content: "";
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 30% 60%, rgba(201,166,107,0.15) 0%, transparent 60%);
     }
     .drop-visual-label {
       font-family: Georgia, serif;
@@ -243,9 +238,6 @@
     .featured-drop-price {
       font-size: 28px; font-weight: 700; color: var(--color-gold);
       letter-spacing: -0.02em;
-    }
-    .featured-drop-price sup {
-      font-size: 16px; vertical-align: top; margin-top: 4px;
     }
     .drop-cta-row {
       display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;
@@ -296,7 +288,7 @@
       background: white; border-radius: 12px; overflow: hidden;
       border: 1px solid rgba(31,31,31,0.07);
       transition: transform 0.2s, box-shadow 0.2s;
-      cursor: pointer; text-decoration: none; display: block; color: inherit;
+      cursor: pointer; text-decoration: none; display: flex; flex-direction: column; color: inherit;
     }
     .product-card:hover {
       transform: translateY(-3px);
@@ -304,14 +296,13 @@
     }
     .product-thumb {
       aspect-ratio: 1/1;
-      background: linear-gradient(135deg, #3a4a52 0%, #1d2a32 100%);
+      background: var(--color-fog);
       display: flex; align-items: center; justify-content: center;
       position: relative; overflow: hidden;
     }
-    .drop-img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%; object-fit: cover;
-    }
+    .merch-photo { display: block; position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; isolation: isolate; background: var(--color-fog); }
+    .merch-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--fit, 1)); }
+    .merch-photo--on-white img { mix-blend-mode: multiply; } /* the photo's own white background turns into the fog */
     .product-thumb-label {
       font-family: Georgia, serif; font-size: 56px;
       color: rgba(255,255,255,0.25); user-select: none; line-height: 1;
@@ -337,7 +328,7 @@
       background: rgba(31,31,31,0.06); color: rgba(31,31,31,0.5);
       border: 1px solid rgba(31,31,31,0.1);
     }
-    .product-info { padding: var(--space-3) var(--space-3) var(--space-4); }
+    .product-info { flex: 1; display: flex; flex-direction: column; padding: var(--space-3) var(--space-3) var(--space-4); }
     .product-category {
       font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--color-charcoal); opacity: 0.4;
@@ -354,13 +345,13 @@
       overflow: hidden;
     }
     .product-footer {
+      margin-top: auto; /* prices line up across a row */
       display: flex; align-items: center; justify-content: space-between;
     }
     .product-price {
       font-size: 18px; font-weight: 700; color: var(--color-charcoal);
       letter-spacing: -0.02em;
     }
-    .product-price sup { font-size: 11px; vertical-align: top; margin-top: 3px; }
     .product-shop-btn {
       font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--color-ocean);
@@ -730,14 +721,16 @@
     .filter-bar-inner { max-width: calc(var(--site-max) - 2 * var(--site-pad)); }
     .shop-main { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
     .shop-membership-strip { margin-top: var(--space-6, 64px); }
-    .merch-principles { margin-left: 0; margin-right: 0; padding: var(--space-6, 64px) var(--space-5, 40px); border-radius: var(--radius-lg, 16px); }
+    .merch-principles { margin-left: 0; margin-right: 0; margin-bottom: var(--space-6, 64px); padding: var(--space-6, 64px) var(--space-5, 40px); border-radius: var(--radius-lg, 16px); }
+    @media (min-width: 768px) { .merch-principles { margin-bottom: var(--space-7, 96px); } }
     @media (max-width: 767px) { .merch-principles { padding: var(--space-5, 40px) var(--space-4, 24px); } }
-    /* min 12px */ :is(.shop-hero-eyebrow.shop-hero-eyebrow, .filter-label.filter-label, .section-label.section-label, .product-price.product-price > sup, .product-shop-btn.product-shop-btn, .fw-note.fw-note) { font-size: 0.75rem; }
+    /* min 12px */ :is(.shop-hero-eyebrow.shop-hero-eyebrow, .filter-label.filter-label, .section-label.section-label, .product-shop-btn.product-shop-btn, .fw-note.fw-note) { font-size: 0.75rem; }
     /* contrast */ :is(.filter-label.filter-label, .section-label.section-label, .products-count.products-count, .product-desc.product-desc) { color: var(--color-text-muted, #6B6560); opacity: 1; }
     /* contrast */ :is(.shop-hero-meta-item.shop-hero-meta-item > strong, .fw-note.fw-note, .strip-copy.strip-copy > p) { color: rgba(245,243,239,0.85); opacity: 1; }
     .shop-hero-meta-item { opacity: 1; color: rgba(245,243,239,0.75); } .fourthwall-badge { opacity: 1; }
     .empty-state.empty-state { opacity: 1; }
     /* contrast */ :is(.filter-chip.filter-chip:not(.active), .empty-state.empty-state > :is(h3, p)) { color: var(--color-text-muted, #6B6560); opacity: 1; }
+    [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -831,15 +824,15 @@
       <h1 class="page-title">Wear the <em>station.</em></h1>
       <p class="shop-hero-sub">KRML shirts and goods for foggy mornings and everything after.</p>
       <div class="shop-hero-meta">
-        <span class="hero-badge">Ships from Monterey Bay</span>
-        <span class="shop-hero-meta-item"><strong id="drop-count">4</strong> active drops</span>
+        <span class="hero-badge" data-when-confirmed="shopClaims" hidden>Ships from Monterey Bay</span>
+        <span class="shop-hero-meta-item"><strong id="drop-count">10</strong> active drops</span>
         <span class="shop-hero-meta-item">Fulfilled by <strong>Fourthwall</strong></span>
       </div>
     </div>
   </header>
 
   <!-- FILTER BAR -->
-  <div class="filter-bar">
+  <div class="filter-bar" hidden>
     <div class="filter-bar-inner">
       <span class="filter-label">Filter</span>
       <button class="filter-chip active" aria-pressed="true" data-filter="all" onclick="setFilter('all')">All Drops</button>
@@ -862,7 +855,7 @@
     <section class="products-section" id="all-drops">
       <div class="products-header">
         <h2 class="section-title-std">All Drops</h2>
-        <span class="products-count" id="products-count" role="status">4 items</span>
+        <span class="products-count" id="products-count" role="status">10 items</span>
       </div>
       <div class="products-grid" id="products-grid"></div>
     </section>
@@ -877,7 +870,7 @@
             <p style="margin-top:16px;">We make objects worth keeping. That's the only rule.</p>
           </div>
           <div class="principles-list">
-            <div class="principle-item">
+            <div class="principle-item" data-when-confirmed="shopClaims" hidden>
               <div class="principle-icon">🧵</div>
               <div class="principle-text">
                 <div class="principle-title">Made to last</div>
@@ -891,14 +884,14 @@
                 <div class="principle-desc">Every piece references something specific to Monterey Bay: a show, a venue, a coastline.</div>
               </div>
             </div>
-            <div class="principle-item">
+            <div class="principle-item" data-when-confirmed="shopClaims" hidden>
               <div class="principle-icon">🎨</div>
               <div class="principle-text">
                 <div class="principle-title">DJ designed</div>
                 <div class="principle-desc">Our DJs have input on every drop.</div>
               </div>
             </div>
-            <div class="principle-item">
+            <div class="principle-item" data-when-confirmed="shopClaims" hidden>
               <div class="principle-icon">🔢</div>
               <div class="principle-text">
                 <div class="principle-title">Limited runs</div>
@@ -928,7 +921,7 @@
     </section>
 
     <!-- MEMBERSHIP STRIP -->
-    <div class="shop-membership-strip">
+    <div class="shop-membership-strip" data-when-confirmed="shopClaims" hidden>
       <div class="strip-copy">
         <h3>Members get early access to every drop.</h3>
         <p>48 hours before it hits the public store. Plus a member discount on limited editions.</p>
@@ -1000,10 +993,9 @@
   <script>
     krmlTrack('page_view', { page: 'shop' });
 
-    // Product image, or the ◈ placeholder when a product has none
+    // Product photo, or the ◈ placeholder when a product has none
     function productVisual(drop, labelClass) {
-      const img = drop.images && drop.images[0];
-      if (img) return `<img class="drop-img" src="${img}" alt="${drop.name.replace(/"/g, '&quot;')}" loading="lazy">`;
+      if (drop.images && drop.images[0]) return getMerchPhotoHTML(drop);
       return `<div class="${labelClass}">◈</div>`;
     }
 
@@ -1059,7 +1051,7 @@
               <div class="featured-drop-name">${featured.name}</div>
             </div>
             <p class="featured-drop-desc">${featured.description}</p>
-            <div class="featured-drop-price"><sup>$</sup>${featured.price}</div>
+            <div class="featured-drop-price">${formatMerchPrice(featured)}</div>
             <div class="drop-cta-row">
               <a href="${featured.externalStoreUrl}" target="_blank" rel="noopener"
                  class="btn-primary"
@@ -1069,7 +1061,7 @@
               </a>
               <a href="https://krml-94-7-shop.fourthwall.com" target="_blank" rel="noopener" class="btn-ghost-light" onclick="krmlTrack('merch_alldrops_click',{})">See all drops</a>
             </div>
-            ${endDate ? `<div class="drop-end-note">Drop ends ${endDate} · Members get 48hr early access</div>` : ''}
+            ${endDate ? `<div class="drop-end-note">Drop ends ${endDate}${KRML_CONFIRMED.shopClaims ? ' · Members get 48hr early access' : ''}</div>` : ''}
           </div>
         </div>
       `;
@@ -1120,8 +1112,8 @@
               <div class="product-name">${drop.name}</div>
               <div class="product-desc">${drop.description}</div>
               <div class="product-footer">
-                <div class="product-price"><sup>$</sup>${drop.price}</div>
-                <button class="product-shop-btn">Shop →</button>
+                <div class="product-price">${formatMerchPrice(drop)}</div>
+                <span class="product-shop-btn">Shop →</span>
               </div>
             </div>
           </a>
@@ -1148,13 +1140,14 @@
               <h4>${drop.name}</h4>
               <p>${[CATEGORY_LABELS[drop.dropType], drop.availability === 'limited' ? 'Limited run' : 'Ongoing'].filter(Boolean).join(' · ')}</p>
             </div>
-            <div class="drop-row-price">$${drop.price}</div>
+            <div class="drop-row-price">${formatMerchPrice(drop)}</div>
           </div>
         `;
       }).join('');
     }
 
-    // Hide filters that would show no products (and the divider if nothing is left on one side of it)
+    // Hide filters that would show no products (and the divider if nothing is left on one side of it).
+    // With only "All Drops" left there is nothing to filter, so the whole bar goes.
     function hideEmptyFilters() {
       const all = KRML_DATA.merchDrops;
       const counts = {
@@ -1165,6 +1158,7 @@
       document.querySelectorAll('.filter-chip').forEach(c => {
         if (c.dataset.filter !== 'all') c.hidden = !counts[c.dataset.filter];
       });
+      document.querySelector('.filter-bar').hidden = !Object.values(counts).some(Boolean);
       const divider = document.querySelector('.filter-divider');
       if (divider) divider.hidden = !counts.limited || !(counts.show_based || counts.session_based);
     }
