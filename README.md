@@ -55,6 +55,13 @@ then open http://localhost:8000. Any static file server works; pages use root pa
 - **Regulatory and legal pages:** /fcc-applications/ and /accessibility-statement/ copy the WordPress
   wording exactly, except the contact email on /accessibility-statement/ (eng@krml.com). `python3 scripts/compare_wordpress_page.py <WordPress URL> <file>` shows any difference.
 
+## Photo credits
+| Photo | Where | Subject | Photographer | Source | License |
+|---|---|---|---|---|---|
+| `img/hero-mcway-falls.jpg` | Homepage hero | McWay Falls, Big Sur, California | Piotr Musiol | https://unsplash.com/photos/PWDAU3wIUco | [Unsplash License](https://unsplash.com/license): free for commercial use, no credit required |
+
+To swap the hero photo, change the lines under "HERO PHOTO" in the CSS of `index.html` (path and position), then check the text contrast again.
+
 ## Checks and merging
 
 `main` is protected: changes go in through a pull request, and the pull request merges once all four

@@ -417,6 +417,13 @@ style, corner radius or shadows; or section order. No redesign, decoration, anim
 The owner approved two changes to this, now part of the locked theme: the single dark top bar with the player in it
 (decision 0013), and the live player as the homepage hero with one Shows & Schedule page (decision 0014).
 
+The homepage hero photo (`img/hero-mcway-falls.jpg`) and its position are set in one labeled place, "HERO PHOTO" in `index.html`. All hero text is
+white and gold is only for the play button and the volume knob. The owner chose to show the photo without any shade: don't add one.
+Only the "Now and next" card and three small boxes (`.hero-box`: subtitle, now playing text, volume) have a see-through background. They
+share `--hero-box-color` and `--hero-box-border`, the volume box is darker, and everything inside them must pass AA.
+Long song titles end in "..." and the now playing box never changes size.
+Photo source and license are recorded in README.md.
+
 ### The homepage is the standard
 - Every page has the same block between `/* SITE STANDARD START */` and `/* SITE STANDARD END */` at
   the end of its `<style>` (and `scripts/wordpress/page.html.tmpl`): content width 1200px, side

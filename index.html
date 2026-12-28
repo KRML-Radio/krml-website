@@ -266,37 +266,40 @@
     /* ============================================================
        LIVE HERO: the big player (it follows the shared player in data.js)
     ============================================================ */
+    /* HERO PHOTO: to swap it, change these lines. Then check the text contrast again. */
+    .live-hero {
+      --hero-photo: url('/img/hero-mcway-falls.jpg');
+      --hero-position: 27% center;  /* phones: the waterfall on the right, the headline on the trees */
+    }
+    @media (min-width: 600px) { .live-hero { --hero-position: 22% center; } }  /* tablets */
+    @media (min-width: 900px) { .live-hero { --hero-position: center 50%; } }  /* computers: the photo's full width */
+    /* The see-through background of the "Now and next" card and the three small boxes: one color and border for all */
+    .live-hero { --hero-box-color: rgba(10,25,30,.6); --hero-box-border: 1px solid rgba(245,243,239,.12); }
+    .current-show-card, .hero-box { background: var(--hero-box-color); border: var(--hero-box-border); }
+    /* A small box reaches past its text by --hero-box-x, so the text keeps its place */
+    .hero-box { --hero-box-x: 10px; padding: 8px var(--hero-box-x); border-radius: 12px; }
+    @media (min-width: 768px) { .hero-box { --hero-box-x: 14px; } }
     .live-hero {
       background: var(--color-charcoal);
-      color: var(--color-sand);
+      color: var(--color-white);
       padding: var(--space-5) 0;
       position: relative;
       overflow: hidden;
     }
     .live-hero-bg {
       position: absolute; inset: 0;
-      background-image: url('/img/sunset-bay-hero.jpg'); /* trimmed copy of sunset-bay.jpg: the original shows a parked car at the bottom left */
+      background-image: var(--hero-photo);
       background-size: cover;
-      background-position: center bottom;
+      background-position: var(--hero-position);
       background-repeat: no-repeat;
       background-color: #0f2830;
-    }
-    .live-hero-bg::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(10,25,30,0.67) 0%, rgba(10,25,30,0.74) 50%, rgba(10,25,30,0.77) 100%);
-    }
-    .live-hero-grain {
-      position: absolute; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      opacity: .4;
     }
     .live-hero-content { position: relative; z-index: 1; }
     .live-hero-intro { margin-bottom: var(--space-4); max-width: 640px; }
     @media (min-width: 768px) { .live-hero { padding: var(--space-6) 0; } .live-hero-intro { margin-bottom: var(--space-5); } }
-    .live-hero-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-2); }
-    .live-hero-title { font-family: var(--font-serif); font-weight: normal; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-sand); margin-bottom: var(--space-2); }
-    .live-hero-sub { font-size: 1rem; line-height: 1.6; color: rgba(245,243,239,.8); }
+    .live-hero-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: var(--space-2); }
+    .live-hero-title { font-family: var(--font-serif); font-weight: normal; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: var(--space-2); }
+    .live-hero-sub { font-size: 1rem; line-height: 1.6; width: fit-content; max-width: calc(100% + 2 * var(--hero-box-x) + 2px); margin: 12px calc(-1 * var(--hero-box-x) - 1px) 0; }
     .live-hero-inner {
       display: grid; gap: var(--space-5);
     }
@@ -304,12 +307,14 @@
       .live-hero-inner { grid-template-columns: 1fr 380px; align-items: start; }
     }
 
+    .live-hero-inner > * { min-width: 0; } /* a long song title can't push the page wider */
+
     /* Left: now playing + big play */
     .live-now-label .dot { width: 6px; height: 6px; border-radius: 50%; background: #e74c3c; animation: pulse 2s infinite; }
     .live-now-label {
       display: flex; align-items: center; gap: var(--space-2);
       font-size: .75rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: rgba(245,243,239,.7);
+      text-transform: uppercase;
       margin-bottom: var(--space-4);
     }
     .live-player-main {
@@ -334,28 +339,31 @@
     }
     .live-play-btn:hover { transform: scale(1.06); background: var(--color-gold-light); }
     .live-play-btn svg { width: 28px; height: 28px; }
-    .live-track-info { min-width: 0; overflow-wrap: anywhere; }
+    /* The width follows the text size and fits "Press play to listen live", so the box never changes size. Longer lines end in "..." */
+    .live-track-info { --track-size: clamp(1.25rem, 3vw, 1.875rem); flex: 0 1 auto; width: calc(11.9 * var(--track-size) + 2 * var(--hero-box-x) + 2px); min-width: 0; margin: -9px 0 -9px calc(-1 * var(--hero-box-x) - 1px); }
+    .live-track-info > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 379px) { .live-track-info { margin-right: -10px; } .live-track-info > .live-track-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 2.3em; white-space: normal; } } /* the smallest phones: always two lines */
     .live-show-name {
       font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-      color: var(--color-sand); margin-bottom: 4px;
+      margin-bottom: 4px;
     }
     .live-track-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.25rem, 3vw, 1.875rem);
+      font-size: var(--track-size);
       line-height: 1.15; margin-bottom: 4px;
     }
     .live-track-artist {
-      font-size: .9375rem; color: rgba(245,243,239,.7);
+      font-size: .9375rem;
     }
 
     /* Waveform visualizer */
     .waveform {
       display: flex; align-items: center; gap: 3px;
-      height: 32px; margin-bottom: var(--space-4);
+      height: 32px;
     }
     .waveform-bar {
       width: 3px; border-radius: 999px;
-      background: var(--color-gold); opacity: .7;
+      background: var(--color-white); opacity: .7;
       transform-origin: bottom;
     }
     .waveform-bar.playing { animation: wave var(--dur, .8s) ease-in-out infinite alternate; }
@@ -364,29 +372,16 @@
       to   { transform: scaleY(1);  opacity: .9; }
     }
 
-    /* Progress + controls */
-    .live-controls {
-      display: flex; align-items: center; gap: var(--space-3);
-      flex-wrap: wrap;
-    }
-    .progress-bar {
-      flex: 1; min-width: 140px; height: 3px;
-      background: rgba(245,243,239,.15); border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%; border-radius: 999px;
-      background: var(--color-gold);
-      transition: width .5s linear;
-    }
-    .live-time { font-size: .75rem; color: rgba(245,243,239,.7); white-space: nowrap; }
-    .volume-wrap { display: flex; align-items: center; gap: var(--space-2); }
+    /* Sound bars and volume, side by side */
+    .live-controls { display: flex; align-items: center; gap: var(--space-3); }
+    @media (max-width: 379px) { .waveform-bar:nth-child(n+25) { display: none; } } /* the smallest phones: fewer bars, so the volume fits beside them */
+    .volume-wrap { display: flex; align-items: center; gap: var(--space-2); --hero-box-color: rgba(10,25,30,.81); } /* darker than the other boxes: the thin line and the gold knob need it over the white waves */
     .volume-wrap[hidden] { display: none; }
-    .volume-icon { font-size: .875rem; color: rgba(245,243,239,.7); }
+    .volume-icon { width: 16px; height: 16px; flex-shrink: 0; }
     .volume-slider {
       -webkit-appearance: none; appearance: none;
       width: 80px; height: 3px; border-radius: 999px;
-      background: rgba(245,243,239,.15); outline: none; cursor: pointer;
+      background: rgba(255,255,255,.4); outline: none; cursor: pointer;
     }
     .volume-slider::-webkit-slider-thumb {
       -webkit-appearance: none; width: 13px; height: 13px;
@@ -400,30 +395,28 @@
     .stream-btn {
       font-size: .75rem; font-weight: 600;
       padding: 5px 12px; border-radius: 999px;
-      border: 1.5px solid rgba(245,243,239,.2); color: rgba(245,243,239,.7);
+      border: 1.5px solid rgba(245,243,239,.2); color: var(--color-white);
       transition: all var(--transition);
     }
     .stream-btn.active {
-      border-color: var(--color-gold); color: var(--color-sand);
+      border-color: var(--color-white);
     }
-    .stream-btn:hover { border-color: rgba(245,243,239,.5); color: var(--color-sand); }
+    .stream-btn:hover { border-color: rgba(245,243,239,.5); }
 
     /* Right: now and next */
     .current-show-card {
-      background: rgba(10,25,30,.55);
-      border: 1px solid rgba(245,243,239,.12);
       border-radius: var(--radius-lg);
       padding: var(--space-4);
     }
     .now-next-title { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.3; margin-bottom: var(--space-2); }
     .now-next-list { list-style: none; }
     .now-next-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid rgba(245,243,239,.12); }
-    .now-next-when { font-size: .8125rem; line-height: 1.5; color: rgba(245,243,239,.8); }
-    .now-next-when strong { display: block; font-weight: 600; color: var(--color-gold); }
+    .now-next-when { font-size: .8125rem; line-height: 1.5; }
+    .now-next-when strong { display: block; font-weight: 600; }
     .now-next-name { font-family: var(--font-serif); font-size: 1rem; line-height: 1.35; }
-    .now-next-host { font-size: .8125rem; color: rgba(245,243,239,.7); }
-    .now-next-more { display: inline-block; margin-top: var(--space-2); font-size: .875rem; font-weight: 600; color: var(--color-gold); }
-    .now-next-more:hover { text-decoration: underline; }
+    .now-next-host { font-size: .8125rem; }
+    .now-next-more { display: inline-block; margin-top: var(--space-2); font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .now-next-more:hover { text-decoration-thickness: 2px; }
 
     /* ============================================================
        BUTTONS
@@ -1258,13 +1251,12 @@
   ============================================================ -->
   <section class="live-hero" id="listen" aria-labelledby="listen-title">
     <div class="live-hero-bg"></div>
-    <div class="live-hero-grain" aria-hidden="true"></div>
     <div class="live-hero-content">
       <div class="container">
         <div class="live-hero-intro">
           <p class="live-hero-eyebrow">Listen Live</p>
           <h1 class="page-title live-hero-title" id="listen-title">Good company from the coast.</h1>
-          <p class="live-hero-sub">Hear KRML live, see who's on next and find the show you caught halfway down Highway 1.</p>
+          <p class="live-hero-sub hero-box">Hear KRML live, see who's on next and find the show you caught halfway down Highway 1.</p>
         </div>
         <div class="live-hero-inner">
 
@@ -1281,24 +1273,18 @@
                   <polygon points="5,3 19,12 5,21"/>
                 </svg>
               </button>
-              <div class="live-track-info">
+              <div class="live-track-info hero-box">
                 <div class="live-show-name" id="heroShowName" data-player-show>KRML 94.7</div>
                 <div class="live-track-title" id="heroTrackTitle">Press play to listen live</div>
                 <div class="live-track-artist" id="heroTrackArtist">Monterey Bay, California</div>
               </div>
             </div>
 
-            <!-- Waveform -->
-            <div class="waveform" id="waveform" aria-hidden="true"></div>
-
-            <!-- Live radio has no progress: the line is empty when stopped and full while playing -->
+            <!-- Sound bars and volume -->
             <div class="live-controls">
-              <div class="progress-bar" aria-hidden="true">
-                <div class="progress-fill" id="liveLine" style="width:0"></div>
-              </div>
-              <span class="live-time" data-player-live hidden>LIVE</span>
-              <div class="volume-wrap" id="volumeWrap">
-                <span class="volume-icon" aria-hidden="true">🔈</span>
+              <div class="waveform" id="waveform" aria-hidden="true"></div>
+              <div class="volume-wrap hero-box" id="volumeWrap">
+                <svg class="volume-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4zm13 3a4 4 0 0 0-2-3.46v6.92A4 4 0 0 0 17 12z"/></svg>
                 <input type="range" class="volume-slider" id="volumeSlider"
                        min="0" max="100" value="80"
                        oninput="krmlPlayer.setVolume(this.value / 100)"
@@ -1547,7 +1533,6 @@
       showVolume();
       document.getElementById("livePlayBtn").classList.toggle("playing", playing);
       document.querySelectorAll(".waveform-bar").forEach(b => b.classList.toggle("playing", playing));
-      document.getElementById("liveLine").style.width = playing ? "100%" : "0";
       document.getElementById("heroTrackTitle").textContent = song ? song.title : state === "idle" ? "Press play to listen live" : KRML_PLAYER_LINES[state];
       document.getElementById("heroTrackArtist").textContent = song && song.artist ? song.artist : "Monterey Bay, California";
     });
