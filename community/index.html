@@ -310,8 +310,9 @@
     .mobile-drawer-link[aria-current="page"] { color: var(--color-gold); }
       /* SITE STANDARD START: the homepage is the reference. Keep this block identical on every page
        and in scripts/wordpress/page.html.tmpl (see CLAUDE.md, "Before you finish any change"). */
-    :root { --site-max: 1200px; --site-pad: var(--space-3, 16px); --site-nav-h: 64px; }
-    @media (min-width: 768px) { :root { --site-pad: var(--space-4, 24px); } }
+    :root { --site-max: 1200px; --site-pad: var(--space-3, 16px); --site-nav-h: 72px; }
+    @media (min-width: 768px) { :root { --site-pad: var(--space-4, 24px); --site-nav-h: 88px; } }
+    html { scroll-padding-top: var(--site-nav-h); } /* links to a section stop under the top bar */
     .site-wrap { width: 100%; max-width: var(--site-max); margin: 0 auto; padding-left: var(--site-pad); padding-right: var(--site-pad); }
     .container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
 
@@ -322,7 +323,7 @@
     .site-nav a:focus-visible, .site-nav button:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
     .site-nav .site-nav-cta:focus-visible, .site-nav .player-play-btn:focus-visible, .site-nav .krml-tap:focus-visible { outline-color: var(--color-sand); border-radius: 999px; }
     .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
-    .site-nav-logo-img { height: 40px; width: auto; display: block; object-fit: contain; }
+    .site-nav-logo-img { height: 52px; width: auto; display: block; object-fit: contain; }
     .site-nav-logo-text { display: none; font-family: var(--font-serif, Georgia, serif); font-size: 1.375rem; letter-spacing: 0.08em; color: var(--color-sand); }
     .site-nav-logo-text span { color: var(--color-gold); }
     .site-nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: var(--space-3, 16px); align-items: center; flex-shrink: 0; }
@@ -351,13 +352,19 @@
     [data-player-live][hidden], .player-meta .player-live { display: none; }
     @media (min-width: 768px) {
       .audio-player { position: static; flex: 1 1 0; min-width: 0; height: auto; padding: 0; gap: 12px; border-top: 0; }
+      .site-nav-logo-img { height: 68px; }
+      .player-play-btn { width: 48px; height: 48px; }
+      .player-play-btn svg { width: 20px; height: 20px; }
       .player-info { flex: 0 1 auto; max-width: 560px; }
+      .player-track { font-size: 1rem; }
+      .player-meta, .player-meta .player-live { font-size: 0.8125rem; }
       .audio-player > .player-live { display: none; }
       .player-meta .player-live:not([hidden]) { display: flex; }
       .player-meta .player-live:not([hidden]) + .player-place { display: none; }
     }
     @media (min-width: 1024px) { .site-nav-links { display: flex; } .site-nav-links + .site-nav-cta { margin-left: 0; } .site-nav-menu { display: none; } }
-    @media (min-width: 1200px) { .site-nav-inner, .site-nav-links { gap: 20px; } }
+    @media (min-width: 1024px) { .site-nav-links { gap: 12px; } .site-nav-links a, .site-nav-links + .site-nav-cta { font-size: 0.875rem; } }
+    @media (min-width: 1280px) { .site-nav-inner { gap: 20px; } .site-nav-links { gap: 24px; } .site-nav-links a, .site-nav-links + .site-nav-cta { font-size: 1rem; } .site-nav-links + .site-nav-cta { padding: 10px 20px; } }
 
     /* Footer and Bay Notes band: same edges as the page */
     .site-footer-container { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
@@ -766,7 +773,7 @@
       document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('visible'));
       document.getElementById('form-' + type).classList.add('visible');
       document.querySelector('#form-' + type + ' h2').focus({ preventScroll: true });
-      window.scrollTo({ top: document.querySelector('.form-section').offsetTop - 80, behavior: 'smooth' });
+      window.scrollTo({ top: document.querySelector('.form-section').offsetTop - document.querySelector('.site-nav').offsetHeight - 16, behavior: 'smooth' });
       krmlTrack('community_form_open', { type });
     }
 
@@ -784,7 +791,7 @@
       document.getElementById('submit-top').style.display = '';
       if (activeForm) document.querySelector('.submit-card.' + activeForm).focus({ preventScroll: true });
       activeForm = null;
-      window.scrollTo({ top: document.getElementById('submit-top').offsetTop - 80, behavior: 'smooth' });
+      window.scrollTo({ top: document.getElementById('submit-top').offsetTop - document.querySelector('.site-nav').offsetHeight - 16, behavior: 'smooth' });
     }
 
     // Sends through the forms web app (data.js); the thank-you shows only after it succeeds

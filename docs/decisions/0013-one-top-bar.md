@@ -8,8 +8,9 @@ Computers and tablets had two bars at the top: the dark player and the light men
 were in both on the homepage, and the player said "live" twice.
 
 ## Decision
-One charcoal row, 64px high, on every page: logo, play button, player text, menu links and one Membership button. The
+One charcoal row, 88px high (72px on phones), on every page: logo, play button, player text, menu links and one Membership button. The
 site owner approved this change to the locked theme for the menu and the player only.
+- The logo is large, 68px (52px on phones), so it is clear that it can be clicked to go home.
 - It is as wide as the window, with the player at the far left and the links at the far right. The page keeps its 1200px.
 - The menu links need 1024px. Below that they are in the slide-out menu, and on phones the player stays at the bottom.
 - The player element moved inside `.site-nav`. There is still one per page and `data.js` works as before.

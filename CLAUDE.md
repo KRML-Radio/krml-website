@@ -212,14 +212,16 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   Never put names, emails or messages in `krmlTrack`.
 
 ### The top bar (decision 0013)
-- One charcoal row, 64px high (`--site-nav-h`), on every page, and it stays at the top while scrolling: logo, play button,
+- One charcoal row, 88px high from 768px and 72px on phones (`--site-nav-h`), on every page, and it stays at the top while scrolling: logo, play button,
   player text, menu links, Membership.
+- Sizes: logo 68px (52px on phones), play button 48px, player lines 16px and 13px. Menu links and Membership 16px from
+  1280px, 14px from 1024px. The player at the bottom on phones keeps a 40px button and 14px and 12px text.
 - It is as wide as the window: logo and player at the far left, links and Membership at the far right, 24px from the edges
   (16px on phones). Only the bar does this. The page below keeps its 1200px width.
 - From 1024px the full row. From 768px to 1023px the links are in the slide-out menu. Under 768px the bar has the logo,
   Membership and the menu button, and the player is at the bottom of the screen.
 - Never give `.site-nav` a `filter`, `backdrop-filter` or `transform`: the phone player would stick to the bar.
-- Anything that sticks under the bar uses `top: var(--site-nav-h)`.
+- Anything that sticks under the bar uses `top: var(--site-nav-h)`. `scroll-padding-top` keeps headings out from under it.
 - /stay/ and /culture/ have the same bar with a back link (`.site-nav-back`) instead of the menu.
 
 ### Navigation and naming (keep these consistent)
@@ -397,7 +399,7 @@ The owner approved one change to this, the single dark top bar with the player i
 ### The homepage is the standard
 - Every page has the same block between `/* SITE STANDARD START */` and `/* SITE STANDARD END */` at
   the end of its `<style>` (and `scripts/wordpress/page.html.tmpl`): content width 1200px, side
-  padding 16px (24px from 768px), the top bar (`.site-nav`, 64px), page title (`h1.page-title`), section
+  padding 16px (24px from 768px), the top bar (`.site-nav`, 88px, 72px on phones), page title (`h1.page-title`), section
   title (`h2.section-title-std`), button sizes and the 12px minimum. Change it in every page at once.
 - Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
 - Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
