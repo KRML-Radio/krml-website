@@ -792,8 +792,14 @@
       display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
       min-height: 420px; padding: var(--space-4);
       border-radius: var(--radius-lg); color: var(--color-sand);
-      background: linear-gradient(to bottom, rgba(10,25,30,0) 25%, rgba(10,25,30,.8) 62%, rgba(10,25,30,.9) 100%), url('/img/bixby-bridge.jpg') 90% 100% / auto 200% no-repeat #0f2830;
+      background: url('/img/shop-bixby-bridge.jpg') center bottom / cover no-repeat #0f2830;
     }
+    /* The bridge deck stays above the headline: a little larger where the headline needs more lines, higher up on wide cards */
+    @media (max-width: 389px) { .merch-panel { background-size: auto 132%; background-position: 75% 100%; } }
+    @media (min-width: 480px) { .merch-panel { background-position: center 82%; } }
+    @media (min-width: 640px) { .merch-panel { background-position: center 62%; } }
+    @media (min-width: 1024px) { .merch-panel { background-position: center bottom; } }
+    @media (min-width: 1024px) and (max-width: 1199px) { .merch-panel { background-size: auto 132%; } }
     .merch-title { color: var(--color-sand); margin-bottom: var(--space-2); }
     .merch-desc { font-size: 1rem; line-height: 1.6; margin-bottom: var(--space-4); }
     .merch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); list-style: none; }
@@ -812,11 +818,9 @@
     @media (max-width: 359px) { .merch-panel { min-height: 500px; } }
     @media (min-width: 768px) {
       .merch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .merch-panel { background-size: auto, cover; background-position: 0 0, 50% 88%; }
     }
     @media (min-width: 1024px) {
       .merch-inner { grid-template-columns: 5fr 7fr; }
-      .merch-panel { background-size: auto, auto 200%; background-position: 0 0, 90% 100%; }
     }
 
     /* ============================================================

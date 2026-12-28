@@ -84,6 +84,18 @@ Not changed on the site yet. Correct or remove whatever turns out not to be true
       | Play button edge | 1.19 (3%) | 1.00 (12%) | 1.12 (4%) | 1.04 (14%) | 1.15 (2%) |
       | Sound bars | 2.86 (<1%) | ok | 2.94 (<1%) | 1.31 (3%) | 1.13 (16%) |
 
+- [ ] **Homepage shop card contrast:** the text over the Bixby Creek Bridge photo, which the owner also chose to show without
+      shade (measured 2026-12-27, same way as the hero). The headline needs 3, the smaller line 4.5. The misses are small bright
+      spots between the bridge's arches. The automated accessibility check can't measure this text either.
+
+      | Text | 1920 | 1440 | 1024 | 768 | 390 |
+      |---|---|---|---|---|---|
+      | Headline | 2.33 (<1%) | 2.33 (<1%) | 2.92 (<1%) | 2.84 (<1%) | ok |
+      | "Tees, hoodies, mugs..." | ok | ok | ok | 2.95 (<1%) | 4.04 (<1%) |
+
+      Between these sizes the smaller line drops to 2.52 (2%) at 1023px. At 320px the headline is 2.95 and the smaller line 3.62
+      (both <1%).
+
 - [ ] **Smaller promises:** hotel page "updated daily", submissions read "within 24 hours", partner replies "within
       2 business days".
 - [ ] **"Innovation on the Edge":** planned as coming soon, but not on krml.com. Hidden by `innovationOnTheEdge` in

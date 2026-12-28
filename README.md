@@ -59,6 +59,7 @@ then open http://localhost:8000. Any static file server works; pages use root pa
 | Photo | Where | Subject | Photographer | Source | License |
 |---|---|---|---|---|---|
 | `img/hero-mcway-falls.jpg` | Homepage hero | McWay Falls, Big Sur, California | Piotr Musiol | https://unsplash.com/photos/PWDAU3wIUco | [Unsplash License](https://unsplash.com/license): free for commercial use, no credit required |
+| `img/shop-bixby-bridge.jpg` | Homepage shop card | Bixby Creek Bridge in fog, Big Sur, California | Jules Marvin Eguilos | https://unsplash.com/photos/MqewsYcUUQQ | [Unsplash License](https://unsplash.com/license): free for commercial use, no credit required |
 
 To swap the hero photo, change the lines under "HERO PHOTO" in the CSS of `index.html` (path and position), then check the text contrast again.
 
