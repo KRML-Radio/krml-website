@@ -275,16 +275,16 @@
     }
     .live-hero-bg {
       position: absolute; inset: 0;
-      background-image: url('/img/carmel-beach.jpg');
+      background-image: url('/img/sunset-bay-hero.jpg'); /* trimmed copy of sunset-bay.jpg: the original shows a parked car at the bottom left */
       background-size: cover;
-      background-position: center 60%;
+      background-position: center bottom;
       background-repeat: no-repeat;
       background-color: #0f2830;
     }
     .live-hero-bg::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(160deg, rgba(10,25,30,0.72) 0%, rgba(10,25,30,0.60) 50%, rgba(10,25,30,0.78) 100%);
+      background: linear-gradient(to bottom, rgba(10,25,30,0.67) 0%, rgba(10,25,30,0.74) 50%, rgba(10,25,30,0.77) 100%);
     }
     .live-hero-grain {
       position: absolute; inset: 0;
@@ -337,7 +337,7 @@
     .live-track-info { min-width: 0; overflow-wrap: anywhere; }
     .live-show-name {
       font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-      color: var(--color-gold); margin-bottom: 4px;
+      color: var(--color-sand); margin-bottom: 4px;
     }
     .live-track-title {
       font-family: var(--font-serif);
@@ -404,13 +404,13 @@
       transition: all var(--transition);
     }
     .stream-btn.active {
-      border-color: var(--color-gold); color: var(--color-gold);
+      border-color: var(--color-gold); color: var(--color-sand);
     }
     .stream-btn:hover { border-color: rgba(245,243,239,.5); color: var(--color-sand); }
 
     /* Right: now and next */
     .current-show-card {
-      background: rgba(245,243,239,.07);
+      background: rgba(10,25,30,.55);
       border: 1px solid rgba(245,243,239,.12);
       border-radius: var(--radius-lg);
       padding: var(--space-4);
