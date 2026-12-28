@@ -548,6 +548,11 @@
       margin-bottom: var(--space-4);
       width: fit-content;
     }
+    .events-toggle[hidden] { display: none; }
+    .events-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+    .events-note { font-size: 0.9375rem; color: var(--color-text-muted); }
+    .events-note:not(:empty) { margin-bottom: var(--space-3); }
+    .events-toggle-btn:focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 2px; }
     .events-toggle-btn {
       font-size: 0.8125rem;
       font-weight: 500;
@@ -1545,11 +1550,14 @@
         <h2 class="section-header__title" id="events-title">Events</h2>
         <a href="/go" class="section-header__link" onclick="krmlTrack('events_seeall_click')">See all events →</a>
       </div>
-      <div class="events-toggle" role="group" aria-label="Event filter">
-        <button class="events-toggle-btn active" data-filter="tonight" onclick="filterEvents('tonight', this)">Tonight</button>
-        <button class="events-toggle-btn" data-filter="weekend" onclick="filterEvents('weekend', this)">Weekend</button>
-        <button class="events-toggle-btn" data-filter="week" onclick="filterEvents('week', this)">This Week</button>
+      <!-- Shown when something is on in the next 7 days (renderEvents) -->
+      <div class="events-toggle" id="eventsToggle" role="group" aria-label="When" hidden>
+        <button type="button" class="events-toggle-btn" aria-pressed="false" data-filter="tonight" onclick="filterEvents('tonight')">Tonight</button>
+        <button type="button" class="events-toggle-btn" aria-pressed="false" data-filter="weekend" onclick="filterEvents('weekend')">Weekend</button>
+        <button type="button" class="events-toggle-btn" aria-pressed="false" data-filter="week" onclick="filterEvents('week')">This Week</button>
       </div>
+      <p class="events-label" id="eventsLabel" hidden>Coming up</p>
+      <p class="events-note" id="eventsNote" role="status"></p>
       <div class="grid-3" id="eventsGrid" role="list"></div>
     </div>
   </section>
@@ -1832,12 +1840,10 @@
     // ============================================================
     // RENDER EVENTS GRID
     // ============================================================
-    let currentFilter = "tonight";
+    let currentFilter = null; // set by the first render: the first button with events
 
-    function filterEvents(filter, btn) {
+    function filterEvents(filter) {
       currentFilter = filter;
-      document.querySelectorAll(".events-toggle-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
       renderEvents();
       krmlTrack("events_filter", { filter });
     }
@@ -1846,6 +1852,15 @@
     function renderEvents() {
       const grid = document.getElementById("eventsGrid");
       const upcoming = getUpcomingEvents();
+      const first = getFirstEventsFilter(); // null: nothing in the next 7 days, so the buttons can't help
+      const filter = first && (currentFilter || first);
+      const inWindow = first ? getEventsInWindow(filter) : [];
+      const isOn = hasEventsOn(inWindow);
+
+      document.getElementById("eventsToggle").hidden = !first;
+      document.querySelectorAll(".events-toggle-btn").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("active", b.dataset.filter === filter)));
+      document.getElementById("eventsLabel").hidden = !!first || !upcoming.length;
+      document.getElementById("eventsNote").textContent = first && !isOn ? `Nothing on ${EVENT_FILTER_WORDS[filter]}. Here's what's coming up.` : "";
 
       if (upcoming.length === 0) {
         grid.removeAttribute("role"); // a status message, not a list
@@ -1854,12 +1869,8 @@
       }
       grid.setAttribute("role", "list");
 
-      let filtered = getEventsInWindow(currentFilter);
-      if (filtered.length === 0) {
-        filtered = upcoming.slice(0, 3); // nothing in this window: show what's next
-      }
-
-      grid.innerHTML = filtered.slice(0, 6).map(event => {
+      const shown = isOn ? inWindow.slice(0, 6) : upcoming.slice(0, 3);
+      grid.innerHTML = shown.map(event => {
         const tierClass = event.urgencyTier === "P2_DAILY" ? "p2" : "";
         const audience = getEventAudienceLabel(event);
         return `

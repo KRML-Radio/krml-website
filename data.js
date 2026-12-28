@@ -1026,8 +1026,24 @@ function getEventsInWindow(filter, now = new Date()) {
   const end = getEventWindowEnd(filter, now);
   if (!end) return getUpcomingEvents(now);
   const endDay = pacificDayAt(end, 0, 0); // all-day events only count for days fully inside the window
-  return getUpcomingEvents(now).filter(e => new Date(e.startDateTime) < (e.allDay ? endDay : end));
+  const start = filter === "weekend" ? pacificDayAt(end, -3, 0) : null; // the weekend starts on Friday, not today
+  return getUpcomingEvents(now).filter(e => {
+    const at = new Date(e.startDateTime);
+    return at < (e.allDay ? endDay : end) && (!start || at >= start);
+  });
 }
+
+// Is anything on? A cancelled event is still listed, but it doesn't make a night "on"
+function hasEventsOn(events) {
+  return events.some(e => !e.cancelled);
+}
+
+// The date button to start on: the first one with events, or null when the next 7 days are empty
+function getFirstEventsFilter(now = new Date()) {
+  return ["tonight", "weekend", "week"].find(f => hasEventsOn(getEventsInWindow(f, now))) || null;
+}
+
+const EVENT_FILTER_WORDS = { tonight: "tonight", weekend: "this weekend", week: "this week", all: "right now" };
 
 // ============================================================
 // CANCELLED EVENTS + ADD TO CALENDAR

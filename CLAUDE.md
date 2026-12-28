@@ -141,6 +141,9 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   End time, Venue, Address, Audience, RSVP link, Capacity, Series, Image link, Image rights OK,
   Source, Source link
 - Dates: "Fri Jan 8, 2027", 2027-01-08 or 1/8/2027. Times are Pacific. Blank Start time = all-day.
+- Tonight, Weekend (Friday to Sunday) and This Week show on the homepage and /go/ only when something is on in the next
+  7 days, and start on the first one with events (`getFirstEventsFilter`). Otherwise the next three events show under
+  "Coming up". An empty choice says so and shows the next three. Cancelled events are listed but don't count as on.
 - Series becomes a tag (e.g. "Road to January 21"). Image is used only if Image rights OK is TRUE.
 - Source credit ("Listing from …") only for Good Times, Santa Cruz Works and Partner venue rows.
 - Only http/https links are used; every value is rendered as plain text.
