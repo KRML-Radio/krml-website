@@ -221,7 +221,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   contact (/partners/) forms send through one Google Apps Script web app (`docs/apps-script/forms.gs`, URL in `FORM_ENDPOINT`
   in `data.js`). Use `submitSiteForm(form, type, onSuccess)`: it posts text/plain JSON, shows the
   thank-you only on success, and otherwise keeps the input and shows the right email address. The script,
-  not the page, picks the recipient. Each form has a hidden `website` trap field and a Privacy line.
+  not the page, picks the recipient and a fixed subject with no visitor text in it. Each form has a hidden `website` trap field and a Privacy line.
   Never put names, emails or messages in `krmlTrack`.
 
 ### The top bar (decision 0013)

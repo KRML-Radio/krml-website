@@ -17,7 +17,9 @@ me, access: Anyone), receives all five forms and emails them. Its URL is `FORM_E
 - The script chooses the recipient from the form type (krml@krml.com for general contact, craig@krml.com
   for sessions and news tips, salesteam@krml.com for partners); the request can't set it.
 - It checks required fields, email format and lengths, drops messages with the hidden `website`
-  trap field filled in, stops at 100 emails a day, and strips line breaks from subject and reply-to.
+  trap field filled in, stops at 100 emails a day, and strips line breaks from single-line fields and reply-to.
+- Each form has one fixed subject (since 2026-12-29), such as "New contact message", with nothing the visitor wrote
+  in it. The name, artist or headline is the first line of the email.
 - Messages are emailed only: not stored or logged. Analytics never get form contents.
 - The page shows the thank-you only after the script says it sent; otherwise it keeps the input
   and shows the email address to write to.
