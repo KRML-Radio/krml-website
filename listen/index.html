@@ -138,37 +138,30 @@
     /* Read aloud, not shown: the day, which a sighted visitor sees in the heading */
     .cal-sr.cal-sr.cal-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-    /* One day: hour lines on the left, items placed by time (renderDay) */
+    /* One day: hour lines on the left, items placed by time (placeDay) */
     .day-cal { --gutter: 52px; margin-top: var(--space-3); }
     .day-hour { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--color-border); margin-left: var(--gutter); }
     .day-hour span { position: absolute; right: 100%; top: -.75em; padding-right: 10px; font-size: .75rem; line-height: 1.5; color: var(--color-text-muted); white-space: nowrap; }
-    .day-cal .cal-item { position: absolute; left: var(--gutter); right: 0; }
-    /* The color sits under the current-time line. The words sit over it on their own background, so the line stops around a name */
-    .day-cal .cal-item::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: var(--cal-bg); }
-    .day-cal .cal-item span { position: relative; z-index: 2; background: var(--cal-bg); }
-    .day-cal .cal-item--show { padding: 6px 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-    .day-cal .cal-item--segment { padding: 0 12px; display: flex; align-items: center; white-space: nowrap; }
-    .day-cal .cal-item--segment .cal-name { font-size: .875rem; }
-    .day-cal .cal-item:is(.cal-item--segment, .cal-item--holds) .cal-name { padding: 0 var(--space-2) 0 12px; margin-left: -12px; } /* no bit of the time line before or between the words */
+    .day-cal .cal-item { position: absolute; left: var(--gutter); right: 0; padding: 7px 12px; background: var(--cal-bg); display: flex; flex-direction: column; justify-content: flex-start; }
+    .day-cal .cal-name { margin-right: var(--space-2); }
+    .day-cal .cal-meta { display: inline-block; } /* "10am–11am" moves to the next line whole */
+    .day-cal .cal-item--segment .cal-name { font-size: .9375rem; }
+    /* The description, up to two lines */
+    .cal-desc { margin-top: 2px; font-size: .8125rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    .cal-item--show .cal-desc { color: rgba(245,243,239,.88); }
+    .cal-item--segment .cal-desc { color: rgba(31,31,31,.8); }
     .day-cal .cal-item--inside { left: calc(var(--gutter) + 12px); right: 12px; }
-    .day-cal .cal-item--holds { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 0; }
+    /* The current time: a line across free time. Next to a block it is only a mark on the left edge, clear of the words */
     .day-now { position: absolute; left: var(--gutter); right: 0; height: 2px; margin-top: -1px; z-index: 1; background: var(--color-charcoal); box-shadow: 0 0 0 1px var(--color-sand); pointer-events: none; }
+    .day-now--edge { right: auto; width: 6px; }
     .day-now span { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 4px; padding: 1px 5px; border-radius: var(--radius-sm); font-size: .75rem; font-weight: 600; line-height: 1.4; white-space: nowrap; background: var(--color-charcoal); color: var(--color-sand); }
     @media (max-width: 767px) {
       .day-cal { --gutter: 44px; }
       .day-hour span { padding-right: 6px; }
-      .day-cal .cal-item--show { padding: 5px 10px; }
-      .day-cal .cal-item--show:not(.cal-item--holds) { gap: 1px; }
-      .day-cal .cal-item--show .cal-name { font-size: .9375rem; line-height: 1.2; }
-      .day-cal .cal-item--segment { padding: 0 12px; }
-      .day-cal .cal-item--segment :is(.cal-name, .cal-meta) { font-size: .8125rem; }
-      .day-cal .cal-item--inside { left: calc(var(--gutter) + 8px); right: 8px; }
+      .day-cal .cal-item { padding: 6px 10px; }
+      .day-cal .cal-item .cal-name { font-size: .9375rem; }
+      .day-cal .cal-item--inside { left: calc(var(--gutter) + 10px); right: 8px; }
       .day-now span { margin-right: 2px; padding: 1px 3px; letter-spacing: -.02em; }
-    }
-    @media (max-width: 359px) {
-      .day-cal .cal-item--segment { padding: 0 6px; }
-      .day-cal .cal-item--segment.cal-item--segment .cal-name { padding: 0 4px 0 6px; margin-left: -6px; }
-      .day-cal .cal-item--segment :is(.cal-name, .cal-meta) { font-size: .75rem; }
     }
 
     /* The week: a list by day on phones, seven columns from 768px */
@@ -770,8 +763,10 @@
     const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
     const DAYS_FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
     const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-    const HOUR_PX = 72; // height of one hour in the one-day calendar
-    const BAR_PX = 32;  // height of a short feature: five minutes would be too thin to read or tap
+    // Heights in the one-day calendar, in px. placeDay stretches an hour when what is in it needs more
+    const HOUR_PX = { empty: 32, feature: 48, show: 56 };
+    const SHOW_PX = 80; // the shortest show
+    const GAP_PX = 8;   // between two features, and how much higher than a feature every show is at least
 
     // The station's day, wherever the visitor is
     const stationDay = () => DAYS.indexOf(pacificParts(new Date()).weekday);
@@ -814,84 +809,109 @@
 
     // One show or feature. A screen reader hears its name, day and time. "when" is the day and time in the details.
     // "anchor" gives it its address on this page, /listen/#show-pub-talk
-    function itemHTML({ show, meta, when, day = "", anchor, cls = "", style = "" }) {
+    // "desc" is the description in the one-day calendar. It is hidden from screen readers there, because the details have all of it.
+    function itemHTML({ show, meta, when, day = "", desc = "", anchor, cls = "" }) {
+      const top = `<span class="cal-name">${escapeHTML(show.name)}</span><span class="cal-sr">, ${day ? day + ", " : ""}</span>
+            <span class="cal-meta">${escapeHTML(meta)}</span>`;
       return `
         <li>
-          <button type="button" class="cal-item cal-item--${show.type} ${cls}" style="${style}" ${anchor ? `id="show-${show.id}"` : ""}
+          <button type="button" class="cal-item cal-item--${show.type} ${cls}" ${anchor ? `id="show-${show.id}"` : ""}
             aria-expanded="false" data-show="${show.id}" data-when="${escapeHTML(when)}" onclick="toggleDetails(this)">
-            <span class="cal-name">${escapeHTML(show.name)}</span><span class="cal-sr">, ${day ? day + ", " : ""}</span>
-            <span class="cal-meta">${escapeHTML(meta)}</span>
+            ${desc ? `<span>${top}</span><span class="cal-desc" aria-hidden="true">${escapeHTML(desc)}</span>` : top}
           </button>
         </li>`;
     }
 
     // ---- One day ----
-    // Places a day's items: [{ show, start, end, note, top, height, inside, holds }] in px, and the hours it covers
-    function layoutDay(day) {
-      const items = getShowsOnDay(DAYS_FULL[day]).map(x => {
-        const from = minutes(x.start), to = minutes(x.end);
-        return { ...x, from, to: to <= from ? 1440 : to }; // "00:00" is midnight at the end of the day
-      });
-      const firstHour = Math.floor(Math.min(...items.map(x => x.from)) / 60);
-      const lastHour = Math.ceil(Math.max(...items.map(x => x.to)) / 60);
-      const y = min => (min - firstHour * 60) * HOUR_PX / 60;
-      const shows = items.filter(x => x.show.type === "show");
-      let barEnd = 0;
-      items.forEach(x => {
-        if (x.show.type === "show") {
-          x.top = y(x.from) + 1;
-          x.height = y(x.to) - y(x.from) - 2;
-          return;
-        }
-        x.height = BAR_PX;
-        const around = shows.find(s => s.from <= x.from && x.from < s.to);
-        if (around) { // a feature during a show: inside its block, under the name
-          x.inside = around.holds = true;
-          x.top = Math.max(y(around.from) + BAR_PX, Math.min(y(x.from), y(around.to) - BAR_PX - 6));
-        } else {
-          const next = shows.find(s => s.from > x.from);
-          x.top = Math.max(barEnd, Math.min(y(x.from), next ? y(next.from) - BAR_PX - 2 : Infinity));
-        }
-        barEnd = x.top + BAR_PX + 2;
-      });
-      return { items, firstHour, lastHour, y };
-    }
+    let dayPlan = null; // the day on screen: its items with their buttons, and y(), from minutes to px
 
     function renderDay() {
-      const { items, firstHour, lastHour, y } = layoutDay(activeDay);
-      const bottom = Math.max(y(lastHour * 60), ...items.map(x => x.top + x.height)) + 8;
+      const items = getShowsOnDay(DAYS_FULL[activeDay]).map(x => {
+        const from = minutes(x.start), to = minutes(x.end);
+        return { ...x, from, to: to <= from ? 1440 : to, isShow: x.show.type === "show" }; // "00:00" is midnight at the end of the day
+      });
+      items.forEach(x => { if (!x.isShow) x.during = items.find(s => s.isShow && s.from <= x.from && x.from < s.to); });
       const seen = new Set(); // a show can be on twice in a day; the first one gets the address
-      let hours = "";
-      for (let h = firstHour; h <= lastHour; h++) hours += `<div class="day-hour" style="top:${y(h * 60)}px"><span>${formatAirTime(h % 24 + ":00")}</span></div>`;
       document.getElementById("schedule-view").innerHTML = `
-        <div class="cal-root day-cal" style="height:${bottom}px">
-          <div aria-hidden="true">${hours}<div class="day-now" id="dayNow" hidden><span></span></div></div>
+        <div class="cal-root day-cal">
+          <div aria-hidden="true"><div id="dayHours"></div><div class="day-now" id="dayNow" hidden><span></span></div></div>
           <ul aria-labelledby="schedule-title">${items.map(x => {
             const anchor = !seen.has(x.show.id);
             seen.add(x.show.id);
-            const host = getShowHost(x.show);
-            const extra = [host ? "with " + host.name : "", x.note].filter(Boolean);
             return itemHTML({
               show: x.show, anchor,
-              meta: x.show.type === "show" ? [airRange(x), ...(x.holds ? [] : extra)].join(" · ") : formatAirTime(x.start),
+              meta: x.isShow ? [airRange(x), x.note].filter(Boolean).join(" · ") : formatAirTime(x.start),
               when: [DAYS_FULL[activeDay] + ", " + airRange(x), x.note].filter(Boolean).join(" · "),
               day: DAYS_FULL[activeDay],
-              cls: (x.inside ? "cal-item--inside" : "") + (x.holds ? "cal-item--holds" : ""),
-              style: `top:${x.top}px;height:${x.height}px`,
+              desc: x.show.description,
+              cls: x.during ? "cal-item--inside" : "",
             });
           }).join("")}</ul>
         </div>`;
+      document.querySelectorAll(".day-cal .cal-item").forEach((el, i) => { items[i].el = el; });
+      dayPlan = { items };
+      placeDay();
+    }
+
+    // Puts every item at its time. An hour is as high as what is in it needs, so an empty one stays short.
+    // Inside an hour time runs evenly, except around a feature during a show, where the show's own text needs room first.
+    function placeDay() {
+      if (!dayPlan) return;
+      const { items } = dayPlan;
+      items.forEach(x => { x.el.style.height = "auto"; });
+      items.forEach(x => { x.text = x.el.offsetHeight; }); // the height its text needs at this width
+      const first = Math.floor(Math.min(...items.map(x => x.from)) / 60), last = Math.ceil(Math.max(...items.map(x => x.to)) / 60);
+      const cuts = new Set(items.filter(x => x.during).map(x => x.from));
+      for (let h = first; h <= last; h++) cuts.add(h * 60);
+      const stops = [...cuts].sort((a, b) => a - b);
+      const parts = stops.slice(1).map((to, i) => {
+        const from = stops[i];
+        const kind = items.some(x => x.isShow && x.from < to && x.to > from) ? "show" : items.some(x => x.from >= from && x.from < to) ? "feature" : "empty";
+        return { from, to, px: HOUR_PX[kind] * (to - from) / 60 };
+      });
+      const share = (p, a, b) => Math.max(0, Math.min(b, p.to) - Math.max(a, p.from)) / (p.to - p.from);
+      const span = (a, b) => parts.reduce((sum, p) => sum + p.px * share(p, a, b), 0);
+      // At least px between two times: the part with the most of that time grows
+      const makeRoom = (a, b, px) => {
+        const short = px - span(a, b);
+        if (short <= 0) return;
+        const part = parts.reduce((best, p) => share(p, a, b) > share(best, a, b) ? p : best);
+        part.px += short / share(part, a, b);
+      };
+      const shortest = Math.max(SHOW_PX, ...items.filter(x => !x.isShow).map(x => x.text + GAP_PX)); // shows look longer than features
+      items.filter(x => x.isShow).forEach(x => makeRoom(x.from, x.to, Math.max(shortest, x.text + 2)));
+      items.filter(x => x.during).forEach(x => {
+        if (x.from > x.during.from) makeRoom(x.during.from, x.from, x.during.text + 2);
+        makeRoom(x.from, x.during.to, x.text + GAP_PX + (x.from > x.during.from ? 0 : x.during.text));
+      });
+      items.forEach((x, i) => {
+        const next = items[i + 1];
+        if (!x.isShow && next && next.from > x.from) makeRoom(x.from, next.from, x.text + GAP_PX);
+      });
+      const y = dayPlan.y = min => span(first * 60, min);
+      Object.assign(dayPlan, { first, last });
+      items.forEach(x => {
+        x.top = y(x.from) + (x.isShow ? 1 : 0);
+        if (x.during && x.from === x.during.from) x.top += x.during.text;
+        x.height = x.isShow ? y(x.to) - y(x.from) - 2 : x.text;
+        x.el.style.top = x.top + "px";
+        x.el.style.height = x.height + "px";
+      });
+      let hours = "";
+      for (let h = first; h <= last; h++) hours += `<div class="day-hour" style="top:${y(h * 60)}px"><span>${formatAirTime(h % 24 + ":00")}</span></div>`;
+      document.getElementById("dayHours").innerHTML = hours;
+      document.querySelector(".day-cal").style.height = Math.max(y(last * 60), ...items.map(x => x.top + x.height)) + 8 + "px";
       moveNowLine();
     }
 
     // The line at the current Pacific time, only on today and only between the first and last hour shown
     function moveNowLine() {
+      if (!dayPlan) return;
       const line = document.getElementById("dayNow");
-      if (!line) return;
-      const { firstHour, lastHour, y } = layoutDay(activeDay);
-      const p = pacificParts(new Date()), now = p.h * 60 + p.mi;
-      line.hidden = activeDay !== today || now < firstHour * 60 || now > lastHour * 60;
-      line.style.top = y(now) + "px";
+      const p = pacificParts(new Date()), now = p.h * 60 + p.mi, top = dayPlan.y(now);
+      line.hidden = activeDay !== today || now < dayPlan.first * 60 || now > dayPlan.last * 60;
+      line.style.top = top + "px";
+      line.classList.toggle("day-now--edge", dayPlan.items.some(x => top >= x.top - 2 && top <= x.top + x.height + 2));
       line.firstElementChild.textContent = formatAirTime(p.h + ":" + p.mi).replace(/[ap]m$/, "");
     }
 
@@ -909,6 +929,7 @@
     const isRegular = show => show.type === "segment" && show.airTimes.some(a => a.day === "Weekdays" || a.day === "Daily");
 
     function renderWeek() {
+      dayPlan = null;
       const days = DAYS_FULL.map((name, day) => {
         const shows = new Map(); // a show that is on twice is listed once, with both times
         getShowsOnDay(name).filter(x => !isRegular(x.show)).forEach(x => shows.set(x.show, [...(shows.get(x.show) || []), x]));
@@ -979,25 +1000,20 @@
       krmlTrack("schedule_item_click", { show: show.id });
     }
 
-    // Day view from 768px: on the right, level with the item, where the blocks have no text.
-    // Otherwise under the item, or over it when it is near the end of the day.
+    // Under the item, or over it when it is near the end of the day
     function placeCard() {
       const card = document.getElementById("calCard");
       if (!card) return;
       const btn = card.previousElementSibling, root = btn.closest(".cal-root");
       const r = root.getBoundingClientRect(), b = btn.getBoundingClientRect();
       const inDay = root.classList.contains("day-cal"), wide = window.matchMedia("(min-width: 768px)").matches;
-      const width = !wide ? (inDay ? b.width : r.width) : Math.min(400, inDay ? b.width / 2 : r.width);
+      const room = inDay ? b.width : r.width;
+      const width = wide ? Math.min(inDay ? 480 : 400, room) : room;
       const top = b.top - r.top, under = top + b.height + 4;
       card.style.width = width + "px";
-      const h = card.offsetHeight;
-      if (inDay && wide) {
-        card.style.left = r.width - width - 8 + "px";
-        card.style.top = Math.max(0, Math.min(top, r.height - h)) + "px";
-      } else {
-        card.style.left = Math.max(0, Math.min(b.left - r.left, r.width - width)) + "px";
-        card.style.top = (inDay && under + h > r.height && top - h - 4 >= 0 ? top - h - 4 : under) + "px";
-      }
+      const over = top - card.offsetHeight - 4;
+      card.style.left = Math.max(0, Math.min(b.left - r.left, r.width - width)) + "px";
+      card.style.top = (inDay && under + card.offsetHeight > r.height && over >= 0 ? over : under) + "px";
     }
 
     // /listen/#show-pub-talk: go to that show's day, open its details and bring it into view
@@ -1134,7 +1150,7 @@
     showDay(today);
     setInterval(tick, 15000);
     document.addEventListener("visibilitychange", tick);
-    window.addEventListener("resize", placeCard);
+    window.addEventListener("resize", () => { placeDay(); placeCard(); });
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
       const card = document.getElementById("calCard");

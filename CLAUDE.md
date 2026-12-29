@@ -284,8 +284,9 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Order: page title, the schedule, mood picker, The people of KRML (`#djs`), then Artists (hidden until confirmed).
 - The schedule is a calendar with a Today / Week switch, built only from `shows` in `data.js`, in Pacific time. Shows are ocean
   teal and short features (`type: "segment"`) soft gold.
-- One day (`renderDay`): hour lines from that day's first show to its last, blocks sized by their length (`HOUR_PX`), and a line at
-  the current time. Features are `BAR_PX` high, because five minutes is too thin to read. One during a show sits inside its block.
+- One day (`renderDay`, `placeDay`): hour lines from that day's first show to its last. Each block has the name and time, then up to two
+  lines of its description. An hour stretches to fit what is in it and an empty one stays short (`HOUR_PX`). A feature during a show
+  sits inside its block. The current-time line crosses free time only. Next to a block it is a mark on the left edge.
 - The week (`renderWeek`): what is particular to each day, seven columns from 768px and a list on phones. Features on Weekdays or
   Daily are listed once, under it. A date opens that day.
 - Pressing an item opens its description, host, sponsor, times and tags in a card over the calendar (`toggleDetails`), so nothing
