@@ -281,10 +281,17 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   email on /accessibility-statement/: eng@krml.com here.
 
 ### `listen/index.html` — Shows & Schedule
-- Order: page title, This week, mood picker, The people of KRML (`#djs`), then Artists (hidden until confirmed).
-- Every show in `data.js` appears here with its full description, tags and sponsor. Rows open with a real button, and
-  sponsor names show without opening. A show marked `comingSoon` is listed under every day, unless its
-  `whenConfirmed` name is still `false` in `KRML_CONFIRMED`. With none, the block doesn't show.
+- Order: page title, the schedule, mood picker, The people of KRML (`#djs`), then Artists (hidden until confirmed).
+- The schedule is a calendar with a Today / Week switch, built only from `shows` in `data.js`, in Pacific time. Shows are ocean
+  teal and short features (`type: "segment"`) soft gold.
+- One day (`renderDay`): hour lines from that day's first show to its last, blocks sized by their length (`HOUR_PX`), and a line at
+  the current time. Features are `BAR_PX` high, because five minutes is too thin to read. One during a show sits inside its block.
+- The week (`renderWeek`): what is particular to each day, seven columns from 768px and a list on phones. Features on Weekdays or
+  Daily are listed once, under it. A date opens that day.
+- Pressing an item opens its description, host, sponsor, times and tags in a card over the calendar (`toggleDetails`), so nothing
+  moves. Esc or a second press closes it. `/listen/#show-[id]` opens the right day with that card open.
+- A show marked `comingSoon` is listed under both views, unless its `whenConfirmed` name is still `false` in `KRML_CONFIRMED`.
+  With none, the block doesn't show.
 - The people come from `djs`, grouped by `category`: `dj` (On Air), `host` (Hosts), `team` (Station Team).
 - The mood picker's `VIBE_MAP` names a show by id. If a show's time changes, check its note there too.
 
