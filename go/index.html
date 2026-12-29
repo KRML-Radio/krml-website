@@ -101,41 +101,16 @@
     /* ============================================================
        PAGE HERO
     ============================================================ */
-    .page-hero{
-      background:var(--color-charcoal);color:var(--color-sand);
-      padding:var(--space-5) 0 var(--space-4);
-      position:relative;overflow:hidden;
-    }
-    .page-hero-bg{
-      position:absolute;inset:0;
-      background-image: url('/img/sunset-rocks.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: #1a2830;
-    }
-    .page-hero-bg::after{
-      content:"";position:absolute;inset:0;
-      background:linear-gradient(to bottom,rgba(15,25,30,.55) 0%,rgba(15,25,30,.9) 100%);
-    }
-    .page-hero-content{position:relative;z-index:1}
+    /* The same title section as /listen/ (.page-head there), plus the date and the buttons */
+    .page-hero{background:var(--color-charcoal);color:var(--color-sand);padding:var(--space-6) 0}
     .page-hero-eyebrow{
-      font-size:.6875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-      color:rgba(245,243,239,.7);margin-bottom:var(--space-2);
+      font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--color-gold);margin-bottom:var(--space-2);
     }
-    .page-hero-title{
-      font-family:var(--font-serif);
-      font-size:clamp(2rem,5vw,3.25rem);
-      line-height:1.1;letter-spacing:-.02em;margin-bottom:var(--space-2);
-    }
-    .page-hero-sub{
-      font-size:1rem;line-height:1.6;color:rgba(245,243,239,.8);max-width:560px;
-      margin-bottom:var(--space-2);
-    }
-    .page-hero-date{
-      font-size:.9375rem;color:var(--color-gold);font-weight:500;
-      margin-bottom:var(--space-4);
-    }
+    .page-hero-title{margin-bottom:var(--space-3)}
+    .page-hero-sub{font-size:1.0625rem;line-height:1.65;color:rgba(245,243,239,.8);max-width:560px}
+    .page-hero-date{font-size:.9375rem;color:var(--color-gold);font-weight:500;margin:var(--space-3) 0}
+    .page-hero .btn--outline-light:not(:hover){border-color:rgba(245,243,239,.5)}
 
     /* ============================================================
        FILTER BAR
@@ -723,7 +698,7 @@
     .submit-form--link .btn { justify-self: start; align-self: center; }
     .empty-state { padding: var(--space-4, 24px) var(--space-3, 16px); }
     .filter-group { max-width: 100%; overflow-x: auto; }
-    /* min 12px */ :is(.page-hero-eyebrow.page-hero-eyebrow, .venue-partner-badge.venue-partner-badge) { font-size: 0.75rem; }
+    /* min 12px */ :is(.venue-partner-badge.venue-partner-badge) { font-size: 0.75rem; }
     /* contrast */ :is(.venue-partner-badge.venue-partner-badge) { color: rgba(245,243,239,0.85); opacity: 1; }
     /* PAGE LAYOUT END */
   </style>
@@ -813,18 +788,15 @@
 
   <!-- PAGE HERO -->
   <section class="page-hero">
-    <div class="page-hero-bg"></div>
-    <div class="page-hero-content">
-      <div class="container">
-        <div class="page-hero-eyebrow">Events</div>
-        <h1 class="page-title page-hero-title">What's on around the bay.</h1>
-        <p class="page-hero-sub">Concerts, gatherings and local happenings. Bring a layer, the fog has plans too.</p>
-        <div class="page-hero-date" id="heroDate">&nbsp;</div>
-        <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
-          <button type="button" class="btn btn--gold btn--sm" id="heroEventsBtn" onclick="scrollToSection('events')" hidden>Tonight's Events</button>
-          <button type="button" class="btn btn--outline-light btn--sm" id="heroCalendarBtn" onclick="scrollToSection('calendar')" hidden>See the full calendar</button>
-          <a class="btn btn--outline-light btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform" target="_blank" rel="noopener" onclick="krmlTrack('event_submit_form_open',{from:'go_hero'})">Submit an event ↗</a>
-        </div>
+    <div class="container">
+      <div class="page-hero-eyebrow">Events</div>
+      <h1 class="page-title page-hero-title">What's on around the bay.</h1>
+      <p class="page-hero-sub">Concerts, gatherings and local happenings. Bring a layer, the fog has plans too.</p>
+      <div class="page-hero-date" id="heroDate">&nbsp;</div>
+      <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+        <button type="button" class="btn btn--gold btn--sm" id="heroEventsBtn" onclick="scrollToSection('events')" hidden>Tonight's Events</button>
+        <button type="button" class="btn btn--outline-light btn--sm" id="heroCalendarBtn" onclick="scrollToSection('calendar')" hidden>See the full calendar</button>
+        <a class="btn btn--outline-light btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform" target="_blank" rel="noopener" onclick="krmlTrack('event_submit_form_open',{from:'go_hero'})">Submit an event ↗</a>
       </div>
     </div>
   </section>
