@@ -1384,6 +1384,15 @@ function getEventsEmptyStateHTML(className = "events-empty", withNewsletter = tr
   </div>`;
 }
 
+// For a link to the Bay Notes signup on the same page: the browser scrolls there, and this moves the keyboard focus too
+function focusSignup(e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;      // opened in a new tab or window
+  const signup = document.getElementById("newsletter");
+  signup.tabIndex = -1;
+  signup.style.outline = "none";
+  signup.focus({ preventScroll: true });
+}
+
 // ── WEBSITE FORMS (session pitch, news tip, session inquiry, partner contact) ──
 // One Google Apps Script web app sends them by email (source: docs/apps-script/forms.gs).
 // The script picks the recipient itself; the addresses below are only shown to visitors
