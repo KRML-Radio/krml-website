@@ -771,11 +771,11 @@
     // The station's day, wherever the visitor is
     const stationDay = () => DAYS.indexOf(pacificParts(new Date()).weekday);
     let today = stationDay();
-    let view = "day", activeDay = today;
+    let view = "day", activeDay = today; // 0 is this week's Sunday, 7 is next week's: a link to a show can open a day next week
 
-    // The date of a day in this week, Sunday to Saturday
+    // The date of a day, counted from this week's Sunday
     const dateOf = day => pacificParts(pacificDayAt(new Date(), day - today, 12));
-    const dateLabel = day => { const d = dateOf(day); return `${DAYS_FULL[day]}, ${MONTHS[d.mo - 1]} ${d.d}`; };
+    const dateLabel = day => { const d = dateOf(day); return `${DAYS_FULL[day % 7]}, ${MONTHS[d.mo - 1]} ${d.d}`; };
     const minutes = time => { const [h, m] = time.split(":").map(Number); return h * 60 + m; };
     const airRange = x => formatAirTime(x.start) + "–" + formatAirTime(x.end);
 
@@ -826,7 +826,8 @@
     let dayPlan = null; // the day on screen: its items with their buttons, and y(), from minutes to px
 
     function renderDay() {
-      const items = getShowsOnDay(DAYS_FULL[activeDay]).map(x => {
+      const dayName = DAYS_FULL[activeDay % 7];
+      const items = getShowsOnDay(dayName).map(x => {
         const from = minutes(x.start), to = minutes(x.end);
         return { ...x, from, to: to <= from ? 1440 : to, isShow: x.show.type === "show" }; // "00:00" is midnight at the end of the day
       });
@@ -841,8 +842,8 @@
             return itemHTML({
               show: x.show, anchor,
               meta: x.isShow ? [airRange(x), x.note].filter(Boolean).join(" · ") : formatAirTime(x.start),
-              when: [DAYS_FULL[activeDay] + ", " + airRange(x), x.note].filter(Boolean).join(" · "),
-              day: DAYS_FULL[activeDay],
+              when: [dateLabel(activeDay) + ", " + airRange(x), x.note].filter(Boolean).join(" · "),
+              day: dayName,
               desc: x.show.description,
               cls: x.during ? "cal-item--inside" : "",
             });
@@ -919,6 +920,7 @@
       const day = stationDay();
       if (day !== today) { // midnight in Monterey Bay
         if (activeDay === today) activeDay = day;
+        else if (day < today && activeDay > 6) activeDay -= 7; // a new week: next week is now this week
         today = day;
         renderSchedule();
       } else moveNowLine();
@@ -1016,14 +1018,19 @@
       card.style.top = (inDay && under + card.offsetHeight > r.height && over >= 0 ? over : under) + "px";
     }
 
-    // /listen/#show-pub-talk: go to that show's day, open its details and bring it into view
+    // /listen/#show-pub-talk: go to the next day that show is on (today until it ends), open its details and bring it into view
     function openShowFromAddress() {
       const show = KRML_DATA.shows.find(s => "#show-" + s.id === window.location.hash);
       if (!show) return;
-      const isOn = day => getShowsOnDay(DAYS_FULL[day]).some(x => x.show === show);
-      const day = isOn(activeDay) ? activeDay : DAYS_FULL.findIndex((d, i) => isOn(i));
-      if (day >= 0) showDay(day);
-      const btn = document.getElementById("show-" + show.id);
+      tick(); // the day may have changed since the last look
+      let btn = document.getElementById("show-" + show.id);
+      const next = getNowAndNext(Infinity).find(x => x.show === show && x.day >= 0);
+      if (next) {
+        showDay(today + next.day);
+        btn = document.getElementById("show-" + show.id);
+        const el = dayPlan.items.find(x => x.show === show && x.start === next.start).el;
+        if (el !== btn) { btn.removeAttribute("id"); btn = el; btn.id = "show-" + show.id; } // on twice that day, and the first is over
+      }
       if (!btn) return; // a show that is still hidden
       if (btn.getAttribute("aria-expanded") !== "true") toggleDetails(btn);
       btn.scrollIntoView();

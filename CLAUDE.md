@@ -290,7 +290,8 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - The week (`renderWeek`): what is particular to each day, seven columns from 768px and a list on phones. Features on Weekdays or
   Daily are listed once, under it. A date opens that day.
 - Pressing an item opens its description, host, sponsor, times and tags in a card over the calendar (`toggleDetails`), so nothing
-  moves. Esc or a second press closes it. `/listen/#show-[id]` opens the right day with that card open.
+  moves. Esc or a second press closes it. `/listen/#show-[id]` opens the next day the show is on with that card open:
+  today until it ends, otherwise the next date, which can be next week. `activeDay` counts from this week's Sunday, so 7 and up is next week.
 - A show marked `comingSoon` is listed under both views, unless its `whenConfirmed` name is still `false` in `KRML_CONFIRMED`.
   With none, the block doesn't show.
 - The people come from `djs`, grouped by `category`: `dj` (On Air), `host` (Hosts), `team` (Station Team).
