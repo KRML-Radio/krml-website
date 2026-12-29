@@ -533,10 +533,12 @@
     ============================================================ */
     .events-section { background: var(--color-surface); }
     /* The Bay Notes line: under the title on phones, beside it with a dot when it all fits on one row */
-    .events-header { gap: var(--space-1) var(--space-2); }
-    .events-more { order: 1; flex-basis: 100%; font-family: var(--font-serif); color: var(--color-text-muted); }
+    .events-header { gap: var(--space-1) var(--space-2); font-size: 1.25rem; }
+    /* One size for the whole row, set above: the title, the dot, the Bay Notes line and "See all events" */
+    .events-header > * { font-size: inherit; }
+    .events-more { order: 1; flex-basis: 100%; font-family: var(--font-serif); font-weight: 700; color: var(--color-charcoal); }
     .events-more-dot { display: none; margin-right: var(--space-2); }
-    @media (min-width: 600px) {
+    @media (min-width: 640px) {
       .events-more { order: 0; flex-basis: auto; margin-right: auto; }
       .events-more-dot { display: inline; }
     }
