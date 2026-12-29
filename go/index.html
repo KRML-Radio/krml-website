@@ -225,6 +225,16 @@
     .section-title{font-family:var(--font-serif);font-size:1.25rem}
     .section-link{font-size:.8125rem;font-weight:600;color:var(--color-ocean)}
     .section-link:hover{text-decoration:underline}
+    /* The Events row, the same as on the homepage: under the title on phones, beside it with a dot from 640px */
+    .events-header { gap: var(--space-1) var(--space-2); font-size: 1.25rem; }
+    .events-header > :is(.section-title, .events-more) { font-size: inherit; }
+    .events-more { order: 1; flex-basis: 100%; font-family: var(--font-serif); font-weight: 700; color: var(--color-charcoal); }
+    .events-more-dot { display: none; margin-right: var(--space-2); }
+    .events-more a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    @media (min-width: 640px) {
+      .events-more { order: 0; flex-basis: auto; margin-right: auto; }
+      .events-more-dot { display: inline; }
+    }
 
     /* ============================================================
        EVENT CARDS
@@ -285,13 +295,11 @@
       color:var(--color-text-muted);
     }
     .empty-state-title{font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-2)}
-    .empty-state-desc a{color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
     .calendar-empty{font-size:.875rem;color:var(--color-text-muted);padding:var(--space-3) 0}
     .event-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .featured-event-image{overflow:hidden}
     .featured-event-address{font-size:.8125rem;opacity:.7;margin:calc(-1 * var(--space-1)) 0 var(--space-2)}
     .featured-event-tags{margin-bottom:var(--space-3)}
-    .empty-state-desc{font-size:.875rem;line-height:1.65;max-width:360px;margin:0 auto var(--space-4)}
 
     /* ============================================================
        VENUES
@@ -697,6 +705,10 @@
     @media (min-width: 768px) { .section { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     .submit-form--link .btn { justify-self: start; align-self: center; }
     .empty-state { padding: var(--space-4, 24px) var(--space-3, 16px); }
+    /* No events at all: only the title row and one line, so less space around them */
+    .section--quiet { padding-top: var(--space-5, 40px); padding-bottom: var(--space-5, 40px); }
+    .section--quiet .section-header, .section--quiet .empty-state-title { margin-bottom: 0; }
+    .section--quiet .empty-state { padding-bottom: 0; }
     .filter-group { max-width: 100%; overflow-x: auto; }
     /* min 12px */ :is(.venue-partner-badge.venue-partner-badge) { font-size: 0.75rem; }
     /* contrast */ :is(.venue-partner-badge.venue-partner-badge) { color: rgba(245,243,239,0.85); opacity: 1; }
@@ -847,8 +859,9 @@
   <!-- EVENTS GRID -->
   <section class="section" id="events" aria-labelledby="events-title">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header events-header">
         <h2 class="section-title" id="events-title">Events</h2>
+        <p class="events-more"><span class="events-more-dot" aria-hidden="true">·</span>Get <a href="/#newsletter" onclick="krmlTrack('events_empty_newsletter_click')">Bay Notes</a> to hear first.</p>
         <span class="section-link" id="eventsSubtitle" style="color:var(--color-text-muted);font-weight:400;font-style:italic"></span>
       </div>
       <div class="events-grid" id="eventsGrid" role="list"></div>
@@ -1115,9 +1128,11 @@
       const grid = document.getElementById("eventsGrid");
 
       // Nothing upcoming at all: friendly "coming soon" state instead of filters that can't help
-      if (getUpcomingEvents(NOW).length === 0) {
+      const none = getUpcomingEvents(NOW).length === 0;
+      document.getElementById("events").classList.toggle("section--quiet", none);
+      if (none) {
         grid.removeAttribute("role"); // a status message, not a list
-        grid.innerHTML = getEventsEmptyStateHTML("empty-state");
+        grid.innerHTML = getEventsEmptyStateHTML("empty-state", false);
         return;
       }
       grid.setAttribute("role", "list");
@@ -1135,7 +1150,7 @@
             <p class="empty-state-title">That's the only one${dateFilter && dateFilter !== "all" && more ? " " + EVENT_FILTER_WORDS[dateFilter] : " for now"}.</p>
             ${more
               ? `<button type="button" class="btn btn--ocean" onclick="showAllEvents()">Show All Events</button>`
-              : `<p class="empty-state-desc">Get <a href="/#newsletter">Bay Notes</a> to hear about new events first.</p>`}
+              : ""}
           </div>`;
         return;
       }

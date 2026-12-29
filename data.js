@@ -1376,7 +1376,7 @@ function getMerchPhotoHTML(drop) {
   return `<span class="merch-photo${drop.imageOnWhite ? " merch-photo--on-white" : ""}"><img src="${escapeHTML(drop.images[0])}" alt="" width="${width}" height="${height}" loading="lazy" decoding="async" style="--fit:${drop.imageScale || 1}"></span>`;
 }
 
-// Friendly empty state used on /go/, the homepage and /stay/. The homepage has the Bay Notes line beside its title instead
+// Friendly empty state used on /go/, the homepage and /stay/. The homepage and /go/ have the Bay Notes line beside the title instead
 function getEventsEmptyStateHTML(className = "events-empty", withNewsletter = true) {
   return `<div class="${className}" role="status">
     <p class="${className}-title">New events are coming soon.</p>

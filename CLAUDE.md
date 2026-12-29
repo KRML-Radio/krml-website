@@ -129,8 +129,8 @@ Key utilities exported to `window`:
 - `loadEvents()` — fetches the Content-Sheet events feed once per page; resolves to `KRML_DATA.events` (empty on failure, never sample events)
 - `getUpcomingEvents()` / `getEventsInWindow(filter)` — hides past events; Tonight / Weekend / This Week windows in Pacific time
 - `escapeHTML(value)` — use for every feed value put into HTML
-- `getEventsEmptyStateHTML()` — "New events are coming soon" state for /go/, the homepage and /stay/. The homepage keeps its Bay Notes
-  line beside the "Events" title, with or without events, so it passes `false` to leave it out of the box
+- `getEventsEmptyStateHTML()` — "New events are coming soon" state for /go/, the homepage and /stay/. The homepage and /go/ keep the Bay Notes
+  line beside the "Events" title, with or without events, so they pass `false` to leave it out of the box
 - `getEventSourceCredit(event)` — "Listing from [name] · View full listing" for events with an optional `source: { name, url }`; empty string otherwise
 
 ### Events — Content-Sheet "Website" feed (not data.js)
