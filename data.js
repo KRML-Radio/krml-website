@@ -1392,12 +1392,13 @@ function focusSignup(e) {
   signup.focus({ preventScroll: true });
 }
 
-// ── WEBSITE FORMS (session pitch, news tip, session inquiry, partner contact) ──
+// ── WEBSITE FORMS (contact, session pitch, news tip, session inquiry, partner contact) ──
 // One Google Apps Script web app sends them by email (source: docs/apps-script/forms.gs).
 // The script picks the recipient itself; the addresses below are only shown to visitors
 // when sending fails. FORM_ENDPOINT "" = not deployed yet: forms show the email fallback.
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwyktLfL7KRVk1nVlRzZtgsgUPYxizWPvi5rRgM80EWmvGySEE1TxczeqSnsOtdDWCJ/exec";
 const KRML_FORM_FALLBACK_EMAIL = {
+  general_contact: "krml@krml.com",
   session_pitch: "craig@krml.com",
   news_tip: "craig@krml.com",
   session_inquiry: "craig@krml.com",
@@ -1411,7 +1412,7 @@ async function submitSiteForm(form, type, onSuccess) {
   if (!form.reportValidity()) return;
   const button = form.querySelector('[type="submit"]');
   const status = form.querySelector("[data-form-status]");
-  const email = KRML_FORM_FALLBACK_EMAIL[type] || "hello@krml.com";
+  const email = KRML_FORM_FALLBACK_EMAIL[type] || "krml@krml.com";
   const showError = (lead, next) => {
     if (!status) return;
     status.innerHTML = escapeHTML(lead) + " What you typed is still here. " + escapeHTML(next) +

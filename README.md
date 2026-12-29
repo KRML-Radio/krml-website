@@ -18,9 +18,9 @@ then open http://localhost:8000. Any static file server works; pages use root pa
 
 | What | Where |
 |---|---|
-| Pages | `index.html`, and `<section>/index.html` (listen, watch, go, membership, shop, newsletter, grand-opener, privacy, accessibility-statement, fcc-applications, community, partners, culture, stay) |
+| Pages | `index.html`, and `<section>/index.html` (listen, watch, go, membership, shop, newsletter, grand-opener, privacy, accessibility-statement, fcc-applications, community, contact, partners, culture, stay) |
 | Blog | `/blog/` and one folder per post (`/<post-slug>/`), generated from WordPress by `scripts/import_wordpress.py`; images in `img/blog/` |
-| Forms (session pitch, news tip, session inquiry, partner contact) | `submitSiteForm()` in `data.js` → Google Apps Script `docs/apps-script/forms.gs` |
+| Forms (contact, session pitch, news tip, session inquiry, partner contact) | `submitSiteForm()` in `data.js` → Google Apps Script `docs/apps-script/forms.gs` |
 | Analytics | Umami Cloud, loaded by `data.js`; `KRML_UMAMI_EVENTS` there lists the clicks that are sent |
 | Shared content (shows, DJs, merch, partners…) and helpers | `data.js` |
 | Events | Content-Sheet "Website" tab, published as CSV; loaded by `loadEvents()` in `data.js` |

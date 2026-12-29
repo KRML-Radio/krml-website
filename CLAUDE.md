@@ -34,6 +34,7 @@ krml.com/
 │   └── index.html           # Hotel concierge white-label page (/stay/?partner=[partnerSlug])
 ├── culture/
 │   └── index.html           # SEO archive (/culture/?location=[location])
+├── contact/index.html       # General contact form, to krml@krml.com
 ├── newsletter/index.html    # Bay Notes: what it is, Kit signup, archive link
 ├── privacy/index.html       # Privacy policy ([Effective date] still highlighted)
 ├── accessibility-statement/index.html # Accessibility statement (copied from the WordPress page)
@@ -216,8 +217,8 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   the form when there is 600px, above it when there isn't. Check signup changes with the real form loaded.
 - /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
 - Never add a form that "thanks" people without sending anything.
-- The session pitch and news tip (/community/), session inquiry (/watch/) and partner contact (/partners/)
-  forms send through one Google Apps Script web app (`docs/apps-script/forms.gs`, URL in `FORM_ENDPOINT`
+- The general contact (/contact/), session pitch and news tip (/community/), session inquiry (/watch/) and partner
+  contact (/partners/) forms send through one Google Apps Script web app (`docs/apps-script/forms.gs`, URL in `FORM_ENDPOINT`
   in `data.js`). Use `submitSiteForm(form, type, onSuccess)`: it posts text/plain JSON, shows the
   thank-you only on success, and otherwise keeps the input and shows the right email address. The script,
   not the page, picks the recipient. Each form has a hidden `website` trap field and a Privacy line.
@@ -243,7 +244,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   (the mobile drawer uses `aria-current` only). /stay/ and /culture/ keep their simple back link instead.
 - **Footer**: one `<footer class="site-footer">` on every page, in the homepage footer's design. Columns:
   Listen (Listen Live, Shows & Schedule, Sessions) · Around the Bay (Events, Blog, Bay Notes Newsletter, Archive) ·
-  KRML (Membership, Shop, Get Involved, Partner With Us, Hotel Concierge); bottom line: Privacy, Accessibility,
+  KRML (Membership, Shop, Get Involved, Partner With Us, Contact, Hotel Concierge); bottom line: Privacy, Accessibility,
   FCC Applications. Hotel Concierge is there because nothing else links to /stay/.
 - Menu or footer changes go into every page **and** `scripts/wordpress/page.html.tmpl` (then re-run the importer).
 - **Links:** anything that promises live listening ("Listen live", the slide-out menu's listen block) goes to `/#listen`.
@@ -252,7 +253,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - **The naming rule:** menus and buttons say plainly what you'll get ("See all events", "Watch the session",
   "Become a member"). The personality goes in the headline and the line under it.
 - **One name for each thing:** Events, Sessions, Membership, Bay Notes (the newsletter only; the posts are the
-  Blog), Shows & Schedule, Get Involved (/community/), Partner With Us (/partners/). "Soundtrack Club" is used only as
+  Blog), Shows & Schedule, Get Involved (/community/), Partner With Us (/partners/), Contact (/contact/, in the footer only). "Soundtrack Club" is used only as
   the name of the $9 membership tier. Don't use "Cultural OS", "daily interface", "cultural interface" or
   "memory objects" in site text.
 - **Titles:** browser titles follow "Page name | KRML 94.7 Monterey Bay". Each page has one h1, a small plain
@@ -375,7 +376,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `drawer_membership_click`
 - `not_found_listen_click` · `vibe_listen_click`
-- `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
+- `contact_form_submit` · `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
 `window.__krml_analytics` holds everything tracked on the current page, for debugging.

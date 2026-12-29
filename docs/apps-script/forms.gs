@@ -1,7 +1,8 @@
 /**
  * KRML website forms → email.
  *
- * One Google Apps Script web app for the four forms on krml.com:
+ * One Google Apps Script web app for the five forms on krml.com:
+ *   general_contact (/contact/)    → krml@krml.com
  *   session_pitch   (/community/)  → craig@krml.com
  *   news_tip        (/community/)  → craig@krml.com
  *   session_inquiry (/watch/)      → craig@krml.com
@@ -12,8 +13,9 @@
  * Messages are emailed and nothing else: they are not stored or logged anywhere.
  * The only thing kept is a count of emails sent today (for the daily cap).
  *
- * Deploy: Deploy → New deployment → Web app, Execute as: Me, Who has access: Anyone.
- * Put the web app URL in FORM_ENDPOINT in data.js.
+ * To change it: paste this whole file into the project, save, then Deploy → Manage deployments →
+ * Edit → Version: New version → Deploy. That keeps the address in FORM_ENDPOINT in data.js.
+ * "New deployment" would make a new address. Execute as: Me, Who has access: Anyone.
  */
 
 var DAILY_CAP = 100;           // emails per day, all forms together
@@ -21,6 +23,18 @@ var MAX_BODY_CHARS = 20000;    // whole request
 var TIMEZONE = 'America/Los_Angeles';
 
 var FORMS = {
+  general_contact: {
+    to: 'krml@krml.com',
+    title: 'Contact message',
+    subjectField: 'name',
+    replyToField: 'email',
+    fields: [
+      { name: 'name', label: 'Name', required: true, max: 200 },
+      { name: 'email', label: 'Email', required: true, max: 254, email: true },
+      { name: 'phone', label: 'Phone (optional)', max: 40 },
+      { name: 'message', label: 'Message', required: true, max: 5000, multiline: true }
+    ]
+  },
   session_pitch: {
     to: 'craig@krml.com',
     title: 'Session pitch',

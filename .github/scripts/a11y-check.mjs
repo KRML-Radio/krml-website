@@ -7,11 +7,12 @@ import { createRequire } from "module";
 import fs from "fs";
 
 const PAGES = ["/", "/go/", "/grand-opener/", "/membership/", "/newsletter/", "/privacy/", "/accessibility-statement/", "/fcc-applications/", "/listen/", "/404.html",
-  "/partners/", "/community/", "/shop/", "/culture/", "/stay/", "/stay/?partner=post-ranch", "/watch/",
+  "/partners/", "/community/", "/contact/", "/shop/", "/culture/", "/stay/", "/stay/?partner=post-ranch", "/watch/",
   "/blog/", "/krmls-mystery-gardener-2-the-secret-society-beneath-your-garden/", "/the-krml-listening-room-six-songs-worth-your-ears/"];
 // What only shows after a click, run in the page before it is checked a second time
 const STEPS = {
   "/listen/": ["document.querySelector('.cal-item').click()", "showDay(0)", "showWeek()", "document.querySelector('.cal-item').click()", "document.querySelector('.vibe-option').click()"],
+  "/contact/": ["document.querySelector('[data-form-status]').innerHTML = 'Please email <a href=\"mailto:krml@krml.com\">krml@krml.com</a>.'; document.querySelector('[data-form-status]').hidden = false", "showContactSent()"],
   "/community/": ["openForm('sessions')", "openForm('news')"],
 };
 const WIDTHS = [390, 1280];
