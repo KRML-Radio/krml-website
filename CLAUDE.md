@@ -237,7 +237,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - /stay/ and /culture/ have the same bar with a back link (`.site-nav-back`) instead of the menu.
 
 ### Navigation and naming (keep these consistent)
-- **Menu**, the same on every page and on phone and desktop: Shows & Schedule (`/listen/`) · Events (`/go/`) ·
+- **Menu**, the same on every page and on phone and desktop: Home (`/`) · Shows & Schedule (`/listen/`) · Events (`/go/`) ·
   Sessions (`/watch/`) · Grand Opener (`/grand-opener/`) · Shop (`/shop/`) ·
   Membership (`/membership/`, the gold button). The menu markup (`nav.site-nav`) is identical on every page; the current page's link gets `aria-current="page"`
   (the mobile drawer uses `aria-current` only). /stay/ and /culture/ keep their simple back link instead.
