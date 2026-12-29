@@ -1493,7 +1493,7 @@
 
       if (upcoming.length === 0) {
         grid.removeAttribute("role"); // a status message, not a list
-        grid.innerHTML = getEventsEmptyStateHTML("events-empty", false);
+        grid.innerHTML = getEventsEmptyStateHTML();
         return;
       }
       grid.setAttribute("role", "list");

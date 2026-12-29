@@ -1132,7 +1132,7 @@
       document.getElementById("events").classList.toggle("section--quiet", none);
       if (none) {
         grid.removeAttribute("role"); // a status message, not a list
-        grid.innerHTML = getEventsEmptyStateHTML("empty-state", false);
+        grid.innerHTML = getEventsEmptyStateHTML("empty-state");
         return;
       }
       grid.setAttribute("role", "list");
