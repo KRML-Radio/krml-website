@@ -1,7 +1,7 @@
 # Launch plan: moving krml.com from WordPress to GitHub Pages
 
 Status: **plan only for DNS and Pages; nothing in sections 1.1–4 has been done** (content work
-in sections 1.3 and 5 is in the repo). Every step that changes a GitHub setting,
+in sections 1.3 and 5, and the `_headers` file for section 2, are in the repo). Every step that changes a GitHub setting,
 creates an account or touches DNS needs a go-ahead first. Written 2026-12-18.
 
 ## 1. Before the switch
@@ -116,26 +116,80 @@ Not changed on the site yet. Correct or remove whatever turns out not to be true
 ### 1.5 Test on real phones
 - [ ] **Player on a real iPhone and an Android phone**, with the live station, before launch: play, pause, song title, music
       continuing between pages, and two minutes with the screen locked.
-- [ ] **A web address that opens on a phone** (needed for the test above). Find out who owns the `krml-website` Vercel project,
-      then either reconnect it to `KRML-Radio/krml-website` (`main`) or take the old May 2026 version down. Check that the
-      plan allows business use first.
+- [ ] **A web address that opens on a phone** (needed for the test above): set up the preview host in section 2. The old
+      Vercel address (krml-website.vercel.app) answered 404 on 2026-12-29, but Vercel may still be connected to the repo and
+      the repo's page on GitHub still links to it. An organization owner can remove both.
 
-## 2. Preview host for pull requests (optional, recommended)
-GitHub Pages only serves `main`. To look at a pull request before merging, connect a preview
-host to the repo. The site has no build step, so either host just serves the files.
+## 2. Preview host: Cloudflare Pages, previews only
+Checked against Cloudflare's and GitHub's own documentation on 2026-12-29. Not set up yet. GitHub Pages only serves `main`, so
+this gives every other branch an address that opens on a phone. krml.com, its DNS and GitHub Pages are not involved.
 
-| | Cloudflare Pages | Netlify |
-|---|---|---|
-| Free plan | Unlimited sites, requests and bandwidth; build limit per month (irrelevant with no build) | Free plan with monthly usage allowance (bandwidth/credits); paid beyond it |
-| PR previews | Yes, a URL per branch/PR, posted on the PR | Yes, "Deploy Previews", posted on the PR |
-| Setup | Install the Cloudflare GitHub app on KRML-Radio, pick this repo, build command empty, output `/` | Install the Netlify GitHub app, pick this repo, build command empty, publish `/` |
-| Extras | Fast global CDN; could also host production later | Form handling, split testing (not needed) |
-| Watch out | Preview URLs are public unless Cloudflare Access is added | Public preview URLs by default; usage over the free allowance pauses sites |
+### 2.1 Is it still the right product?
+- **Yes, for previews.** Cloudflare now sends new sites to a newer product, Workers, but Pages is still offered and its
+  documentation is kept up to date. Workers would need a settings file and Cloudflare's command-line tool on every build. Pages needs
+  neither. If Cloudflare ever closes Pages, only the previews move. The live site doesn't depend on them.
+- **Free plan:** 500 builds a month, one at a time, 20,000 files, 25 MB per file. The site has about 200 files. No charge for
+  visits to static files.
+- **Business use:** the Self-Serve Subscription Agreement has no ban on business use. It does ban collecting credit card details on a
+  free site (this one doesn't, Fourthwall does that) and lets Cloudflare end a free service.
 
-**Recommendation: Cloudflare Pages.** No bandwidth ceiling on the free plan, and nothing the site
-needs is missing. Check both pricing pages on the day, as plans change. KRML creates the
-account; installing the host's GitHub app on the organization is a GitHub setting (ask first).
-Previews only; production stays on GitHub Pages.
+### 2.2 What keeps previews out of search and statistics
+- Cloudflare adds `X-Robots-Tag: noindex` to every branch preview by itself, but not to the project's main address
+  (`<project>.pages.dev`, a copy of `main`). The `_headers` file in this repo covers both.
+- Its rules name `*.pages.dev` only, so they can't reach krml.com. GitHub Pages doesn't use the file.
+- **`_headers` must be on `main` before the project is created**, because Cloudflare publishes `main` right away.
+- Don't block previews in `robots.txt`: a search engine has to open the page to see the noindex, and that file is shared with krml.com.
+- Umami counts only on krml.com and www.krml.com. Leave Cloudflare's own Web Analytics off.
+
+### 2.3 What works on a preview address
+Tested 2026-12-29 with Cloudflare's local version of Pages, in Chrome, at a pages.dev address. Not yet on a real phone.
+
+| Part | On a preview |
+|---|---|
+| Live player, song title | Work, with the real station |
+| Service worker, offline page | Work. Each preview address keeps its own copy |
+| Events | Same live sheet as krml.com |
+| Bay Notes (Kit) form | Loads. Sending it was not tested |
+| Contact forms | The page sends them. Tested with a stand-in for the script, which has no check on the address |
+| Old path links, 404 page | Work |
+| Umami | Loads and sends nothing |
+
+**Know before sharing a preview:**
+- Forms are real: a message reaches the KRML inboxes and a signup joins the real Bay Notes list. Mark tests TEST.
+- Pressing play connects to the real station, and Kit may count the visit in its form statistics.
+- A replaced photo with the same file name can stay old for someone who saw the earlier one. Use a private window.
+- Shared links show no picture until launch, because share pictures are loaded from krml.com. "Add to calendar" links also go to krml.com.
+- Preview addresses are public. So is this repo, so nothing private is exposed, but don't treat a preview as secret.
+
+### 2.4 Who does what
+- **The account belongs to KRML**, under a krml.com mailbox that stays with the station, never a personal address. At least two KRML
+  people are Super Administrators, with two-factor sign-in, and the recovery codes stay with KRML.
+- **Someone at the station who can sign for KRML accepts Cloudflare's terms.** They require authority to bind the company.
+- **An owner of the KRML-Radio organization installs the GitHub app.** Being an admin of the repo isn't enough, because
+  the app asks for repository administration.
+- **What the app can do:** its permissions include writing code, pull requests and repository settings, not just reading. Limit it to this one repo.
+  `main` still needs a pull request and the four checks, but an app with administration rights could change that rule.
+
+### 2.5 Setup
+1. Merge `_headers` into `main` (first push).
+2. Create the account at https://dash.cloudflare.com/sign-up with the KRML mailbox. Choose the Free plan. Don't add krml.com as a
+   site and don't change nameservers. Confirm the email, turn on two-factor sign-in, and add the second person under
+   **Manage account → Members**.
+3. Organization owner: open https://github.com/apps/cloudflare-workers-and-pages → **Install** (or **Configure**) → **KRML-Radio** →
+   **Only select repositories** → `krml-website` → **Install**.
+4. Cloudflare: **Workers & Pages → Create application**. At the bottom, choose the link to continue to Pages (**Get started** or
+   **Continue to Pages**) → **Import an existing Git repository** → GitHub → KRML-Radio → `krml-website` → **Begin setup**.
+5. Project name `krml-website`, production branch `main`, no framework, build command empty, output directory `/`. **Save and Deploy**.
+   "Production" here only means the pages.dev copy of `main`.
+6. **Settings → Build → Branch control**: preview branches → **Custom branches**, include `*`, exclude `events-backup` (it changes on
+   its own at night and isn't a site).
+7. Don't add a custom domain, and don't make Cloudflare's check a required one on GitHub.
+8. Push a branch (second push). Its address is the branch name with dashes, such as `feat-ui-design-2.krml-website.pages.dev`. Cloudflare
+   shows the exact one. No pull request is needed.
+9. Check both addresses: `curl -sI https://<address>/ | grep -i x-robots-tag` must say `noindex`.
+
+After that, each push to a branch updates its preview. Work that is only on someone's computer never shows there.
+**To stop:** delete the project in Cloudflare and uninstall the app under the organization's **Settings → GitHub Apps**. krml.com is not affected.
 
 ## 3. DNS today (looked up 2026-12-18, Namecheap BasicDNS: dns1/dns2.registrar-servers.com)
 

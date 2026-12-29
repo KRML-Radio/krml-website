@@ -46,6 +46,7 @@ krml.com/
 ├── scripts/                 # Hand-run tools: WordPress import + verify, page compare, photo crop
 ├── docs/apps-script/forms.gs # Google Apps Script that emails the website forms
 ├── grand-opener/index.html  # Members-only grand opener, Jan 21 2027 + "Road to January 21" events
+├── _headers                 # Preview host only (Cloudflare Pages): noindex on *.pages.dev, never krml.com
 ├── 404.html                 # Not-found page (GitHub Pages serves it for unknown paths)
 ├── content/events-backup.csv # Copy of the events feed (fallback; nightly copy lives on the events-backup branch)
 ├── .github/                 # CI: PR checks + nightly events backup (tools run in CI only);

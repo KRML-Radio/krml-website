@@ -1,0 +1,9 @@
+# Read only by the preview host, Cloudflare Pages (docs/launch-plan.md, section 2).
+# Keeps search engines away from every preview address. The rules match *.pages.dev only, never krml.com.
+# GitHub Pages doesn't use this file.
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
