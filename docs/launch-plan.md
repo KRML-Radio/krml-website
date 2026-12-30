@@ -272,7 +272,10 @@ Then by hand, on a phone and a laptop:
   (Playing through five pages, the screen lock and switching apps passed on an iPhone on 2026-12-23. Repeat on krml.com.)
 - Two tabs: play in one, open another, and pause, play and change the volume from it. Close the tab with the sound: the
   other goes on, or shows "Tap to keep listening". Do it in Safari on a Mac and an iPhone too.
-- Two forms, marked TEST: the news tip arrives at craig@krml.com and the one on /contact/ at krml@krml.com.
+- All five forms, marked TEST, once the krml.com email records are fixed (section 3). Contact arrives at krml@krml.com, session
+  pitch, news tip and session inquiry at craig@krml.com, and partner at salesteam@krml.com, each with its own fixed subject. On
+  2026-12-29 the contact form was sent with its new subject, and whether it was read is still to be confirmed. The other four
+  were last sent on 2026-12-21, before the subjects changed.
 - Old links: /live-radio/, /shows/, /our-team/, /discover/#djs, /krml-calendar/, /privacy-policy/, /culture/carmel/archives,
   /stay/post-ranch and /category/community-newsletters/paws-on-the-bay/ all land on the right page.
 - Send a test email to a krml.com address to confirm mail still arrives.
