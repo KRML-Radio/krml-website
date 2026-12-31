@@ -430,7 +430,7 @@ The owner approved two changes to this, now part of the locked theme: the single
 
 The homepage hero photo (`img/hero-mcway-falls.jpg`) and its position are set in one labeled place, "HERO PHOTO" in `index.html`. All hero text is
 white and gold is only for the play button and the volume knob. The owner chose to show the photo without any shade: don't add one.
-Only the "Now and next" card and three small boxes (`.hero-box`: subtitle, now playing text, volume) have a see-through background. They
+Only the "Now and next" card and six small boxes (`.hero-box`: "Listen Live" label, headline, subtitle, "On Air Now" label with its red dot, now playing text, volume) have a see-through background. They
 share `--hero-box-color` and `--hero-box-border`, the volume box is darker, and everything inside them must pass AA.
 Long song titles end in "..." and the now playing box never changes size.
 Photo source and license are recorded in README.md.

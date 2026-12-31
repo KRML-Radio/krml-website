@@ -273,7 +273,7 @@
     }
     @media (min-width: 600px) { .live-hero { --hero-position: 22% center; } }  /* tablets */
     @media (min-width: 900px) { .live-hero { --hero-position: center 50%; } }  /* computers: the photo's full width */
-    /* The see-through background of the "Now and next" card and the three small boxes: one color and border for all */
+    /* The see-through background of the "Now and next" card and the six small boxes: one color and border for all */
     .live-hero { --hero-box-color: rgba(10,25,30,.6); --hero-box-border: 1px solid rgba(245,243,239,.12); }
     .current-show-card, .hero-box { background: var(--hero-box-color); border: var(--hero-box-border); }
     /* A small box reaches past its text by --hero-box-x, so the text keeps its place */
@@ -299,6 +299,9 @@
     @media (min-width: 768px) { .live-hero { padding: var(--space-6) 0; } .live-hero-intro { margin-bottom: var(--space-5); } }
     .live-hero-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: var(--space-2); }
     .live-hero-title { font-family: var(--font-serif); font-weight: normal; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: var(--space-2); }
+    /* The headline's box: more padding for the larger text, and its left edge on the subtitle box's edge */
+    .live-hero-title.hero-box { --hero-box-x: 14px; padding: 10px var(--hero-box-x) 12px; width: fit-content; max-width: calc(100% + 22px); margin-left: -11px; }
+    @media (min-width: 768px) { .live-hero-title.hero-box { --hero-box-x: 20px; padding: 14px var(--hero-box-x) 18px; max-width: calc(100% + 30px); margin-left: -15px; } }
     .live-hero-sub { font-size: 1rem; line-height: 1.6; width: fit-content; max-width: calc(100% + 2 * var(--hero-box-x) + 2px); margin: 12px calc(-1 * var(--hero-box-x) - 1px) 0; }
     .live-hero-inner {
       display: grid; gap: var(--space-5);
@@ -317,6 +320,9 @@
       text-transform: uppercase;
       margin-bottom: var(--space-4);
     }
+    /* The boxes of the two small labels. They reach past the text on every side, so the text keeps its place. 12px to the next box */
+    .hero-box--label { width: fit-content; padding: 4px var(--hero-box-x); margin: -5px 0 12px calc(-1 * var(--hero-box-x) - 1px); }
+    .live-now-label.hero-box--label { margin-bottom: 21px; } /* the box below starts 9px higher than its row */
     .live-player-main {
       display: flex; align-items: flex-start; gap: var(--space-4); /* the button stays put when a long title wraps */
       margin-bottom: var(--space-4);
@@ -1167,15 +1173,15 @@
     <div class="live-hero-content">
       <div class="container">
         <div class="live-hero-intro">
-          <p class="live-hero-eyebrow">Listen Live</p>
-          <h1 class="page-title live-hero-title" id="listen-title">Good company from the coast.</h1>
+          <p class="live-hero-eyebrow hero-box hero-box--label">Listen Live</p>
+          <h1 class="page-title live-hero-title hero-box" id="listen-title">Good company <br>from the coast.</h1>
           <p class="live-hero-sub hero-box">Hear KRML live, see who's on next and find the show you caught halfway down Highway 1.</p>
         </div>
         <div class="live-hero-inner">
 
           <!-- Left: player -->
           <div>
-            <div class="live-now-label">
+            <div class="live-now-label hero-box hero-box--label">
               <span class="dot" data-player-live hidden></span>
               On Air Now
             </div>

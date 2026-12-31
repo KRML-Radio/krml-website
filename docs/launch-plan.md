@@ -71,18 +71,23 @@ Not changed on the site yet. Correct or remove whatever turns out not to be true
 - [x] **Homepage hero photo** (`img/hero-mcway-falls.jpg`): McWay Falls, Big Sur, California, by Piotr Musiol,
       https://unsplash.com/photos/PWDAU3wIUco. Unsplash License (https://unsplash.com/license): free for commercial use, no
       credit required.
-- [ ] **Homepage hero contrast:** these parts still fail WCAG AA over the photo, which the owner chose to show without shade
-      (measured 2026-12-27). Lowest contrast at the brightest spot behind each part, and how much of that area is too
-      bright. Small text needs 4.5, large text and controls 3. The automated accessibility check can't measure text
-      over the photo, so it passes and won't warn about these. Everything inside the see-through boxes passes.
+- [ ] **Homepage hero contrast:** all hero text passes WCAG AA now that every text has a see-through box (measured
+      2026-12-31, before play and while playing, from 1920 to 320px). The play button edge and the sound bars still fail over the
+      photo, which the owner chose to show without shade. Lowest contrast at the brightest spot behind each part, and how much of
+      that area is too bright. Small text needs 4.5, large text and controls 3. The automated accessibility check can't measure
+      these over the photo, so it passes and won't warn about them.
 
-      | Part | 1920 | 1440 | 1024 | 768 | 390 |
-      |---|---|---|---|---|---|
-      | "Listen Live" label | ok | ok | ok | ok | 1.96 (2%) |
-      | Headline | 1.10 (3%) | 1.10 (2%) | 1.09 (3%) | 1.36 (3%) | 1.42 (<1%) |
-      | "On Air Now" label | 2.52 (2%) | 2.34 (7%) | 1.83 (6%) | 3.84 (<1%) | 3.93 (<1%) |
-      | Play button edge | 1.19 (3%) | 1.00 (12%) | 1.12 (4%) | 1.04 (14%) | 1.15 (2%) |
-      | Sound bars | 2.86 (<1%) | ok | 2.94 (<1%) | 1.31 (3%) | 1.13 (16%) |
+      | Part | 1920 | 1440 | 1280 | 1024 | 768 | 390 | 320 |
+      |---|---|---|---|---|---|---|---|
+      | "Listen Live" label | ok | ok | ok | ok | ok | ok | ok |
+      | Headline | ok | ok | ok | ok | ok | ok | ok |
+      | "On Air Now" label | ok | ok | ok | ok | ok | ok | ok |
+      | Play button edge | 1.35 (3%) | 2.43 (2%) | 1.05 (12%) | 2.48 (<1%) | 1.31 (16%) | 1.45 (2%) | 1.98 (<1%) |
+      | Sound bars, before play | 2.98 (<1%) | 2.32 (<1%) | 2.22 (<1%) | 1.58 (15%) | 1.86 (1%) | 1.06 (14%) | 1.13 (2%) |
+
+      While playing, the sound bars fade in and out. At their faintest they are between 1.03 (24%) at 390px and 1.96 (9%) at
+      1920px, and up to 30% of the area is too bright (1280px). The red dot beside "On Air Now" is between 2.31 (1280px) and 4.68 (390px).
+      The bars and the dot are decoration: the button, its name and the text say the same thing.
 
 - [ ] **Homepage shop card contrast:** the text over the Bixby Creek Bridge photo, which the owner also chose to show without
       shade (measured 2026-12-27, same way as the hero). The headline needs 3, the smaller line 4.5. The misses are small bright
