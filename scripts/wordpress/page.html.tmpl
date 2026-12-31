@@ -869,6 +869,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phones: form fields have 16px text, or an iPhone zooms in when one is tapped */
+    @media (max-width: 767px), (max-height: 500px) { input, select, textarea { font-size: 16px !important; } }
     /* Phone menu: small text readable */
     .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */

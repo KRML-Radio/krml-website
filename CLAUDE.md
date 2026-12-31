@@ -449,6 +449,7 @@ Photo source and license are recorded in README.md.
   weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`).
 - Same button height, padding and shape for each button type; labels stay on one line.
 - Cards in a row have equal heights, with titles, text and links aligned.
+- On phones every form field has 16px text (SITE STANDARD block), or an iPhone zooms in when it is tapped.
 - No text under 12px; text meets WCAG AA contrast using the existing colors.
 - The player bar never covers the end of a page. No sideways scroll at any width down to 320px.
 

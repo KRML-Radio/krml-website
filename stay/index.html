@@ -423,6 +423,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phones: form fields have 16px text, or an iPhone zooms in when one is tapped */
+    @media (max-width: 767px), (max-height: 500px) { input, select, textarea { font-size: 16px !important; } }
     /* Phone menu: small text readable */
     .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
@@ -689,7 +691,7 @@
           const isToday = event.urgencyTier === "P2_DAILY";
           const audience = getEventAudienceLabel(event);
           return `
-            <div class="event-card${event.cancelled ? " event-card--cancelled" : ""}" onclick="krmlTrack('concierge_event_click', {id:'${event.id}'})">
+            <div class="event-card${event.cancelled ? " event-card--cancelled" : ""}" role="listitem" onclick="krmlTrack('concierge_event_click', {id:'${event.id}'})">
               <div class="event-card-img">
                 ${event.image ? `<img class="event-img" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" loading="lazy">` : ""}
                 ${event.cancelled ? getEventCancelledLabel(event, "event-urgency-badge event-urgency-badge--p1") : isToday ? '<span class="event-urgency-badge event-urgency-badge--p2">Today</span>' : ""}
