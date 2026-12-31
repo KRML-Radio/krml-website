@@ -99,7 +99,8 @@ Sections (in order):
   links to them), `otherWaysToListen` (Mobile App and Alexa / Sonos in the homepage player) `artists` (the Artists
   section on Shows & Schedule), `innovationOnTheEdge` (that show, under Coming soon) and `shopClaims` (shipping, materials, restock, "DJ designed" and member early access on /shop/). Change `false` to `true` to bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
   message shown until then with `data-until-confirmed="name"`.
-- The schedule on /listen/ and the homepage's "Now and next" are built from `shows` in `data.js`.
+- The schedule on /listen/ and the homepage's "Now and next" are built from `shows` in `data.js`. `line` is a show's short line on
+  its card: KRML's own words, shortened from its description.
   Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
   empty, with the line "Between shows, it's KRML music."
 - Claims still waiting for an answer from the station are listed in `docs/launch-plan.md` (1.4). The member quotes on
@@ -284,16 +285,17 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 
 ### `listen/index.html` — Shows & Schedule
 - Order: page title, the schedule, mood picker, The people of KRML (`#djs`), then Artists (hidden until confirmed).
-- The schedule is a calendar with a Today / Week switch, built only from `shows` in `data.js`, in Pacific time. Shows are ocean
-  teal and short features (`type: "segment"`) soft gold.
-- One day (`renderDay`, `placeDay`): hour lines from that day's first show to its last. Each block has the name and time, then up to two
-  lines of its description. An hour stretches to fit what is in it and an empty one stays short (`HOUR_PX`). A feature during a show
-  sits inside its block. The current-time line crosses free time only. Next to a block it is a mark on the left edge.
-- The week (`renderWeek`): what is particular to each day, seven columns from 768px and a list on phones. Features on Weekdays or
-  Daily are listed once, under it. A date opens that day.
-- Pressing an item opens its description, host, sponsor, times and tags in a card over the calendar (`toggleDetails`), so nothing
-  moves. Esc or a second press closes it. `/listen/#show-[id]` opens the next day the show is on with that card open:
-  today until it ends, otherwise the next date, which can be next week. `activeDay` counts from this week's Sunday, so 7 and up is next week.
+- The schedule has a Today / Week switch and is built only from `shows` in `data.js`, in Pacific time (decision 0015). Color is
+  the part of the day a show starts in (`partOf`): morning from 5am, afternoon from noon, evening from 5pm, late night from 10pm.
+- One day (`renderDay`): a card for each airing, with its time, name, `line` and length. `planRows` decides the rows: one for up to
+  five cards, two for more, and more rows when a card would be narrower than 180px. On phones the cards are stacked.
+  `placeNow` moves the marker for the current time every 15 seconds, on today only.
+- The week (`renderWeek`): the next 7 days from today, with what is particular to each day. Features on Weekdays are listed once,
+  under "Every weekday". Their other times are in the note under it (`exceptions`). A date opens that day.
+- Pressing an item opens its description, host, sponsor, times and tags (`toggleDetails`). The details come right after the button in
+  the code, and the grid puts them under its whole row. Esc or a second press closes them. `/listen/#show-[id]` opens the next day
+  the show is on with its details open: today until it ends, otherwise the next date, which can be next week. `activeDay` counts from
+  this week's Sunday, so 7 and up is next week.
 - A show marked `comingSoon` is listed under both views, unless its `whenConfirmed` name is still `false` in `KRML_CONFIRMED`.
   With none, the block doesn't show.
 - The people come from `djs`, grouped by `category`: `dj` (On Air), `host` (Hosts), `team` (Station Team).
@@ -425,8 +427,10 @@ Follow this from now on, on every change.
 Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or
 the body font; photos, hero backgrounds, gradients, watermarks, logo, icons, the player bar, card
 style, corner radius or shadows; or section order. No redesign, decoration, animation or framework.
-The owner approved two changes to this, now part of the locked theme: the single dark top bar with the player in it
+The owner approved these changes to this, now part of the locked theme: the single dark top bar with the player in it
 (decision 0013), and the live player as the homepage hero with one Shows & Schedule page (decision 0014).
+The owner also approved a third: the schedule on /listen/ has its own colors for the time of day (decision 0015): a light and a dark one
+for each part of the day, always with white text, and one for now and today. They are the `--sky-...` variables on `.schedule-section`. Use them nowhere else.
 
 The homepage hero photo (`img/hero-mcway-falls.jpg`) and its position are set in one labeled place, "HERO PHOTO" in `index.html`. All hero text is
 white and gold is only for the play button and the volume knob. The owner chose to show the photo without any shade: don't add one.

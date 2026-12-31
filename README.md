@@ -100,6 +100,7 @@ axe-core@4.14.1` in a scratch folder next to a copy of `.github/scripts/a11y-che
 12. [One KRML across open tabs](docs/decisions/0012-one-player-across-tabs.md)
 13. [One dark top bar with the player in it](docs/decisions/0013-one-top-bar.md)
 14. [The live player opens the homepage, and one Shows & Schedule page](docs/decisions/0014-player-on-the-homepage.md)
+15. [The schedule shows the time of day in color](docs/decisions/0015-schedule-by-time-of-day.md)
 
 ## Copyright
 

@@ -11,7 +11,7 @@ const PAGES = ["/", "/go/", "/grand-opener/", "/membership/", "/newsletter/", "/
   "/blog/", "/krmls-mystery-gardener-2-the-secret-society-beneath-your-garden/", "/the-krml-listening-room-six-songs-worth-your-ears/"];
 // What only shows after a click, run in the page before it is checked a second time
 const STEPS = {
-  "/listen/": ["document.querySelector('.cal-item').click()", "showDay(0)", "showWeek()", "document.querySelector('.cal-item').click()", "document.querySelector('.vibe-option').click()"],
+  "/listen/": ["document.querySelector('.cal-item').click()", "showDay(0)", "showDay(5)", "showWeek()", "document.querySelector('.cal-item').click()", "document.querySelector('.vibe-option').click()"],
   "/contact/": ["document.querySelector('[data-form-status]').innerHTML = 'Please email <a href=\"mailto:krml@krml.com\">krml@krml.com</a>.'; document.querySelector('[data-form-status]').hidden = false", "showContactSent()"],
   "/community/": ["openForm('sessions')", "openForm('news')"],
 };
