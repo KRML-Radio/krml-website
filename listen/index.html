@@ -137,6 +137,7 @@
     .schedule-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
     .schedule-top .section-title-std { margin-bottom: 0; }
     .schedule-top .section-title-std:focus { outline: none; }
+    .schedule-sub { flex-basis: 100%; margin-top: -8px; font-size: 1.125rem; line-height: 1.5; }
     .schedule-switch { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--color-border); }
     .schedule-switch .toggle-btn.toggle-btn { padding: 9px 20px; font-size: .9375rem; font-weight: 600; line-height: 1.6; color: var(--color-charcoal); }
     .schedule-switch .toggle-btn.toggle-btn[aria-pressed="true"] { background: var(--sky-now); color: var(--color-sand); }
@@ -239,7 +240,7 @@
     .week-block--today .week-tile { box-shadow: inset 0 0 0 1px rgba(245,243,239,.32); }
     .week-text { display: block; margin-top: 7px; }
     .week-name { display: block; font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.3; }
-    .week-again { display: block; margin-top: 2px; font-size: .875rem; color: var(--color-text-muted); }
+    .week-again { display: block; margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: var(--color-text-muted); }
     .week-block--today .week-again { color: rgba(245,243,239,.8); }
     @media (min-width: 768px) and (max-width: 1000px) { .week-cells { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
     @media (max-width: 767px) {
@@ -268,19 +269,16 @@
       font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
       padding: 2px 8px; border-radius: 999px; background: var(--color-fog); color: var(--color-text-muted);
     }
-    .schedule-note { margin-top: var(--space-4); font-size: .9375rem; color: var(--color-text-muted); }
+    .schedule-note { margin-top: var(--space-4); font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.4; }
+    @media (min-width: 768px) { .schedule-note { font-size: 1.25rem; } }
 
     /* ============================================================
        PEOPLE
     ============================================================ */
     .people-section { background: var(--color-surface); }
-    .people-group { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted); margin: var(--space-5) 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
+    .people-group { font-size: .875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted); margin: var(--space-5) 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
     .people-section .section-title-std + .people-group { margin-top: 0; }
-    .djs-grid {
-      display: grid; gap: var(--space-3);
-      grid-template-columns: 1fr 1fr;
-    }
-    @media (min-width: 768px) { .djs-grid { grid-template-columns: repeat(4, 1fr); } }
+    .djs-grid { display: grid; gap: var(--space-3); }
 
     .dj-card {
       background: var(--color-fog); border: 1px solid var(--color-border);
@@ -292,7 +290,7 @@
       box-shadow: 0 4px 20px rgba(47,93,98,.12);
     }
     .dj-photo {
-      aspect-ratio: 1; position: relative;
+      aspect-ratio: 4 / 3; position: relative;
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
@@ -304,15 +302,46 @@
     /* Photo sits over the initials; if it fails to load it is removed and the initials show */
     .dj-photo-img {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: top;
+      object-fit: cover; object-position: var(--face, 45% top);
     }
-    .dj-body { padding: var(--space-3); }
-    .dj-name { font-family: var(--font-serif); font-size: 1rem; font-weight: normal; margin-bottom: 2px; }
-    .dj-show { font-size: .75rem; color: var(--color-ocean); font-weight: 600; margin-bottom: var(--space-2); }
-    .dj-bio { font-size: .8125rem; color: var(--color-text-muted); line-height: 1.55; margin-bottom: var(--space-2); }
-    .dj-social { font-size: .75rem; color: var(--color-text-muted); }
+    .dj-body { padding: var(--space-4); }
+    .dj-name { font-family: var(--font-serif); font-size: 1.375rem; font-weight: normal; line-height: 1.25; margin-bottom: 4px; }
+    .dj-show { font-size: .9375rem; line-height: 1.4; color: var(--color-ocean); font-weight: 600; margin-bottom: 12px; }
+    .dj-bio { font-size: 1rem; color: var(--color-text-muted); line-height: 1.6; }
+    .dj-social { margin-top: var(--space-2); font-size: .9375rem; color: var(--color-text-muted); }
     .dj-social a { color: var(--color-ocean); }
     .dj-social a:hover { text-decoration: underline; }
+    /* Phones: a small square photo with the name and role beside it, the rest below */
+    @media (max-width: 599px) {
+      .dj-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 var(--space-3); padding: var(--space-3); }
+      .dj-photo { grid-row: 1 / 3; aspect-ratio: 1; align-self: center; border-radius: var(--radius-md); }
+      .dj-body { display: contents; }
+      .dj-name { align-self: end; }
+      .dj-show { align-self: start; margin-bottom: 0; }
+      .dj-bio { grid-column: 1 / -1; margin-top: 12px; }
+      .dj-social { grid-column: 1 / -1; }
+    }
+    /* Two in a row, three from 900px. When the last row isn't full, its cards stretch. One alone keeps a photo of the usual size, with the text beside it */
+    @media (min-width: 600px) {
+      .djs-grid:not(.djs-grid--wide) { --photo: calc((100% - 16px) / 2); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .djs-grid:not(.djs-grid--wide) .dj-card { grid-column: span 3; }
+      .djs-grid--wide .dj-card { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+      .djs-grid--wide .dj-photo { aspect-ratio: auto; min-height: 260px; }
+      .djs-grid--wide .dj-body { align-self: center; padding: var(--space-4) var(--space-5); }
+      .djs-grid--wide .dj-name { font-size: 1.75rem; }
+      .djs-grid--wide .dj-show { font-size: 1.0625rem; }
+      .djs-grid--wide .dj-bio { font-size: 1.1875rem; }
+    }
+    @media (min-width: 768px) { .djs-grid--wide .dj-card { grid-template-columns: 300px minmax(0, 1fr); } }
+    @media (min-width: 600px) and (max-width: 899px) {
+      .djs-grid:not(.djs-grid--wide) .dj-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: var(--photo) minmax(0, 1fr); align-items: center; }
+    }
+    @media (min-width: 900px) {
+      .djs-grid:not(.djs-grid--wide) { --photo: calc((100% - 32px) / 3); }
+      .djs-grid:not(.djs-grid--wide) .dj-card { grid-column: span 2; }
+      .djs-grid:not(.djs-grid--wide) .dj-card:is(:last-child:nth-child(3n + 2), :nth-last-child(2):nth-child(3n + 1)) { grid-column: span 3; }
+      .djs-grid:not(.djs-grid--wide) .dj-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; display: grid; grid-template-columns: var(--photo) minmax(0, 1fr); align-items: center; }
+    }
 
     /* ============================================================
        MOOD PICKER
@@ -324,11 +353,11 @@
     @media (min-width: 768px) { .vibe-finder { padding: var(--space-6); } }
     .vibe-finder h2 { margin-bottom: var(--space-2); }
     .vibe-finder h2 em { font-style: normal; color: var(--color-gold); }
-    .vibe-finder p { font-size: .875rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-4); }
+    .vibe-finder > p { font-size: 1.0625rem; line-height: 1.5; color: rgba(245,243,239,.8); margin-bottom: var(--space-4); }
     .vibe-options { display: flex; gap: var(--space-2); flex-wrap: wrap; }
     .vibe-option {
       padding: 10px 20px; border-radius: 20px;
-      font-size: 13px; font-weight: 500;
+      font-size: .9375rem; font-weight: 500;
       border: 1.5px solid rgba(245,243,239,0.15);
       background: none; color: rgba(245,243,239,.7);
       cursor: pointer; transition: all 0.15s;
@@ -337,13 +366,15 @@
     .vibe-option.selected { background: var(--color-gold); color: var(--color-charcoal); border-color: var(--color-gold); }
     .vibe-result { display: none; margin-top: var(--space-4); padding: var(--space-4); background: rgba(245,243,239,0.05); border-radius: 12px; border: 1px solid rgba(245,243,239,0.08); }
     .vibe-result.visible { display: block; }
-    .vibe-result-show { font-family: Georgia, serif; font-size: 22px; margin-bottom: var(--space-2); }
+    .vibe-result-show { font-family: var(--font-serif); font-size: 1.4375rem; line-height: 1.25; margin-bottom: var(--space-2); }
     .vibe-result-show span { color: var(--color-gold); }
-    .vibe-result-desc { font-size: .875rem; color: rgba(245,243,239,.8); line-height: 1.6; margin-bottom: var(--space-3); }
-    .vibe-result-links { display: flex; gap: var(--space-2) var(--space-3); flex-wrap: wrap; font-size: .8125rem; }
-    .vibe-result-links a { font-weight: 700; color: var(--color-gold); }
-    .vibe-result-links a:hover { text-decoration: underline; }
-    .vibe-option:focus-visible, .vibe-result-links a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+    .vibe-result-desc { font-size: 1.0625rem; color: rgba(245,243,239,.8); line-height: 1.6; margin-bottom: var(--space-3); }
+    .vibe-result-links { display: flex; gap: var(--space-2) var(--space-3); flex-wrap: wrap; font-size: 1rem; line-height: 1.5; }
+    .vibe-result-also { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid rgba(245,243,239,.15); font-size: 1rem; line-height: 1.6; color: rgba(245,243,239,.8); }
+    .vibe-result :is(.vibe-result-links, .vibe-result-also) a { font-weight: 700; color: var(--color-gold); }
+    .vibe-result a:hover { text-decoration: underline; }
+    @media (min-width: 768px) { .vibe-finder > p, .vibe-result-desc { font-size: 1.125rem; } .vibe-result-show { font-size: 1.625rem; } }
+    .vibe-option:focus-visible, .vibe-result a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
 
     /* ============================================================
        ARTISTS: hidden until KRML confirms them (KRML_CONFIRMED in data.js)
@@ -581,6 +612,11 @@
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
     h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
 
+    /* Title band: the same space above its first line and below its last on every page (the homepage and /grand-opener/ have their own) */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
+    @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
@@ -713,9 +749,10 @@
           <button type="button" class="toggle-btn" id="viewToday" aria-pressed="true" onclick="pressToday()">Today</button>
           <button type="button" class="toggle-btn" id="viewWeek" aria-pressed="false" onclick="pressWeek()">Week</button>
         </div>
+        <p class="schedule-sub" id="schedule-sub" hidden>Select a day to see everything on it.</p>
       </div>
       <div id="schedule-view"></div>
-      <p class="schedule-note" id="schedule-note">Between shows, it's KRML music.</p>
+      <p class="schedule-note">Between shows, it's KRML music.</p>
       <div id="comingSoon"></div>
     </div>
   </section>
@@ -728,14 +765,7 @@
       <div class="vibe-finder">
         <h2 class="section-title-std" id="mood-title">What do you need <em>right now?</em></h2>
         <p>Pick a feeling. We'll find the show.</p>
-        <div class="vibe-options">
-          <button class="vibe-option" aria-pressed="false" data-vibe="morning" onclick="selectVibe(this,'morning')">Morning ritual</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="latework" onclick="selectVibe(this,'latework')">Late-night work</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="drive" onclick="selectVibe(this,'drive')">Long drive</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="discover" onclick="selectVibe(this,'discover')">Find something new</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="local" onclick="selectVibe(this,'local')">Know the bay</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="deep" onclick="selectVibe(this,'deep')">Go deep</button>
-        </div>
+        <div class="vibe-options" id="vibe-options" role="group" aria-labelledby="mood-title"></div>
         <div class="vibe-result" id="vibe-result" aria-live="polite"></div>
       </div>
     </div>
@@ -869,7 +899,7 @@
       document.getElementById("schedule-title").textContent = week ? "Next 7 days" : dateLabel(activeDay);
       document.getElementById("viewToday").setAttribute("aria-pressed", !week && activeDay === today);
       document.getElementById("viewWeek").setAttribute("aria-pressed", week);
-      document.getElementById("schedule-note").textContent = (week ? "Select a day for its full schedule. " + exceptions() : "") + "Between shows, it's KRML music.";
+      document.getElementById("schedule-sub").hidden = !week;
       week ? renderWeek() : renderDay();
     }
 
@@ -1017,6 +1047,7 @@
         today = day;
         renderSchedule();
       } else placeNow();
+      freshenMood();
     }
 
     // ---- The next 7 days ----
@@ -1024,21 +1055,23 @@
     const isRegular = show => show.type === "segment" && show.airTimes.some(a => a.day === "Weekdays" || a.day === "Daily");
     const onAllWeekdays = a => a.day === "Weekdays" && !a.except;
 
-    // Times of those features that "Every weekday" can't show: "KRML Concert Calendar also airs at 5:45pm every day except Thursday. "
-    function exceptions() {
-      return KRML_DATA.shows.filter(s => !s.comingSoon && isRegular(s)).flatMap(show => show.airTimes.filter(a => !onAllWeekdays(a)).map(a => {
-        const days = { Weekdays: "every weekday", Daily: "every day" }[a.day] || "on " + a.day;
-        return `${show.name} ${show.airTimes.some(onAllWeekdays) ? "also airs" : "airs"} at ${formatAirTime(a.start)} ${days}${a.except ? " except " + joinAnd(a.except) : ""}. `;
-      })).join("");
+    // The airings of such a feature for "Every weekday", with a line about its other times: "Again at 5:45pm daily, except Thursday".
+    // One that isn't on every weekday shows its first time and says when that is: "Daily, except Thursday"
+    function regularAirings(show) {
+      const days = a => ({ Weekdays: "weekdays", Daily: "daily" }[a.day] || "on " + a.day) + (a.except ? ", except " + joinAnd(a.except) : "");
+      const all = show.airTimes.filter(onAllWeekdays), main = all.length ? all : show.airTimes.slice(0, 1);
+      const others = show.airTimes.filter(a => !main.includes(a)).map(a => `Again at ${formatAirTime(a.start)} ${days(a)}`);
+      if (!all.length) others.unshift(days(main[0])[0].toUpperCase() + days(main[0]).slice(1));
+      return main.map((a, i) => ({ a, more: i ? "" : others.join(". ") }));
     }
 
-    // One show with its time tile. "x" is its first airing that day, "again" the others
-    function weekItemHTML({ show, x, again = [], when, day = "", tile = "", anchor }) {
+    // One show with its time tile. "x" is its first airing that day, "more" the line about the others
+    function weekItemHTML({ show, x, more = "", when, day = "", tile = "", anchor }) {
       return `
         <li role="listitem">
           <button ${itemAttrs(show, when)} class="cal-item week-item" ${anchor ? `id="show-${show.id}"` : ""}>
             <span class="week-tile ${x ? "sky--" + x.part : ""}">${x ? shortTime(x) : escapeHTML(tile)}<span class="cal-sr">${x ? `, ${day} ${PARTS[x.part].toLowerCase()}` : ""}. </span></span>
-            <span class="week-text"><span class="week-name">${escapeHTML(show.name)}</span>${again.length ? `<span class="week-again"><span class="cal-sr">. </span>Again at ${joinAnd(again.map(a => formatAirTime(a.start)))}</span>` : ""}</span>
+            <span class="week-text"><span class="week-name">${escapeHTML(show.name)}</span>${more ? `<span class="week-again"><span class="cal-sr">. </span>${more}</span>` : ""}</span>
           </button>
         </li>`;
     }
@@ -1052,7 +1085,7 @@
         <div class="week-day">
           <h3 class="week-date"><button type="button" onclick="selectDay(${day})"><span>${day === today ? "Today" : date}</span>${day === today ? `<span class="cal-sr">, </span><small>${date}</small>` : ""}<span class="cal-sr">, open this day</span></button></h3>
           ${weekCells([...shows].map(([show, [x, ...again]]) => ({
-            show, x, again, day: name,
+            show, x, day: name, more: again.length ? "Again at " + joinAnd(again.map(a => formatAirTime(a.start))) : "",
             when: name + ", " + [x, ...again].map(a => airRange(a) + (a.note ? ` (${a.note})` : "")).join(" and "),
           })))}
         </div>`;
@@ -1061,9 +1094,9 @@
     function renderWeek() {
       dayPlan = null;
       const regular = KRML_DATA.shows.filter(s => !s.comingSoon && isRegular(s))
-        .flatMap(show => show.airTimes.filter(onAllWeekdays).map(a => {
+        .flatMap(show => regularAirings(show).map(({ a, more }) => {
           const when = show.airTimes.map(b => (b.day === "Weekdays" || b.day === "Daily" ? b.day.toLowerCase() : b.day) + " " + airRange(b) + (b.note ? " " + b.note : "")).join(", ");
-          return { show, x: airing({ ...a, note: "" }), day: "weekday", when: when[0].toUpperCase() + when.slice(1) };
+          return { show, more, x: airing({ ...a, note: "" }), day: "weekday", when: when[0].toUpperCase() + when.slice(1) };
         })).sort((a, b) => a.x.from - b.x.from);
       document.getElementById("schedule-view").innerHTML = `
         <ul class="sky-key" role="list" aria-label="Colors: when a show starts">${Object.keys(PARTS).map(p => `<li class="sky--${p}">${PARTS[p]}</li>`).join("")}</ul>
@@ -1143,30 +1176,72 @@
     // ============================================================
     // MOOD PICKER
     // ============================================================
-    const VIBE_MAP = {
-      morning:  { show: 'mornings-with-marley', label: 'Mornings with Marley & Friends', note: 'The official sounds of the Monterey Bay reggae scene. Good Vibez from 7–10am every Saturday.' },
-      latework: { show: 'modern-jetset',        label: 'Modern Jetset',                  note: 'Iris Berkeley flies you through eclectic new releases and vintage vibes. Friday nights at 11pm.' },
-      drive:    { show: 'acoustic-cafe',         label: 'Acoustic Cafe',                  note: 'Rob Reinhart\'s Sunday morning set. Highway 1 with Norah Jones and Jason Isbell. The station that sounds like this place.' },
-      discover: { show: 'passport-approved',     label: 'Passport Approved',              note: 'Global music flown into KRML. Breaking artists like Mon Rovia, Wet Leg, and IDLES. Saturday at 10pm.' },
-      local:    { show: 'live-in-the-vines',     label: 'Live in the Vines Music Hour',   note: 'The Pacific Groove Band and Sarah Ocean live from Folktale Winery. The Monterey Bay music scene, every Saturday.' },
-      deep:     { show: 'grateful-dead-hour',    label: 'Grateful Dead Hour',             note: 'Rare recordings, live performances, and the long, strange trip of the Dead\'s Bay Area legacy. Sundays at 7am and 8pm.' },
+    // Each mood names a show by id, a line about it and two more to try. Names and times come from data.js, so never write a time here
+    const MOODS = {
+      morning:  { label: "Morning ritual", show: "mornings-with-marley", also: ["acoustic-cafe", "sports-fix"],
+                  line: "The official sounds of the Monterey Bay reggae scene. Good Vibez to start the weekend." },
+      latework: { label: "Late-night work", show: "modern-jetset", also: ["passport-approved", "underground-garage"],
+                  line: "Iris Berkeley flies you through eclectic new releases and vintage vibes." },
+      drive:    { label: "Long drive", show: "acoustic-cafe", also: ["grateful-dead-hour", "etown"],
+                  line: "Rob Reinhart's morning set. Highway 1 with Norah Jones and Jason Isbell." },
+      discover: { label: "Find something new", show: "passport-approved", also: ["new-music-tasting", "sheroes-radio"],
+                  line: "Global music flown into KRML. Breaking artists like Mon Rovia, Wet Leg and IDLES." },
+      local:    { label: "Know the bay", show: "live-in-the-vines", also: ["local-music-spotlight", "concert-calendar"],
+                  line: "The Pacific Groove Band and Sarah Ocean, live from Folktale Winery." },
+      deep:     { label: "Go deep", show: "grateful-dead-hour", also: ["just-jazz", "bixby-bridge-blues"],
+                  line: "Rare recordings, live performances, and the long, strange trip of the Dead's Bay Area legacy." },
+      dance:    { label: "Dance in the kitchen", show: "underground-garage", also: ["mornings-with-marley", "modern-jetset"],
+                  line: "A rock and roll dance party through all 60 years of it, with Little Steven Van Zandt." },
+      slow:     { label: "Slow it down", show: "just-jazz", also: ["bixby-bridge-blues", "acoustic-cafe"],
+                  line: "Leroy Downs, \"The Jazz Cat,\" explores the music that's the backbone of KRML and Monterey." },
+      world:    { label: "See the world", show: "putumayo", also: ["passport-approved", "mornings-with-marley"],
+                  line: "Traditional and contemporary sounds from every corner of the globe, with Rosalie Howarth." },
+      talk:     { label: "Good conversation", show: "pub-talk", also: ["etown", "box-office-banter"],
+                  line: "Pull up a stool with the chefs, artists and civic leaders who define the Monterey Bay vibe." },
+      tasty:    { label: "Something tasty", show: "more-than-a-mouthful", also: ["friday-found-treasures", "wine-down-wednesdays"],
+                  line: "Chef Todd Fisher on food trends, cooking tips and what's fresh at The Meatery in Seaside." },
+      waves:    { label: "Check the waves", show: "surf-report", also: ["sports-fix", "mornings-with-marley"],
+                  line: "Swell direction, tide charts and ocean conditions." },
     };
+
+    const showById = id => KRML_DATA.shows.find(s => s.id === id);
+    const moodLink = (vibe, show, text) => `<a href="#show-${show.id}" onclick="openShowAgain(this); krmlTrack('vibe_show_click',{vibe:'${vibe}',show:'${show.id}'})">${text}</a>`;
+
+    function renderMoods() {
+      document.getElementById("vibe-options").innerHTML = Object.entries(MOODS).map(([vibe, mood]) =>
+        `<button type="button" class="vibe-option" aria-pressed="false" data-vibe="${vibe}" onclick="selectVibe(this,'${vibe}')">${mood.label}</button>`).join("");
+    }
+
+    // When a show is on next, in Pacific time: "On now until 8am", "Today at 5pm", "Tomorrow at 8:45am" or "Sunday at 5pm"
+    function nextOnAir(show) {
+      const now = new Date(), next = getNowAndNext(Infinity, now).find(x => x.show === show);
+      if (!next) return "";
+      if (next.startsAt <= now) return "On now until " + formatAirTime(next.end);
+      const day = ["Today", "Tomorrow"][next.day] || (next.day === 7 ? "Next " : "") + DAYS_FULL[(stationDay() + next.day) % 7];
+      return day + " at " + formatAirTime(next.start);
+    }
 
     function selectVibe(btn, vibe) {
       document.querySelectorAll(".vibe-option").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("selected", b === btn)));
-      const rec = VIBE_MAP[vibe];
-      const show = KRML_DATA.shows.find(s => s.id === rec.show);
+      const mood = MOODS[vibe], show = showById(mood.show);
       const el = document.getElementById("vibe-result");
       el.innerHTML = `
         <div class="vibe-result-show">Your show: <span>${escapeHTML(show.name)}</span></div>
-        <div class="vibe-result-desc">${rec.note}</div>
+        <div class="vibe-result-desc">${escapeHTML(mood.line)}</div>
         <div class="vibe-result-links">
-          <a href="#show-${show.id}" onclick="openShowAgain(this); krmlTrack('vibe_show_click',{vibe:'${vibe}',show:'${show.id}'})">See it in the schedule →</a>
-          <span>${show.airTimes[0].day} · ${formatAirTime(show.airTimes[0].start)}</span>
+          ${moodLink(vibe, show, "See it in the schedule →")}
+          <span id="vibe-next" data-show="${show.id}">${nextOnAir(show)}</span>
         </div>
+        <p class="vibe-result-also">Also try ${mood.also.map(showById).map(s => moodLink(vibe, s, escapeHTML(s.name))).join(" or ")}</p>
       `;
       el.classList.add("visible");
       krmlTrack("discover_vibe_select", { vibe, show: show.id });
+    }
+
+    // Keeps "On now until 8am" right while the page is open
+    function freshenMood() {
+      const el = document.getElementById("vibe-next"), text = el && nextOnAir(showById(el.dataset.show));
+      if (el && el.textContent !== text) el.textContent = text;
     }
 
     // The same link pressed twice doesn't change the address, so nothing would happen
@@ -1193,7 +1268,7 @@
         <div class="dj-card" role="listitem">
           <div class="dj-photo">
             <div class="dj-initials" aria-hidden="true">${djInitials(dj.name)}</div>
-            ${dj.photo ? `<img class="dj-photo-img" src="${escapeHTML(dj.photo)}" alt="${escapeHTML(dj.name)}" width="400" height="400" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+            ${dj.photo ? `<img class="dj-photo-img" src="${escapeHTML(dj.photo)}" alt="${escapeHTML(dj.name)}" width="400" height="400" ${dj.photoPosition ? `style="--face:${dj.photoPosition}" ` : ""}loading="lazy" decoding="async" onerror="this.remove()">` : ""}
           </div>
           <div class="dj-body">
             <h4 class="dj-name">${escapeHTML(dj.name)}</h4>
@@ -1206,12 +1281,16 @@
     }
 
     function renderPeople() {
-      document.getElementById("people").insertAdjacentHTML("beforeend", PEOPLE_GROUPS.map(([category, label]) => `
+      document.getElementById("people").insertAdjacentHTML("beforeend", PEOPLE_GROUPS.map(([category, label]) => {
+        const people = KRML_DATA.djs.filter(d => d.category === category);
+        // One or two people get a wide card each
+        return `
         <h3 class="people-group" id="people-${category}">${label}</h3>
-        <div class="djs-grid" role="list" aria-labelledby="people-${category}">
-          ${KRML_DATA.djs.filter(d => d.category === category).map(personHTML).join("")}
+        <div class="djs-grid ${people.length <= 2 ? "djs-grid--wide" : ""}" role="list" aria-labelledby="people-${category}">
+          ${people.map(personHTML).join("")}
         </div>
-      `).join(""));
+      `;
+      }).join(""));
     }
 
     // ============================================================
@@ -1268,6 +1347,7 @@
       closeDetails();
     });
     renderComingSoon();
+    renderMoods();
     renderPeople();
     if (KRML_CONFIRMED.artists) renderArtists();
     openShowFromAddress();

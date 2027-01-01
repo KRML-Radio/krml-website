@@ -345,6 +345,11 @@
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
     h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
 
+    /* Title band: the same space above its first line and below its last on every page (the homepage and /grand-opener/ have their own) */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
+    @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }

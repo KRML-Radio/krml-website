@@ -291,7 +291,9 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   five cards, two for more, and more rows when a card would be narrower than 180px. On phones the cards are stacked.
   `placeNow` moves the marker for the current time every 15 seconds, on today only.
 - The week (`renderWeek`): the next 7 days from today, with what is particular to each day. Features on Weekdays are listed once,
-  under "Every weekday". Their other times are in the note under it (`exceptions`). A date opens that day.
+  under "Every weekday". A date opens that day.
+- In the week, "Select a day to see everything on it." stands under the title. "Again at ..." lines (15px) come from the airings, also under
+  "Every weekday" (`regularAirings`). "Between shows, it's KRML music." closes both views: Georgia, 20px, 18px on phones.
 - Pressing an item opens its description, host, sponsor, times and tags (`toggleDetails`). The details come right after the button in
   the code, and the grid puts them under its whole row. Esc or a second press closes them. `/listen/#show-[id]` opens the next day
   the show is on with its details open: today until it ends, otherwise the next date, which can be next week. `activeDay` counts from
@@ -299,7 +301,10 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - A show marked `comingSoon` is listed under both views, unless its `whenConfirmed` name is still `false` in `KRML_CONFIRMED`.
   With none, the block doesn't show.
 - The people come from `djs`, grouped by `category`: `dj` (On Air), `host` (Hosts), `team` (Station Team).
-- The mood picker's `VIBE_MAP` names a show by id. If a show's time changes, check its note there too.
+  Three in a row from 900px, two from 600px, and the cards of a last row that isn't full stretch. A group of one or two people gets a wide
+  card each, with a 300px photo on the left. Phones: a 96px photo beside the name and role. `photoPosition` in `djs` moves a photo inside its frame.
+- The mood picker's `MOODS` has 12 moods. Each names a show by id, a line about it and two more to try. Never write a time in it: `nextOnAir`
+  says when the show is on next ("Today at 5pm"), from `data.js`.
 
 ### `stay/index.html` — Hotel Concierge
 Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
@@ -437,6 +442,8 @@ white and gold is only for the play button and the volume knob. The owner chose 
 Only the "Now and next" card and six small boxes (`.hero-box`: "Listen Live" label, headline, subtitle, "On Air Now" label with its red dot, now playing text, volume) have a see-through background. They
 share `--hero-box-color` and `--hero-box-border`, the volume box is darker, and everything inside them must pass AA.
 Long song titles end in "..." and the now playing box never changes size.
+The text in "Now and next" grows to fill its box, up to 1.5 times (`fitNowNext`): names 16 to 24px, times and hosts 13 to 19.5px. The box is never
+bigger than with the smallest text, and a name takes two lines at most.
 Photo source and license are recorded in README.md.
 
 ### The homepage is the standard
@@ -445,8 +452,11 @@ Photo source and license are recorded in README.md.
   padding 16px (24px from 768px), the top bar (`.site-nav`, 88px, 72px on phones), page title (`h1.page-title`), section
   title (`h2.section-title-std`), button sizes and the 12px minimum. Change it in every page at once.
 - Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
+- Title band (the dark or photo band with the h1): 36px above its first line and below its last, 28px on phones, set in the SITE STANDARD
+  block. The homepage and /grand-opener/ have their own. A new page's band class goes in that list, in every page.
 - Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
-  weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`).
+  weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`). On the homepage, Events and the shop are closer:
+  56px each, 40px on phones.
 - Same button height, padding and shape for each button type; labels stay on one line.
 - Cards in a row have equal heights, with titles, text and links aligned.
 - On phones every form field has 16px text (SITE STANDARD block), or an iPhone zooms in when it is tapped.

@@ -414,14 +414,18 @@
       border-radius: var(--radius-lg);
       padding: var(--space-4);
     }
-    .now-next-title { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.3; margin-bottom: var(--space-2); }
+    /* fitNowNext() makes the text as large as the box allows: --fit goes from 1 to 1.5, --row is the space above and below a show.
+       The box is never bigger than it is at --fit 1 */
+    .current-show-card { --fit: 1; --row: 16px; }
+    .now-next-title { font-family: var(--font-serif); font-size: calc(1.25rem * (1 + (var(--fit) - 1) * .5)); line-height: 1.3; margin-bottom: var(--space-2); }
     .now-next-list { list-style: none; }
-    .now-next-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid rgba(245,243,239,.12); }
-    .now-next-when { font-size: .8125rem; line-height: 1.5; }
+    .now-next-list:empty { min-height: 258px; } /* its usual height, until the shows are in */
+    .now-next-item { display: grid; grid-template-columns: var(--when, 88px) minmax(0, 1fr); gap: var(--space-3); padding: var(--row) 0; border-top: 1px solid rgba(245,243,239,.12); }
+    .now-next-when { font-size: calc(.8125rem * var(--fit)); line-height: calc(1.5 - (var(--fit) - 1) * .3); }
     .now-next-when strong { display: block; font-weight: 600; }
-    .now-next-name { font-family: var(--font-serif); font-size: 1rem; line-height: 1.35; }
-    .now-next-host { font-size: .8125rem; }
-    .now-next-more { display: inline-block; margin-top: var(--space-2); font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .now-next-name { font-family: var(--font-serif); font-size: calc(1rem * var(--fit)); line-height: calc(1.35 - (var(--fit) - 1) * .3); }
+    .now-next-host { font-size: calc(.8125rem * var(--fit)); line-height: calc(1.5 - (var(--fit) - 1) * .3); }
+    .now-next-more { display: inline-block; margin-top: var(--space-2); font-size: calc(.875rem * (1 + (var(--fit) - 1) * .5)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .now-next-more:hover { text-decoration-thickness: 2px; }
 
     /* ============================================================
@@ -697,6 +701,10 @@
        SHOP PREVIEW
     ============================================================ */
     .merch-section { background: var(--color-fog); }
+    /* Events and the shop stand closer together than other sections */
+    .events-section { padding-bottom: 40px; }
+    .merch-section { padding-top: 40px; }
+    @media (min-width: 768px) { .events-section { padding-bottom: 56px; } .merch-section { padding-top: 56px; } }
     .merch-inner { display: grid; gap: var(--space-4); }
     .merch-panel {
       display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
@@ -1052,6 +1060,11 @@
     /* Headlines: one page title size and one section title size, as on the homepage */
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
     h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+
+    /* Title band: the same space above its first line and below its last on every page (the homepage and /grand-opener/ have their own) */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
+    @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
 
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
@@ -1409,8 +1422,49 @@
           </li>
         `;
       }).join("");
-      if (html !== nowNextShown) document.getElementById("nowNext").innerHTML = nowNextShown = html;
+      if (html === nowNextShown) return;
+      document.getElementById("nowNext").innerHTML = nowNextShown = html;
+      fitNowNext();
     }
+
+    // The box never gets bigger than at today's size, and the text grows to fill it: the largest size, up to 1.5 times, that fits with every name on
+    // two lines at most. Larger text gets less space between the rows, and the times only the width they need, so the names
+    // have more room. All in one go, so nothing is seen moving
+    function fitNowNext() {
+      const card = document.querySelector(".current-show-card"), rows = card.querySelectorAll(".now-next-item").length;
+      let times = 88; // the width of the times: 88px today, then what the widest one needs
+      const set = (fit, row) => {
+        card.style.setProperty("--fit", fit);
+        card.style.setProperty("--row", row + "px");
+        card.style.setProperty("--when", Math.min(88 * fit, Math.ceil(times * fit) + 2) + "px");
+      };
+      const height = () => card.getBoundingClientRect().height;
+      const lines = el => Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight));
+      const names = [...card.querySelectorAll(".now-next-name")];
+      const fits = () => names.every(el => lines(el) <= 2) && [...card.querySelectorAll("li, li *")].every(el => el.scrollWidth <= el.clientWidth || !el.clientWidth);
+      set(1, 16);
+      const box = height();
+      times = Math.max(...[...card.querySelectorAll(".now-next-when")].map(el => {
+        el.style.width = "max-content";
+        const width = el.getBoundingClientRect().width;
+        el.style.width = "";
+        return width;
+      }));
+      let fit = 1.5, row = 7;
+      for (; fit > 1; fit = +(fit - 0.01).toFixed(2)) {
+        row = 16 - 18 * (fit - 1);
+        set(fit, row);
+        if (height() <= box && fits()) break;
+      }
+      if (fit <= 1) set(fit = 1, row = 16);
+      // What is left goes between the rows, never more than today's space
+      const spread = Math.min(16, Math.floor(4 * (row + Math.max(0, box - height()) / (2 * rows || 1))) / 4);
+      set(fit, spread);
+      if (height() > box) set(fit, spread - 0.25);
+    }
+    window.addEventListener("resize", fitNowNext);
+    renderNowNext(); // at once, so the list is there when the page first shows
+    if (document.fonts) document.fonts.ready.then(fitNowNext);
 
     // Shows start and end on the minute, so look again at the start of each one
     function keepNowNextFresh() {
