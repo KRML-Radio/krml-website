@@ -178,7 +178,7 @@
       .featured-event-more span{display:inline-block} /* the links stay together */
       .featured-event-image .event-img--border{padding:24px}
     }
-    @media(min-width:900px){.featured-event:not(.featured-event--no-picture){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+    @media(min-width:900px){.featured-event:not(.featured-event--no-picture,.featured-event--stacked){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
     .btn{
       display:inline-flex;align-items:center;gap:var(--space-1);
       font-size:.875rem;font-weight:600;padding:10px 20px;border-radius:999px;
@@ -1150,7 +1150,7 @@
         + (source ? `<p>Listing from ${escapeHTML(source.name)}</p>` : "");
 
       container.innerHTML = `
-        <div class="featured-event-image" data-picture-border>${getEventPictureHTML(featured)}</div>
+        <div class="featured-event-image" data-event-banner>${getEventPictureHTML(featured)}</div>
         <div class="featured-event-body">
           ${featured.cancelled ? `<p class="featured-badge">Cancelled</p>` : ""}
           <p class="featured-event-when">${formatEventWhen(featured)}</p>
@@ -1179,7 +1179,15 @@
     // Without a picture, or when none of its addresses load, the text gets the full width
     function fitFeatured() {
       const container = document.getElementById("featuredEvent");
-      container.classList.toggle("featured-event--no-picture", !container.querySelector(".event-img"));
+      const picture = container.querySelector(".event-img");
+      container.classList.toggle("featured-event--no-picture", !picture);
+      // From 900 to 1100px the text can make the banner so tall that photos lose too much at the sides (more than a fifth of a
+      // 3:2 photo). Then the picture goes on top. Decided by the text alone, so nothing moves when the picture loads
+      container.classList.remove("featured-event--stacked");
+      if (picture && matchMedia("(min-width: 900px) and (max-width: 1100px)").matches) {
+        const frame = picture.parentElement;
+        container.classList.toggle("featured-event--stacked", frame.offsetWidth / frame.offsetHeight < 1.2);
+      }
     }
 
     // The phone's or computer's own share menu. Where there is none, the link is copied
@@ -1622,6 +1630,7 @@
 
       // Events come from the Content-Sheet feed; render once it has loaded (or failed)
       // The saved copies of the pictures are in, or a picture didn't load: same address here as on the cards
+      window.addEventListener("resize", fitFeatured);
       window.addEventListener("krml:event-pictures", () => { renderEventJsonLd(); fitFeatured(); });
       loadEvents().then(() => {
         NOW = new Date();

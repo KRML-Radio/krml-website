@@ -1308,11 +1308,13 @@ function showEventPicture(img) {
 // A picture fills its frame, and favors its upper part so heads stay in view. When that would cut off more than
 // about a fifth of it (square and tall pictures, mostly), the whole picture is shown on plain fog instead.
 // The frame keeps its size. Checked again when the frame changes, because the banner's shape does.
-// In a frame with data-picture-border (the banner on /go/), a picture with a plain border, such as a logo, is always
-// whole and the rest of the frame gets the color of that border. The nightly job finds it, so only the saved copy has one.
+// The banner on /go/ (data-event-banner) has its own limit, so photos fill it: only a picture that would lose more than 40%,
+// such as a tall poster, is whole there, on the dark color of the text panel. A picture with a plain border, such as a logo,
+// is always whole in the banner, on the color of that border. The nightly job finds it, so only the saved copy has one.
 const EVENT_PICTURE_MAX_CUT = 0.19;
+const EVENT_BANNER_MAX_CUT = 0.4;
 function getEventPictureBorder(img) {
-  const event = img.parentElement.hasAttribute("data-picture-border") && getEvent(img.dataset.eventPicture);
+  const event = img.parentElement.hasAttribute("data-event-banner") && getEvent(img.dataset.eventPicture);
   if (!event || !krmlEventCopies || krmlEventCopies.get(event.imageLink) !== img.src) return "";
   return krmlEventBorders.get(event.imageLink) || "";
 }
@@ -1320,11 +1322,12 @@ function fitEventPicture(img) {
   if (!img.naturalWidth || !img.clientWidth || !img.clientHeight) return;
   const picture = img.naturalWidth / img.naturalHeight;
   const frame = img.clientWidth / img.clientHeight;
+  const banner = img.parentElement.hasAttribute("data-event-banner");
   const border = getEventPictureBorder(img);
-  const whole = !!border || 1 - Math.min(picture / frame, frame / picture) > EVENT_PICTURE_MAX_CUT;
+  const whole = !!border || 1 - Math.min(picture / frame, frame / picture) > (banner ? EVENT_BANNER_MAX_CUT : EVENT_PICTURE_MAX_CUT);
   img.style.objectFit = whole ? "contain" : "cover";
   img.style.objectPosition = whole ? "center" : "50% 10%";
-  img.parentElement.style.background = border || (whole ? "var(--color-fog)" : "");
+  img.parentElement.style.background = border || (whole ? (banner ? "var(--color-charcoal)" : "var(--color-fog)") : "");
   img.classList.toggle("event-img--whole", whole);
   img.classList.toggle("event-img--border", !!border);
 }
