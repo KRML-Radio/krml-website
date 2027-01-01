@@ -1216,6 +1216,7 @@ function loadEvents() {
 // ------------------------------------------------------------
 const KRML_EVENT_PICTURES_URL = "https://raw.githubusercontent.com/KRML-Radio/krml-website/events-backup/content/event-images.json";
 let krmlEventCopies = null;                 // link in the sheet -> address of its copy, once the list is in
+const krmlEventBorders = new Map();         // link in the sheet -> color of a plain border, for the banner on /go/
 let krmlEventPicturesAsked = false;
 const krmlEventPicturesFailed = new Set();  // addresses that didn't load on this page
 
@@ -1233,6 +1234,9 @@ function loadEventPictureList() {
       krmlEventCopies = new Map();
       Object.entries((list && list.images) || {}).forEach(([link, file]) => {
         if (/^[0-9a-f]{24}\.webp$/.test(file)) krmlEventCopies.set(link, new URL("event-images/" + file, listUrl).href);
+      });
+      Object.entries((list && list.borders) || {}).forEach(([link, color]) => {
+        if (/^#[0-9a-f]{6}$/.test(color)) krmlEventBorders.set(link, color);
       });
       document.querySelectorAll("img[data-event-picture]:not([src])").forEach(showEventPicture);
       window.dispatchEvent(new CustomEvent("krml:event-pictures"));
@@ -1266,16 +1270,25 @@ function showEventPicture(img) {
 // A picture fills its frame, and favors its upper part so heads stay in view. When that would cut off more than
 // about a fifth of it (square and tall pictures, mostly), the whole picture is shown on plain fog instead.
 // The frame keeps its size. Checked again when the frame changes, because the banner's shape does.
+// In a frame with data-picture-border (the banner on /go/), a picture with a plain border, such as a logo, is always
+// whole and the rest of the frame gets the color of that border. The nightly job finds it, so only the saved copy has one.
 const EVENT_PICTURE_MAX_CUT = 0.19;
+function getEventPictureBorder(img) {
+  const event = img.parentElement.hasAttribute("data-picture-border") && getEvent(img.dataset.eventPicture);
+  if (!event || !krmlEventCopies || krmlEventCopies.get(event.imageLink) !== img.src) return "";
+  return krmlEventBorders.get(event.imageLink) || "";
+}
 function fitEventPicture(img) {
   if (!img.naturalWidth || !img.clientWidth || !img.clientHeight) return;
   const picture = img.naturalWidth / img.naturalHeight;
   const frame = img.clientWidth / img.clientHeight;
-  const whole = 1 - Math.min(picture / frame, frame / picture) > EVENT_PICTURE_MAX_CUT;
+  const border = getEventPictureBorder(img);
+  const whole = !!border || 1 - Math.min(picture / frame, frame / picture) > EVENT_PICTURE_MAX_CUT;
   img.style.objectFit = whole ? "contain" : "cover";
   img.style.objectPosition = whole ? "center" : "50% 10%";
-  img.parentElement.style.background = whole ? "var(--color-fog)" : "";
+  img.parentElement.style.background = border || (whole ? "var(--color-fog)" : "");
   img.classList.toggle("event-img--whole", whole);
+  img.classList.toggle("event-img--border", !!border);
 }
 const krmlEventPictureFrames = typeof ResizeObserver !== "undefined"
   ? new ResizeObserver(entries => entries.forEach(e => fitEventPicture(e.target))) : null;

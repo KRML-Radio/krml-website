@@ -4,7 +4,8 @@
 Reads the events CSV that backup_events.py just checked, and for every upcoming
 Published or Cancelled event with "Image rights OK" ticked saves a small WebP copy
 of its "Image link" in DIR/event-images/, plus DIR/event-images.json, which matches
-each link in the sheet to its copy. data.js shows the copy.
+each link in the sheet to its copy. data.js shows the copy. A picture with a plain or
+see-through border (a logo, mostly) also gets its border color in that list.
 
 A picture already copied is not downloaded again. Copies no such event uses any more
 are deleted. A picture that can't be copied is skipped and listed in the summary; it
@@ -199,6 +200,34 @@ def small_copy(data):
         raise Skip("the file is damaged or isn't a real picture")
 
 
+def border_color(image):
+    """"#rrggbb" when the picture has a see-through or single-color border, otherwise None.
+
+    Looks at a thin strip along each side. Most of every strip must be plain, not all of it, because
+    the text of a logo often touches an edge. Behind a see-through border: white, or charcoal when the
+    logo itself is light."""
+    image = image.convert("RGBA")
+    w, h = image.size
+    strip = max(1, round(min(w, h) * 0.01))
+    sides = [list(image.crop(box).getdata()) for box in
+             ((0, 0, w, strip), (0, h - strip, w, h), (0, 0, strip, h), (w - strip, 0, w, h))]
+
+    def plain(test):
+        shares = [sum(map(test, side)) / len(side) for side in sides]
+        return min(shares) >= 0.5 and sum(shares) / 4 >= 0.8
+
+    if plain(lambda p: p[3] < 32):
+        small = image.copy()
+        small.thumbnail((200, 200))
+        solid = [(r * 299 + g * 587 + b * 114) / 1000 for r, g, b, a in small.getdata() if a > 200]
+        return "#1f1f1f" if solid and sum(solid) / len(solid) > 170 else "#ffffff"
+    pixels = [p for side in sides for p in side]
+    color = tuple(sorted(p[i] for p in pixels)[len(pixels) // 2] for i in range(3))
+    if plain(lambda p: p[3] > 223 and max(abs(p[i] - color[i]) for i in range(3)) <= 10):
+        return "#%02x%02x%02x" % color
+    return None
+
+
 # ---------- Events ----------
 
 def parse_time(value):
@@ -293,7 +322,17 @@ def update(text, folder, now):
         except Exception as exc:  # one bad picture never stops the others
             skipped.append((title, f"something went wrong ({type(exc).__name__})"))
 
-    write_file(list_path, (json.dumps({"images": images}, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode())
+    borders = {}
+    for link, name in images.items():
+        try:
+            with Image.open(os.path.join(pictures, name), formats=["WEBP"]) as copy:
+                color = border_color(copy)
+        except Exception:  # without it the picture is shown like any other
+            color = None
+        if color:
+            borders[link] = color
+
+    write_file(list_path, (json.dumps({"images": images, "borders": borders}, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode())
     deleted = 0
     for name in os.listdir(pictures):
         if name not in images.values():

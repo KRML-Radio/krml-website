@@ -16,6 +16,9 @@ share links open a page, not a picture. Pictures on other websites can disappear
 - Pages show the copy, otherwise the original link, otherwise the card as it is without a picture (`getEventPictureHTML` in `data.js`).
 - A picture fills its frame and favors its upper part, so heads stay in view. If that would cut off more than about a fifth of it, the whole
   picture is shown on the site's plain fog color. One rule in `data.js` for every card and the Events banner.
+- Logos are never cut in the Events banner. The nightly job looks at a thin strip along each side of every copy. When most of it is see-through or one
+  color, the list gets that color under `borders`. The banner then shows the whole picture and fills the rest of its frame with the same color. Behind a
+  see-through logo that is white, or charcoal when the logo is light. Until the copy exists, the rule above applies. The cards don't use this.
 - Links are treated as untrusted: https and public addresses only, on every redirect, with limits on time, file size and pixels,
   and only real JPG, PNG or WebP files.
 - The events are saved first. A picture that can't be copied is listed in the run summary, and never fails the run or opens an issue.

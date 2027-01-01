@@ -156,12 +156,18 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Tonight, Weekend (Friday to Sunday) and This Week show on the homepage and /go/ only when something is on in the next
   7 days, and start on the first one with events (`getFirstEventsFilter`). Otherwise the next three events show under
   "Coming up". An empty choice says so and shows the next three. Cancelled events are listed but don't count as on.
+- On /go/, "Coming up" looks like the "Events" row: Georgia, 20px bold, charcoal.
+- Featured event on /go/ (`renderFeatured`): from 900px the picture is on the left (60%, 3:2) and the dark text panel on the right, otherwise the picture is on
+  top. The picture grows with the text. Without a picture the text has the full width. Text order: "Cancelled" if it is, date and time (18px bold, light gold),
+  title (Georgia, 34px, 28px on phones), venue 18px, address or town 17px, summary (three lines at most), tags, buttons (16px, 48px tall), a line, calendar
+  links, "Listing from ...". RSVP is the gold button, otherwise "View full listing". "Share" opens the device's share menu or copies the link to the event.
 - Series becomes a tag (e.g. "Road to January 21").
 - Pictures (decision 0016): shown only if Image rights OK is TRUE. Image link is a direct https link or a Google Drive share link
   (`eventPictureAddress`). Cards use `getEventPictureHTML(event, withoutPicture)`, never `event.image` in an `<img>`: it shows the nightly copy,
   otherwise the original, otherwise the card without a picture. Cards don't wait for the list of copies. `getEventPicture(event)` is the address in use.
   `fitEventPicture` is the one rule for cropping: a picture fills its frame, favoring the upper part, unless that cuts off more than about a fifth.
-  Then the whole picture is shown on fog.
+  Then the whole picture is shown on fog. In the featured event (`data-picture-border`) a logo, or any picture with a plain or see-through border, is always
+  whole, and the rest of its frame gets the border's color. The nightly job finds that color (`borders` in the list), so it starts with the saved copy.
 - Homepage event cards (only there, /go/ and /stay/ have their own sizes), in this order: date and time 18px bold, title Georgia 26px bold,
   venue 17px, a thin line, then "Listing from ..." and "Add to calendar" at 16px in `--events-quiet` (`#3D3A37`) with their links on a second
   line (`twoLines` in `getEventSourceCredit` and `getAddToCalendarHTML`), then tags (12px) and RSVP (16px). 24px of space inside.
