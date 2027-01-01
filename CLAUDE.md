@@ -454,8 +454,8 @@ style, corner radius or shadows; or section order. No redesign, decoration, anim
 The owner approved these changes to this, now part of the locked theme: the single dark top bar with the player in it
 (decision 0013), and the live player as the homepage hero with one Shows & Schedule page (decision 0014).
 The owner also approved a third: the schedule on /listen/ has its own colors for the time of day (decision 0015): a light and a dark one
-for each part of the day, always with white text, and one for the time marker and today. They are the `--sky-...` variables on `.schedule-section`. Use them nowhere else.
-The "On now" label and the bar along its card are the light gold (`--color-gold-light`, `#E2C48A`) with `#0F2830` text, like "Today" in Week.
+for each part of the day, always with white text, and one for today. They are the `--sky-...` variables on `.schedule-section`. Use them nowhere else.
+The "On now" label, the "Now 1:45pm" marker between shows and their lines are the light gold (`--color-gold-light`, `#E2C48A`) with `#0F2830` text, like "Today" in Week.
 
 The homepage hero photo (`img/hero-mcway-falls.jpg`) and its position are set in one labeled place, "HERO PHOTO" in `index.html`. All hero text is
 white and gold is only for the play button and the volume knob. The owner chose to show the photo without any shade: don't add one.
