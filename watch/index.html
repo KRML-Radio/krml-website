@@ -105,7 +105,6 @@
       .page-header-inner{flex-direction:row;align-items:flex-end;justify-content:space-between}
     }
     .page-eyebrow{
-      font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
       color:var(--color-gold);margin-bottom:var(--space-2);
     }
     .page-title{
@@ -114,8 +113,7 @@
       line-height:1.1;letter-spacing:-.02em;
     }
     .page-desc{
-      font-size:.9375rem;color:rgba(245,243,239,.7);
-      line-height:1.65;max-width:520px;margin-top:var(--space-2);
+      margin-top:var(--space-2);
     }
     .page-header-stats{
       display:flex;gap:var(--space-4);flex-shrink:0;
@@ -756,6 +754,13 @@
     :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
     @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
     :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+    /* Title band text: the label above the headline and the line under it, the same size on every page. Each page keeps its own label color and spacing */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-eyebrow, .page-hero-eyebrow, .page-eyebrow, .shop-hero-eyebrow, .hero-eyebrow, .nl-eyebrow, .blog-hero-label, .post-kicker) { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-sub, .page-hero-sub, .page-desc, .shop-hero-sub, .hero-sub, .nl-hero-lede, .concierge-subtitle, .archive-desc, .post-meta), :is(.legal-hero, .blog-hero) p:not(.blog-hero-label) { max-width: 840px; font-size: 1.1875rem; line-height: 1.5; color: rgba(245,243,239,.88); text-wrap: balance; }
+    @media (min-width: 768px) {
+      :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-eyebrow, .page-hero-eyebrow, .page-eyebrow, .shop-hero-eyebrow, .hero-eyebrow, .nl-eyebrow, .blog-hero-label, .post-kicker) { font-size: 1.125rem; }
+      :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-sub, .page-hero-sub, .page-desc, .shop-hero-sub, .hero-sub, .nl-hero-lede, .concierge-subtitle, .archive-desc, .post-meta), :is(.legal-hero, .blog-hero) p:not(.blog-hero-label) { font-size: 1.375rem; }
+    }
 
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
@@ -778,7 +783,7 @@
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .featured-session, .sessions-section, .clips-section, .about-section, .membership-strip { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .featured-session, .sessions-section, .clips-section, .about-section, .membership-strip { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
-    /* min 12px */ :is(.page-eyebrow.page-eyebrow, .stat-label.stat-label, .video-session-label.video-session-label, .session-new-badge.session-new-badge, .session-related-label.session-related-label, .related-link-icon.related-link-icon, .session-card-new.session-card-new, .session-card-duration.session-card-duration, .session-card-show.session-card-show, .session-card-link.session-card-link, .clip-label.clip-label, .clip-duration.clip-duration, .membership-strip-label.membership-strip-label) { font-size: 0.75rem; }
+    /* min 12px */ :is(.stat-label.stat-label, .video-session-label.video-session-label, .session-new-badge.session-new-badge, .session-related-label.session-related-label, .related-link-icon.related-link-icon, .session-card-new.session-card-new, .session-card-duration.session-card-duration, .session-card-show.session-card-show, .session-card-link.session-card-link, .clip-label.clip-label, .clip-duration.clip-duration, .membership-strip-label.membership-strip-label) { font-size: 0.75rem; }
     /* contrast */ .about-form-input.about-form-input { border-color: rgba(245,243,239,.7); }
     .about-form-input.about-form-input:focus { border-color: var(--color-gold); outline: 2px solid var(--color-gold); outline-offset: 2px; }
     .sort-select:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }

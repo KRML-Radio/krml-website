@@ -163,9 +163,8 @@
        PAGE: CONTACT. The title section is the one on /listen/, the form is the one on /community/
     ============================================================ */
     .page-head { background: var(--color-charcoal); color: var(--color-sand); padding: var(--space-6) 0; }
-    .page-head-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-2); }
+    .page-head-eyebrow { color: var(--color-gold); margin-bottom: var(--space-2); }
     .page-head h1 { margin-bottom: var(--space-3); }
-    .page-head-sub { font-size: 1.0625rem; line-height: 1.65; color: rgba(245,243,239,.8); max-width: 560px; }
 
     .contact { padding: var(--space-6) 0; }
     @media (min-width: 768px) { .contact { padding: var(--space-7) 0; } }
@@ -320,6 +319,13 @@
     :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
     @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
     :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+    /* Title band text: the label above the headline and the line under it, the same size on every page. Each page keeps its own label color and spacing */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-eyebrow, .page-hero-eyebrow, .page-eyebrow, .shop-hero-eyebrow, .hero-eyebrow, .nl-eyebrow, .blog-hero-label, .post-kicker) { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-sub, .page-hero-sub, .page-desc, .shop-hero-sub, .hero-sub, .nl-hero-lede, .concierge-subtitle, .archive-desc, .post-meta), :is(.legal-hero, .blog-hero) p:not(.blog-hero-label) { max-width: 840px; font-size: 1.1875rem; line-height: 1.5; color: rgba(245,243,239,.88); text-wrap: balance; }
+    @media (min-width: 768px) {
+      :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-eyebrow, .page-hero-eyebrow, .page-eyebrow, .shop-hero-eyebrow, .hero-eyebrow, .nl-eyebrow, .blog-hero-label, .post-kicker) { font-size: 1.125rem; }
+      :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-sub, .page-hero-sub, .page-desc, .shop-hero-sub, .hero-sub, .nl-hero-lede, .concierge-subtitle, .archive-desc, .post-meta), :is(.legal-hero, .blog-hero) p:not(.blog-hero-label) { font-size: 1.375rem; }
+    }
 
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }

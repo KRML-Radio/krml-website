@@ -474,6 +474,9 @@ Photo source and license are recorded in README.md.
 - Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
 - Title band (the dark or photo band with the h1): 36px above its first line and below its last, 28px on phones, set in the SITE STANDARD
   block. The homepage and /grand-opener/ have their own. A new page's band class goes in that list, in every page.
+- Text in the title band, in the same block: the label above the headline is 18px bold capitals (15px on phones) and the line under it is 22px
+  (19px on phones), line height 1.5, `rgba(245,243,239,.88)`, 840px wide at most, with lines of even length (`text-wrap: balance`). A page sets only
+  the label's color and the spacing. /stay/ keeps solid sand for its line, to stay readable over the photo. A new page's class names go in those two lists, in every page.
 - Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
   weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`). On the homepage, Events and the shop are closer:
   56px each, 40px on phones. Membership and Bay Notes (on every page) have the same 56px and 40px.

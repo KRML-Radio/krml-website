@@ -57,10 +57,10 @@
     /* ── HERO ── */
     .partners-hero { background: var(--color-charcoal); color: var(--color-sand); padding: var(--space-7) var(--space-5) var(--space-6); }
     .hero-inner { max-width: 1200px; margin: 0 auto; }
-    .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-3); }
+    .hero-eyebrow { color: var(--color-gold); margin-bottom: var(--space-3); }
     .hero-inner h1 { font-family: Georgia, serif; font-size: clamp(36px, 6vw, 68px); font-weight: normal; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: var(--space-4); max-width: 640px; }
     .hero-inner h1 em { font-style: normal; color: var(--color-gold); }
-    .hero-sub { font-size: 16px; line-height: 1.65; opacity: 0.65; max-width: 500px; margin-bottom: var(--space-5); }
+    .hero-sub { margin-bottom: var(--space-5); }
     .hero-stats { display: flex; gap: var(--space-6); flex-wrap: wrap; }
     .hero-stat { }
     .stat-num { font-family: Georgia, serif; font-size: 40px; font-weight: normal; color: var(--color-gold); letter-spacing: -0.02em; line-height: 1; }
@@ -412,6 +412,13 @@
     :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
     @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
     :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+    /* Title band text: the label above the headline and the line under it, the same size on every page. Each page keeps its own label color and spacing */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-eyebrow, .page-hero-eyebrow, .page-eyebrow, .shop-hero-eyebrow, .hero-eyebrow, .nl-eyebrow, .blog-hero-label, .post-kicker) { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-sub, .page-hero-sub, .page-desc, .shop-hero-sub, .hero-sub, .nl-hero-lede, .concierge-subtitle, .archive-desc, .post-meta), :is(.legal-hero, .blog-hero) p:not(.blog-hero-label) { max-width: 840px; font-size: 1.1875rem; line-height: 1.5; color: rgba(245,243,239,.88); text-wrap: balance; }
+    @media (min-width: 768px) {
+      :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-eyebrow, .page-hero-eyebrow, .page-eyebrow, .shop-hero-eyebrow, .hero-eyebrow, .nl-eyebrow, .blog-hero-label, .post-kicker) { font-size: 1.125rem; }
+      :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-sub, .page-hero-sub, .page-desc, .shop-hero-sub, .hero-sub, .nl-hero-lede, .concierge-subtitle, .archive-desc, .post-meta), :is(.legal-hero, .blog-hero) p:not(.blog-hero-label) { font-size: 1.375rem; }
+    }
 
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
@@ -442,7 +449,7 @@
     .audience-section, .partner-types, .current-partners, .partner-cta { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .audience-section, .partner-types, .current-partners, .partner-cta { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     .cta-inner > * { min-width: 0; } .cta-detail { overflow-wrap: anywhere; }
-    /* min 12px */ :is(.hero-eyebrow.hero-eyebrow, .spotlight-kicker-label.spotlight-kicker-label, .spotlight-kicker-week.spotlight-kicker-week, .spotlight-meta-label.spotlight-meta-label, .section-eyebrow.section-eyebrow, .partner-category.partner-category, .partner-perk.partner-perk, .partner-link.partner-link, .cf-group.cf-group > label) { font-size: 0.75rem; }
+    /* min 12px */ :is(.spotlight-kicker-label.spotlight-kicker-label, .spotlight-kicker-week.spotlight-kicker-week, .spotlight-meta-label.spotlight-meta-label, .section-eyebrow.section-eyebrow, .partner-category.partner-category, .partner-perk.partner-perk, .partner-link.partner-link, .cf-group.cf-group > label) { font-size: 0.75rem; }
     /* contrast */ :is(.section-eyebrow.section-eyebrow, .section-header.section-header > p, .type-desc.type-desc, .partner-desc.partner-desc) { color: var(--color-text-muted, #6B6560); opacity: 1; }
     /* contrast */ :is(.spotlight-kicker-week.spotlight-kicker-week, .spotlight-meta-label.spotlight-meta-label) { color: rgba(245,243,239,0.85); opacity: 1; }
     /* contrast */ .cf-group :is(input, select, textarea) { border-color: rgba(245,243,239,.7); }
