@@ -88,7 +88,7 @@ Sections (in order):
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
-7. **MembershipCards** — Three tiers, emotional framing first. 17px text, 15px from 768 to 1023px so three cards fit. Prices, quotes and buttons line up (subgrid)
+7. **MembershipCards** — Three tiers, emotional framing first. 17px text, 15px from 768 to 1023px so three cards fit. Prices, quotes and buttons line up (subgrid). "Become a member" under them is the largest button: 20px, 64px tall, full width on phones
 8. **Bay Notes signup** (`#newsletter`) — the Kit form, the same section as on every page
 9. **Footer**
 
