@@ -172,6 +172,11 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   venue 17px, a thin line, then "Listing from ..." and "Add to calendar" at 16px in `--events-quiet` (`#3D3A37`) with their links on a second
   line (`twoLines` in `getEventSourceCredit` and `getAddToCalendarHTML`), then tags (12px) and RSVP (16px). 24px of space inside.
   The line is at the same height across a row (subgrid). A card with nothing under the line doesn't show it. "Coming up" is Georgia 20px bold.
+- Venues on /go/ come from `venues` in `data.js`, and their shows from the events, whatever the filters say. Cancelled shows are left out. `findListedVenue`
+  matches the name ("The Rio Theatre" is the Rio Theatre). First view (`renderVenues`): the venue with the soonest show, its next three shows beside it, and
+  the next three venues as cards. The button opens one row per venue, and "Show fewer" goes back. Without any shows the list is there from the start.
+  `photo.position` moves a photo, `color` shows when there is none (the schedule's dark colors, allowed here by the owner). Photos: `scripts/venue_photos.py`,
+  credits in README.md. `venuesSectionOnly` keeps a venue from changing the event cards. No text under 16px here, buttons are 48px tall.
 - Source credit ("Listing from …") only for Good Times, Santa Cruz Works and Partner venue rows.
 - Only http/https links are used; every value is rendered as plain text.
 - Past events (end, or start if no end; all-day events after their day) are hidden.
@@ -408,6 +413,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 - `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `drawer_membership_click`
+- `venue_show_click` · `venue_website_click` · `venues_show_all` · `venues_show_fewer` · `venue_shows_toggle`
 - `not_found_listen_click` · `vibe_listen_click`
 - `contact_form_submit` · `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
@@ -460,7 +466,7 @@ style, corner radius or shadows; or section order. No redesign, decoration, anim
 The owner approved these changes to this, now part of the locked theme: the single dark top bar with the player in it
 (decision 0013), and the live player as the homepage hero with one Shows & Schedule page (decision 0014).
 The owner also approved a third: the schedule on /listen/ has its own colors for the time of day (decision 0015): a light and a dark one
-for each part of the day, always with white text, and one for today. They are the `--sky-...` variables on `.schedule-section`. Use them nowhere else.
+for each part of the day, always with white text, and one for today. They are the `--sky-...` variables on `.schedule-section`. Use them nowhere else, except as plain colors for venues without a photo on /go/.
 The "On now" label, the "Now 1:45pm" marker between shows and their lines are the light gold (`--color-gold-light`, `#E2C48A`) with `#0F2830` text, like "Today" in Week.
 
 The homepage hero photo (`img/hero-mcway-falls.jpg`) and its position are set in one labeled place, "HERO PHOTO" in `index.html`. All hero text is

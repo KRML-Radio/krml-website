@@ -64,6 +64,17 @@ then open http://localhost:8000. Any static file server works; pages use root pa
 | `img/hero-mcway-falls.jpg` | Homepage hero | McWay Falls, Big Sur, California | Piotr Musiol | https://unsplash.com/photos/PWDAU3wIUco | [Unsplash License](https://unsplash.com/license): free for commercial use, no credit required |
 | `img/shop-bixby-bridge.jpg` | Homepage shop card | Bixby Creek Bridge in fog, Big Sur, California | Jules Marvin Eguilos | https://unsplash.com/photos/MqewsYcUUQQ | [Unsplash License](https://unsplash.com/license): free for commercial use, no credit required |
 
+Venue photos on the Events page (used with permission, arranged by KRML). Fill in a credit line when there is one:
+
+| Photo | Venue | Credit line | Use |
+|---|---|---|---|
+| `img/venues/golden-state-theatre-1600.webp`, `-800.webp` | Golden State Theatre, Monterey | [credit line] | Used with permission. The band name on the screen is hidden |
+| `img/venues/kuumbwa-jazz-center-1600.webp`, `-800.webp` | Kuumbwa Jazz Center, Santa Cruz | [credit line] | Used with permission |
+| `img/venues/rio-theatre-1600.webp`, `-800.webp` | Rio Theatre, Santa Cruz | [credit line] | Used with permission |
+| `img/venues/sunset-center-1600.webp`, `-800.webp` | Sunset Center, Carmel-by-the-Sea | [credit line] | Used with permission |
+
+The originals are not in this repo. `scripts/venue_photos.py` crops them and makes both sizes. `photo.position` in `venues` (`data.js`) moves a photo inside its frames.
+
 To swap the hero photo, change the lines under "HERO PHOTO" in the CSS of `index.html` (path and position), then check the text contrast again.
 
 ## Checks and merging

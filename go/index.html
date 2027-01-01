@@ -281,42 +281,82 @@
        VENUES
     ============================================================ */
     .venues-section{background:var(--color-surface)}
-    .venues-grid{display:grid;gap:var(--space-3)}
-    @media(min-width:640px){.venues-grid{grid-template-columns:1fr 1fr}}
-    @media(min-width:1024px){.venues-grid{grid-template-columns:repeat(4,1fr)}}
+    .venues-section ul{list-style:none}
+    .venues-section .venue-btn.btn:not(.btn--sm){min-height:48px;padding:10px 20px;font-size:1rem;justify-content:center;text-align:center}
+    .venues-section .venue-btn:focus-visible{outline:2px solid var(--color-ocean);outline-offset:3px}
+    .venue-btn--line{border:1.5px solid var(--color-charcoal);color:var(--color-charcoal)}
+    .venue-btn--line:hover,.venue-btn--dark{background:var(--color-charcoal);color:var(--color-sand)}
+    .venue-btn--dark:hover{background:var(--color-ocean)}
+    .venue-photo{position:relative;overflow:hidden;color:var(--color-sand)} /* its background is the venue's color */
+    .venue-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .venue-photo > div{position:relative;z-index:1}
+    .venue-when{font-weight:700;line-height:1.4}
+    .venue-show{font-family:var(--font-serif);font-weight:700;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
 
-    .venue-card{
-      background:var(--color-sand);border:1px solid var(--color-border);
-      border-radius:var(--radius-md);overflow:hidden;cursor:pointer;
-      transition:border-color var(--transition),box-shadow var(--transition);
+    /* First view: the venue with the soonest show, and its next shows beside it from 900px */
+    .venue-featured{border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);background:var(--color-sand);border:1px solid var(--color-border)}
+    .venue-featured-main{min-height:440px;display:flex;align-items:flex-end}
+    /* The shade is as tall as the text, so it covers a long title too. Above the text it fades out */
+    .has-photo .venue-featured-text{background:linear-gradient(to top,rgba(10,14,18,.84) 0%,rgba(10,14,18,.7) calc(100% - 130px),rgba(10,14,18,0) 100%)}
+    .venue-featured-text{width:100%;padding:150px 24px 26px}
+    .venue-featured-text > *{max-width:520px}
+    .venue-featured-text .venue-town{font-size:1.125rem;line-height:1.4}
+    .venue-featured-text h3{font-family:var(--font-serif);font-size:2rem;font-weight:700;line-height:1.1;margin:2px 0 14px}
+    .venue-featured-text .venue-when{font-size:1.125rem;color:var(--color-gold-light)}
+    .venue-featured-text .venue-show{font-size:1.5rem;margin:4px 0 20px}
+    .venue-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+    .venues-section .venue-featured-text .venue-btn:focus-visible{outline-color:var(--color-gold-light)}
+    .venue-featured-text .btn--outline-light{border-color:rgba(245,243,239,.6)}
+    .venue-soon{padding:26px 24px;display:flex;flex-direction:column;justify-content:center}
+    .venue-soon h4{font-family:var(--font-serif);font-size:1.25rem;font-weight:700;margin-bottom:var(--space-2)}
+    .venue-soon li{padding:14px 0;border-top:1px solid var(--color-border)}
+    .venue-soon li:last-child{padding-bottom:0}
+    .venue-soon .venue-show,.venue-dates .venue-show{font-size:1.125rem}
+    .venue-link{display:inline-flex;align-items:center;min-height:44px;color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+    .venue-cards{display:grid;gap:var(--space-3);margin-top:var(--space-3)}
+    .venue-card{display:flex;flex-direction:column;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-sand);border:1px solid var(--color-border)}
+    .venue-card .venue-photo{min-height:180px;display:flex;align-items:flex-end}
+    .venue-card .venue-photo > div{width:100%;padding:60px 20px 16px}
+    .venue-card .has-photo > div{background:linear-gradient(to top,rgba(10,14,18,.85) 0%,rgba(10,14,18,.66) calc(100% - 60px),rgba(10,14,18,0) 100%)}
+    .venue-card h3{font-family:var(--font-serif);font-size:1.375rem;font-weight:700;line-height:1.2}
+    .venue-card-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px}
+    .venue-card-body .venue-show{font-size:1.25rem;margin:4px 0 16px}
+    .venue-card-body .venue-btn{margin-top:auto}
+
+    /* Every venue, one row each. The columns have fixed shares, so they line up from row to row */
+    .venue-rows{border-top:1px solid var(--color-border)}
+    .venue-rows:focus{outline:none}
+    .venue-row{padding:20px 0;border-bottom:1px solid var(--color-border)}
+    .venue-row-main{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px 16px;align-items:center}
+    .venue-row .venue-photo{width:72px;height:72px;border-radius:var(--radius-md)}
+    .venue-row h3{font-family:var(--font-serif);font-size:1.25rem;font-weight:700;line-height:1.2}
+    .venue-row .venue-town,.venue-none{color:var(--color-text-muted)}
+    .venue-row-next,.venue-row-main > .venue-btn{grid-column:1 / -1}
+    .venue-row-next .venue-show{font-size:1.125rem}
+    .venue-dates{margin-top:16px;padding:0 20px;border-radius:var(--radius-md);background:var(--color-sand);border:1px solid var(--color-border)}
+    .venue-dates li{padding:10px 0}
+    .venue-dates li + li{border-top:1px solid var(--color-border)}
+    .venues-more{margin-top:var(--space-4);text-align:center}
+    @media(max-width:767px){.venues-more .venue-btn{width:100%}}
+    @media(min-width:768px){
+      .venue-featured-main.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(10,14,18,.62) 0%,rgba(10,14,18,.42) 55%,rgba(10,14,18,0) 95%)}
+      .has-photo .venue-featured-text{background:linear-gradient(to top,rgba(10,14,18,.7) 0%,rgba(10,14,18,.5) calc(100% - 150px),rgba(10,14,18,0) 100%)}
+      .venue-featured-text{padding:150px 40px 36px}
+      .venue-featured-text h3{font-size:2.5rem}
+      .venue-featured-text .venue-show{font-size:1.75rem}
+      .venue-soon{padding:36px 40px}
+      .venue-cards--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .venue-cards--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .venue-cards--1 .venue-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .venue-cards--1 .venue-card-body{justify-content:center;padding:24px 40px}
+      .venue-cards--1 .venue-card-body .venue-btn{margin-top:0}
+      .venue-row-main{grid-template-columns:72px minmax(0,2fr) minmax(0,3fr) 184px;gap:24px}
+      .venue-row-next,.venue-row-main > .venue-btn{grid-column:auto}
+      .venue-dates{margin-left:96px}
+      .venue-dates li{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:24px;align-items:center}
     }
-    .venue-card:hover{border-color:var(--color-ocean);box-shadow:0 4px 16px rgba(47,93,98,.1)}
-    .venue-card-image{
-      aspect-ratio:16/9;position:relative;overflow:hidden;
-      display:flex;align-items:center;justify-content:center;
-    }
-    .venue-card-image--sunset{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%)}
-    .venue-card-image--miller{background:linear-gradient(135deg,#1a2f1a 0%,#2a4a2a 100%)}
-    .venue-card-image--golden{background:linear-gradient(135deg,#2f2418 0%,#5a3a20 100%)}
-    .venue-card-image--cannery{background:linear-gradient(135deg,#1a2028 0%,#2a3a5a 100%)}
-    .venue-image-name{
-      font-family:var(--font-serif);font-size:.75rem;letter-spacing:.08em;
-      color:rgba(245,243,239,.7);text-align:center;padding:var(--space-3);
-    }
-    .venue-partner-badge{
-      position:absolute;top:var(--space-2);right:var(--space-2);
-      font-size:.5625rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-      background:rgba(201,166,107,.2);color:var(--color-gold);
-      border:1px solid rgba(201,166,107,.3);padding:2px 7px;border-radius:999px;
-    }
-    .venue-card-body{padding:var(--space-3)}
-    .venue-card-city{font-size:.75rem;color:var(--color-text-muted);margin-bottom:3px}
-    .venue-card-name{font-family:var(--font-serif);font-size:1rem;margin-bottom:4px}
-    .venue-card-desc{font-size:.8125rem;color:var(--color-text-muted);line-height:1.55;margin-bottom:var(--space-3)}
-    .venue-card-footer{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
-    .venue-event-count{font-size:.75rem;color:var(--color-ocean);font-weight:600}
-    .venue-website{font-size:.75rem;color:var(--color-text-muted)}
-    .venue-website:hover{color:var(--color-charcoal)}
+    @media(min-width:900px){.venue-featured--two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 
     /* ============================================================
        CALENDAR VIEW (list mode)
@@ -718,8 +758,6 @@
     .section--quiet .section-header, .section--quiet .empty-state-title { margin-bottom: 0; }
     .section--quiet .empty-state { padding-bottom: 0; }
     .filter-group { max-width: 100%; overflow-x: auto; }
-    /* min 12px */ :is(.venue-partner-badge.venue-partner-badge) { font-size: 0.75rem; }
-    /* contrast */ :is(.venue-partner-badge.venue-partner-badge) { color: rgba(245,243,239,0.85); opacity: 1; }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -870,13 +908,15 @@
   </section>
 
   <!-- VENUES -->
-  <section class="section venues-section" aria-labelledby="venues-title">
+  <section class="section venues-section" id="venues" aria-labelledby="venues-title">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header events-header">
         <h2 class="section-title" id="venues-title">Venues</h2>
-        <span style="font-size:.8125rem;color:var(--color-text-muted)">The places worth going</span>
+        <p class="events-more"><span class="events-more-dot" aria-hidden="true">·</span>Stages around the bay, and who's on them next.</p>
       </div>
-      <div class="venues-grid" id="venuesGrid" role="list"></div>
+      <div id="venuesFirst"></div>
+      <ul class="venue-rows" id="venuesAll" role="list" tabindex="-1" aria-label="All venues" hidden></ul>
+      <p class="venues-more" id="venuesMore" hidden><button type="button" class="btn venue-btn venue-btn--dark" id="venuesToggle" aria-expanded="false" aria-controls="venuesAll" onclick="toggleVenues()"></button></p>
     </div>
   </section>
 
@@ -1228,37 +1268,128 @@
     // ============================================================
     // RENDER VENUES
     // ============================================================
-    function renderVenues() {
-      const grid = document.getElementById("venuesGrid");
-      const imageClass = {
-        "sunset-center":"sunset","henry-miller-library":"miller",
-        "golden-bough-playhouse":"golden","cannery-row-bandstand":"cannery"
-      };
+    // Each venue with its upcoming published shows, whatever is chosen in the filters. Soonest first, venues without shows last
+    function getVenuesWithShows() {
+      const shows = getUpcomingEvents(NOW).filter(e => !e.cancelled);
+      const time = v => v.shows.length ? new Date(v.shows[0].startDateTime).getTime() : Infinity;
+      return KRML_DATA.venues
+        .map(venue => ({ venue, shows: shows.filter(e => findListedVenue(e) === venue) }))
+        .sort((a, b) => time(a) === time(b) ? 0 : time(a) - time(b));
+    }
 
-      grid.innerHTML = KRML_DATA.venues.map(venue => {
-        const eventCount = getUpcomingEvents(NOW).filter(e => e.venueId === venue.id).length;
-        const cls = imageClass[venue.id] || "sunset";
-        return `
-          <div class="venue-card" role="listitem"
-               onclick="krmlTrack('venue_card_click',{id:'${venue.id}'})">
-            <div class="venue-card-image venue-card-image--${cls}">
-              <div class="venue-image-name">${venue.name}</div>
-              ${venue.partnerFlag ? '<div class="venue-partner-badge">KRML Partner</div>' : ""}
-            </div>
-            <div class="venue-card-body">
-              <div class="venue-card-city">${venue.city}</div>
-              <div class="venue-card-name">${venue.name}</div>
-              <div class="venue-card-desc">${venue.description}</div>
-              <div class="venue-card-footer">
-                <span class="venue-event-count">${eventCount} upcoming event${eventCount !== 1 ? "s" : ""}</span>
-                ${venue.website
-                  ? `<a href="${venue.website}" class="venue-website" target="_blank" rel="noopener"
-                       onclick="krmlTrack('venue_website_click',{id:'${venue.id}'})">Website →</a>`
-                  : ""}
-              </div>
-            </div>
-          </div>`;
-      }).join("");
+    // The photo over the venue's color. Without one, or if it doesn't load, only the color shows
+    function venuePhotoHTML(venue, className, sizes, inside = "") {
+      const src = width => `/img/venues/${venue.photo.file}-${width}.webp`;
+      return `<div class="venue-photo ${className}${venue.photo ? " has-photo" : ""}" style="background:${venue.color}">
+        ${venue.photo ? `<img src="${src(800)}" srcset="${src(800)} 800w, ${src(1600)} 1600w" sizes="${sizes}" alt="" loading="lazy" decoding="async"
+          style="object-position:${venue.photo.position}" onerror="this.parentElement.classList.remove('has-photo');this.remove()">` : ""}${inside}</div>`;
+    }
+
+    // "View show" opens the event's listing. An event without one is shown in the calendar below
+    function showLinkHTML(event, className) {
+      const url = (event.source && event.source.url) || event.ticketUrl;
+      const more = `<span class="sr-only">: ${escapeHTML(event.name)}${url ? ", opens in a new tab" : ""}</span>`;
+      return url
+        ? `<a class="${className}" href="${escapeHTML(url)}" target="_blank" rel="noopener" onclick="krmlTrack('venue_show_click',{id:'${event.id}'})">View show${more}</a>`
+        : `<a class="${className}" href="#event-${event.id}" onclick="event.preventDefault(); krmlTrack('venue_show_click',{id:'${event.id}'}); showAllEvents(); showEventInList('${event.id}')">View show${more}</a>`;
+    }
+    const showTextHTML = (event, label = "") =>
+      `<p class="venue-when">${label}${formatEventWhen(event)}</p><p class="venue-show">${escapeHTML(event.name)}</p>`;
+
+    function renderVenues() {
+      const all = getVenuesWithShows();
+      const on = all.filter(v => v.shows.length);
+      const first = document.getElementById("venuesFirst");
+      const rows = document.getElementById("venuesAll");
+
+      if (on.length) {
+        const { venue, shows } = on[0];
+        const soon = shows.slice(1, 4);
+        const cards = on.slice(1, 4);
+        first.innerHTML = `
+          <div class="venue-featured${soon.length ? " venue-featured--two" : ""}">
+            ${venuePhotoHTML(venue, "venue-featured-main", soon.length ? "(min-width: 1200px) 691px, (min-width: 900px) 60vw, 100vw" : "(min-width: 1200px) 1152px, 100vw", `
+              <div class="venue-featured-text">
+                <p class="venue-town">${venue.city}</p>
+                <h3>${venue.name}</h3>
+                ${showTextHTML(shows[0], "Next show: ")}
+                <div class="venue-actions">
+                  ${showLinkHTML(shows[0], "btn btn--gold venue-btn")}
+                  ${soon.length ? `<button type="button" class="btn btn--outline-light venue-btn" onclick="openVenueShows('${venue.id}')">All ${shows.length} shows<span class="sr-only"> at ${venue.name}</span></button>` : ""}
+                </div>
+              </div>`)}
+            ${soon.length ? `
+              <div class="venue-soon">
+                <h4>Also here soon</h4>
+                <ul role="list">${soon.map(e => `<li>${showTextHTML(e)}${showLinkHTML(e, "venue-link")}</li>`).join("")}</ul>
+              </div>` : ""}
+          </div>
+          ${cards.length ? `<ul class="venue-cards venue-cards--${cards.length}" role="list">${cards.map(v => `
+            <li class="venue-card">
+              ${venuePhotoHTML(v.venue, "", "(min-width: 768px) 33vw, 100vw", `<div><h3>${v.venue.name}</h3><p>${v.venue.city}</p></div>`)}
+              <div class="venue-card-body">${showTextHTML(v.shows[0])}${showLinkHTML(v.shows[0], "btn venue-btn venue-btn--line")}</div>
+            </li>`).join("")}</ul>` : ""}`;
+      }
+
+      rows.innerHTML = all.map(({ venue, shows }) => `
+        <li class="venue-row">
+          <div class="venue-row-main">
+            ${venuePhotoHTML(venue, "", "110px")}
+            <div><h3>${venue.name}</h3><p class="venue-town">${venue.city}</p></div>
+            <div class="venue-row-next">${shows.length ? showTextHTML(shows[0]) : `<p class="venue-none">No shows listed right now</p>`}</div>
+            ${shows.length > 1
+              ? `<button type="button" class="btn venue-btn venue-btn--line" id="venue-toggle-${venue.id}" aria-expanded="false" aria-controls="venue-dates-${venue.id}"
+                   onclick="toggleVenueShows('${venue.id}')"><span>See all ${shows.length} shows</span><span class="sr-only"> at ${venue.name}</span></button>`
+              : shows.length ? showLinkHTML(shows[0], "btn venue-btn venue-btn--line")
+              : venue.website ? `<a class="btn venue-btn venue-btn--line" href="${venue.website}" target="_blank" rel="noopener"
+                   onclick="krmlTrack('venue_website_click',{id:'${venue.id}'})">Website<span class="sr-only"> of ${venue.name}, opens in a new tab</span></a>` : ""}
+          </div>
+          ${shows.length > 1 ? `<ul class="venue-dates" id="venue-dates-${venue.id}" role="list" data-shows="${shows.length}" hidden>${shows.map(e =>
+            `<li>${showTextHTML(e)}${showLinkHTML(e, "venue-link")}</li>`).join("")}</ul>` : ""}
+        </li>`).join("");
+
+      document.getElementById("venuesMore").hidden = !on.length; // nothing to go back to
+      showVenuesView(!on.length);
+    }
+
+    function showVenuesView(all) {
+      document.getElementById("venuesFirst").hidden = all;
+      document.getElementById("venuesAll").hidden = !all;
+      const button = document.getElementById("venuesToggle");
+      button.setAttribute("aria-expanded", all);
+      button.textContent = all ? "Show fewer" : `See all ${KRML_DATA.venues.length} venues`;
+    }
+
+    // Opening goes to the top of the list. Closing keeps the button where it is on the screen
+    function toggleVenues() {
+      const button = document.getElementById("venuesToggle");
+      const open = button.getAttribute("aria-expanded") !== "true";
+      const before = button.getBoundingClientRect().top;
+      showVenuesView(open);
+      if (open) {
+        document.getElementById("venuesAll").focus({ preventScroll: true });
+        scrollToSection("venues");
+      } else {
+        window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
+      }
+      krmlTrack(open ? "venues_show_all" : "venues_show_fewer");
+    }
+
+    function toggleVenueShows(id, open = document.getElementById("venue-dates-" + id).hidden) {
+      const dates = document.getElementById("venue-dates-" + id);
+      const button = document.getElementById("venue-toggle-" + id);
+      dates.hidden = !open;
+      button.setAttribute("aria-expanded", open);
+      button.firstElementChild.textContent = open ? "Hide shows" : `See all ${dates.dataset.shows} shows`;
+      krmlTrack("venue_shows_toggle", { id, open });
+    }
+
+    // From the first view: the full list, with this venue's dates open
+    function openVenueShows(id) {
+      showVenuesView(true);
+      toggleVenueShows(id, true);
+      document.getElementById("venue-toggle-" + id).focus({ preventScroll: true });
+      scrollToSection("venues"); // this venue has the soonest show, so it is the first row
     }
 
     // ============================================================
@@ -1489,7 +1620,6 @@
         timeZone: KRML_TZ, weekday:"long", month:"long", day:"numeric", year:"numeric"
       });
 
-      renderVenues();
       // Events come from the Content-Sheet feed; render once it has loaded (or failed)
       // The saved copies of the pictures are in, or a picture didn't load: same address here as on the cards
       window.addEventListener("krml:event-pictures", () => { renderEventJsonLd(); fitFeatured(); });

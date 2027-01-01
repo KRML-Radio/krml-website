@@ -334,6 +334,9 @@ const KRML_DATA = {
     }
   ],
 
+  // The Venues section on /go/. photo.position is the one place to move a photo in its frames: "0% 0%" is its top left,
+  // "100% 100%" its bottom right. The files are img/venues/<file>-1600.webp and -800.webp (scripts/venue_photos.py).
+  // color shows when there is no photo. venuesSectionOnly: event cards keep the venue's name as the sheet has it.
   venues: [
     {
       id: "sunset-center",
@@ -342,10 +345,9 @@ const KRML_DATA = {
       city: "Carmel-by-the-Sea",
       geo: { lat: 36.5552, lng: -121.9233 },
       description: "The peninsula's premier venue. 718 seats, world-class acoustics, Carmel's cultural anchor.",
-      image: null,
       website: "https://sunsetcenter.org",
-      eventIds: [],
-      partnerFlag: true
+      color: "#2B3349",
+      photo: { file: "sunset-center", position: "88% 45%" }
     },
     {
       id: "henry-miller-library",
@@ -354,10 +356,9 @@ const KRML_DATA = {
       city: "Big Sur",
       geo: { lat: 36.2318, lng: -121.7764 },
       description: "A bookstore, art space, and outdoor stage in the redwoods south of Carmel. Where KRML and Big Sur meet.",
-      image: null,
       website: "https://henrymiller.org",
-      eventIds: [],
-      partnerFlag: true
+      otherNames: ["Henry Miller Library"],
+      color: "#1A5A52"
     },
     {
       id: "golden-bough-playhouse",
@@ -366,10 +367,9 @@ const KRML_DATA = {
       city: "Carmel-by-the-Sea",
       geo: { lat: 36.5540, lng: -121.9219 },
       description: "Historic theater turned versatile performance space. The neighborhood feeling of a real music room.",
-      image: null,
       website: "https://pacificreptheatre.org",
-      eventIds: [],
-      partnerFlag: false
+      otherNames: ["Golden Bough"],
+      color: "#503F36"
     },
     {
       id: "cannery-row-bandstand",
@@ -378,10 +378,39 @@ const KRML_DATA = {
       city: "Monterey",
       geo: { lat: 36.6177, lng: -121.8997 },
       description: "Outdoor stage on the Row. Free shows, fog optional.",
-      image: null,
       website: null,
-      eventIds: [],
-      partnerFlag: false
+      color: "#173A58"
+    },
+    {
+      id: "golden-state-theatre",
+      name: "Golden State Theatre",
+      slug: "golden-state-theatre",
+      city: "Monterey",
+      website: "https://www.goldenstatetheatre.com",
+      venuesSectionOnly: true,
+      color: "#173A58",
+      photo: { file: "golden-state-theatre", position: "60% 45%" }
+    },
+    {
+      id: "kuumbwa-jazz-center",
+      name: "Kuumbwa Jazz Center",
+      slug: "kuumbwa-jazz-center",
+      city: "Santa Cruz",
+      website: "https://www.kuumbwajazz.org",
+      venuesSectionOnly: true,
+      otherNames: ["Kuumbwa Jazz", "Kuumbwa"],
+      color: "#1A5A52",
+      photo: { file: "kuumbwa-jazz-center", position: "100% 8%" }
+    },
+    {
+      id: "rio-theatre",
+      name: "Rio Theatre",
+      slug: "rio-theatre",
+      city: "Santa Cruz",
+      website: "https://www.riotheatre.com",
+      venuesSectionOnly: true,
+      color: "#503F36",
+      photo: { file: "rio-theatre", position: "40% 50%" }
     }
   ],
 
@@ -907,7 +936,7 @@ const EVENT_AUDIENCES = ["Public", "Members only", "Public with member early acc
 // Towns looked for in an event's venue and address, for the location list on /go/ (Carmel Valley before Carmel)
 const EVENT_PLACES = ["Carmel Valley", "Carmel", "Big Sur", "Pacific Grove", "Monterey", "Marina", "Seaside", "Salinas", "Santa Cruz",
   "Scotts Valley", "Capitola", "Aptos", "Felton", "Watsonville"];
-// The town of venues whose events often come without one. Only for that list: these aren't in the Venues section
+// The town of venues whose events often come without one. Only for that list: the Venues section has its own in KRML_DATA.venues
 const EVENT_VENUE_TOWNS = {
   "Cat & Cloud Training Lab & Roastery": "Santa Cruz",
   "Idea Fab Labs": "Santa Cruz",
@@ -927,6 +956,15 @@ function findEventTown(venueName, address, city) {
   });
   const venue = String(venueName || "").toLowerCase();
   return town || EVENT_VENUE_TOWNS[Object.keys(EVENT_VENUE_TOWNS).find(v => venue.includes(v.toLowerCase()))] || "";
+}
+
+// The venue from KRML_DATA.venues an event is at, or null. Small differences in the name are fine: "The Rio Theatre",
+// "Rio Theater" and "Rio Theatre, Santa Cruz" are all the Rio Theatre.
+function findListedVenue(event) {
+  const plain = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ")
+    .replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(at )?(the )?/, "").replace(/\btheatre\b/g, "theater");
+  const name = plain(event.venueName);
+  return KRML_DATA.venues.find(v => [v.name, ...(v.otherNames || [])].some(n => (name + " ").startsWith(plain(n) + " "))) || null;
 }
 
 // RFC 4180-style CSV parser: quoted fields, "" escapes, commas and line breaks inside quotes
@@ -1094,7 +1132,7 @@ function mapSheetRowToEvent(rec) {
   const venueName = get("venue");
   const address = get("address");
   const venue = venueName
-    ? KRML_DATA.venues.find(v => v.name.toLowerCase() === venueName.toLowerCase()) || null
+    ? KRML_DATA.venues.find(v => !v.venuesSectionOnly && v.name.toLowerCase() === venueName.toLowerCase()) || null
     : null;
   const place = findEventTown(venueName, address, venue ? venue.city : "");
 
