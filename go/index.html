@@ -111,6 +111,16 @@
     .page-hero-sub{font-size:1.0625rem;line-height:1.65;color:rgba(245,243,239,.8);max-width:560px}
     .page-hero-date{font-size:.9375rem;color:var(--color-gold);font-weight:500;margin:var(--space-3) 0}
     .page-hero .btn--outline-light:not(:hover){border-color:rgba(245,243,239,.5)}
+    /* The buttons and the location list, all one size */
+    .page-hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+    .page-hero-actions .btn{min-height:44px;max-width:100%;padding:8px 16px;font-size:.9375rem;justify-content:center}
+    @media(min-width:1024px){.page-hero-actions .btn{padding:8px 18px}}
+    .page-hero-actions .btn:focus-visible{outline:2px solid var(--color-gold-light);outline-offset:3px}
+    .page-hero-actions .btn.location-select{
+      padding-right:38px;font-family:var(--font-sans);cursor:pointer;appearance:none;-webkit-appearance:none;
+      background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F5F3EF' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+    }
+    .location-select option{background:var(--color-sand);color:var(--color-charcoal)} /* the open list */
 
     /* ============================================================
        FILTER BAR
@@ -131,18 +141,7 @@
     }
     .filter-btn.active{background:var(--color-charcoal);color:var(--color-sand);font-weight:600}
     .filter-btn:hover:not(.active){background:var(--color-border)}
-    .filter-divider{width:1px;height:24px;background:var(--color-border);flex-shrink:0}
-    .location-select{
-      font-size:.8125rem;font-family:var(--font-sans);
-      padding:7px 12px;border-radius:999px;border:1.5px solid var(--color-border);
-      background:var(--color-sand);color:var(--color-charcoal);
-      appearance:none;cursor:pointer;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6560' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat:no-repeat;background-position:right 10px center;
-      padding-right:28px;
-    }
-    .location-select:focus{outline:none;border-color:var(--color-ocean)}
-    :is(.filter-bar,.filter-group,.filter-divider,.page-hero .btn)[hidden]{display:none}
+    :is(.filter-bar,.page-hero .btn)[hidden]{display:none}
     .filter-btn:focus-visible{outline:2px solid var(--color-ocean);outline-offset:-2px}
     .events-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);padding-top:var(--space-4)}
     .events-note{font-size:.9375rem;color:var(--color-text-muted)}
@@ -818,15 +817,27 @@
       <h1 class="page-title page-hero-title">What's on around the bay.</h1>
       <p class="page-hero-sub">Concerts, gatherings and local happenings. Bring a layer, the fog has plans too.</p>
       <div class="page-hero-date" id="heroDate">&nbsp;</div>
-      <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+      <div class="page-hero-actions">
         <button type="button" class="btn btn--gold btn--sm" id="heroEventsBtn" onclick="scrollToSection('events')" hidden>Tonight's Events</button>
         <button type="button" class="btn btn--outline-light btn--sm" id="heroCalendarBtn" onclick="scrollToSection('calendar')" hidden>See the full calendar</button>
+        <select class="btn btn--outline-light btn--sm location-select" id="heroLocation" onchange="setLocationFilter(this.value)" aria-label="Filter by location" hidden>
+          <option value="all">All Locations</option>
+          <option value="monterey">Monterey</option>
+          <option value="carmel">Carmel</option>
+          <option value="big-sur">Big Sur</option>
+          <option value="pacific-grove">Pacific Grove</option>
+          <option value="marina">Marina</option>
+          <option value="carmel-valley">Carmel Valley</option>
+          <option value="santa-cruz">Santa Cruz</option>
+          <option value="seaside">Seaside</option>
+          <option value="salinas">Salinas</option>
+        </select>
         <a class="btn btn--outline-light btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform" target="_blank" rel="noopener" onclick="krmlTrack('event_submit_form_open',{from:'go_hero'})">Submit an event ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- FILTER BAR: shown when there are events; the dates only when something is on in the next 7 days (renderFilters) -->
+  <!-- FILTER BAR: the dates and the count, only when something is on in the next 7 days (renderFilters) -->
   <div class="filter-bar" id="filterBar" role="group" aria-label="Event filters" hidden>
     <div class="container">
       <div class="filter-bar-inner">
@@ -836,23 +847,13 @@
           <button type="button" class="filter-btn" aria-pressed="false" data-date="week" onclick="setDateFilter('week')">This Week</button>
           <button type="button" class="filter-btn" aria-pressed="false" data-date="all" onclick="setDateFilter('all')">All</button>
         </div>
-        <div class="filter-divider" aria-hidden="true"></div>
-        <select class="location-select" onchange="setLocationFilter(this.value)" aria-label="Filter by location">
-          <option value="all">All Locations</option>
-          <option value="monterey">Monterey</option>
-          <option value="carmel">Carmel</option>
-          <option value="big-sur">Big Sur</option>
-          <option value="pacific-grove">Pacific Grove</option>
-          <option value="marina">Marina</option>
-          <option value="carmel-valley">Carmel Valley</option>
-        </select>
         <span class="results-count" id="resultsCount"></span>
       </div>
     </div>
   </div>
 
   <!-- What the events below are, when they aren't the ones asked for -->
-  <div class="container">
+  <div class="container" id="eventsTop">
     <p class="events-label" id="eventsLabel" hidden>Coming up</p>
     <p class="events-note" id="eventsNote" role="status"></p>
   </div>
@@ -1052,15 +1053,14 @@
     function renderFilters(view) {
       const upcoming = getUpcomingEvents(NOW);
       const first = getFirstEventsFilter(NOW);
-      document.getElementById("filterBar").hidden = !upcoming.length;
-      document.getElementById("dateFilters").hidden = document.querySelector(".filter-divider").hidden = !first;
+      document.getElementById("filterBar").hidden = !first;
       document.querySelectorAll("[data-date]").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("active", b.dataset.date === dateFilter)));
       document.getElementById("resultsCount").textContent = view.asked ? view.events.length + " event" + (view.events.length !== 1 ? "s" : "") : "";
       document.getElementById("eventsLabel").hidden = !!view.asked || !!view.note || !upcoming.length;
       document.getElementById("eventsNote").textContent = view.note;
       document.getElementById("eventsSubtitle").textContent = view.asked ? subtitleFor(dateFilter) : "";
       const heroBtn = document.getElementById("heroEventsBtn");
-      heroBtn.hidden = document.getElementById("heroCalendarBtn").hidden = !upcoming.length;
+      heroBtn.hidden = document.getElementById("heroCalendarBtn").hidden = document.getElementById("heroLocation").hidden = !upcoming.length;
       heroBtn.textContent = first === "tonight" ? "Tonight's Events" : "See what's coming up";
     }
 
@@ -1073,6 +1073,7 @@
     function setLocationFilter(val) {
       locationFilter = val;
       renderAll();
+      scrollToSection("eventsTop"); // the list is in the title band. The keyboard focus stays on it
       krmlTrack("go_location_filter", { location: val });
     }
 
@@ -1447,7 +1448,8 @@
       if (!section) return;
       // The filter bar sticks under the top bar, so stop below both
       section.style.scrollMarginTop = document.querySelector(".filter-bar").offsetHeight + "px";
-      section.scrollIntoView({ behavior:"smooth", block:"start" });
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      section.scrollIntoView({ behavior: still ? "instant" : "smooth", block:"start" });
     }
 
     // ============================================================
