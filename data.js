@@ -334,6 +334,9 @@ const KRML_DATA = {
     }
   ],
 
+  // The Venues section on /go/. photo.position is the one place to move a photo in its frames: "0% 0%" is its top left,
+  // "100% 100%" its bottom right. The files are img/venues/<file>-1600.webp and -800.webp (scripts/venue_photos.py).
+  // color shows when there is no photo. venuesSectionOnly: event cards keep the venue's name as the sheet has it.
   venues: [
     {
       id: "sunset-center",
@@ -342,10 +345,9 @@ const KRML_DATA = {
       city: "Carmel-by-the-Sea",
       geo: { lat: 36.5552, lng: -121.9233 },
       description: "The peninsula's premier venue. 718 seats, world-class acoustics, Carmel's cultural anchor.",
-      image: null,
       website: "https://sunsetcenter.org",
-      eventIds: [],
-      partnerFlag: true
+      color: "#2B3349",
+      photo: { file: "sunset-center", position: "88% 45%" }
     },
     {
       id: "henry-miller-library",
@@ -354,10 +356,9 @@ const KRML_DATA = {
       city: "Big Sur",
       geo: { lat: 36.2318, lng: -121.7764 },
       description: "A bookstore, art space, and outdoor stage in the redwoods south of Carmel. Where KRML and Big Sur meet.",
-      image: null,
       website: "https://henrymiller.org",
-      eventIds: [],
-      partnerFlag: true
+      otherNames: ["Henry Miller Library"],
+      color: "#1A5A52"
     },
     {
       id: "golden-bough-playhouse",
@@ -366,10 +367,9 @@ const KRML_DATA = {
       city: "Carmel-by-the-Sea",
       geo: { lat: 36.5540, lng: -121.9219 },
       description: "Historic theater turned versatile performance space. The neighborhood feeling of a real music room.",
-      image: null,
       website: "https://pacificreptheatre.org",
-      eventIds: [],
-      partnerFlag: false
+      otherNames: ["Golden Bough"],
+      color: "#503F36"
     },
     {
       id: "cannery-row-bandstand",
@@ -378,10 +378,39 @@ const KRML_DATA = {
       city: "Monterey",
       geo: { lat: 36.6177, lng: -121.8997 },
       description: "Outdoor stage on the Row. Free shows, fog optional.",
-      image: null,
       website: null,
-      eventIds: [],
-      partnerFlag: false
+      color: "#173A58"
+    },
+    {
+      id: "golden-state-theatre",
+      name: "Golden State Theatre",
+      slug: "golden-state-theatre",
+      city: "Monterey",
+      website: "https://www.goldenstatetheatre.com",
+      venuesSectionOnly: true,
+      color: "#173A58",
+      photo: { file: "golden-state-theatre", position: "60% 45%" }
+    },
+    {
+      id: "kuumbwa-jazz-center",
+      name: "Kuumbwa Jazz Center",
+      slug: "kuumbwa-jazz-center",
+      city: "Santa Cruz",
+      website: "https://www.kuumbwajazz.org",
+      venuesSectionOnly: true,
+      otherNames: ["Kuumbwa Jazz", "Kuumbwa"],
+      color: "#1A5A52",
+      photo: { file: "kuumbwa-jazz-center", position: "100% 8%" }
+    },
+    {
+      id: "rio-theatre",
+      name: "Rio Theatre",
+      slug: "rio-theatre",
+      city: "Santa Cruz",
+      website: "https://www.riotheatre.com",
+      venuesSectionOnly: true,
+      color: "#503F36",
+      photo: { file: "rio-theatre", position: "40% 50%" }
     }
   ],
 
@@ -885,13 +914,14 @@ function getEventAudienceLabel(event) {
 /**
  * Credit line for events listed by an outside organization.
  * Returns "" when the event has no source, so those events render unchanged.
+ * twoLines (homepage cards): the link goes on its own line.
  */
-function getEventSourceCredit(event, className = "event-source") {
+function getEventSourceCredit(event, className = "event-source", twoLines = false) {
   const src = event && event.source;
   if (!src || !src.name) return "";
   const id = String(event.id || "").replace(/[^a-z0-9_-]/gi, "");
   const link = /^https?:\/\//i.test(src.url || "")
-    ? ` · <a href="${escapeHTML(src.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); krmlTrack('event_source_click', {id:'${id}'})">View full listing</a>`
+    ? `${twoLines ? "<br>" : " · "}<a href="${escapeHTML(src.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); krmlTrack('event_source_click', {id:'${id}'})">View full listing</a>`
     : "";
   return `<p class="${className}">Listing from ${escapeHTML(src.name)}${link}</p>`;
 }
@@ -903,8 +933,39 @@ const KRML_EVENTS_FEED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS
 const KRML_TZ = "America/Los_Angeles";
 const EVENT_CREDIT_SOURCES = ["Good Times", "Santa Cruz Works", "Partner venue"];
 const EVENT_AUDIENCES = ["Public", "Members only", "Public with member early access"];
-// Place names matched in an event's venue/address for the /go/ location filter (most specific first)
-const EVENT_PLACES = ["Carmel Valley", "Carmel", "Big Sur", "Pacific Grove", "Monterey", "Marina", "Seaside", "Salinas", "Santa Cruz"];
+// Towns looked for in an event's venue and address, for the location list on /go/ (Carmel Valley before Carmel)
+const EVENT_PLACES = ["Carmel Valley", "Carmel", "Big Sur", "Pacific Grove", "Monterey", "Marina", "Seaside", "Salinas", "Santa Cruz",
+  "Scotts Valley", "Capitola", "Aptos", "Felton", "Watsonville"];
+// The town of venues whose events often come without one. Only for that list: the Venues section has its own in KRML_DATA.venues
+const EVENT_VENUE_TOWNS = {
+  "Cat & Cloud Training Lab & Roastery": "Santa Cruz",
+  "Idea Fab Labs": "Santa Cruz",
+  "Kuumbwa Jazz Center": "Santa Cruz",
+  "Rio Theatre": "Santa Cruz",
+  "Santa Cruz Civic Auditorium": "Santa Cruz"
+};
+
+// The town of an event, or "" when it isn't known. The last town named counts, because an address ends with it:
+// "101 Monterey Ave, Capitola" is in Capitola.
+function findEventTown(venueName, address, city) {
+  const text = [venueName, address, city].join(", ");
+  let town = "", at = -1;
+  EVENT_PLACES.forEach(place => {
+    const found = [...text.matchAll(new RegExp("\\b" + place + "\\b", "gi"))].pop();
+    if (found && found.index > at) { town = place; at = found.index; }
+  });
+  const venue = String(venueName || "").toLowerCase();
+  return town || EVENT_VENUE_TOWNS[Object.keys(EVENT_VENUE_TOWNS).find(v => venue.includes(v.toLowerCase()))] || "";
+}
+
+// The venue from KRML_DATA.venues an event is at, or null. Small differences in the name are fine: "The Rio Theatre",
+// "Rio Theater" and "Rio Theatre, Santa Cruz" are all the Rio Theatre.
+function findListedVenue(event) {
+  const plain = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ")
+    .replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(at )?(the )?/, "").replace(/\btheatre\b/g, "theater");
+  const name = plain(event.venueName);
+  return KRML_DATA.venues.find(v => [v.name, ...(v.otherNames || [])].some(n => (name + " ").startsWith(plain(n) + " "))) || null;
+}
 
 // RFC 4180-style CSV parser: quoted fields, "" escapes, commas and line breaks inside quotes
 function parseCSV(text) {
@@ -1012,6 +1073,23 @@ function safeHttpUrl(value) {
   return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : null;
 }
 
+// The address of an event's picture. Takes a direct https link, or a Google Drive share link, which is
+// turned into the address of the picture itself (the file must be shared with anyone who has the link).
+// .github/scripts/event_pictures.py has the same rules: change both.
+const EVENT_DRIVE_HOSTS = ["drive.google.com", "docs.google.com", "drive.usercontent.google.com"];
+function eventPictureAddress(link) {
+  const s = safeHttpUrl(link);
+  if (!s || !/^https:/i.test(s)) return null;
+  let url;
+  try { url = new URL(s); } catch (e) { return null; }
+  if (!EVENT_DRIVE_HOSTS.includes(url.hostname)) return s;
+  const inPath = url.pathname.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]{10,})/);
+  const id = inPath ? inPath[1] : /\/(open|uc|thumbnail|download)$/.test(url.pathname) ? url.searchParams.get("id") : null;
+  if (!id || !/^[\w-]{10,}$/.test(id)) return null; // a folder or a document, not a picture
+  const key = url.searchParams.get("resourcekey");
+  return "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200" + (key && /^[\w-]+$/.test(key) ? "&resourcekey=" + key : "");
+}
+
 function slugify(value) {
   return String(value || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "").slice(0, 60) || "event";
@@ -1054,10 +1132,9 @@ function mapSheetRowToEvent(rec) {
   const venueName = get("venue");
   const address = get("address");
   const venue = venueName
-    ? KRML_DATA.venues.find(v => v.name.toLowerCase() === venueName.toLowerCase()) || null
+    ? KRML_DATA.venues.find(v => !v.venuesSectionOnly && v.name.toLowerCase() === venueName.toLowerCase()) || null
     : null;
-  const placeText = [venueName, address, venue ? venue.city : ""].join(" ").toLowerCase();
-  const place = EVENT_PLACES.find(p => placeText.includes(p.toLowerCase()));
+  const place = findEventTown(venueName, address, venue ? venue.city : "");
 
   const audienceRaw = get("audience");
   const audience = EVENT_AUDIENCES.find(a => a.toLowerCase() === audienceRaw.toLowerCase()) || audienceRaw || "Public";
@@ -1089,7 +1166,9 @@ function mapSheetRowToEvent(rec) {
     capacity: Number.isFinite(capacityNum) ? capacityNum : null,
     series,
     tags: series ? [series] : [],
-    image: get("image rights ok").toUpperCase() === "TRUE" ? safeHttpUrl(get("image link")) : null,
+    // Only with "Image rights OK" ticked. Pages show it with getEventPictureHTML()
+    image: get("image rights ok").toUpperCase() === "TRUE" ? eventPictureAddress(get("image link")) : null,
+    imageLink: get("image link"), // as typed in the sheet, to find the saved copy
     source,
     category: "",
     artistIds: [],
@@ -1154,6 +1233,7 @@ function loadEvents() {
     .then(text => {
       KRML_DATA.events = eventsFromCSV(text);
       KRML_DATA.eventsStatus = i === 0 ? "loaded" : "backup";
+      if (getUpcomingEvents().some(e => e.image)) loadEventPictureList(); // not awaited: the cards don't wait for it
       if (i > 0) console.warn("KRML: events feed unavailable, showing the backup from " + sources[i]);
     })
     .catch(err => {
@@ -1165,6 +1245,110 @@ function loadEvents() {
   krmlEventsPromise = trySource(0).then(() => KRML_DATA.events);
   return krmlEventsPromise;
 }
+
+// ------------------------------------------------------------
+// Event pictures (decision 0016). The nightly job saves a small copy of each picture on the
+// events-backup branch, with a list of which link belongs to which copy. The copy is shown if there
+// is one, otherwise the original link, and if neither loads the card looks like one without a picture.
+// A page may set window.KRML_EVENT_PICTURES_URL before loading data.js to use another list.
+// ------------------------------------------------------------
+const KRML_EVENT_PICTURES_URL = "https://raw.githubusercontent.com/KRML-Radio/krml-website/events-backup/content/event-images.json";
+let krmlEventCopies = null;                 // link in the sheet -> address of its copy, once the list is in
+const krmlEventBorders = new Map();         // link in the sheet -> color of a plain border, for the banner on /go/
+let krmlEventPicturesAsked = false;
+const krmlEventPicturesFailed = new Set();  // addresses that didn't load on this page
+
+function loadEventPictureList() {
+  if (krmlEventPicturesAsked) return;
+  krmlEventPicturesAsked = true;
+  const listUrl = new URL(window.KRML_EVENT_PICTURES_URL || KRML_EVENT_PICTURES_URL, location.href);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000); // then the original links are used
+  fetch(listUrl, { signal: controller.signal })
+    .then(res => res.ok ? res.json() : {})
+    .catch(() => ({}))
+    .then(list => {
+      clearTimeout(timer);
+      krmlEventCopies = new Map();
+      Object.entries((list && list.images) || {}).forEach(([link, file]) => {
+        if (/^[0-9a-f]{24}\.webp$/.test(file)) krmlEventCopies.set(link, new URL("event-images/" + file, listUrl).href);
+      });
+      Object.entries((list && list.borders) || {}).forEach(([link, color]) => {
+        if (/^#[0-9a-f]{6}$/.test(color)) krmlEventBorders.set(link, color);
+      });
+      document.querySelectorAll("img[data-event-picture]:not([src])").forEach(showEventPicture);
+      window.dispatchEvent(new CustomEvent("krml:event-pictures"));
+    });
+}
+
+// The best address that hasn't failed: the saved copy, then the original. null without a picture.
+function getEventPicture(event) {
+  if (!event || !event.image) return null;
+  const copy = krmlEventCopies && krmlEventCopies.get(event.imageLink);
+  return [copy, event.image].find(a => a && !krmlEventPicturesFailed.has(a)) || null;
+}
+
+// The picture for a card, over the whole .event-card-image box. withoutPicture is what the card shows when
+// there is none. The picture stays invisible until it has loaded, so a broken one is never seen.
+function getEventPictureHTML(event, withoutPicture = "") {
+  if (!getEventPicture(event)) return withoutPicture;
+  const src = krmlEventCopies ? ` src="${escapeHTML(getEventPicture(event))}"` : ""; // no list yet: it is filled in later
+  return `<img class="event-img" data-event-picture="${escapeHTML(event.id)}" alt="${escapeHTML(event.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="visibility:hidden"${src}>`
+    + (withoutPicture ? `<template>${withoutPicture}</template>` : "");
+}
+
+function showEventPicture(img) {
+  const address = getEventPicture(getEvent(img.dataset.eventPicture));
+  if (address) { img.src = address; return; }
+  const without = img.nextElementSibling;
+  if (without && without.tagName === "TEMPLATE") without.replaceWith(without.content);
+  img.remove();
+}
+
+// A picture fills its frame, and favors its upper part so heads stay in view. When that would cut off more than
+// about a fifth of it (square and tall pictures, mostly), the whole picture is shown on plain fog instead.
+// The frame keeps its size. Checked again when the frame changes, because the banner's shape does.
+// The banner on /go/ (data-event-banner) has its own limit, so photos fill it: only a picture that would lose more than 40%,
+// such as a tall poster, is whole there, on the dark color of the text panel. A picture with a plain border, such as a logo,
+// is always whole in the banner, on the color of that border. The nightly job finds it, so only the saved copy has one.
+const EVENT_PICTURE_MAX_CUT = 0.19;
+const EVENT_BANNER_MAX_CUT = 0.4;
+function getEventPictureBorder(img) {
+  const event = img.parentElement.hasAttribute("data-event-banner") && getEvent(img.dataset.eventPicture);
+  if (!event || !krmlEventCopies || krmlEventCopies.get(event.imageLink) !== img.src) return "";
+  return krmlEventBorders.get(event.imageLink) || "";
+}
+function fitEventPicture(img) {
+  if (!img.naturalWidth || !img.clientWidth || !img.clientHeight) return;
+  const picture = img.naturalWidth / img.naturalHeight;
+  const frame = img.clientWidth / img.clientHeight;
+  const banner = img.parentElement.hasAttribute("data-event-banner");
+  const border = getEventPictureBorder(img);
+  const whole = !!border || 1 - Math.min(picture / frame, frame / picture) > (banner ? EVENT_BANNER_MAX_CUT : EVENT_PICTURE_MAX_CUT);
+  img.style.objectFit = whole ? "contain" : "cover";
+  img.style.objectPosition = whole ? "center" : "50% 10%";
+  img.parentElement.style.background = border || (whole ? (banner ? "var(--color-charcoal)" : "var(--color-fog)") : "");
+  img.classList.toggle("event-img--whole", whole);
+  img.classList.toggle("event-img--border", !!border);
+}
+const krmlEventPictureFrames = typeof ResizeObserver !== "undefined"
+  ? new ResizeObserver(entries => entries.forEach(e => fitEventPicture(e.target))) : null;
+
+// load and error don't bubble, so they are caught on the way down
+document.addEventListener("load", e => {
+  const img = e.target;
+  if (!img.matches || !img.matches("img[data-event-picture]")) return;
+  fitEventPicture(img);
+  img.style.visibility = "";
+  if (krmlEventPictureFrames) krmlEventPictureFrames.observe(img);
+}, true);
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (!img.matches || !img.matches("img[data-event-picture]")) return;
+  krmlEventPicturesFailed.add(img.getAttribute("src"));
+  showEventPicture(img);
+  window.dispatchEvent(new CustomEvent("krml:event-pictures"));
+}, true);
 
 // When an event stops being shown: its end, else its start; all-day events last the whole day
 function getEventCutoff(event) {
@@ -1311,11 +1495,12 @@ function downloadEventICS(id) {
   krmlTrack("event_add_to_calendar", { id, type: "ics" });
 }
 
-// "Add to calendar: Google · Apple/Outlook (.ics)" links; none for cancelled events
-function getAddToCalendarHTML(event, className = "event-addcal") {
+// "Add to calendar: Google · Apple/Outlook (.ics)" links; none for cancelled events.
+// twoLines (homepage cards): the links go on their own line, without the colon.
+function getAddToCalendarHTML(event, className = "event-addcal", twoLines = false) {
   if (!event || event.cancelled) return "";
   const id = String(event.id).replace(/[^a-z0-9_-]/gi, "");
-  return `<p class="${className}" onclick="event.stopPropagation()">Add to calendar:
+  return `<p class="${className}" onclick="event.stopPropagation()">Add to calendar${twoLines ? "<br>" : ":"}
     <a href="${escapeHTML(getGoogleCalendarUrl(event))}" target="_blank" rel="noopener" onclick="krmlTrack('event_add_to_calendar',{id:'${id}',type:'google'})">Google</a> ·
     <a href="#" role="button" onclick="event.preventDefault(); downloadEventICS('${id}')">Apple / Outlook (.ics)</a></p>`;
 }
@@ -1356,6 +1541,7 @@ function mountNewsletterForms(root) {
     s.async = true;
     s.setAttribute("data-uid", KRML_KIT_FORM_UID);
     s.src = KRML_KIT_FORM_SRC;
+    s.onerror = () => { slot.style.minHeight = "0"; }; // Kit is blocked: don't keep its space empty
     slot.appendChild(s);
   });
 }

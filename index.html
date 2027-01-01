@@ -541,7 +541,7 @@
     /* ============================================================
        EVENTS
     ============================================================ */
-    .events-section { background: var(--color-surface); }
+    .events-section { background: var(--color-surface); --events-quiet: #3D3A37; } /* the listing and calendar lines on the cards */
     /* The Bay Notes line: under the title on phones, beside it with a dot when it all fits on one row */
     .events-header { gap: var(--space-1) var(--space-2); font-size: 1.25rem; }
     /* One size for the whole row, set above: the title, the dot, the Bay Notes line and "See all events" */
@@ -562,7 +562,7 @@
       width: fit-content;
     }
     .events-toggle[hidden] { display: none; }
-    .events-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+    .events-label { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--color-charcoal); margin-bottom: 16px; } /* like the line above it */
     .events-note { font-size: 0.9375rem; color: var(--color-text-muted); }
     .events-note:not(:empty) { margin-bottom: var(--space-3); }
     .events-toggle-btn:focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 2px; }
@@ -604,10 +604,8 @@
       object-fit: cover;
     }
     .event-title-cancelled { text-decoration: line-through; text-decoration-thickness: 2px; opacity: 0.75; }
-    .event-card--cancelled .event-card-image { opacity: 0.55; }
+    .event-card--cancelled .event-img { opacity: 0.55; } /* the picture only, so the label stays readable */
     .event-card-urgency--cancelled { background: var(--color-urgency-flash); color: var(--color-sand); }
-    .event-addcal { font-size: 0.75rem; color: var(--color-text-muted); margin: var(--space-1) 0 var(--space-2); }
-    .event-addcal a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     .events-empty {
       grid-column: 1 / -1;
       text-align: center;
@@ -630,7 +628,7 @@
       position: absolute;
       top: var(--space-2);
       left: var(--space-2);
-      font-size: 0.625rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -639,39 +637,28 @@
     }
     .event-card-urgency--p1 { background: var(--color-urgency-flash); color: white; }
     .event-card-urgency--p2 { background: var(--color-charcoal); color: var(--color-gold); }
-    .event-card-body { padding: var(--space-3); }
-    .event-card-venue {
-      font-size: 0.75rem;
-      color: var(--color-text-muted);
-      margin-bottom: 4px;
+    /* The card's text in two parts: date, title and venue, then the links under a thin line. Each card takes two rows
+       of the grid, shared with its neighbors, so the line is at the same height in all of them. */
+    .event-card { display: flex; flex-direction: column; }
+    .event-card-links { margin-top: auto; }
+    @supports (grid-template-rows: subgrid) {
+      .event-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+      .event-card-links { margin-top: 0; }
     }
-    .event-card-title {
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      line-height: 1.3;
-      margin-bottom: var(--space-1);
-    }
-    .event-card-time {
-      font-size: 0.8125rem;
-      color: var(--color-text-muted);
-      margin-bottom: var(--space-3);
-    }
-    .event-source {
-      font-size: 0.75rem;
-      color: var(--color-text-muted);
-      margin: calc(-1 * var(--space-2)) 0 var(--space-3);
-    }
-    .event-source a {
-      color: var(--color-ocean);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
+    .event-card-main { min-width: 0; }
+    .event-card-body { padding: var(--space-4); overflow-wrap: break-word; color: var(--color-charcoal); }
+    .event-card-time { font-size: 1.125rem; font-weight: 700; line-height: 1.4; margin-bottom: var(--space-2); }
+    .event-card-title { font-family: var(--font-serif); font-size: 1.625rem; font-weight: 700; line-height: 1.25; margin-bottom: var(--space-2); }
+    .event-card-venue { font-size: 1.0625rem; line-height: 1.5; }
+    .event-card-links { min-width: 0; padding: 0 var(--space-4) var(--space-4); font-size: 1rem; line-height: 1.5; color: var(--events-quiet); }
+    .event-card-links::before { content: ""; display: block; border-top: 1px solid var(--color-border); margin-bottom: var(--space-3); }
+    .event-card-links > * + * { margin-top: 12px; }
+    .event-card-links p a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
     .event-card-footer {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-3);
     }
     .event-card-tags {
       display: flex;
@@ -679,7 +666,7 @@
       flex-wrap: wrap;
     }
     .tag {
-      font-size: 0.625rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -690,7 +677,7 @@
     }
     .tag--ocean { background: rgba(47,93,98,0.1); color: var(--color-ocean); }
     .event-card-ticket {
-      font-size: 0.8125rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--color-ocean);
       white-space: nowrap;
@@ -757,101 +744,53 @@
     /* ============================================================
        MEMBERSHIP
     ============================================================ */
-    .membership-section { background: var(--color-charcoal); color: var(--color-sand); }
+    .membership-section { padding: 40px 0; background: var(--color-charcoal); color: var(--color-sand); }
     .membership-inner { margin: 0 auto; text-align: center; }
-    .membership-label {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      margin-bottom: var(--space-3);
-    }
-    .membership-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      line-height: 1.15;
-      margin-bottom: var(--space-3);
-    }
-    .membership-desc {
-      font-size: 0.9375rem;
-      color: rgba(245,243,239,.7);
-      line-height: 1.65;
-      margin-bottom: var(--space-5);
-      max-width: 560px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .membership-cards {
-      display: grid;
-      gap: var(--space-3);
-      margin-bottom: var(--space-5);
-    }
-    /* All three tiers side by side, with the quotes and buttons lined up */
-    @media (min-width: 768px) { .membership-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .membership-label { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-3); }
+    .membership-title.section-title-std { font-size: clamp(1.875rem, 4.3vw, 2.75rem); margin-bottom: var(--space-3); text-wrap: balance; }
+    .membership-desc { max-width: 760px; margin: 0 auto 32px; font-size: 1.0625rem; line-height: 1.55; color: rgba(245,243,239,.7); text-wrap: balance; }
+    .membership-cards { display: grid; gap: var(--space-3); margin-bottom: 32px; }
     .membership-card {
       background: rgba(245,243,239,0.06);
       border: 1px solid rgba(245,243,239,0.12);
       border-radius: var(--radius-md);
-      padding: var(--space-4);
+      padding: 24px;
       text-align: left;
       transition: all var(--transition);
       display: flex; flex-direction: column;
     }
-    .membership-card .membership-emotional-job { margin-top: auto; }
-    .membership-card .btn { align-self: flex-start; }
-    @media (min-width: 768px) and (max-width: 1023px) { .membership-card { padding: var(--space-3); } }
-    .membership-card:hover {
-      background: rgba(245,243,239,0.1);
-      border-color: rgba(245,243,239,0.22);
-    }
-    .membership-card--featured {
-      border-color: var(--color-gold);
-    }
+    .membership-card:hover { background: rgba(245,243,239,0.1); border-color: rgba(245,243,239,0.22); }
+    .membership-card--featured { border-color: var(--color-gold); }
     .membership-card--featured:hover { border-color: var(--color-gold-light); }
-    .membership-card-name {
-      font-family: var(--font-serif);
-      font-size: 1.125rem;
-      margin-bottom: 4px;
+    .membership-card-name { font-family: var(--font-serif); font-size: 1.625rem; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+    .membership-card-price { font-size: 2.25rem; font-weight: 700; line-height: 1.25; color: var(--color-gold); margin-bottom: 20px; white-space: nowrap; }
+    .membership-card-price span { font-size: 1.0625rem; font-weight: 400; color: rgba(245,243,239,.7); }
+    .membership-card-benefits { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: var(--space-4); }
+    .membership-card-benefits li { display: flex; gap: var(--space-2); font-size: 1.0625rem; line-height: 1.45; color: rgba(245,243,239,.88); }
+    .membership-card-benefits li::before { content: "✓"; color: var(--color-gold); flex-shrink: 0; }
+    .membership-emotional-job { margin-top: auto; margin-bottom: var(--space-4); font-size: 1.0625rem; font-style: italic; line-height: 1.5; color: rgba(245,243,239,.88); }
+    .membership-card .btn.btn { justify-content: center; width: 100%; min-height: 50px; margin-top: auto; font-size: 1.0625rem; }
+    /* "Become a member", larger than the buttons on the cards */
+    .membership-inner > .btn.btn { justify-content: center; width: 100%; min-height: 64px; font-size: 1.25rem; font-weight: 700; }
+    @media (min-width: 768px) {
+      .membership-inner > .btn.btn { width: auto; min-width: 320px; }
+      .membership-section { padding: 56px 0; }
+      .membership-desc { font-size: 1.125rem; }
+      .membership-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .membership-card { padding: 20px; }
+      /* The cards share their rows, so prices, lists, quotes and buttons line up across all three */
+      @supports (grid-template-rows: subgrid) {
+        .membership-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+        .membership-emotional-job { margin-top: 0; }
+      }
     }
-    .membership-card-price {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--color-gold);
-      margin-bottom: var(--space-3);
+    /* Three cards side by side on a tablet: smaller text, so they fit */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .membership-card-name { font-size: 1.375rem; }
+      :is(.membership-card-benefits li, .membership-emotional-job) { font-size: 0.9375rem; }
+      .membership-card .btn.btn { padding-left: 8px; padding-right: 8px; font-size: 0.9375rem; }
     }
-    .membership-card-price span {
-      font-size: 0.875rem;
-      font-weight: 400;
-      color: rgba(245,243,239,.7);
-    }
-    .membership-card-benefits {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-      margin-bottom: var(--space-4);
-    }
-    .membership-card-benefits li {
-      font-size: 0.8125rem;
-      color: rgba(245,243,239,0.7);
-      display: flex;
-      gap: var(--space-2);
-    }
-    .membership-card-benefits li::before {
-      content: "✓";
-      color: var(--color-gold);
-      font-size: 0.75rem;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .membership-emotional-job {
-      font-size: 0.8125rem;
-      font-style: italic;
-      color: rgba(245,243,239,.7);
-      margin-bottom: var(--space-4);
-      line-height: 1.5;
-    }
+    @media (min-width: 1024px) { .membership-card { padding: 28px; } }
 
     /* ============================================================
        FOOTER
@@ -1044,18 +983,41 @@
 
     /* Bay Notes signup, the last section before the footer: the homepage design on every page. The card is the Kit form, mounted by data.js.
        .bay-notes--line adds a hairline on top where the section above is light too. */
-    .bay-notes { padding: var(--space-6, 64px) var(--site-pad); background: var(--color-surface, #F0EDE8); color: var(--color-charcoal); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); line-height: 1.5; text-align: center; }
-    @media (min-width: 768px) { .bay-notes { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
+    .bay-notes { padding: var(--space-5, 40px) var(--site-pad); background: var(--color-surface, #F0EDE8); color: var(--color-charcoal); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); line-height: 1.5; text-align: center; }
+    @media (min-width: 768px) { .bay-notes { padding-top: 56px; padding-bottom: 56px; } }
     .bay-notes--line { border-top: 1px solid var(--color-border, #D8D4CE); }
-    .bay-notes-inner { max-width: 700px; margin: 0 auto; }
-    .bay-notes-title.section-title-std { margin: 0 0 var(--space-2, 8px); color: inherit; }
-    .bay-notes-desc { max-width: 480px; margin: 0 auto var(--space-4, 24px); font-size: 0.9375rem; color: var(--color-text-muted, #6B6560); }
-    .newsletter-privacy { margin: 8px 0 0; font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); }
+    .bay-notes-inner { max-width: 1040px; margin: 0 auto; }
+    .bay-notes-title.section-title-std { margin: 0 0 var(--space-2, 8px); font-size: clamp(1.875rem, 4.3vw, 2.75rem); color: inherit; }
+    .bay-notes-desc { max-width: 600px; margin: 0 auto var(--space-4, 24px); font-size: 1.0625rem; line-height: 1.55; color: var(--color-text-muted, #6B6560); }
+    @media (min-width: 768px) { .bay-notes-desc { font-size: 1.125rem; } }
+    .newsletter-privacy { margin: 12px 0 0; font-size: 0.9375rem; color: var(--color-text-muted, #6B6560); }
     .newsletter-privacy a, .nl-prompt-legal a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .newsletter-privacy a { white-space: nowrap; }
     [data-newsletter-slot] { min-height: 48px; }
     [data-newsletter-slot] button { font-family: inherit; line-height: 1.5; }
     /* Kit gives its card min-width 600px from 800px, which is wider than some columns. Without it, a narrow card puts the photo above the form */
     [data-newsletter-slot] .formkit-form { min-width: 0 !important; max-width: 100% !important; margin-left: auto; margin-right: auto; }
+    /* The card in the Bay Notes section: half photo, half form, or the photo on top under 640px. The photo is tall enough to show the whole
+       guitarist, from the bottom up. The slot keeps the card's height while Kit loads, so the page doesn't jump. */
+    .bay-notes [data-newsletter-slot] { min-height: calc((100vw - 32px) * 1.13 + 396px); }
+    .bay-notes .formkit-form.formkit-form.formkit-form [data-style="full"] { display: block; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-background { aspect-ratio: 100 / 113; width: 100%; background-position: 50% 100%; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-column { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-column > * { flex: none; width: 100%; max-width: 400px; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-header { margin-bottom: 28px; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-header h2 { margin: 0; font-size: clamp(2rem, 10.5vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-input { min-height: 54px; font-size: 1.125rem !important; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-submit { min-height: 54px; font-size: 1.125rem; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-submit > span { padding: 14px 24px; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-disclaimer { margin: 12px 0 0; }
+    .bay-notes .formkit-form.formkit-form.formkit-form :is(.formkit-disclaimer > p, .formkit-alert) { font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-alert { color: var(--color-charcoal); } /* Kit's green and red are too pale to read well */
+    @media (min-width: 640px) {
+      .bay-notes [data-newsletter-slot] { min-height: 590px; }
+      .bay-notes .formkit-form.formkit-form.formkit-form [data-style="full"] { display: grid; grid-template-columns: 1fr 1fr; min-height: 590px; }
+      .bay-notes .formkit-form.formkit-form.formkit-form .formkit-background { aspect-ratio: auto; }
+      .bay-notes .formkit-form.formkit-form.formkit-form .formkit-column { padding: 40px 32px; }
+    }
 
     /* Headlines: one page title size and one section title size, as on the homepage */
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
@@ -1065,6 +1027,13 @@
     :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
     @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
     :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+    /* Title band text: the label above the headline and the line under it, the same size on every page. Each page keeps its own label color and spacing */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-eyebrow, .page-hero-eyebrow, .page-eyebrow, .shop-hero-eyebrow, .hero-eyebrow, .nl-eyebrow, .blog-hero-label, .post-kicker) { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-sub, .page-hero-sub, .page-desc, .shop-hero-sub, .hero-sub, .nl-hero-lede, .concierge-subtitle, .archive-desc, .post-meta), :is(.legal-hero, .blog-hero) p:not(.blog-hero-label) { max-width: 840px; font-size: 1.1875rem; line-height: 1.5; color: rgba(245,243,239,.88); text-wrap: balance; }
+    @media (min-width: 768px) {
+      :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-eyebrow, .page-hero-eyebrow, .page-eyebrow, .shop-hero-eyebrow, .hero-eyebrow, .nl-eyebrow, .blog-hero-label, .post-kicker) { font-size: 1.125rem; }
+      :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :is(.page-head-sub, .page-hero-sub, .page-desc, .shop-hero-sub, .hero-sub, .nl-hero-lede, .concierge-subtitle, .archive-desc, .post-meta), :is(.legal-hero, .blog-hero) p:not(.blog-hero-label) { font-size: 1.375rem; }
+    }
 
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
@@ -1085,7 +1054,7 @@
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    /* min 12px */ :is(.session-label.session-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
+    /* min 12px */ :is(.session-label.session-label, .advertiser-strip-label.advertiser-strip-label, .t-label.t-label) { font-size: 0.75rem; }
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT END */
   </style>
@@ -1565,30 +1534,26 @@
       grid.innerHTML = shown.map(event => {
         const tierClass = event.urgencyTier === "P2_DAILY" ? "p2" : "";
         const audience = getEventAudienceLabel(event);
+        const tags = (audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : "") + getEventSeriesTagHTML(event);
+        const rsvp = event.ticketUrl && !event.cancelled
+          ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-ticket" target="_blank" rel="noopener" data-rsvp onclick="event.stopPropagation(); krmlTrack('event_ticket_click', {id:'${event.id}'})">RSVP →</a>` : "";
+        const links = getEventSourceCredit(event, "event-source", true) + getAddToCalendarHTML(event, "event-addcal", true)
+          + (tags || rsvp ? `<div class="event-card-footer">${tags ? `<div class="event-card-tags">${tags}</div>` : ""}${rsvp}</div>` : "");
         return `
           <div class="event-card${event.cancelled ? " event-card--cancelled" : ""}" role="listitem"
                onclick="krmlTrack('event_card_click', {id:'${event.id}'})">
-            <div class="event-card-image">
-              ${event.image ? `<img class="event-img" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" loading="lazy">` : ""}
-              ${event.cancelled ? getEventCancelledLabel(event, "event-card-urgency event-card-urgency--cancelled") : tierClass ? `<span class="event-card-urgency event-card-urgency--${tierClass}">Today</span>` : ""}
-            </div>
-            <div class="event-card-body">
-              <div class="event-card-venue">${escapeHTML(getEventVenueLabel(event))}</div>
-              <div class="event-card-title">${getEventTitleHTML(event)}</div>
-              <div class="event-card-time">${formatEventWhen(event)}</div>
-              ${getEventSourceCredit(event)}
-              ${getAddToCalendarHTML(event)}
-              <div class="event-card-footer">
-                <div class="event-card-tags">
-                  ${audience ? `<span class="tag tag--ocean">${escapeHTML(audience)}</span>` : ""}
-                  ${getEventSeriesTagHTML(event)}
-                </div>
-                ${event.ticketUrl && !event.cancelled
-                  ? `<a href="${escapeHTML(event.ticketUrl)}" class="event-card-ticket" target="_blank" rel="noopener" data-rsvp onclick="event.stopPropagation(); krmlTrack('event_ticket_click', {id:'${event.id}'})">RSVP →</a>`
-                  : ""
-                }
+            <div class="event-card-main">
+              <div class="event-card-image">
+                ${getEventPictureHTML(event)}
+                ${event.cancelled ? getEventCancelledLabel(event, "event-card-urgency event-card-urgency--cancelled") : tierClass ? `<span class="event-card-urgency event-card-urgency--${tierClass}">Today</span>` : ""}
+              </div>
+              <div class="event-card-body">
+                <div class="event-card-time">${formatEventWhen(event)}</div>
+                <div class="event-card-title">${getEventTitleHTML(event)}</div>
+                <div class="event-card-venue">${escapeHTML(getEventVenueLabel(event))}</div>
               </div>
             </div>
+            ${links ? `<div class="event-card-links">${links}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -1616,17 +1581,18 @@
     function renderMembership() {
       const container = document.getElementById("membershipCards");
       container.innerHTML = KRML_DATA.membershipTiers.map(tier => {
+        const once = tier.billingInterval === "once"; // the Curator Sessions: paid one time, and you ask for it
         return `
           <div class="membership-card ${tier.featured ? "membership-card--featured" : ""}">
             <div class="membership-card-name">${tier.name}</div>
-            <div class="membership-card-price">$${tier.price}<span> / ${tier.billingInterval}</span></div>
+            <div class="membership-card-price">$${tier.price.toLocaleString("en-US")}<span> ${once ? "one time" : "/ " + tier.billingInterval}</span></div>
             <ul class="membership-card-benefits">
               ${tier.benefits.map(b => `<li>${b}</li>`).join("")}
             </ul>
             <p class="membership-emotional-job">"${tier.emotionalJob}"</p>
             <a href="${tier.id === "curator-sessions" ? "/membership" : "https://krml-94-7-shop.fourthwall.com/supporters"}" class="btn ${tier.featured ? "btn--primary" : "btn--outline-light"}"
                onclick="krmlTrack('membership_tier_click', {tier:'${tier.id}'})">
-              Join for $${tier.price}/${tier.billingInterval}
+              ${once ? "Inquire about a session" : `Join for $${tier.price}/${tier.billingInterval}`}
             </a>
           </div>
         `;

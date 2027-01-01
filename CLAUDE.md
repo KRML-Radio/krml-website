@@ -88,7 +88,7 @@ Sections (in order):
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
-7. **MembershipCards** — Two tiers, emotional framing first
+7. **MembershipCards** — Three tiers, emotional framing first. 17px text, 15px from 768 to 1023px so three cards fit. Prices, quotes and buttons line up (subgrid). "Become a member" under them is the largest button: 20px, 64px tall, full width on phones
 8. **Bay Notes signup** (`#newsletter`) — the Kit form, the same section as on every page
 9. **Footer**
 
@@ -143,6 +143,12 @@ the header row plus rows whose Status is **Published** or **Cancelled** (cancell
 listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents()` fetches it on page load.
 - Every event card, the featured event and calendar rows offer "Add to calendar" (Google link + .ics built in the browser).
 - /go/ has a desktop month view next to the list, and adds schema.org Event JSON-LD for upcoming events.
+- /go/: the location list (`#heroLocation`) is in the title band beside the buttons and shows when there are upcoming events. Picking a town scrolls to the
+  events and keeps the focus on the list. It is built from the events: only towns with upcoming ones, with how many, and never another town's events
+  under a town. `findEventTown` in `data.js` finds the town: the last one of `EVENT_PLACES` named in the venue and address, otherwise the venue's in
+  `EVENT_VENUE_TOWNS`. Without either, the event is only under All Locations. The bar under the band has only the date
+  buttons and the count, and shows only when something is on in the next 7 days. The four controls are 15px and 44px tall. On phones the list has 16px text,
+  like every form field.
 - Columns: Status, Title, Short summary (1 line, for cards), Description, Start date, Start time,
   End time, Venue, Address, Audience, RSVP link, Capacity, Series, Image link, Image rights OK,
   Source, Source link
@@ -150,11 +156,31 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Tonight, Weekend (Friday to Sunday) and This Week show on the homepage and /go/ only when something is on in the next
   7 days, and start on the first one with events (`getFirstEventsFilter`). Otherwise the next three events show under
   "Coming up". An empty choice says so and shows the next three. Cancelled events are listed but don't count as on.
-- Series becomes a tag (e.g. "Road to January 21"). Image is used only if Image rights OK is TRUE.
+- On /go/, "Coming up" looks like the "Events" row: Georgia, 20px bold, charcoal.
+- Featured event on /go/ (`renderFeatured`): from 900px the picture is on the left (60%, 3:2) and the dark text panel on the right, otherwise the picture is on
+  top. The picture grows with the text. From 900 to 1100px it goes on top too when the text makes the banner too tall (`fitFeatured`). Without a picture the text has the full width. Text order: "Cancelled" if it is, date and time (18px bold, light gold),
+  title (Georgia, 34px, 28px on phones), venue 18px, address or town 17px, summary (three lines at most), tags, buttons (16px, 48px tall), a line, calendar
+  links, "Listing from ...". RSVP is the gold button, otherwise "View full listing". "Share" opens the device's share menu or copies the link to the event.
+- Series becomes a tag (e.g. "Road to January 21").
+- Pictures (decision 0016): shown only if Image rights OK is TRUE. Image link is a direct https link or a Google Drive share link
+  (`eventPictureAddress`). Cards use `getEventPictureHTML(event, withoutPicture)`, never `event.image` in an `<img>`: it shows the nightly copy,
+  otherwise the original, otherwise the card without a picture. Cards don't wait for the list of copies. `getEventPicture(event)` is the address in use.
+  `fitEventPicture` is the one rule for cropping: a picture fills its frame, favoring the upper part, unless that cuts off more than about a fifth.
+  Then the whole picture is shown on fog. The featured event (`data-event-banner`) is different: photos fill it, and only a picture that would
+  lose more than 40% (a tall poster) is whole, on charcoal. There a logo, or any picture with a plain or see-through border, is always whole, and the rest of its frame gets the border's color. The nightly job finds that color (`borders` in the list), so it starts with the saved copy.
+- Homepage event cards (only there, /go/ and /stay/ have their own sizes), in this order: date and time 18px bold, title Georgia 26px bold,
+  venue 17px, a thin line, then "Listing from ..." and "Add to calendar" at 16px in `--events-quiet` (`#3D3A37`) with their links on a second
+  line (`twoLines` in `getEventSourceCredit` and `getAddToCalendarHTML`), then tags (12px) and RSVP (16px). 24px of space inside.
+  The line is at the same height across a row (subgrid). A card with nothing under the line doesn't show it. "Coming up" is Georgia 20px bold.
+- Venues on /go/ come from `venues` in `data.js`, and their shows from the events, whatever the filters say. Cancelled shows are left out. `findListedVenue`
+  matches the name ("The Rio Theatre" is the Rio Theatre). First view (`renderVenues`): the venue with the soonest show, its next three shows beside it, and
+  the next three venues as cards. The button opens one row per venue, and "Show fewer" goes back. Without any shows the list is there from the start.
+  `photo.position` moves a photo, `color` shows when there is none (the schedule's dark colors, allowed here by the owner). Photos: `scripts/venue_photos.py`,
+  credits in README.md. `venuesSectionOnly` keeps a venue from changing the event cards. No text under 16px here, buttons are 48px tall.
 - Source credit ("Listing from …") only for Good Times, Santa Cruz Works and Partner venue rows.
 - Only http/https links are used; every value is rendered as plain text.
 - Past events (end, or start if no end; all-day events after their day) are hidden.
-- To test with other data, a page may set `window.KRML_EVENTS_FEED_URL` before loading `data.js`.
+- To test with other data, a page may set `window.KRML_EVENTS_FEED_URL` (and `window.KRML_EVENT_PICTURES_URL` for the list of copies) before loading `data.js`.
 
 ### Events backup and CI (`.github/`)
 - If the live feed can't be loaded, `loadEvents()` falls back to `KRML_EVENTS_BACKUP_URLS`: the nightly
@@ -162,6 +188,9 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - `.github/workflows/events-backup.yml` (nightly, and on demand) fetches the feed, checks Status, Title
   and Start date on every row (`.github/scripts/backup_events.py`), commits the CSV to the
   `events-backup` branch only when it changed, and opens an issue when a check fails.
+- The same job then copies the pictures of upcoming events to that branch (`.github/scripts/event_pictures.py`, `content/event-images/` and
+  `content/event-images.json`). This comes after the CSV is saved and never fails the run. Skipped pictures are in the run summary.
+  The job gets Pillow, pinned in the workflow. Drive link rules are in the script and in `data.js`: change both.
 - `.github/workflows/pr-checks.yml` runs on every PR: Nu HTML Checker (errors only) plus the em dash check, internal links
   (`.github/scripts/check_links.py`), gitleaks, and axe on the main pages (`.github/scripts/a11y-check.mjs`).
   These tools are installed on the CI runner only; the site itself stays dependency-free.
@@ -208,7 +237,8 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"
   Google Form URL are constants at the top of the newsletter section in `data.js`.
 - Every page has one Bay Notes signup, `<section class="bay-notes" id="newsletter">`, above the footer (on /newsletter/ right under the
-  title). It is the homepage design: centered heading, one line, the Kit card at 700px at most, the privacy line. The HTML is the same on
+  title). It is the homepage design: centered heading, one line (18px, 17px on phones, 600px wide at most), the Kit card at 1040px at most, the privacy line (15px). The HTML and CSS keep the card half photo, half form and 590px tall, which is what
+  the whole guitarist needs. Under 640px the photo is on top. The slot keeps that height while Kit loads (396px is the form part on phones: measure it again after a text change). The HTML is the same on
   every page and its CSS is in the SITE STANDARD block. Add `bay-notes--line` where the section above is light, so the two look separate.
 - The signup after an RSVP click (`.nl-prompt`, built by `data.js`) is separate. There is a
   Privacy link next to each signup. Every footer links Blog, Privacy, Accessibility and FCC Applications. RSVP links carry `data-rsvp`; clicking one offers
@@ -383,6 +413,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 - `session_play` · `session_watch_click` · `session_event_click`
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `drawer_membership_click`
+- `venue_show_click` · `venue_website_click` · `venues_show_all` · `venues_show_fewer` · `venue_shows_toggle`
 - `not_found_listen_click` · `vibe_listen_click`
 - `contact_form_submit` · `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
@@ -435,7 +466,8 @@ style, corner radius or shadows; or section order. No redesign, decoration, anim
 The owner approved these changes to this, now part of the locked theme: the single dark top bar with the player in it
 (decision 0013), and the live player as the homepage hero with one Shows & Schedule page (decision 0014).
 The owner also approved a third: the schedule on /listen/ has its own colors for the time of day (decision 0015): a light and a dark one
-for each part of the day, always with white text, and one for now and today. They are the `--sky-...` variables on `.schedule-section`. Use them nowhere else.
+for each part of the day, always with white text, and one for today. They are the `--sky-...` variables on `.schedule-section`. Use them nowhere else, except as plain colors for venues without a photo on /go/.
+The "On now" label, the "Now 1:45pm" marker between shows and their lines are the light gold (`--color-gold-light`, `#E2C48A`) with `#0F2830` text, like "Today" in Week.
 
 The homepage hero photo (`img/hero-mcway-falls.jpg`) and its position are set in one labeled place, "HERO PHOTO" in `index.html`. All hero text is
 white and gold is only for the play button and the volume knob. The owner chose to show the photo without any shade: don't add one.
@@ -454,9 +486,12 @@ Photo source and license are recorded in README.md.
 - Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
 - Title band (the dark or photo band with the h1): 36px above its first line and below its last, 28px on phones, set in the SITE STANDARD
   block. The homepage and /grand-opener/ have their own. A new page's band class goes in that list, in every page.
+- Text in the title band, in the same block: the label above the headline is 18px bold capitals (15px on phones) and the line under it is 22px
+  (19px on phones), line height 1.5, `rgba(245,243,239,.88)`, 840px wide at most, with lines of even length (`text-wrap: balance`). A page sets only
+  the label's color and the spacing. /stay/ keeps solid sand for its line, to stay readable over the photo. A new page's class names go in those two lists, in every page.
 - Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
   weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`). On the homepage, Events and the shop are closer:
-  56px each, 40px on phones.
+  56px each, 40px on phones. Membership and Bay Notes (on every page) have the same 56px and 40px.
 - Same button height, padding and shape for each button type; labels stay on one line.
 - Cards in a row have equal heights, with titles, text and links aligned.
 - On phones every form field has 16px text (SITE STANDARD block), or an iPhone zooms in when it is tapped.
