@@ -88,7 +88,7 @@ Sections (in order):
 4. **FeaturedSession** — hidden until KRML confirms the Sessions (see Real content only)
 5. **EventsGrid** — Tonight/Weekend/Week filter toggle
 6. **Shop preview** — The Bixby Bridge panel with one button to /shop/, and six products from `merchDrops` (`PREVIEW_IDS` in `renderMerch`)
-7. **MembershipCards** — Two tiers, emotional framing first
+7. **MembershipCards** — Three tiers, emotional framing first. 17px text, 15px from 768 to 1023px so three cards fit. Prices, quotes and buttons line up (subgrid)
 8. **Bay Notes signup** (`#newsletter`) — the Kit form, the same section as on every page
 9. **Footer**
 
@@ -474,7 +474,7 @@ Photo source and license are recorded in README.md.
   block. The homepage and /grand-opener/ have their own. A new page's band class goes in that list, in every page.
 - Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
   weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`). On the homepage, Events and the shop are closer:
-  56px each, 40px on phones. Bay Notes (on every page) has the same 56px and 40px.
+  56px each, 40px on phones. Membership and Bay Notes (on every page) have the same 56px and 40px.
 - Same button height, padding and shape for each button type; labels stay on one line.
 - Cards in a row have equal heights, with titles, text and links aligned.
 - On phones every form field has 16px text (SITE STANDARD block), or an iPhone zooms in when it is tapped.

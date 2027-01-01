@@ -744,101 +744,50 @@
     /* ============================================================
        MEMBERSHIP
     ============================================================ */
-    .membership-section { background: var(--color-charcoal); color: var(--color-sand); }
+    .membership-section { padding: 40px 0; background: var(--color-charcoal); color: var(--color-sand); }
     .membership-inner { margin: 0 auto; text-align: center; }
-    .membership-label {
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      margin-bottom: var(--space-3);
-    }
-    .membership-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      line-height: 1.15;
-      margin-bottom: var(--space-3);
-    }
-    .membership-desc {
-      font-size: 0.9375rem;
-      color: rgba(245,243,239,.7);
-      line-height: 1.65;
-      margin-bottom: var(--space-5);
-      max-width: 560px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .membership-cards {
-      display: grid;
-      gap: var(--space-3);
-      margin-bottom: var(--space-5);
-    }
-    /* All three tiers side by side, with the quotes and buttons lined up */
-    @media (min-width: 768px) { .membership-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .membership-label { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); margin-bottom: var(--space-3); }
+    .membership-title.section-title-std { font-size: clamp(1.875rem, 4.3vw, 2.75rem); margin-bottom: var(--space-3); text-wrap: balance; }
+    .membership-desc { max-width: 760px; margin: 0 auto 32px; font-size: 1.0625rem; line-height: 1.55; color: rgba(245,243,239,.7); text-wrap: balance; }
+    .membership-cards { display: grid; gap: var(--space-3); margin-bottom: 32px; }
     .membership-card {
       background: rgba(245,243,239,0.06);
       border: 1px solid rgba(245,243,239,0.12);
       border-radius: var(--radius-md);
-      padding: var(--space-4);
+      padding: 24px;
       text-align: left;
       transition: all var(--transition);
       display: flex; flex-direction: column;
     }
-    .membership-card .membership-emotional-job { margin-top: auto; }
-    .membership-card .btn { align-self: flex-start; }
-    @media (min-width: 768px) and (max-width: 1023px) { .membership-card { padding: var(--space-3); } }
-    .membership-card:hover {
-      background: rgba(245,243,239,0.1);
-      border-color: rgba(245,243,239,0.22);
-    }
-    .membership-card--featured {
-      border-color: var(--color-gold);
-    }
+    .membership-card:hover { background: rgba(245,243,239,0.1); border-color: rgba(245,243,239,0.22); }
+    .membership-card--featured { border-color: var(--color-gold); }
     .membership-card--featured:hover { border-color: var(--color-gold-light); }
-    .membership-card-name {
-      font-family: var(--font-serif);
-      font-size: 1.125rem;
-      margin-bottom: 4px;
+    .membership-card-name { font-family: var(--font-serif); font-size: 1.625rem; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+    .membership-card-price { font-size: 2.25rem; font-weight: 700; line-height: 1.25; color: var(--color-gold); margin-bottom: 20px; white-space: nowrap; }
+    .membership-card-price span { font-size: 1.0625rem; font-weight: 400; color: rgba(245,243,239,.7); }
+    .membership-card-benefits { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: var(--space-4); }
+    .membership-card-benefits li { display: flex; gap: var(--space-2); font-size: 1.0625rem; line-height: 1.45; color: rgba(245,243,239,.88); }
+    .membership-card-benefits li::before { content: "✓"; color: var(--color-gold); flex-shrink: 0; }
+    .membership-emotional-job { margin-top: auto; margin-bottom: var(--space-4); font-size: 1.0625rem; font-style: italic; line-height: 1.5; color: rgba(245,243,239,.88); }
+    .membership-card .btn.btn { justify-content: center; width: 100%; min-height: 50px; margin-top: auto; font-size: 1.0625rem; }
+    @media (min-width: 768px) {
+      .membership-section { padding: 56px 0; }
+      .membership-desc { font-size: 1.125rem; }
+      .membership-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .membership-card { padding: 20px; }
+      /* The cards share their rows, so prices, lists, quotes and buttons line up across all three */
+      @supports (grid-template-rows: subgrid) {
+        .membership-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+        .membership-emotional-job { margin-top: 0; }
+      }
     }
-    .membership-card-price {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--color-gold);
-      margin-bottom: var(--space-3);
+    /* Three cards side by side on a tablet: smaller text, so they fit */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .membership-card-name { font-size: 1.375rem; }
+      :is(.membership-card-benefits li, .membership-emotional-job) { font-size: 0.9375rem; }
+      .membership-card .btn.btn { padding-left: 8px; padding-right: 8px; font-size: 0.9375rem; }
     }
-    .membership-card-price span {
-      font-size: 0.875rem;
-      font-weight: 400;
-      color: rgba(245,243,239,.7);
-    }
-    .membership-card-benefits {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-      margin-bottom: var(--space-4);
-    }
-    .membership-card-benefits li {
-      font-size: 0.8125rem;
-      color: rgba(245,243,239,0.7);
-      display: flex;
-      gap: var(--space-2);
-    }
-    .membership-card-benefits li::before {
-      content: "✓";
-      color: var(--color-gold);
-      font-size: 0.75rem;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .membership-emotional-job {
-      font-size: 0.8125rem;
-      font-style: italic;
-      color: rgba(245,243,239,.7);
-      margin-bottom: var(--space-4);
-      line-height: 1.5;
-    }
+    @media (min-width: 1024px) { .membership-card { padding: 28px; } }
 
     /* ============================================================
        FOOTER
@@ -1095,7 +1044,7 @@
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT START: this page's spacing and edges, matched to the homepage standard */
     .advertiser-strip-inner { max-width: var(--site-max); padding-left: var(--site-pad); padding-right: var(--site-pad); }
-    /* min 12px */ :is(.session-label.session-label, .advertiser-strip-label.advertiser-strip-label, .membership-label.membership-label, .t-label.t-label) { font-size: 0.75rem; }
+    /* min 12px */ :is(.session-label.session-label, .advertiser-strip-label.advertiser-strip-label, .t-label.t-label) { font-size: 0.75rem; }
     [data-when-confirmed][hidden] { display: none; }
     /* PAGE LAYOUT END */
   </style>
@@ -1622,17 +1571,18 @@
     function renderMembership() {
       const container = document.getElementById("membershipCards");
       container.innerHTML = KRML_DATA.membershipTiers.map(tier => {
+        const once = tier.billingInterval === "once"; // the Curator Sessions: paid one time, and you ask for it
         return `
           <div class="membership-card ${tier.featured ? "membership-card--featured" : ""}">
             <div class="membership-card-name">${tier.name}</div>
-            <div class="membership-card-price">$${tier.price}<span> / ${tier.billingInterval}</span></div>
+            <div class="membership-card-price">$${tier.price.toLocaleString("en-US")}<span> ${once ? "one time" : "/ " + tier.billingInterval}</span></div>
             <ul class="membership-card-benefits">
               ${tier.benefits.map(b => `<li>${b}</li>`).join("")}
             </ul>
             <p class="membership-emotional-job">"${tier.emotionalJob}"</p>
             <a href="${tier.id === "curator-sessions" ? "/membership" : "https://krml-94-7-shop.fourthwall.com/supporters"}" class="btn ${tier.featured ? "btn--primary" : "btn--outline-light"}"
                onclick="krmlTrack('membership_tier_click', {tier:'${tier.id}'})">
-              Join for $${tier.price}/${tier.billingInterval}
+              ${once ? "Inquire about a session" : `Join for $${tier.price}/${tier.billingInterval}`}
             </a>
           </div>
         `;
