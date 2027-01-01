@@ -3,6 +3,8 @@
 # - Commits content/events-backup.csv to the events-backup branch only when it changed
 #   (main requires a reviewed pull request, so the bot can't commit there)
 # - Opens an issue (or comments on the open one) when the fetch or a check fails
+# - Then saves a small copy of each upcoming event's picture on the same branch (decision 0016).
+#   A picture that can't be copied is listed in the run summary and never fails the run
 # data.js falls back to this backup when the live feed can't be loaded.
 name: Events feed backup
 
@@ -22,11 +24,16 @@ concurrency:
 jobs:
   backup:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
       - name: Fetch and check the feed
         run: python3 .github/scripts/backup_events.py "$RUNNER_TEMP/events-backup.csv" "$RUNNER_TEMP/problems.md"
+
+      # The next step switches to the events-backup branch, which has older copies of the scripts
+      - name: Keep the scripts at hand
+        run: cp -r .github/scripts "$RUNNER_TEMP/scripts"
 
       - name: Commit the backup if it changed
         run: |
@@ -54,6 +61,29 @@ jobs:
             fi
           else
             git commit -m "Events backup $(date -u +%Y-%m-%d)"
+            git push origin events-backup
+          fi
+
+      # Everything about pictures comes after the events are saved, and may fail without an issue
+      - name: Copy the event pictures
+        id: pictures
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --only-binary :all: pillow==13.0.0
+          "$RUNNER_TEMP/venv/bin/python" "$RUNNER_TEMP/scripts/event_pictures.py" \
+            "$RUNNER_TEMP/events-backup.csv" content "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the pictures if they changed
+        if: steps.pictures.outcome == 'success'
+        continue-on-error: true
+        run: |
+          git add -A content
+          if git diff --cached --quiet; then
+            echo "Pictures unchanged; nothing to commit."
+          else
+            git commit -m "Event pictures $(date -u +%Y-%m-%d)"
             git push origin events-backup
           fi
 

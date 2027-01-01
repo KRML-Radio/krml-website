@@ -1012,6 +1012,23 @@ function safeHttpUrl(value) {
   return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : null;
 }
 
+// The address of an event's picture. Takes a direct https link, or a Google Drive share link, which is
+// turned into the address of the picture itself (the file must be shared with anyone who has the link).
+// .github/scripts/event_pictures.py has the same rules: change both.
+const EVENT_DRIVE_HOSTS = ["drive.google.com", "docs.google.com", "drive.usercontent.google.com"];
+function eventPictureAddress(link) {
+  const s = safeHttpUrl(link);
+  if (!s || !/^https:/i.test(s)) return null;
+  let url;
+  try { url = new URL(s); } catch (e) { return null; }
+  if (!EVENT_DRIVE_HOSTS.includes(url.hostname)) return s;
+  const inPath = url.pathname.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]{10,})/);
+  const id = inPath ? inPath[1] : /\/(open|uc|thumbnail|download)$/.test(url.pathname) ? url.searchParams.get("id") : null;
+  if (!id || !/^[\w-]{10,}$/.test(id)) return null; // a folder or a document, not a picture
+  const key = url.searchParams.get("resourcekey");
+  return "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200" + (key && /^[\w-]+$/.test(key) ? "&resourcekey=" + key : "");
+}
+
 function slugify(value) {
   return String(value || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "").slice(0, 60) || "event";
@@ -1089,7 +1106,9 @@ function mapSheetRowToEvent(rec) {
     capacity: Number.isFinite(capacityNum) ? capacityNum : null,
     series,
     tags: series ? [series] : [],
-    image: get("image rights ok").toUpperCase() === "TRUE" ? safeHttpUrl(get("image link")) : null,
+    // Only with "Image rights OK" ticked. Pages show it with getEventPictureHTML()
+    image: get("image rights ok").toUpperCase() === "TRUE" ? eventPictureAddress(get("image link")) : null,
+    imageLink: get("image link"), // as typed in the sheet, to find the saved copy
     source,
     category: "",
     artistIds: [],
@@ -1154,6 +1173,7 @@ function loadEvents() {
     .then(text => {
       KRML_DATA.events = eventsFromCSV(text);
       KRML_DATA.eventsStatus = i === 0 ? "loaded" : "backup";
+      if (getUpcomingEvents().some(e => e.image)) loadEventPictureList(); // not awaited: the cards don't wait for it
       if (i > 0) console.warn("KRML: events feed unavailable, showing the backup from " + sources[i]);
     })
     .catch(err => {
@@ -1165,6 +1185,94 @@ function loadEvents() {
   krmlEventsPromise = trySource(0).then(() => KRML_DATA.events);
   return krmlEventsPromise;
 }
+
+// ------------------------------------------------------------
+// Event pictures (decision 0016). The nightly job saves a small copy of each picture on the
+// events-backup branch, with a list of which link belongs to which copy. The copy is shown if there
+// is one, otherwise the original link, and if neither loads the card looks like one without a picture.
+// A page may set window.KRML_EVENT_PICTURES_URL before loading data.js to use another list.
+// ------------------------------------------------------------
+const KRML_EVENT_PICTURES_URL = "https://raw.githubusercontent.com/KRML-Radio/krml-website/events-backup/content/event-images.json";
+let krmlEventCopies = null;                 // link in the sheet -> address of its copy, once the list is in
+let krmlEventPicturesAsked = false;
+const krmlEventPicturesFailed = new Set();  // addresses that didn't load on this page
+
+function loadEventPictureList() {
+  if (krmlEventPicturesAsked) return;
+  krmlEventPicturesAsked = true;
+  const listUrl = new URL(window.KRML_EVENT_PICTURES_URL || KRML_EVENT_PICTURES_URL, location.href);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000); // then the original links are used
+  fetch(listUrl, { signal: controller.signal })
+    .then(res => res.ok ? res.json() : {})
+    .catch(() => ({}))
+    .then(list => {
+      clearTimeout(timer);
+      krmlEventCopies = new Map();
+      Object.entries((list && list.images) || {}).forEach(([link, file]) => {
+        if (/^[0-9a-f]{24}\.webp$/.test(file)) krmlEventCopies.set(link, new URL("event-images/" + file, listUrl).href);
+      });
+      document.querySelectorAll("img[data-event-picture]:not([src])").forEach(showEventPicture);
+      window.dispatchEvent(new CustomEvent("krml:event-pictures"));
+    });
+}
+
+// The best address that hasn't failed: the saved copy, then the original. null without a picture.
+function getEventPicture(event) {
+  if (!event || !event.image) return null;
+  const copy = krmlEventCopies && krmlEventCopies.get(event.imageLink);
+  return [copy, event.image].find(a => a && !krmlEventPicturesFailed.has(a)) || null;
+}
+
+// The picture for a card, over the whole .event-card-image box. withoutPicture is what the card shows when
+// there is none. The picture stays invisible until it has loaded, so a broken one is never seen.
+function getEventPictureHTML(event, withoutPicture = "") {
+  if (!getEventPicture(event)) return withoutPicture;
+  const src = krmlEventCopies ? ` src="${escapeHTML(getEventPicture(event))}"` : ""; // no list yet: it is filled in later
+  return `<img class="event-img" data-event-picture="${escapeHTML(event.id)}" alt="${escapeHTML(event.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="visibility:hidden"${src}>`
+    + (withoutPicture ? `<template>${withoutPicture}</template>` : "");
+}
+
+function showEventPicture(img) {
+  const address = getEventPicture(getEvent(img.dataset.eventPicture));
+  if (address) { img.src = address; return; }
+  const without = img.nextElementSibling;
+  if (without && without.tagName === "TEMPLATE") without.replaceWith(without.content);
+  img.remove();
+}
+
+// A picture fills its frame, and favors its upper part so heads stay in view. When that would cut off more than
+// about a fifth of it (square and tall pictures, mostly), the whole picture is shown on plain fog instead.
+// The frame keeps its size. Checked again when the frame changes, because the banner's shape does.
+const EVENT_PICTURE_MAX_CUT = 0.19;
+function fitEventPicture(img) {
+  if (!img.naturalWidth || !img.clientWidth || !img.clientHeight) return;
+  const picture = img.naturalWidth / img.naturalHeight;
+  const frame = img.clientWidth / img.clientHeight;
+  const whole = 1 - Math.min(picture / frame, frame / picture) > EVENT_PICTURE_MAX_CUT;
+  img.style.objectFit = whole ? "contain" : "cover";
+  img.style.objectPosition = whole ? "center" : "50% 10%";
+  img.parentElement.style.background = whole ? "var(--color-fog)" : "";
+  img.classList.toggle("event-img--whole", whole);
+}
+const krmlEventPictureFrames = typeof ResizeObserver !== "undefined"
+  ? new ResizeObserver(entries => entries.forEach(e => fitEventPicture(e.target))) : null;
+
+// load and error don't bubble, so they are caught on the way down
+document.addEventListener("load", e => {
+  const img = e.target;
+  if (!img.matches || !img.matches("img[data-event-picture]")) return;
+  fitEventPicture(img);
+  img.style.visibility = "";
+  if (krmlEventPictureFrames) krmlEventPictureFrames.observe(img);
+}, true);
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (!img.matches || !img.matches("img[data-event-picture]")) return;
+  krmlEventPicturesFailed.add(img.getAttribute("src"));
+  showEventPicture(img);
+  window.dispatchEvent(new CustomEvent("krml:event-pictures"));
+}, true);
 
 // When an event stops being shown: its end, else its start; all-day events last the whole day
 function getEventCutoff(event) {

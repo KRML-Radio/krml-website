@@ -150,11 +150,16 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Tonight, Weekend (Friday to Sunday) and This Week show on the homepage and /go/ only when something is on in the next
   7 days, and start on the first one with events (`getFirstEventsFilter`). Otherwise the next three events show under
   "Coming up". An empty choice says so and shows the next three. Cancelled events are listed but don't count as on.
-- Series becomes a tag (e.g. "Road to January 21"). Image is used only if Image rights OK is TRUE.
+- Series becomes a tag (e.g. "Road to January 21").
+- Pictures (decision 0016): shown only if Image rights OK is TRUE. Image link is a direct https link or a Google Drive share link
+  (`eventPictureAddress`). Cards use `getEventPictureHTML(event, withoutPicture)`, never `event.image` in an `<img>`: it shows the nightly copy,
+  otherwise the original, otherwise the card without a picture. Cards don't wait for the list of copies. `getEventPicture(event)` is the address in use.
+  `fitEventPicture` is the one rule for cropping: a picture fills its frame, favoring the upper part, unless that cuts off more than about a fifth.
+  Then the whole picture is shown on fog.
 - Source credit ("Listing from …") only for Good Times, Santa Cruz Works and Partner venue rows.
 - Only http/https links are used; every value is rendered as plain text.
 - Past events (end, or start if no end; all-day events after their day) are hidden.
-- To test with other data, a page may set `window.KRML_EVENTS_FEED_URL` before loading `data.js`.
+- To test with other data, a page may set `window.KRML_EVENTS_FEED_URL` (and `window.KRML_EVENT_PICTURES_URL` for the list of copies) before loading `data.js`.
 
 ### Events backup and CI (`.github/`)
 - If the live feed can't be loaded, `loadEvents()` falls back to `KRML_EVENTS_BACKUP_URLS`: the nightly
@@ -162,6 +167,9 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - `.github/workflows/events-backup.yml` (nightly, and on demand) fetches the feed, checks Status, Title
   and Start date on every row (`.github/scripts/backup_events.py`), commits the CSV to the
   `events-backup` branch only when it changed, and opens an issue when a check fails.
+- The same job then copies the pictures of upcoming events to that branch (`.github/scripts/event_pictures.py`, `content/event-images/` and
+  `content/event-images.json`). This comes after the CSV is saved and never fails the run. Skipped pictures are in the run summary.
+  The job gets Pillow, pinned in the workflow. Drive link rules are in the script and in `data.js`: change both.
 - `.github/workflows/pr-checks.yml` runs on every PR: Nu HTML Checker (errors only) plus the em dash check, internal links
   (`.github/scripts/check_links.py`), gitleaks, and axe on the main pages (`.github/scripts/a11y-check.mjs`).
   These tools are installed on the CI runner only; the site itself stays dependency-free.
