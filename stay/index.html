@@ -130,6 +130,17 @@
     .feed-item-title { font-family: var(--font-serif); font-size: 0.9375rem; margin-bottom: 2px; }
     .feed-item-desc { font-size: 0.8125rem; color: var(--color-text-muted); }
 
+    /* The Events row, the same as on the homepage and /go/: under the title on phones, beside it with a dot from 640px */
+    .events-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-3); font-family: var(--font-serif); font-size: 1.25rem; }
+    .events-title { font-size: inherit; font-weight: 700; }
+    .events-more { flex-basis: 100%; font-weight: 700; }
+    .events-more-dot { display: none; margin-right: var(--space-2); }
+    .events-more a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    @media (min-width: 640px) {
+      .events-more { flex-basis: auto; }
+      .events-more-dot { display: inline; }
+    }
+
     /* EVENTS GRID */
     .events-grid { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
     @media(min-width:600px){ .events-grid { grid-template-columns: 1fr 1fr; } }
@@ -147,8 +158,7 @@
     .event-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .event-urgency-badge--p2 { background: var(--color-charcoal); color: var(--color-gold); }
     .events-empty { grid-column: 1 / -1; text-align: center; padding: var(--space-5) var(--space-3); background: var(--color-fog); border-radius: var(--radius-md); color: var(--color-text-muted); }
-    .events-empty-title { font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-charcoal); margin-bottom: 4px; }
-    .events-empty-desc a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .events-empty-title { font-family: var(--font-serif); font-size: 1.125rem; color: var(--color-charcoal); }
     .event-urgency-badge {
       position: absolute; top: 8px; left: 8px;
       font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
@@ -402,6 +412,11 @@
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
     h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
 
+    /* Title band: the same space above its first line and below its last on every page (the homepage and /grand-opener/ have their own) */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
+    @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
@@ -413,6 +428,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phones: form fields have 16px text, or an iPhone zooms in when one is tapped */
+    @media (max-width: 767px), (max-height: 500px) { input, select, textarea { font-size: 16px !important; } }
     /* Phone menu: small text readable */
     .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
@@ -525,7 +542,10 @@
     <div class="feed-list" id="feedList"></div>
 
     <!-- Nearby Events -->
-    <p class="section-label">Events Near You</p>
+    <div class="events-header">
+      <h2 class="events-title">Events Near You</h2>
+      <p class="events-more"><span class="events-more-dot" aria-hidden="true">·</span>Get <a href="#newsletter" onclick="krmlTrack('events_empty_newsletter_click'); focusSignup(event)">Bay Notes</a> to hear first.</p>
+    </div>
     <div class="events-grid" id="eventsGrid"></div>
 
     <!-- Partner Perks -->
@@ -595,6 +615,7 @@
             <li><a href="/shop/">Shop</a></li>
             <li><a href="/community/">Get Involved</a></li>
             <li><a href="/partners/">Partner With Us</a></li>
+            <li><a href="/contact/">Contact</a></li>
             <li><a href="/stay/">Hotel Concierge</a></li>
           </ul>
         </div>
@@ -667,7 +688,7 @@
         const upcomingEvents = getUpcomingEvents().slice(0, 4);
         if (upcomingEvents.length === 0) {
           grid.removeAttribute("role"); // a status message, not a list
-          grid.innerHTML = getEventsEmptyStateHTML("events-empty");
+          grid.innerHTML = getEventsEmptyStateHTML();
           return;
         }
         grid.setAttribute("role", "list");
@@ -675,7 +696,7 @@
           const isToday = event.urgencyTier === "P2_DAILY";
           const audience = getEventAudienceLabel(event);
           return `
-            <div class="event-card${event.cancelled ? " event-card--cancelled" : ""}" onclick="krmlTrack('concierge_event_click', {id:'${event.id}'})">
+            <div class="event-card${event.cancelled ? " event-card--cancelled" : ""}" role="listitem" onclick="krmlTrack('concierge_event_click', {id:'${event.id}'})">
               <div class="event-card-img">
                 ${event.image ? `<img class="event-img" src="${escapeHTML(event.image)}" alt="${escapeHTML(event.name)}" loading="lazy">` : ""}
                 ${event.cancelled ? getEventCancelledLabel(event, "event-urgency-badge event-urgency-badge--p1") : isToday ? '<span class="event-urgency-badge event-urgency-badge--p2">Today</span>' : ""}

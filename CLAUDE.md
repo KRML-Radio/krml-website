@@ -34,6 +34,7 @@ krml.com/
 │   └── index.html           # Hotel concierge white-label page (/stay/?partner=[partnerSlug])
 ├── culture/
 │   └── index.html           # SEO archive (/culture/?location=[location])
+├── contact/index.html       # General contact form, to krml@krml.com
 ├── newsletter/index.html    # Bay Notes: what it is, Kit signup, archive link
 ├── privacy/index.html       # Privacy policy ([Effective date] still highlighted)
 ├── accessibility-statement/index.html # Accessibility statement (copied from the WordPress page)
@@ -45,6 +46,7 @@ krml.com/
 ├── scripts/                 # Hand-run tools: WordPress import + verify, page compare, photo crop
 ├── docs/apps-script/forms.gs # Google Apps Script that emails the website forms
 ├── grand-opener/index.html  # Members-only grand opener, Jan 21 2027 + "Road to January 21" events
+├── _headers                 # Preview host only (Cloudflare Pages): noindex on *.pages.dev, never krml.com
 ├── 404.html                 # Not-found page (GitHub Pages serves it for unknown paths)
 ├── content/events-backup.csv # Copy of the events feed (fallback; nightly copy lives on the events-backup branch)
 ├── .github/                 # CI: PR checks + nightly events backup (tools run in CI only);
@@ -97,7 +99,8 @@ Sections (in order):
   links to them), `otherWaysToListen` (Mobile App and Alexa / Sonos in the homepage player) `artists` (the Artists
   section on Shows & Schedule), `innovationOnTheEdge` (that show, under Coming soon) and `shopClaims` (shipping, materials, restock, "DJ designed" and member early access on /shop/). Change `false` to `true` to bring one back. Pages mark those parts with `data-when-confirmed="name"` (keep `hidden` in the HTML) and the
   message shown until then with `data-until-confirmed="name"`.
-- The schedule on /listen/ and the homepage's "Now and next" are built from `shows` in `data.js`.
+- The schedule on /listen/ and the homepage's "Now and next" are built from `shows` in `data.js`. `line` is a show's short line on
+  its card: KRML's own words, shortened from its description.
   Days, times and hosts match krml.com/krml-calendar/ (checked 2026-12-22). Change them only there. Gaps stay
   empty, with the line "Between shows, it's KRML music."
 - Claims still waiting for an answer from the station are listed in `docs/launch-plan.md` (1.4). The member quotes on
@@ -129,8 +132,8 @@ Key utilities exported to `window`:
 - `loadEvents()` — fetches the Content-Sheet events feed once per page; resolves to `KRML_DATA.events` (empty on failure, never sample events)
 - `getUpcomingEvents()` / `getEventsInWindow(filter)` — hides past events; Tonight / Weekend / This Week windows in Pacific time
 - `escapeHTML(value)` — use for every feed value put into HTML
-- `getEventsEmptyStateHTML()` — "New events are coming soon" state for /go/, the homepage and /stay/. The homepage keeps its Bay Notes
-  line beside the "Events" title, with or without events, so it passes `false` to leave it out of the box
+- `getEventsEmptyStateHTML()` — "New events are coming soon" state for /go/, the homepage and /stay/. All three keep the Bay Notes line
+  beside the section's title instead, with or without events. It links to the signup on the same page. On /go/ and /stay/ `focusSignup(event)` moves the keyboard focus there too
 - `getEventSourceCredit(event)` — "Listing from [name] · View full listing" for events with an optional `source: { name, url }`; empty string otherwise
 
 ### Events — Content-Sheet "Website" feed (not data.js)
@@ -216,11 +219,11 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   the form when there is 600px, above it when there isn't. Check signup changes with the real form loaded.
 - /newsletter/ explains Bay Notes and links the Kit archive (hidden when the archive URL is "").
 - Never add a form that "thanks" people without sending anything.
-- The session pitch and news tip (/community/), session inquiry (/watch/) and partner contact (/partners/)
-  forms send through one Google Apps Script web app (`docs/apps-script/forms.gs`, URL in `FORM_ENDPOINT`
+- The general contact (/contact/), session pitch and news tip (/community/), session inquiry (/watch/) and partner
+  contact (/partners/) forms send through one Google Apps Script web app (`docs/apps-script/forms.gs`, URL in `FORM_ENDPOINT`
   in `data.js`). Use `submitSiteForm(form, type, onSuccess)`: it posts text/plain JSON, shows the
   thank-you only on success, and otherwise keeps the input and shows the right email address. The script,
-  not the page, picks the recipient. Each form has a hidden `website` trap field and a Privacy line.
+  not the page, picks the recipient and a fixed subject with no visitor text in it. Each form has a hidden `website` trap field and a Privacy line.
   Never put names, emails or messages in `krmlTrack`.
 
 ### The top bar (decision 0013)
@@ -237,13 +240,13 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - /stay/ and /culture/ have the same bar with a back link (`.site-nav-back`) instead of the menu.
 
 ### Navigation and naming (keep these consistent)
-- **Menu**, the same on every page and on phone and desktop: Shows & Schedule (`/listen/`) · Events (`/go/`) ·
+- **Menu**, the same on every page and on phone and desktop: Home (`/`) · Shows & Schedule (`/listen/`) · Events (`/go/`) ·
   Sessions (`/watch/`) · Grand Opener (`/grand-opener/`) · Shop (`/shop/`) ·
   Membership (`/membership/`, the gold button). The menu markup (`nav.site-nav`) is identical on every page; the current page's link gets `aria-current="page"`
   (the mobile drawer uses `aria-current` only). /stay/ and /culture/ keep their simple back link instead.
 - **Footer**: one `<footer class="site-footer">` on every page, in the homepage footer's design. Columns:
   Listen (Listen Live, Shows & Schedule, Sessions) · Around the Bay (Events, Blog, Bay Notes Newsletter, Archive) ·
-  KRML (Membership, Shop, Get Involved, Partner With Us, Hotel Concierge); bottom line: Privacy, Accessibility,
+  KRML (Membership, Shop, Get Involved, Partner With Us, Contact, Hotel Concierge); bottom line: Privacy, Accessibility,
   FCC Applications. Hotel Concierge is there because nothing else links to /stay/.
 - Menu or footer changes go into every page **and** `scripts/wordpress/page.html.tmpl` (then re-run the importer).
 - **Links:** anything that promises live listening ("Listen live", the slide-out menu's listen block) goes to `/#listen`.
@@ -252,7 +255,7 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - **The naming rule:** menus and buttons say plainly what you'll get ("See all events", "Watch the session",
   "Become a member"). The personality goes in the headline and the line under it.
 - **One name for each thing:** Events, Sessions, Membership, Bay Notes (the newsletter only; the posts are the
-  Blog), Shows & Schedule, Get Involved (/community/), Partner With Us (/partners/). "Soundtrack Club" is used only as
+  Blog), Shows & Schedule, Get Involved (/community/), Partner With Us (/partners/), Contact (/contact/, in the footer only). "Soundtrack Club" is used only as
   the name of the $9 membership tier. Don't use "Cultural OS", "daily interface", "cultural interface" or
   "memory objects" in site text.
 - **Titles:** browser titles follow "Page name | KRML 94.7 Monterey Bay". Each page has one h1, a small plain
@@ -281,12 +284,27 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   email on /accessibility-statement/: eng@krml.com here.
 
 ### `listen/index.html` — Shows & Schedule
-- Order: page title, This week, mood picker, The people of KRML (`#djs`), then Artists (hidden until confirmed).
-- Every show in `data.js` appears here with its full description, tags and sponsor. Rows open with a real button, and
-  sponsor names show without opening. A show marked `comingSoon` is listed under every day, unless its
-  `whenConfirmed` name is still `false` in `KRML_CONFIRMED`. With none, the block doesn't show.
+- Order: page title, the schedule, mood picker, The people of KRML (`#djs`), then Artists (hidden until confirmed).
+- The schedule has a Today / Week switch and is built only from `shows` in `data.js`, in Pacific time (decision 0015). Color is
+  the part of the day a show starts in (`partOf`): morning from 5am, afternoon from noon, evening from 5pm, late night from 10pm.
+- One day (`renderDay`): a card for each airing, with its time, name, `line` and length. `planRows` decides the rows: one for up to
+  five cards, two for more, and more rows when a card would be narrower than 180px. On phones the cards are stacked.
+  `placeNow` moves the marker for the current time every 15 seconds, on today only.
+- The week (`renderWeek`): the next 7 days from today, with what is particular to each day. Features on Weekdays are listed once,
+  under "Every weekday". A date opens that day.
+- In the week, "Select a day to see everything on it." stands under the title. "Again at ..." lines (15px) come from the airings, also under
+  "Every weekday" (`regularAirings`). "Between shows, it's KRML music." closes both views: Georgia, 20px, 18px on phones.
+- Pressing an item opens its description, host, sponsor, times and tags (`toggleDetails`). The details come right after the button in
+  the code, and the grid puts them under its whole row. Esc or a second press closes them. `/listen/#show-[id]` opens the next day
+  the show is on with its details open: today until it ends, otherwise the next date, which can be next week. `activeDay` counts from
+  this week's Sunday, so 7 and up is next week.
+- A show marked `comingSoon` is listed under both views, unless its `whenConfirmed` name is still `false` in `KRML_CONFIRMED`.
+  With none, the block doesn't show.
 - The people come from `djs`, grouped by `category`: `dj` (On Air), `host` (Hosts), `team` (Station Team).
-- The mood picker's `VIBE_MAP` names a show by id. If a show's time changes, check its note there too.
+  Three in a row from 900px, two from 600px, and the cards of a last row that isn't full stretch. A group of one or two people gets a wide
+  card each, with a 300px photo on the left. Phones: a 96px photo beside the name and role. `photoPosition` in `djs` moves a photo inside its frame.
+- The mood picker's `MOODS` has 12 moods. Each names a show by id, a line about it and two more to try. Never write a time in it: `nextOnAir`
+  says when the show is on next ("Today at 5pm"), from `data.js`.
 
 ### `stay/index.html` — Hotel Concierge
 Reads the partner slug from `/stay/?partner=post-ranch` (GitHub Pages has no path routing;
@@ -366,7 +384,7 @@ All user interactions call `krmlTrack(eventName, props)`. Events tracked in the 
 - `merch_shop_click` · `merch_alldrops_click`
 - `membership_join_click` · `membership_tier_click` · `drawer_membership_click`
 - `not_found_listen_click` · `vibe_listen_click`
-- `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
+- `contact_form_submit` · `community_form_submit` · `session_inquiry_submit` · `partner_contact_submit` · `form_submit_success` · `form_submit_error` · `blog_filter` (never with form contents)
 - `newsletter_prompt_shown` · `event_submit_form_open` · `event_add_to_calendar` · `concierge_page_view` · `archive_page_view`
 
 `window.__krml_analytics` holds everything tracked on the current page, for debugging.
@@ -414,14 +432,18 @@ Follow this from now on, on every change.
 Don't change the sand, fog, charcoal, ocean and gold colors or add new ones; Georgia headlines or
 the body font; photos, hero backgrounds, gradients, watermarks, logo, icons, the player bar, card
 style, corner radius or shadows; or section order. No redesign, decoration, animation or framework.
-The owner approved two changes to this, now part of the locked theme: the single dark top bar with the player in it
+The owner approved these changes to this, now part of the locked theme: the single dark top bar with the player in it
 (decision 0013), and the live player as the homepage hero with one Shows & Schedule page (decision 0014).
+The owner also approved a third: the schedule on /listen/ has its own colors for the time of day (decision 0015): a light and a dark one
+for each part of the day, always with white text, and one for now and today. They are the `--sky-...` variables on `.schedule-section`. Use them nowhere else.
 
 The homepage hero photo (`img/hero-mcway-falls.jpg`) and its position are set in one labeled place, "HERO PHOTO" in `index.html`. All hero text is
 white and gold is only for the play button and the volume knob. The owner chose to show the photo without any shade: don't add one.
-Only the "Now and next" card and three small boxes (`.hero-box`: subtitle, now playing text, volume) have a see-through background. They
+Only the "Now and next" card and six small boxes (`.hero-box`: "Listen Live" label, headline, subtitle, "On Air Now" label with its red dot, now playing text, volume) have a see-through background. They
 share `--hero-box-color` and `--hero-box-border`, the volume box is darker, and everything inside them must pass AA.
 Long song titles end in "..." and the now playing box never changes size.
+The text in "Now and next" grows to fill its box, up to 1.5 times (`fitNowNext`): names 16 to 24px, times and hosts 13 to 19.5px. The box is never
+bigger than with the smallest text, and a name takes two lines at most.
 Photo source and license are recorded in README.md.
 
 ### The homepage is the standard
@@ -430,10 +452,14 @@ Photo source and license are recorded in README.md.
   padding 16px (24px from 768px), the top bar (`.site-nav`, 88px, 72px on phones), page title (`h1.page-title`), section
   title (`h2.section-title-std`), button sizes and the 12px minimum. Change it in every page at once.
 - Page-specific spacing and edges go in that page's `/* PAGE LAYOUT START */ … /* PAGE LAYOUT END */` block.
+- Title band (the dark or photo band with the h1): 36px above its first line and below its last, 28px on phones, set in the SITE STANDARD
+  block. The homepage and /grand-opener/ have their own. A new page's band class goes in that list, in every page.
 - Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
-  weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`).
+  weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`). On the homepage, Events and the shop are closer:
+  56px each, 40px on phones.
 - Same button height, padding and shape for each button type; labels stay on one line.
 - Cards in a row have equal heights, with titles, text and links aligned.
+- On phones every form field has 16px text (SITE STANDARD block), or an iPhone zooms in when it is tapped.
 - No text under 12px; text meets WCAG AA contrast using the existing colors.
 - The player bar never covers the end of a page. No sideways scroll at any width down to 320px.
 

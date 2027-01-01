@@ -906,6 +906,11 @@
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
     h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
 
+    /* Title band: the same space above its first line and below its last on every page (the homepage and /grand-opener/ have their own) */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
+    @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
@@ -917,6 +922,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phones: form fields have 16px text, or an iPhone zooms in when one is tapped */
+    @media (max-width: 767px), (max-height: 500px) { input, select, textarea { font-size: 16px !important; } }
     /* Phone menu: small text readable */
     .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
@@ -947,6 +954,7 @@
         <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
       </div>
       <ul class="site-nav-links">
+        <li><a href="/">Home</a></li>
         <li><a href="/listen/">Shows &amp; Schedule</a></li>
         <li><a href="/go/">Events</a></li>
         <li><a href="/watch/">Sessions</a></li>
@@ -970,6 +978,10 @@
         </button>
       </div>
       <nav class="mobile-drawer-nav">
+        <a href="/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Home
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
         <a href="/listen/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Shows &amp; Schedule
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
@@ -1147,6 +1159,7 @@
             <li><a href="/shop/">Shop</a></li>
             <li><a href="/community/">Get Involved</a></li>
             <li><a href="/partners/">Partner With Us</a></li>
+            <li><a href="/contact/">Contact</a></li>
             <li><a href="/stay/">Hotel Concierge</a></li>
           </ul>
         </div>
@@ -1176,7 +1189,8 @@
       // mark active link
       const path = window.location.pathname;
       overlay.querySelectorAll('.mobile-drawer-link').forEach(a => {
-        a.classList.toggle('active', path.startsWith(a.getAttribute('href')));
+        const href = a.getAttribute('href');
+        a.classList.toggle('active', href === '/' ? path === '/' : path.startsWith(href));
       });
       krmlTrack('mobile_nav_open', {});
     }

@@ -1,19 +1,21 @@
 /**
  * KRML website forms → email.
  *
- * One Google Apps Script web app for the four forms on krml.com:
+ * One Google Apps Script web app for the five forms on krml.com:
+ *   general_contact (/contact/)    → krml@krml.com
  *   session_pitch   (/community/)  → craig@krml.com
  *   news_tip        (/community/)  → craig@krml.com
  *   session_inquiry (/watch/)      → craig@krml.com
  *   partner_contact (/partners/)   → salesteam@krml.com
  *
  * The site POSTs {"form": "<type>", "fields": {...}} as text/plain (no CORS preflight).
- * The recipient is chosen here from the form type, never from the request.
+ * The recipient and the subject are chosen here from the form type, never from the request.
  * Messages are emailed and nothing else: they are not stored or logged anywhere.
  * The only thing kept is a count of emails sent today (for the daily cap).
  *
- * Deploy: Deploy → New deployment → Web app, Execute as: Me, Who has access: Anyone.
- * Put the web app URL in FORM_ENDPOINT in data.js.
+ * To change it: paste this whole file into the project, save, then Deploy → Manage deployments →
+ * Edit → Version: New version → Deploy. That keeps the address in FORM_ENDPOINT in data.js.
+ * "New deployment" would make a new address. Execute as: Me, Who has access: Anyone.
  */
 
 var DAILY_CAP = 100;           // emails per day, all forms together
@@ -21,10 +23,24 @@ var MAX_BODY_CHARS = 20000;    // whole request
 var TIMEZONE = 'America/Los_Angeles';
 
 var FORMS = {
+  general_contact: {
+    to: 'krml@krml.com',
+    subject: 'New contact message',
+    title: 'Contact message',
+    leadField: 'name',
+    replyToField: 'email',
+    fields: [
+      { name: 'name', label: 'Name', required: true, max: 200 },
+      { name: 'email', label: 'Email', required: true, max: 254, email: true },
+      { name: 'phone', label: 'Phone (optional)', max: 40 },
+      { name: 'message', label: 'Message', required: true, max: 5000, multiline: true }
+    ]
+  },
   session_pitch: {
     to: 'craig@krml.com',
+    subject: 'New session pitch',
     title: 'Session pitch',
-    subjectField: 'artist',
+    leadField: 'artist',
     replyToField: 'email',
     fields: [
       { name: 'artist', label: 'Artist / band name', required: true, max: 200 },
@@ -37,8 +53,9 @@ var FORMS = {
   },
   news_tip: {
     to: 'craig@krml.com',
+    subject: 'New news tip',
     title: 'News tip',
-    subjectField: 'headline',
+    leadField: 'headline',
     replyToField: 'email',
     fields: [
       { name: 'headline', label: "What's happening?", required: true, max: 200 },
@@ -49,8 +66,9 @@ var FORMS = {
   },
   session_inquiry: {
     to: 'craig@krml.com',
+    subject: 'New session inquiry',
     title: 'Session inquiry',
-    subjectField: 'artist',
+    leadField: 'artist',
     replyToField: 'email',
     fields: [
       { name: 'artist', label: 'Artist or band name', required: true, max: 200 },
@@ -61,8 +79,9 @@ var FORMS = {
   },
   partner_contact: {
     to: 'salesteam@krml.com',
+    subject: 'New partner inquiry',
     title: 'Partner inquiry',
-    subjectField: 'name',
+    leadField: 'name',
     replyToField: 'email',
     fields: [
       { name: 'name', label: 'Name', required: true, max: 200 },
@@ -113,10 +132,8 @@ function doPost(e) {
 
     if (!takeFromDailyCap_()) return reply_(false, 'daily_cap');
 
-    var subjectDetail = oneLine_(values[spec.subjectField]).slice(0, 120);
-    var subject = oneLine_('[krml.com] ' + spec.title + (subjectDetail ? ': ' + subjectDetail : ''));
-
-    var lines = ['New ' + spec.title.toLowerCase() + ' from the form on krml.com.', ''];
+    // The subject is always the same for a form. What the visitor wrote goes in the body only.
+    var lines = [spec.title + ': ' + values[spec.leadField], '', 'Sent from the form on krml.com.', ''];
     for (var j = 0; j < spec.fields.length; j++) {
       var field = spec.fields[j];
       var value = values[field.name] || '(blank)';
@@ -124,7 +141,7 @@ function doPost(e) {
     }
     lines.push('', 'Reply to this email to answer the sender (when they gave an address).');
 
-    var message = { to: spec.to, subject: subject, body: lines.join('\n'), name: 'KRML website' };
+    var message = { to: spec.to, subject: spec.subject, body: lines.join('\n'), name: 'KRML website' };
     var replyTo = oneLine_(values[spec.replyToField]);
     if (replyTo && EMAIL_RE.test(replyTo)) message.replyTo = replyTo;
 
@@ -146,7 +163,7 @@ function clean_(value) {
   return String(value).replace(/\r\n?/g, '\n').replace(CONTROL_RE, '').trim();
 }
 
-// Strips line breaks: used for single-line fields, the subject and reply-to.
+// Strips line breaks: used for single-line fields and reply-to.
 function oneLine_(value) {
   return String(value || '').replace(LINE_BREAKS_RE, ' ').trim();
 }

@@ -101,41 +101,16 @@
     /* ============================================================
        PAGE HERO
     ============================================================ */
-    .page-hero{
-      background:var(--color-charcoal);color:var(--color-sand);
-      padding:var(--space-5) 0 var(--space-4);
-      position:relative;overflow:hidden;
-    }
-    .page-hero-bg{
-      position:absolute;inset:0;
-      background-image: url('/img/sunset-rocks.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: #1a2830;
-    }
-    .page-hero-bg::after{
-      content:"";position:absolute;inset:0;
-      background:linear-gradient(to bottom,rgba(15,25,30,.55) 0%,rgba(15,25,30,.9) 100%);
-    }
-    .page-hero-content{position:relative;z-index:1}
+    /* The same title section as /listen/ (.page-head there), plus the date and the buttons */
+    .page-hero{background:var(--color-charcoal);color:var(--color-sand);padding:var(--space-6) 0}
     .page-hero-eyebrow{
-      font-size:.6875rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-      color:rgba(245,243,239,.7);margin-bottom:var(--space-2);
+      font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--color-gold);margin-bottom:var(--space-2);
     }
-    .page-hero-title{
-      font-family:var(--font-serif);
-      font-size:clamp(2rem,5vw,3.25rem);
-      line-height:1.1;letter-spacing:-.02em;margin-bottom:var(--space-2);
-    }
-    .page-hero-sub{
-      font-size:1rem;line-height:1.6;color:rgba(245,243,239,.8);max-width:560px;
-      margin-bottom:var(--space-2);
-    }
-    .page-hero-date{
-      font-size:.9375rem;color:var(--color-gold);font-weight:500;
-      margin-bottom:var(--space-4);
-    }
+    .page-hero-title{margin-bottom:var(--space-3)}
+    .page-hero-sub{font-size:1.0625rem;line-height:1.65;color:rgba(245,243,239,.8);max-width:560px}
+    .page-hero-date{font-size:.9375rem;color:var(--color-gold);font-weight:500;margin:var(--space-3) 0}
+    .page-hero .btn--outline-light:not(:hover){border-color:rgba(245,243,239,.5)}
 
     /* ============================================================
        FILTER BAR
@@ -250,6 +225,16 @@
     .section-title{font-family:var(--font-serif);font-size:1.25rem}
     .section-link{font-size:.8125rem;font-weight:600;color:var(--color-ocean)}
     .section-link:hover{text-decoration:underline}
+    /* The Events row, the same as on the homepage: under the title on phones, beside it with a dot from 640px */
+    .events-header { gap: var(--space-1) var(--space-2); font-size: 1.25rem; }
+    .events-header > :is(.section-title, .events-more) { font-size: inherit; }
+    .events-more { order: 1; flex-basis: 100%; font-family: var(--font-serif); font-weight: 700; color: var(--color-charcoal); }
+    .events-more-dot { display: none; margin-right: var(--space-2); }
+    .events-more a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    @media (min-width: 640px) {
+      .events-more { order: 0; flex-basis: auto; margin-right: auto; }
+      .events-more-dot { display: inline; }
+    }
 
     /* ============================================================
        EVENT CARDS
@@ -310,13 +295,11 @@
       color:var(--color-text-muted);
     }
     .empty-state-title{font-family:var(--font-serif);font-size:1.25rem;margin-bottom:var(--space-2)}
-    .empty-state-desc a{color:var(--color-ocean);font-weight:600;text-decoration:underline;text-underline-offset:2px}
     .calendar-empty{font-size:.875rem;color:var(--color-text-muted);padding:var(--space-3) 0}
     .event-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .featured-event-image{overflow:hidden}
     .featured-event-address{font-size:.8125rem;opacity:.7;margin:calc(-1 * var(--space-1)) 0 var(--space-2)}
     .featured-event-tags{margin-bottom:var(--space-3)}
-    .empty-state-desc{font-size:.875rem;line-height:1.65;max-width:360px;margin:0 auto var(--space-4)}
 
     /* ============================================================
        VENUES
@@ -703,6 +686,11 @@
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
     h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
 
+    /* Title band: the same space above its first line and below its last on every page (the homepage and /grand-opener/ have their own) */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
+    @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
@@ -714,6 +702,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phones: form fields have 16px text, or an iPhone zooms in when one is tapped */
+    @media (max-width: 767px), (max-height: 500px) { input, select, textarea { font-size: 16px !important; } }
     /* Phone menu: small text readable */
     .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
@@ -722,8 +712,12 @@
     @media (min-width: 768px) { .section { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     .submit-form--link .btn { justify-self: start; align-self: center; }
     .empty-state { padding: var(--space-4, 24px) var(--space-3, 16px); }
+    /* No events at all: only the title row and one line, so less space around them */
+    .section--quiet { padding-top: var(--space-5, 40px); padding-bottom: var(--space-5, 40px); }
+    .section--quiet .section-header, .section--quiet .empty-state-title { margin-bottom: 0; }
+    .section--quiet .empty-state { padding-bottom: 0; }
     .filter-group { max-width: 100%; overflow-x: auto; }
-    /* min 12px */ :is(.page-hero-eyebrow.page-hero-eyebrow, .venue-partner-badge.venue-partner-badge) { font-size: 0.75rem; }
+    /* min 12px */ :is(.venue-partner-badge.venue-partner-badge) { font-size: 0.75rem; }
     /* contrast */ :is(.venue-partner-badge.venue-partner-badge) { color: rgba(245,243,239,0.85); opacity: 1; }
     /* PAGE LAYOUT END */
   </style>
@@ -747,6 +741,7 @@
         <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
       </div>
       <ul class="site-nav-links">
+        <li><a href="/">Home</a></li>
         <li><a href="/listen/">Shows &amp; Schedule</a></li>
         <li><a href="/go/" aria-current="page">Events</a></li>
         <li><a href="/watch/">Sessions</a></li>
@@ -770,6 +765,10 @@
         </button>
       </div>
       <nav class="mobile-drawer-nav">
+        <a href="/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Home
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
         <a href="/listen/" class="mobile-drawer-link" onclick="closeMobileNav()">
           Shows &amp; Schedule
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
@@ -813,18 +812,15 @@
 
   <!-- PAGE HERO -->
   <section class="page-hero">
-    <div class="page-hero-bg"></div>
-    <div class="page-hero-content">
-      <div class="container">
-        <div class="page-hero-eyebrow">Events</div>
-        <h1 class="page-title page-hero-title">What's on around the bay.</h1>
-        <p class="page-hero-sub">Concerts, gatherings and local happenings. Bring a layer, the fog has plans too.</p>
-        <div class="page-hero-date" id="heroDate">&nbsp;</div>
-        <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
-          <button type="button" class="btn btn--gold btn--sm" id="heroEventsBtn" onclick="scrollToSection('events')" hidden>Tonight's Events</button>
-          <button type="button" class="btn btn--outline-light btn--sm" id="heroCalendarBtn" onclick="scrollToSection('calendar')" hidden>See the full calendar</button>
-          <a class="btn btn--outline-light btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform" target="_blank" rel="noopener" onclick="krmlTrack('event_submit_form_open',{from:'go_hero'})">Submit an event ↗</a>
-        </div>
+    <div class="container">
+      <div class="page-hero-eyebrow">Events</div>
+      <h1 class="page-title page-hero-title">What's on around the bay.</h1>
+      <p class="page-hero-sub">Concerts, gatherings and local happenings. Bring a layer, the fog has plans too.</p>
+      <div class="page-hero-date" id="heroDate">&nbsp;</div>
+      <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+        <button type="button" class="btn btn--gold btn--sm" id="heroEventsBtn" onclick="scrollToSection('events')" hidden>Tonight's Events</button>
+        <button type="button" class="btn btn--outline-light btn--sm" id="heroCalendarBtn" onclick="scrollToSection('calendar')" hidden>See the full calendar</button>
+        <a class="btn btn--outline-light btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform" target="_blank" rel="noopener" onclick="krmlTrack('event_submit_form_open',{from:'go_hero'})">Submit an event ↗</a>
       </div>
     </div>
   </section>
@@ -870,8 +866,9 @@
   <!-- EVENTS GRID -->
   <section class="section" id="events" aria-labelledby="events-title">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header events-header">
         <h2 class="section-title" id="events-title">Events</h2>
+        <p class="events-more"><span class="events-more-dot" aria-hidden="true">·</span>Get <a href="#newsletter" onclick="krmlTrack('events_empty_newsletter_click'); focusSignup(event)">Bay Notes</a> to hear first.</p>
         <span class="section-link" id="eventsSubtitle" style="color:var(--color-text-muted);font-weight:400;font-style:italic"></span>
       </div>
       <div class="events-grid" id="eventsGrid" role="list"></div>
@@ -991,6 +988,7 @@
             <li><a href="/shop/">Shop</a></li>
             <li><a href="/community/">Get Involved</a></li>
             <li><a href="/partners/">Partner With Us</a></li>
+            <li><a href="/contact/">Contact</a></li>
             <li><a href="/stay/">Hotel Concierge</a></li>
           </ul>
         </div>
@@ -1138,7 +1136,9 @@
       const grid = document.getElementById("eventsGrid");
 
       // Nothing upcoming at all: friendly "coming soon" state instead of filters that can't help
-      if (getUpcomingEvents(NOW).length === 0) {
+      const none = getUpcomingEvents(NOW).length === 0;
+      document.getElementById("events").classList.toggle("section--quiet", none);
+      if (none) {
         grid.removeAttribute("role"); // a status message, not a list
         grid.innerHTML = getEventsEmptyStateHTML("empty-state");
         return;
@@ -1158,7 +1158,7 @@
             <p class="empty-state-title">That's the only one${dateFilter && dateFilter !== "all" && more ? " " + EVENT_FILTER_WORDS[dateFilter] : " for now"}.</p>
             ${more
               ? `<button type="button" class="btn btn--ocean" onclick="showAllEvents()">Show All Events</button>`
-              : `<p class="empty-state-desc">Get <a href="/#newsletter">Bay Notes</a> to hear about new events first.</p>`}
+              : ""}
           </div>`;
         return;
       }
@@ -1488,7 +1488,8 @@
       // mark active link
       const path = window.location.pathname;
       overlay.querySelectorAll('.mobile-drawer-link').forEach(a => {
-        a.classList.toggle('active', path.startsWith(a.getAttribute('href')));
+        const href = a.getAttribute('href');
+        a.classList.toggle('active', href === '/' ? path === '/' : path.startsWith(href));
       });
       krmlTrack('mobile_nav_open', {});
     }

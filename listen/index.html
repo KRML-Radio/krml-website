@@ -115,79 +115,170 @@
 
     /* ============================================================
        SCHEDULE
+       Its colors come from the homepage photo and show the time of day a show starts (decision 0015).
+       They are for the schedule only. Each part of the day has a light and a dark color, and the text on them is white.
+       Cards step from the light one to the dark one. A card on its own, the time tiles and the color key use the light one.
     ============================================================ */
-    .schedule-section { background: var(--color-surface); }
-    .schedule-section .section-title-std, .people-section .section-title-std { margin-bottom: var(--space-4); }
-    .schedule-day-tabs {
-      display: flex; gap: 2px; overflow-x: auto; padding-bottom: var(--space-2);
-      margin-bottom: var(--space-4); scrollbar-width: none;
+    .schedule-section {
+      background: var(--color-surface);
+      --sky-morning: #87705F;   --sky-morning-dark: #503F36;
+      --sky-afternoon: #2A8277; --sky-afternoon-dark: #1A5A52;
+      --sky-evening: #2A5F8A;   --sky-evening-dark: #173A58;
+      --sky-late: #2B3349;      --sky-late-dark: #1B2130;
+      --sky-now: #0F2830;
     }
-    .schedule-day-tabs::-webkit-scrollbar { display: none; }
-    .day-tab {
-      flex-shrink: 0; font-size: .8125rem; font-weight: 500;
-      padding: 8px 16px; border-radius: 999px; white-space: nowrap;
-      color: var(--color-text-muted); transition: all var(--transition);
-    }
-    .day-tab.active { background: var(--color-charcoal); color: var(--color-sand); font-weight: 600; }
-    .day-tab:hover:not(.active) { background: var(--color-border); }
+    .sky--morning   { --from: var(--sky-morning);   --to: var(--sky-morning-dark);   --text: var(--color-white); }
+    .sky--afternoon { --from: var(--sky-afternoon); --to: var(--sky-afternoon-dark); --text: var(--color-white); }
+    .sky--evening   { --from: var(--sky-evening);   --to: var(--sky-evening-dark);   --text: var(--color-white); }
+    .sky--late      { --from: var(--sky-late);      --to: var(--sky-late-dark);      --text: var(--color-white); }
 
-    .schedule-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
-    .schedule-item {
-      background: var(--color-sand); border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      transition: border-color var(--transition), box-shadow var(--transition);
-      scroll-margin-top: var(--space-3);
+    .people-section .section-title-std { margin-bottom: var(--space-4); }
+    /* The switch: Today / Week */
+    .schedule-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
+    .schedule-top .section-title-std { margin-bottom: 0; }
+    .schedule-top .section-title-std:focus { outline: none; }
+    .schedule-sub { flex-basis: 100%; margin-top: -8px; font-size: 1.125rem; line-height: 1.5; }
+    .schedule-switch { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--color-border); }
+    .schedule-switch .toggle-btn.toggle-btn { padding: 9px 20px; font-size: .9375rem; font-weight: 600; line-height: 1.6; color: var(--color-charcoal); }
+    .schedule-switch .toggle-btn.toggle-btn[aria-pressed="true"] { background: var(--sky-now); color: var(--color-sand); }
+    .schedule-section ul, .schedule-section ol { list-style: none; }
+    :is(.schedule-switch .toggle-btn, .week-item, .week-date button):focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 3px; border-radius: 6px; }
+    .schedule-switch .toggle-btn:focus-visible { border-radius: 999px; }
+    .week-block--today :is(.week-item, .week-date button):focus-visible { outline-color: var(--color-sand); }
+    /* Read aloud, not shown: the day and the part of the day, which a sighted visitor sees in the heading and the labels */
+    .cal-sr.cal-sr.cal-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* One day: a card for each airing. planRows() decides the rows, --cols is the columns of one row.
+       The details of a card (.cal-card) come right after it in the code. "dense" puts them under the whole row and lets the
+       cards after it stay in that row. */
+    .day-rail { display: none; }
+    .day-row { display: grid; grid-auto-flow: dense; gap: 4px; }
+    .day-row > li { display: contents; }
+    .day-card { position: relative; min-width: 0; text-align: left; background: var(--from); color: var(--text); border-radius: 4px; scroll-margin-top: 48px; }
+    @supports (color: color-mix(in srgb, red 50%, blue)) {
+      .day-card[style] { background: var(--mix); } /* from the light color of its part of the day to the dark one (cardHTML) */
     }
-    .schedule-item:hover {
-      border-color: var(--color-ocean);
-      box-shadow: 0 2px 12px rgba(47,93,98,.1);
+    .day-card:focus-visible { outline: 3px solid currentColor; outline-offset: -7px; }
+    .day-card[aria-expanded="true"] { box-shadow: inset 0 0 0 3px currentColor; }
+    :is(.day-card, .week-item):hover :is(.cal-name, .week-name) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .day-time { font-family: var(--font-serif); line-height: 1; }
+    .day-time > span { white-space: nowrap; }
+    .day-time small { font-family: var(--font-sans); font-size: .5em; font-weight: 600; }
+    .cal-name { font-family: var(--font-serif); line-height: 1.22; }
+    .day-line { font-size: .9375rem; line-height: 1.5; }
+    .day-length { font-size: .9375rem; line-height: 1.5; }
+    .now-tab { flex-shrink: 0; padding: 5px 14px; border-radius: 999px 999px 999px 0; background: var(--sky-now); color: var(--color-sand); font-size: .9375rem; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+    /* The line along the top of the card that is on now, joined to its tab */
+    .day-card.is-on { border-top-left-radius: 0; border-top-right-radius: 0; }
+    .day-card.is-on::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 4px; background: var(--sky-now); }
+
+    @media (max-width: 767px) {
+      .day-row { grid-template-columns: minmax(0, 1fr); }
+      .day-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; padding: 18px 20px 20px; }
+      .day-card.is-first:not(.is-on) { border-top-left-radius: 18px; border-top-right-radius: 18px; }
+      .day-card.is-last { border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
+      .day-time { font-size: 2rem; margin-bottom: 10px; }
+      .day-time small { font-size: 1.0625rem; }
+      .day-length { grid-column: 2; grid-row: 1; }
+      .cal-name { grid-column: 1 / -1; font-size: 1.3125rem; line-height: 1.25; margin-bottom: 4px; }
+      .day-line { grid-column: 1 / -1; }
+      .day-card--solo { padding: 24px 20px 26px; }
+      .day-card--solo .cal-name { font-size: 1.75rem; }
+      .day-row .now-tab { justify-self: start; }
+      .now-line > div { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: .9375rem; font-weight: 600; }
+      .now-line > div::after { content: ""; flex: 1; height: 2px; background: var(--sky-now); }
+      .now-line .now-tab { padding: 5px 12px; border-radius: 999px; font-size: .875rem; line-height: 1.5; }
     }
-    .schedule-heading { font: inherit; }
-    /* The whole row is the button that opens the show */
-    .schedule-toggle {
-      width: 100%; padding: var(--space-3); border-radius: var(--radius-md);
-      display: flex; gap: var(--space-3); align-items: flex-start;
-      text-align: left; color: inherit;
+    @media (min-width: 768px) {
+      .day-rail, .day-row { display: grid; grid-template-columns: var(--cols); gap: 4px; }
+      .day-rail { min-height: 36px; font-weight: 600; }
+      .day-rail > div { grid-row: 1; min-width: 0; display: flex; align-items: flex-end; gap: 14px; white-space: nowrap; }
+      .day-part { padding-bottom: 6px; }
+      .day-row + .day-rail { margin-top: var(--space-3); }
+      .day-card { display: flex; flex-direction: column; min-height: 252px; padding: 22px; }
+      .day-card.is-first { border-top-left-radius: 18px; border-bottom-left-radius: 18px; }
+      .day-card.is-last { border-top-right-radius: 18px; border-bottom-right-radius: 18px; }
+      .day-time { font-size: 2.125rem; }
+      .cal-name { margin-top: auto; padding-top: 28px; margin-bottom: 8px; font-size: 1.375rem; }
+      .day-length { margin-top: 12px; font-weight: 600; }
+      .day-cal--one .day-card { min-height: 392px; padding: 26px 24px; }
+      .day-cal--one .day-time { font-size: 2.5rem; }
+      .day-cal--one .day-time small { font-size: 1.1875rem; }
+      .day-cal--one .cal-name { padding-top: 40px; font-size: 1.4375rem; }
+      .day-cal--one .day-length { margin-top: 14px; }
+      .day-card--solo.day-card--solo .cal-name { font-size: 2.125rem; }
+      /* Between shows: a line in front of the next card. The tab stands on it */
+      .day-card.is-next::before { content: ""; position: absolute; left: -4px; top: 0; bottom: 0; width: 4px; background: var(--sky-now); }
+      .day-card.is-first.is-next { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+      .now-tab--next { margin-left: -4px; }
+      .now-tab--end { margin-left: auto; border-radius: 999px 999px 0 999px; }
+      .day-rail--on { margin-bottom: 4px; }
+      .day-card.is-on:is(.is-first, .is-last) { border-top-left-radius: 0; border-top-right-radius: 0; }
     }
-    .schedule-toggle:focus-visible, .day-tab:focus-visible { outline: 2px solid var(--color-ocean); outline-offset: 2px; }
-    .schedule-toggle span { display: block; }
-    .schedule-time { flex-shrink: 0; width: 80px; font-size: .8125rem; color: var(--color-text-muted); padding-top: 2px; }
-    .schedule-time strong { display: block; color: var(--color-charcoal); font-size: .875rem; }
-    .schedule-toggle .schedule-show-cover {
-      width: 48px; height: 48px; border-radius: var(--radius-sm); flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-serif); font-size: .875rem; color: var(--color-sand);
+
+    /* The next 7 days */
+    .sky-key { display: flex; gap: 4px; margin-bottom: 18px; font-size: .9375rem; font-weight: 600; }
+    .sky-key li { padding: 5px 16px; white-space: nowrap; border-radius: 4px; background: var(--from); color: var(--text); }
+    .sky-key li:first-child { border-radius: 10px 4px 4px 10px; }
+    .sky-key li:last-child { border-radius: 4px 10px 10px 4px; }
+    .week-block { border-radius: 16px; }
+    .week-block + .week-block { margin-top: 12px; }
+    .week-block--today { background: var(--sky-now); color: var(--color-sand); }
+    .week-block--days { background: var(--color-white); }
+    .week-block--line { border: 1px solid var(--color-border); }
+    .week-day { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 18px 28px 20px; }
+    .week-day + .week-day { border-top: 1px solid var(--color-border); }
+    .week-date { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; line-height: 1.25; }
+    .week-date button { text-align: left; color: inherit; }
+    .week-date button:hover > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .week-block--today .week-date { color: var(--color-gold-light); }
+    .week-date small { display: block; font-family: var(--font-sans); font-size: .875rem; line-height: 1.5; color: rgba(245,243,239,.8); }
+    .week-cells { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px 20px; }
+    .week-cells > li { display: contents; }
+    .week-item { display: block; min-width: 0; align-self: start; text-align: left; color: inherit; }
+    .week-tile { display: inline-block; padding: 3px 9px; border-radius: 6px; background: var(--from, var(--color-fog)); color: var(--text, var(--color-charcoal)); font-size: .875rem; font-weight: 600; line-height: 20px; white-space: nowrap; }
+    .week-block--today .week-tile { box-shadow: inset 0 0 0 1px rgba(245,243,239,.32); }
+    .week-text { display: block; margin-top: 7px; }
+    .week-name { display: block; font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.3; }
+    .week-again { display: block; margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: var(--color-text-muted); }
+    .week-block--today .week-again { color: rgba(245,243,239,.8); }
+    @media (min-width: 768px) and (max-width: 1000px) { .week-cells { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+    @media (max-width: 767px) {
+      .sky-key { margin-bottom: 16px; font-size: .875rem; }
+      .sky-key li { flex: 1 1 auto; padding: 6px 4px; text-align: center; }
+      .week-day { display: block; padding: 20px 20px 22px; }
+      .week-date { margin-bottom: 14px; }
+      .week-cells { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .week-item { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: start; }
+      .week-tile { justify-self: start; }
+      .week-text { margin-top: 0; padding-top: 1px; }
+      .week-name { line-height: 1.35; }
     }
-    .schedule-show-cover--show { background: linear-gradient(135deg, #0f2830, #2F5D62); }
-    .schedule-show-cover--segment { background: linear-gradient(135deg, #1a2028, #3a4a6b); }
-    .schedule-show-info { flex: 1; min-width: 0; }
-    .schedule-show-name { font-family: var(--font-serif); font-size: 1rem; line-height: 1.4; }
-    .schedule-show-line { font-size: .8125rem; color: var(--color-text-muted); }
-    .schedule-show-line b { font-weight: 600; color: var(--color-ocean); }
-    .schedule-chevron { flex-shrink: 0; align-self: center; width: 16px; height: 16px; color: var(--color-ocean); transition: transform var(--transition); }
-    .schedule-toggle[aria-expanded="true"] .schedule-chevron { transform: rotate(180deg); }
-    .schedule-panel { padding: 0 var(--space-3) var(--space-3); }
-    .schedule-panel[hidden] { display: none; }
-    .schedule-desc { font-size: .9375rem; line-height: 1.65; max-width: 720px; margin-bottom: var(--space-2); }
+    @media (max-width: 359px) { .sky-key { font-size: .8125rem; gap: 2px; } }
+    #comingSoon { margin-top: var(--space-4); }
+
+    /* Details: right after the item in the code, under its whole row on the page */
+    .cal-card { grid-column: 1 / -1; margin: 4px 0; padding: var(--space-3) var(--space-4); background: var(--color-sand); color: var(--color-charcoal); border: 1px solid var(--color-ocean); border-radius: var(--radius-md); font-size: .875rem; line-height: 1.5; }
+    .cal-card > * { max-width: 720px; }
+    .cal-card-name { font-family: var(--font-serif); font-size: 1.1875rem; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+    .cal-card-line { color: var(--color-text-muted); }
+    .cal-card-line b { font-weight: 600; color: var(--color-ocean); }
+    .schedule-desc { font-size: .9375rem; line-height: 1.6; margin: var(--space-2) 0; }
     .schedule-tags { display: flex; gap: 6px; flex-wrap: wrap; }
     .schedule-tag {
       font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
       padding: 2px 8px; border-radius: 999px; background: var(--color-fog); color: var(--color-text-muted);
     }
-    @media (min-width: 768px) { .schedule-panel { padding-left: calc(80px + 48px + 3 * var(--space-3)); } }
-    .schedule-note { margin-top: var(--space-3); font-size: .875rem; color: var(--color-text-muted); }
+    .schedule-note { margin-top: var(--space-4); font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.4; }
+    @media (min-width: 768px) { .schedule-note { font-size: 1.25rem; } }
 
     /* ============================================================
        PEOPLE
     ============================================================ */
     .people-section { background: var(--color-surface); }
-    .people-group { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted); margin: var(--space-5) 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
+    .people-group { font-size: .875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted); margin: var(--space-5) 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
     .people-section .section-title-std + .people-group { margin-top: 0; }
-    .djs-grid {
-      display: grid; gap: var(--space-3);
-      grid-template-columns: 1fr 1fr;
-    }
-    @media (min-width: 768px) { .djs-grid { grid-template-columns: repeat(4, 1fr); } }
+    .djs-grid { display: grid; gap: var(--space-3); }
 
     .dj-card {
       background: var(--color-fog); border: 1px solid var(--color-border);
@@ -199,7 +290,7 @@
       box-shadow: 0 4px 20px rgba(47,93,98,.12);
     }
     .dj-photo {
-      aspect-ratio: 1; position: relative;
+      aspect-ratio: 4 / 3; position: relative;
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
@@ -211,15 +302,46 @@
     /* Photo sits over the initials; if it fails to load it is removed and the initials show */
     .dj-photo-img {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: top;
+      object-fit: cover; object-position: var(--face, 45% top);
     }
-    .dj-body { padding: var(--space-3); }
-    .dj-name { font-family: var(--font-serif); font-size: 1rem; font-weight: normal; margin-bottom: 2px; }
-    .dj-show { font-size: .75rem; color: var(--color-ocean); font-weight: 600; margin-bottom: var(--space-2); }
-    .dj-bio { font-size: .8125rem; color: var(--color-text-muted); line-height: 1.55; margin-bottom: var(--space-2); }
-    .dj-social { font-size: .75rem; color: var(--color-text-muted); }
+    .dj-body { padding: var(--space-4); }
+    .dj-name { font-family: var(--font-serif); font-size: 1.375rem; font-weight: normal; line-height: 1.25; margin-bottom: 4px; }
+    .dj-show { font-size: .9375rem; line-height: 1.4; color: var(--color-ocean); font-weight: 600; margin-bottom: 12px; }
+    .dj-bio { font-size: 1rem; color: var(--color-text-muted); line-height: 1.6; }
+    .dj-social { margin-top: var(--space-2); font-size: .9375rem; color: var(--color-text-muted); }
     .dj-social a { color: var(--color-ocean); }
     .dj-social a:hover { text-decoration: underline; }
+    /* Phones: a small square photo with the name and role beside it, the rest below */
+    @media (max-width: 599px) {
+      .dj-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 var(--space-3); padding: var(--space-3); }
+      .dj-photo { grid-row: 1 / 3; aspect-ratio: 1; align-self: center; border-radius: var(--radius-md); }
+      .dj-body { display: contents; }
+      .dj-name { align-self: end; }
+      .dj-show { align-self: start; margin-bottom: 0; }
+      .dj-bio { grid-column: 1 / -1; margin-top: 12px; }
+      .dj-social { grid-column: 1 / -1; }
+    }
+    /* Two in a row, three from 900px. When the last row isn't full, its cards stretch. One alone keeps a photo of the usual size, with the text beside it */
+    @media (min-width: 600px) {
+      .djs-grid:not(.djs-grid--wide) { --photo: calc((100% - 16px) / 2); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .djs-grid:not(.djs-grid--wide) .dj-card { grid-column: span 3; }
+      .djs-grid--wide .dj-card { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+      .djs-grid--wide .dj-photo { aspect-ratio: auto; min-height: 260px; }
+      .djs-grid--wide .dj-body { align-self: center; padding: var(--space-4) var(--space-5); }
+      .djs-grid--wide .dj-name { font-size: 1.75rem; }
+      .djs-grid--wide .dj-show { font-size: 1.0625rem; }
+      .djs-grid--wide .dj-bio { font-size: 1.1875rem; }
+    }
+    @media (min-width: 768px) { .djs-grid--wide .dj-card { grid-template-columns: 300px minmax(0, 1fr); } }
+    @media (min-width: 600px) and (max-width: 899px) {
+      .djs-grid:not(.djs-grid--wide) .dj-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: var(--photo) minmax(0, 1fr); align-items: center; }
+    }
+    @media (min-width: 900px) {
+      .djs-grid:not(.djs-grid--wide) { --photo: calc((100% - 32px) / 3); }
+      .djs-grid:not(.djs-grid--wide) .dj-card { grid-column: span 2; }
+      .djs-grid:not(.djs-grid--wide) .dj-card:is(:last-child:nth-child(3n + 2), :nth-last-child(2):nth-child(3n + 1)) { grid-column: span 3; }
+      .djs-grid:not(.djs-grid--wide) .dj-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; display: grid; grid-template-columns: var(--photo) minmax(0, 1fr); align-items: center; }
+    }
 
     /* ============================================================
        MOOD PICKER
@@ -231,11 +353,11 @@
     @media (min-width: 768px) { .vibe-finder { padding: var(--space-6); } }
     .vibe-finder h2 { margin-bottom: var(--space-2); }
     .vibe-finder h2 em { font-style: normal; color: var(--color-gold); }
-    .vibe-finder p { font-size: .875rem; color: rgba(245,243,239,.7); margin-bottom: var(--space-4); }
+    .vibe-finder > p { font-size: 1.0625rem; line-height: 1.5; color: rgba(245,243,239,.8); margin-bottom: var(--space-4); }
     .vibe-options { display: flex; gap: var(--space-2); flex-wrap: wrap; }
     .vibe-option {
       padding: 10px 20px; border-radius: 20px;
-      font-size: 13px; font-weight: 500;
+      font-size: .9375rem; font-weight: 500;
       border: 1.5px solid rgba(245,243,239,0.15);
       background: none; color: rgba(245,243,239,.7);
       cursor: pointer; transition: all 0.15s;
@@ -244,13 +366,15 @@
     .vibe-option.selected { background: var(--color-gold); color: var(--color-charcoal); border-color: var(--color-gold); }
     .vibe-result { display: none; margin-top: var(--space-4); padding: var(--space-4); background: rgba(245,243,239,0.05); border-radius: 12px; border: 1px solid rgba(245,243,239,0.08); }
     .vibe-result.visible { display: block; }
-    .vibe-result-show { font-family: Georgia, serif; font-size: 22px; margin-bottom: var(--space-2); }
+    .vibe-result-show { font-family: var(--font-serif); font-size: 1.4375rem; line-height: 1.25; margin-bottom: var(--space-2); }
     .vibe-result-show span { color: var(--color-gold); }
-    .vibe-result-desc { font-size: .875rem; color: rgba(245,243,239,.8); line-height: 1.6; margin-bottom: var(--space-3); }
-    .vibe-result-links { display: flex; gap: var(--space-2) var(--space-3); flex-wrap: wrap; font-size: .8125rem; }
-    .vibe-result-links a { font-weight: 700; color: var(--color-gold); }
-    .vibe-result-links a:hover { text-decoration: underline; }
-    .vibe-option:focus-visible, .vibe-result-links a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+    .vibe-result-desc { font-size: 1.0625rem; color: rgba(245,243,239,.8); line-height: 1.6; margin-bottom: var(--space-3); }
+    .vibe-result-links { display: flex; gap: var(--space-2) var(--space-3); flex-wrap: wrap; font-size: 1rem; line-height: 1.5; }
+    .vibe-result-also { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid rgba(245,243,239,.15); font-size: 1rem; line-height: 1.6; color: rgba(245,243,239,.8); }
+    .vibe-result :is(.vibe-result-links, .vibe-result-also) a { font-weight: 700; color: var(--color-gold); }
+    .vibe-result a:hover { text-decoration: underline; }
+    @media (min-width: 768px) { .vibe-finder > p, .vibe-result-desc { font-size: 1.125rem; } .vibe-result-show { font-size: 1.625rem; } }
+    .vibe-option:focus-visible, .vibe-result a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
 
     /* ============================================================
        ARTISTS: hidden until KRML confirms them (KRML_CONFIRMED in data.js)
@@ -488,6 +612,11 @@
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
     h2.section-title-std { font-family: var(--font-serif, Georgia, serif); font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
 
+    /* Title band: the same space above its first line and below its last on every page (the homepage and /grand-opener/ have their own) */
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 28px; padding-bottom: 28px; }
+    @media (min-width: 768px) { :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) { padding-top: 36px; padding-bottom: 36px; } }
+    :is(.page-head, .page-hero, .page-header, .shop-hero, .hero, .nl-hero, .partners-hero, .community-hero, .concierge-hero, .archive-header, .legal-hero, .post-hero, .blog-hero) :last-child { margin-bottom: 0; }
+
     /* Buttons: one height, padding and shape per type; labels stay on one line */
     :is(.btn, .btn-strip, .btn-primary, .btn-ghost-light, .spotlight-cta-btn, .btn-contact, .pricing-card-cta, .concierge-listen-btn, .btn-hero-primary, .btn-hero-ghost):not(.btn--sm) { padding: 10px 20px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; white-space: nowrap; }
     :is(.btn--sm, .takewithyou-btn) { padding: 7px 14px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
@@ -499,6 +628,8 @@
       body > div:has(> .grecaptcha-badge) { background: var(--color-charcoal); padding-bottom: 16px; }
       .grecaptcha-badge { position: static !important; margin: 0 auto; }
     }
+    /* Phones: form fields have 16px text, or an iPhone zooms in when one is tapped */
+    @media (max-width: 767px), (max-height: 500px) { input, select, textarea { font-size: 16px !important; } }
     /* Phone menu: small text readable */
     .mobile-drawer-listen-text.mobile-drawer-listen-text > span { opacity: 0.75; } .mobile-drawer-freq.mobile-drawer-freq { opacity: 1; }
     /* SITE STANDARD END */
@@ -506,8 +637,6 @@
     .section { padding-top: var(--space-6, 64px); padding-bottom: var(--space-6, 64px); }
     @media (min-width: 768px) { .section { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
     [data-when-confirmed][hidden] { display: none; }
-    @media (max-width: 639px) { .schedule-time { width: 64px; } }
-    @media (max-width: 359px) { .schedule-toggle { gap: var(--space-2); padding-left: var(--space-2); padding-right: var(--space-2); } }
     /* PAGE LAYOUT END */
   </style>
 </head>
@@ -532,6 +661,7 @@
         <div class="player-live" data-player-live hidden><span class="dot"></span> LIVE</div>
       </div>
       <ul class="site-nav-links">
+        <li><a href="/">Home</a></li>
         <li><a href="/listen/" aria-current="page">Shows &amp; Schedule</a></li>
         <li><a href="/go/">Events</a></li>
         <li><a href="/watch/">Sessions</a></li>
@@ -555,6 +685,10 @@
         </button>
       </div>
       <nav class="mobile-drawer-nav">
+        <a href="/" class="mobile-drawer-link" onclick="closeMobileNav()">
+          Home
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
+        </a>
         <a href="/listen/" class="mobile-drawer-link" onclick="closeMobileNav()" aria-current="page">
           Shows &amp; Schedule
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l6 4-6 4V4z" fill="currentColor"/></svg>
@@ -605,13 +739,19 @@
   </header>
 
   <!-- ============================================================
-       SCHEDULE: from the shows list in data.js. Each row opens to the full description
+       SCHEDULE: one day or the next 7 days, from the shows list in data.js. Each item opens its details
   ============================================================ -->
   <section class="section schedule-section" id="schedule" aria-labelledby="schedule-title">
     <div class="container">
-      <h2 class="section-title-std" id="schedule-title">This week</h2>
-      <div class="schedule-day-tabs" role="group" aria-label="Choose a day" id="dayTabs"></div>
-      <ul class="schedule-list" id="scheduleList" aria-labelledby="schedule-title"></ul>
+      <div class="schedule-top">
+        <h2 class="section-title-std" id="schedule-title" tabindex="-1">Today</h2>
+        <div class="schedule-switch" role="group" aria-label="Schedule view">
+          <button type="button" class="toggle-btn" id="viewToday" aria-pressed="true" onclick="pressToday()">Today</button>
+          <button type="button" class="toggle-btn" id="viewWeek" aria-pressed="false" onclick="pressWeek()">Week</button>
+        </div>
+        <p class="schedule-sub" id="schedule-sub" hidden>Select a day to see everything on it.</p>
+      </div>
+      <div id="schedule-view"></div>
       <p class="schedule-note">Between shows, it's KRML music.</p>
       <div id="comingSoon"></div>
     </div>
@@ -625,14 +765,7 @@
       <div class="vibe-finder">
         <h2 class="section-title-std" id="mood-title">What do you need <em>right now?</em></h2>
         <p>Pick a feeling. We'll find the show.</p>
-        <div class="vibe-options">
-          <button class="vibe-option" aria-pressed="false" data-vibe="morning" onclick="selectVibe(this,'morning')">Morning ritual</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="latework" onclick="selectVibe(this,'latework')">Late-night work</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="drive" onclick="selectVibe(this,'drive')">Long drive</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="discover" onclick="selectVibe(this,'discover')">Find something new</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="local" onclick="selectVibe(this,'local')">Know the bay</button>
-          <button class="vibe-option" aria-pressed="false" data-vibe="deep" onclick="selectVibe(this,'deep')">Go deep</button>
-        </div>
+        <div class="vibe-options" id="vibe-options" role="group" aria-labelledby="mood-title"></div>
         <div class="vibe-result" id="vibe-result" aria-live="polite"></div>
       </div>
     </div>
@@ -702,6 +835,7 @@
             <li><a href="/shop/">Shop</a></li>
             <li><a href="/community/">Get Involved</a></li>
             <li><a href="/partners/">Partner With Us</a></li>
+            <li><a href="/contact/">Contact</a></li>
             <li><a href="/stay/">Hotel Concierge</a></li>
           </ul>
         </div>
@@ -723,130 +857,391 @@
     // ============================================================
     const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
     const DAYS_FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    const TODAY = DAYS.indexOf(pacificParts(new Date()).weekday); // the station's day, wherever the visitor is
-    let activeDay = TODAY;
+    const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    // The part of the day a show starts in: its color (.sky--...) and its name
+    const PARTS = { morning: "Morning", afternoon: "Afternoon", evening: "Evening", late: "Late night" };
+    const partOf = min => min < 300 || min >= 1320 ? "late" : min < 720 ? "morning" : min < 1020 ? "afternoon" : "evening";
+    const CARD_MIN = 180, CARD_GAP = 4; // px, the same gap as .day-row
+    const phone = window.matchMedia("(max-width: 767px)");
 
-    function renderDayTabs() {
-      document.getElementById("dayTabs").innerHTML = DAYS.map((d, i) => `
-        <button type="button" class="day-tab ${i === activeDay ? "active" : ""}" aria-pressed="${i === activeDay}" onclick="selectDay(${i})">
-          ${d}${i === TODAY ? " · Today" : ""}
-        </button>
-      `).join("");
+    // The station's day, wherever the visitor is
+    const stationDay = () => DAYS.indexOf(pacificParts(new Date()).weekday);
+    let today = stationDay();
+    let view = "day", activeDay = today; // 0 is this week's Sunday, 7 is next week's
+
+    // The date of a day, counted from this week's Sunday
+    const dateOf = day => pacificParts(pacificDayAt(new Date(), day - today, 12));
+    const dateLabel = day => { const d = dateOf(day); return `${DAYS_FULL[day % 7]}, ${MONTHS[d.mo - 1]} ${d.d}`; };
+    const minutes = time => { const [h, m] = time.split(":").map(Number); return h * 60 + m; };
+    const airRange = x => formatAirTime(x.start) + "–" + formatAirTime(x.end);
+    const joinAnd = list => list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
+
+    // An airing with what the schedule shows about it. "00:00" as the end is midnight at the end of the day
+    function airing(x) {
+      const from = minutes(x.start), end = minutes(x.end), to = end <= from ? end + 1440 : end;
+      return { ...x, from, to, long: to - from >= 60, part: partOf(from) };
     }
-
-    function showDay(day) {
-      activeDay = day;
-      document.querySelectorAll(".day-tab").forEach((b, i) => b.setAttribute("aria-pressed", b.classList.toggle("active", i === day)));
-      // On phones the days scroll sideways: keep the chosen one in view
-      const tabs = document.getElementById("dayTabs"), tab = tabs.children[day];
-      tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
-      renderSchedule();
+    // The time of an airing in pieces: [["5", ""], ["6", "pm"]], [["11", "am"], ["12", "pm"]] or, for a short feature, [["8:45", "am"]]
+    function timePieces(x) {
+      const split = time => formatAirTime(time).match(/^(.+)([ap]m)$/).slice(1);
+      const a = split(x.start), b = split(x.end);
+      return x.long ? [[a[0], a[1] === b[1] ? "" : a[1]], b] : [a];
     }
-
-    function selectDay(day) {
-      showDay(day);
-      krmlTrack("schedule_day_select", { day: DAYS[day] });
-    }
-
-    // Up to two capital letters for the square: "Pub Talk" -> "PT"
-    function showInitials(name) {
-      return (name.match(/\b[A-Z]/g) || [name[0]]).slice(0, 2).join("");
-    }
-
-    // One row. "anchor" is the address of the show on this page, /listen/#show-pub-talk
-    function scheduleRowHTML(show, time, note, panelId, anchor) {
-      const host = getShowHost(show);
-      const line = [host ? "with " + host.name : "", note].filter(Boolean).join(" · ");
-      return `
-        <li class="schedule-item" ${anchor ? `id="show-${show.id}"` : ""}>
-          <h3 class="schedule-heading">
-            <button type="button" class="schedule-toggle" aria-expanded="false" aria-controls="${panelId}" onclick="toggleShow(this, '${show.id}')">
-              <span class="schedule-time">${time}</span>
-              <span class="schedule-show-cover schedule-show-cover--${show.type}" aria-hidden="true">${showInitials(show.name)}</span>
-              <span class="schedule-show-info">
-                <span class="schedule-show-name">${escapeHTML(show.name)}</span>
-                ${line ? `<span class="schedule-show-line">${escapeHTML(line)}</span>` : ""}
-                ${show.sponsor ? `<span class="schedule-show-line">Brought to you by <b>${escapeHTML(show.sponsor.name)}</b></span>` : ""}
-              </span>
-              <svg class="schedule-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
-            </button>
-          </h3>
-          <div class="schedule-panel" id="${panelId}" hidden>
-            <p class="schedule-desc">${escapeHTML(show.description)}</p>
-            <div class="schedule-tags">${show.vibeTags.map(t => `<span class="schedule-tag">${escapeHTML(t)}</span>`).join("")}</div>
-          </div>
-        </li>
-      `;
+    const shortTime = x => timePieces(x).map(p => p.join("")).join("–"); // "5–6pm"
+    function lengthLabel(x) {
+      const h = Math.floor((x.to - x.from) / 60), m = (x.to - x.from) % 60;
+      const time = [h && `${h} hour${h > 1 ? "s" : ""}`, m && `${m} minute${m > 1 ? "s" : ""}`].filter(Boolean).join(" ");
+      return time + (x.note ? ", " + x.note.toLowerCase() : "");
     }
 
     function renderSchedule() {
-      const seen = new Set(); // a show can be on twice in a day; the first one gets the address
-      document.getElementById("scheduleList").innerHTML = getShowsOnDay(DAYS_FULL[activeDay]).map(({ show, start, end, note }, i) => {
-        const first = !seen.has(show.id);
-        seen.add(show.id);
-        return scheduleRowHTML(show, `<strong>${formatAirTime(start)}</strong> –${formatAirTime(end)}`, note, "show-panel-" + i, first);
-      }).join("");
+      const week = view === "week";
+      document.getElementById("schedule-title").textContent = week ? "Next 7 days" : dateLabel(activeDay);
+      document.getElementById("viewToday").setAttribute("aria-pressed", !week && activeDay === today);
+      document.getElementById("viewWeek").setAttribute("aria-pressed", week);
+      document.getElementById("schedule-sub").hidden = !week;
+      week ? renderWeek() : renderDay();
     }
 
-    // Shows without a time yet, under every day
+    function showDay(day) { view = "day"; activeDay = day; renderSchedule(); }
+    function showWeek() { view = "week"; renderSchedule(); }
+
+    function pressToday() {
+      showDay(today);
+      krmlTrack("schedule_view_select", { view: "today" });
+    }
+    function pressWeek() {
+      showWeek();
+      krmlTrack("schedule_view_select", { view: "week" });
+    }
+    // A date in the week view
+    function selectDay(day) {
+      showDay(day);
+      krmlTrack("schedule_day_select", { day: DAYS[day % 7] });
+      const title = document.getElementById("schedule-title");
+      title.focus({ preventScroll: true }); // the date that was pressed is gone, so say which day is open
+      if (title.getBoundingClientRect().top < document.querySelector(".site-nav").offsetHeight) title.scrollIntoView();
+    }
+
+    // What both kinds of button share. "when" is the day and time in the details
+    const itemAttrs = (show, when) => `type="button" aria-expanded="false" data-show="${show.id}" data-when="${escapeHTML(when)}" onclick="toggleDetails(this)"`;
+
+    // ---- One day ----
+    let dayPlan = null; // the day on screen: its items with their buttons, and its rows
+
+    // How many cards go in each row. Up to 5 cards are one row and more are two, with more rows when a card would get narrower than CARD_MIN.
+    // Rows are as even as they can be. Where that leaves a choice, a row ends where the part of the day changes, otherwise the first rows get the extra cards.
+    function planRows(items) {
+      const n = items.length, room = document.getElementById("schedule-view").clientWidth;
+      if (phone.matches || !n) return { sizes: [n], one: false };
+      const weights = items.reduce((sum, x) => sum + (x.long ? 1.5 : 1), 0);
+      if (n <= 5 && (room - CARD_GAP * (n - 1)) / weights >= CARD_MIN) return { sizes: [n], one: true };
+      let rows = 2;
+      while (rows < n && (room - CARD_GAP * (Math.ceil(n / rows) - 1)) / Math.ceil(n / rows) < CARD_MIN) rows++;
+      const size = Math.floor(n / rows), options = [];
+      (function add(sizes, extra) {
+        if (sizes.length === rows) return extra ? null : options.push(sizes);
+        if (extra) add([...sizes, size + 1], extra - 1);
+        add([...sizes, size], extra);
+      })([], n % rows);
+      const goodBreaks = sizes => {
+        let at = 0;
+        return sizes.slice(0, -1).filter(s => { at += s; return items[at].part !== items[at - 1].part; }).length;
+      };
+      return { sizes: options.reduce((best, o) => goodBreaks(o) > goodBreaks(best) ? o : best), one: false };
+    }
+
+    function cardHTML(x, items, { anchor, first, last }) {
+      const same = items.filter(y => y.part === x.part);
+      const step = same.length > 1 ? `style="--mix:color-mix(in srgb, var(--to) ${+(100 * same.indexOf(x) / (same.length - 1)).toFixed(1)}%, var(--from))"` : "";
+      const solo = items.length <= 5 && x.long && items.filter(y => y.long).length === 1;
+      const day = DAYS_FULL[activeDay % 7];
+      const time = timePieces(x).map(([t, half]) => t + (half ? `<small> ${half}</small>` : ""));
+      return `
+        <li role="listitem">
+          <button ${itemAttrs(x.show, [dateLabel(activeDay) + ", " + airRange(x), x.note].filter(Boolean).join(" · "))} class="cal-item day-card sky--${x.part} ${[solo && "day-card--solo", first && "is-first", last && "is-last"].filter(Boolean).join(" ")}" ${anchor ? `id="show-${x.show.id}"` : ""} ${step}>
+            <span class="cal-sr" data-now-text></span>
+            <span class="day-time">${time.map((t, j) => `<span>${t}${j < time.length - 1 ? "–" : ""}</span>`).join("<wbr>")}</span><span class="cal-sr">, ${day} ${PARTS[x.part].toLowerCase()}. </span>
+            <span class="cal-name">${escapeHTML(x.show.name)}<span class="cal-sr">. </span></span>
+            ${x.show.line ? `<span class="day-line">${escapeHTML(x.show.line)}</span>` : ""}
+            <span class="day-length">${escapeHTML(lengthLabel(x))}</span>
+          </button>
+        </li>`;
+    }
+
+    function renderDay() {
+      const items = getShowsOnDay(DAYS_FULL[activeDay % 7]).map(airing);
+      const { sizes, one } = planRows(items);
+      const seen = new Set(); // a show can be on twice in a day; the first one gets the address
+      let at = 0;
+      const rows = sizes.map(size => {
+        const row = items.slice(at, at += size);
+        const cols = row.map(x => `minmax(0, ${one && x.long ? 1.5 : 1}fr)`).join(" ");
+        const labels = row.map((x, i) => `<div style="grid-column:${i + 1}">${i && row[i - 1].part === x.part ? "" : `<span class="day-part">${PARTS[x.part]}</span>`}</div>`).join("");
+        // Every card says its part of the day itself, so the labels are only for the eye
+        return `
+          <div class="day-rail" aria-hidden="true" style="--cols:${cols}">${labels}</div>
+          <ol class="day-row" role="list" aria-labelledby="schedule-title" style="--cols:${cols}">${row.map((x, i) => {
+            const anchor = !seen.has(x.show.id);
+            seen.add(x.show.id);
+            return cardHTML(x, items, { anchor, first: !i, last: i === row.length - 1 });
+          }).join("")}</ol>`;
+      }).join("");
+      document.getElementById("schedule-view").innerHTML = `<div class="day-cal ${one ? "day-cal--one" : ""}">${rows}</div>`;
+      const cards = document.querySelectorAll(".day-card"), cells = document.querySelectorAll(".day-rail > div");
+      items.forEach((x, i) => { x.el = cards[i]; x.cell = cells[i]; });
+      dayPlan = { items, layout: phone.matches + sizes.join() + one };
+      placeNow();
+    }
+
+    // The window changed size: draw the day again only when its rows change, and keep the open details
+    function fitDay() {
+      if (!dayPlan) return;
+      const { sizes, one } = planRows(dayPlan.items);
+      if (dayPlan.layout === phone.matches + sizes.join() + one) return;
+      const old = dayPlan.items, card = document.getElementById("calCard");
+      const open = old.findIndex(x => card && x.el === card.previousElementSibling), focused = old.findIndex(x => x.el === document.activeElement);
+      const address = old.findIndex(x => x.el.id && "#" + x.el.id === window.location.hash);
+      renderDay();
+      if (address >= 0) giveAddress(dayPlan.items[address]);
+      if (open >= 0) openDetails(dayPlan.items[open].el);
+      if (focused >= 0) dayPlan.items[focused].el.focus({ preventScroll: true });
+    }
+
+    // The current Pacific time, only on today: a tab on the show that is on, or a line in front of the next one.
+    // When a feature is on during a show, the tab is on the feature until it ends.
+    function placeNow() {
+      if (!dayPlan) return;
+      document.querySelectorAll(".now-tab").forEach(el => (el.closest(".now-line") || el).remove());
+      document.querySelectorAll(".day-rail--on").forEach(el => el.classList.remove("day-rail--on"));
+      dayPlan.items.forEach(({ el }) => {
+        el.classList.remove("is-on", "is-next");
+        el.querySelector("[data-now-text]").textContent = "";
+      });
+      const { items } = dayPlan;
+      if (activeDay !== today || !items.length) return;
+      const p = pacificParts(new Date()), now = p.h * 60 + p.mi;
+      const on = items.filter(x => x.from <= now && now < x.to).pop();
+      const next = !on && items.find(x => x.from > now);
+      const mark = on || next || items[items.length - 1];
+      const label = on ? "On now" : "Now " + formatAirTime(p.h + ":" + p.mi);
+      if (on || next) {
+        mark.el.classList.add(on ? "is-on" : "is-next");
+        mark.el.querySelector("[data-now-text]").textContent = on ? "On now: " : "Up next: ";
+      }
+      if (phone.matches) {
+        const item = mark.el.parentElement;
+        if (on) mark.el.insertAdjacentHTML("beforebegin", `<span class="now-tab" aria-hidden="true">${label}</span>`);
+        else item.insertAdjacentHTML(next ? "beforebegin" : "afterend", `<li class="now-line" role="listitem"><div><span class="now-tab">${label}</span> KRML music</div></li>`);
+      } else if (on || next) {
+        mark.cell.insertAdjacentHTML("afterbegin", `<span class="now-tab ${on ? "" : "now-tab--next"}">${label}</span>`);
+        if (on) mark.cell.parentElement.classList.add("day-rail--on");
+      } else mark.cell.insertAdjacentHTML("beforeend", `<span class="now-tab now-tab--end">${label}</span>`);
+    }
+
+    function tick() {
+      const day = stationDay();
+      if (day !== today) { // midnight in Monterey Bay
+        if (activeDay === today) activeDay = day;
+        else if (day < today && activeDay > 6) activeDay -= 7; // a new week: next week is now this week
+        today = day;
+        renderSchedule();
+      } else placeNow();
+      freshenMood();
+    }
+
+    // ---- The next 7 days ----
+    // Features on every weekday or every day are listed once, under the days
+    const isRegular = show => show.type === "segment" && show.airTimes.some(a => a.day === "Weekdays" || a.day === "Daily");
+    const onAllWeekdays = a => a.day === "Weekdays" && !a.except;
+
+    // The airings of such a feature for "Every weekday", with a line about its other times: "Again at 5:45pm daily, except Thursday".
+    // One that isn't on every weekday shows its first time and says when that is: "Daily, except Thursday"
+    function regularAirings(show) {
+      const days = a => ({ Weekdays: "weekdays", Daily: "daily" }[a.day] || "on " + a.day) + (a.except ? ", except " + joinAnd(a.except) : "");
+      const all = show.airTimes.filter(onAllWeekdays), main = all.length ? all : show.airTimes.slice(0, 1);
+      const others = show.airTimes.filter(a => !main.includes(a)).map(a => `Again at ${formatAirTime(a.start)} ${days(a)}`);
+      if (!all.length) others.unshift(days(main[0])[0].toUpperCase() + days(main[0]).slice(1));
+      return main.map((a, i) => ({ a, more: i ? "" : others.join(". ") }));
+    }
+
+    // One show with its time tile. "x" is its first airing that day, "more" the line about the others
+    function weekItemHTML({ show, x, more = "", when, day = "", tile = "", anchor }) {
+      return `
+        <li role="listitem">
+          <button ${itemAttrs(show, when)} class="cal-item week-item" ${anchor ? `id="show-${show.id}"` : ""}>
+            <span class="week-tile ${x ? "sky--" + x.part : ""}">${x ? shortTime(x) : escapeHTML(tile)}<span class="cal-sr">${x ? `, ${day} ${PARTS[x.part].toLowerCase()}` : ""}. </span></span>
+            <span class="week-text"><span class="week-name">${escapeHTML(show.name)}</span>${more ? `<span class="week-again"><span class="cal-sr">. </span>${more}</span>` : ""}</span>
+          </button>
+        </li>`;
+    }
+    const weekCells = list => `<ul class="week-cells" role="list" style="--n:${list.length <= 3 ? 3 : list.length === 4 ? 4 : 6}">${list.map(weekItemHTML).join("")}</ul>`;
+
+    function weekDayHTML(day) {
+      const name = DAYS_FULL[day % 7], shows = new Map(); // a show that is on twice is listed once
+      getShowsOnDay(name).filter(x => !isRegular(x.show)).map(airing).forEach(x => shows.set(x.show, [...(shows.get(x.show) || []), x]));
+      const date = `${DAYS[day % 7]} ${dateOf(day).d}`;
+      return `
+        <div class="week-day">
+          <h3 class="week-date"><button type="button" onclick="selectDay(${day})"><span>${day === today ? "Today" : date}</span>${day === today ? `<span class="cal-sr">, </span><small>${date}</small>` : ""}<span class="cal-sr">, open this day</span></button></h3>
+          ${weekCells([...shows].map(([show, [x, ...again]]) => ({
+            show, x, day: name, more: again.length ? "Again at " + joinAnd(again.map(a => formatAirTime(a.start))) : "",
+            when: name + ", " + [x, ...again].map(a => airRange(a) + (a.note ? ` (${a.note})` : "")).join(" and "),
+          })))}
+        </div>`;
+    }
+
+    function renderWeek() {
+      dayPlan = null;
+      const regular = KRML_DATA.shows.filter(s => !s.comingSoon && isRegular(s))
+        .flatMap(show => regularAirings(show).map(({ a, more }) => {
+          const when = show.airTimes.map(b => (b.day === "Weekdays" || b.day === "Daily" ? b.day.toLowerCase() : b.day) + " " + airRange(b) + (b.note ? " " + b.note : "")).join(", ");
+          return { show, more, x: airing({ ...a, note: "" }), day: "weekday", when: when[0].toUpperCase() + when.slice(1) };
+        })).sort((a, b) => a.x.from - b.x.from);
+      document.getElementById("schedule-view").innerHTML = `
+        <ul class="sky-key" role="list" aria-label="Colors: when a show starts">${Object.keys(PARTS).map(p => `<li class="sky--${p}">${PARTS[p]}</li>`).join("")}</ul>
+        <div class="week-block week-block--today">${weekDayHTML(today)}</div>
+        <div class="week-block week-block--days">${[1, 2, 3, 4, 5, 6].map(n => weekDayHTML(today + n)).join("")}</div>
+        ${regular.length ? `<div class="week-block week-block--line"><div class="week-day"><h3 class="week-date">Every weekday</h3>${weekCells(regular)}</div></div>` : ""}`;
+    }
+
+    // Shows without a time yet, under both views
     function renderComingSoon() {
       const shows = KRML_DATA.shows.filter(s => s.comingSoon && KRML_CONFIRMED[s.whenConfirmed] !== false);
       if (!shows.length) return;
+      const tile = "Time to be announced";
       document.getElementById("comingSoon").innerHTML = `
-        <p class="people-group" id="coming-soon-title">Coming soon</p>
-        <ul class="schedule-list" aria-labelledby="coming-soon-title">
-          ${shows.map((show, i) => scheduleRowHTML(show, "Time to be announced", "", "soon-panel-" + i, true)).join("")}
-        </ul>`;
+        <div class="week-block week-block--line"><div class="week-day"><h3 class="week-date">Coming soon</h3>${weekCells(shows.map(show => ({ show, tile, when: tile, anchor: true })))}</div></div>`;
     }
 
-    function toggleShow(btn, id) {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", open);
-      document.getElementById(btn.getAttribute("aria-controls")).hidden = !open;
-      if (open) krmlTrack("schedule_item_click", { show: id });
+    // ---- Details ----
+    function closeDetails() {
+      const card = document.getElementById("calCard");
+      if (!card) return null;
+      const btn = card.previousElementSibling;
+      btn.setAttribute("aria-expanded", "false");
+      btn.removeAttribute("aria-controls");
+      card.remove();
+      return btn;
     }
 
-    // /listen/#show-pub-talk: go to that show's day, open it and bring it into view
+    function openDetails(btn) {
+      closeDetails();
+      const show = KRML_DATA.shows.find(s => s.id === btn.dataset.show);
+      const host = getShowHost(show);
+      btn.insertAdjacentHTML("afterend", `
+        <div class="cal-card" id="calCard" role="group" aria-label="About ${escapeHTML(show.name)}">
+          <p class="cal-card-name">${escapeHTML(show.name)}</p>
+          <p class="cal-card-line">${escapeHTML(btn.dataset.when)}</p>
+          ${host ? `<p class="cal-card-line">with ${escapeHTML(host.name)}</p>` : ""}
+          ${show.sponsor ? `<p class="cal-card-line">Brought to you by <b>${escapeHTML(show.sponsor.name)}</b></p>` : ""}
+          <p class="schedule-desc">${escapeHTML(show.description)}</p>
+          <div class="schedule-tags">${show.vibeTags.map(t => `<span class="schedule-tag">${escapeHTML(t)}</span>`).join("")}</div>
+        </div>`);
+      btn.setAttribute("aria-expanded", "true");
+      btn.setAttribute("aria-controls", "calCard");
+    }
+
+    function toggleDetails(btn) {
+      if (closeDetails() === btn) return;
+      openDetails(btn);
+      krmlTrack("schedule_item_click", { show: btn.dataset.show });
+    }
+
+    // A show that is on twice that day: this airing gets the show's address
+    function giveAddress(item) {
+      const id = "show-" + item.show.id, had = document.getElementById(id);
+      if (had) had.removeAttribute("id");
+      item.el.id = id;
+      return item.el;
+    }
+
+    // /listen/#show-pub-talk: go to the next day that show is on (today until it ends), open its details and bring it into view
     function openShowFromAddress() {
       const show = KRML_DATA.shows.find(s => "#show-" + s.id === window.location.hash);
       if (!show) return;
-      const day = DAYS_FULL.findIndex(d => getShowsOnDay(d).some(x => x.show === show));
-      if (day >= 0 && !getShowsOnDay(DAYS_FULL[activeDay]).some(x => x.show === show)) showDay(day);
-      const row = document.getElementById("show-" + show.id);
-      if (!row) return; // a show that is still hidden
-      const btn = row.querySelector(".schedule-toggle");
-      if (btn.getAttribute("aria-expanded") !== "true") toggleShow(btn, show.id);
-      row.scrollIntoView();
+      tick(); // the day may have changed since the last look
+      let btn = document.getElementById("show-" + show.id);
+      const next = getNowAndNext(Infinity).find(x => x.show === show && x.day >= 0);
+      if (next) {
+        showDay(today + next.day);
+        btn = giveAddress(dayPlan.items.find(x => x.show === show && x.start === next.start));
+      }
+      if (!btn) return; // a show that is still hidden
+      if (btn.getAttribute("aria-expanded") !== "true") toggleDetails(btn);
+      btn.scrollIntoView();
       btn.focus({ preventScroll: true });
     }
 
     // ============================================================
     // MOOD PICKER
     // ============================================================
-    const VIBE_MAP = {
-      morning:  { show: 'mornings-with-marley', label: 'Mornings with Marley & Friends', note: 'The official sounds of the Monterey Bay reggae scene. Good Vibez from 7–10am every Saturday.' },
-      latework: { show: 'modern-jetset',        label: 'Modern Jetset',                  note: 'Iris Berkeley flies you through eclectic new releases and vintage vibes. Friday nights at 11pm.' },
-      drive:    { show: 'acoustic-cafe',         label: 'Acoustic Cafe',                  note: 'Rob Reinhart\'s Sunday morning set. Highway 1 with Norah Jones and Jason Isbell. The station that sounds like this place.' },
-      discover: { show: 'passport-approved',     label: 'Passport Approved',              note: 'Global music flown into KRML. Breaking artists like Mon Rovia, Wet Leg, and IDLES. Saturday at 10pm.' },
-      local:    { show: 'live-in-the-vines',     label: 'Live in the Vines Music Hour',   note: 'The Pacific Groove Band and Sarah Ocean live from Folktale Winery. The Monterey Bay music scene, every Saturday.' },
-      deep:     { show: 'grateful-dead-hour',    label: 'Grateful Dead Hour',             note: 'Rare recordings, live performances, and the long, strange trip of the Dead\'s Bay Area legacy. Sundays at 7am and 8pm.' },
+    // Each mood names a show by id, a line about it and two more to try. Names and times come from data.js, so never write a time here
+    const MOODS = {
+      morning:  { label: "Morning ritual", show: "mornings-with-marley", also: ["acoustic-cafe", "sports-fix"],
+                  line: "The official sounds of the Monterey Bay reggae scene. Good Vibez to start the weekend." },
+      latework: { label: "Late-night work", show: "modern-jetset", also: ["passport-approved", "underground-garage"],
+                  line: "Iris Berkeley flies you through eclectic new releases and vintage vibes." },
+      drive:    { label: "Long drive", show: "acoustic-cafe", also: ["grateful-dead-hour", "etown"],
+                  line: "Rob Reinhart's morning set. Highway 1 with Norah Jones and Jason Isbell." },
+      discover: { label: "Find something new", show: "passport-approved", also: ["new-music-tasting", "sheroes-radio"],
+                  line: "Global music flown into KRML. Breaking artists like Mon Rovia, Wet Leg and IDLES." },
+      local:    { label: "Know the bay", show: "live-in-the-vines", also: ["local-music-spotlight", "concert-calendar"],
+                  line: "The Pacific Groove Band and Sarah Ocean, live from Folktale Winery." },
+      deep:     { label: "Go deep", show: "grateful-dead-hour", also: ["just-jazz", "bixby-bridge-blues"],
+                  line: "Rare recordings, live performances, and the long, strange trip of the Dead's Bay Area legacy." },
+      dance:    { label: "Dance in the kitchen", show: "underground-garage", also: ["mornings-with-marley", "modern-jetset"],
+                  line: "A rock and roll dance party through all 60 years of it, with Little Steven Van Zandt." },
+      slow:     { label: "Slow it down", show: "just-jazz", also: ["bixby-bridge-blues", "acoustic-cafe"],
+                  line: "Leroy Downs, \"The Jazz Cat,\" explores the music that's the backbone of KRML and Monterey." },
+      world:    { label: "See the world", show: "putumayo", also: ["passport-approved", "mornings-with-marley"],
+                  line: "Traditional and contemporary sounds from every corner of the globe, with Rosalie Howarth." },
+      talk:     { label: "Good conversation", show: "pub-talk", also: ["etown", "box-office-banter"],
+                  line: "Pull up a stool with the chefs, artists and civic leaders who define the Monterey Bay vibe." },
+      tasty:    { label: "Something tasty", show: "more-than-a-mouthful", also: ["friday-found-treasures", "wine-down-wednesdays"],
+                  line: "Chef Todd Fisher on food trends, cooking tips and what's fresh at The Meatery in Seaside." },
+      waves:    { label: "Check the waves", show: "surf-report", also: ["sports-fix", "mornings-with-marley"],
+                  line: "Swell direction, tide charts and ocean conditions." },
     };
+
+    const showById = id => KRML_DATA.shows.find(s => s.id === id);
+    const moodLink = (vibe, show, text) => `<a href="#show-${show.id}" onclick="openShowAgain(this); krmlTrack('vibe_show_click',{vibe:'${vibe}',show:'${show.id}'})">${text}</a>`;
+
+    function renderMoods() {
+      document.getElementById("vibe-options").innerHTML = Object.entries(MOODS).map(([vibe, mood]) =>
+        `<button type="button" class="vibe-option" aria-pressed="false" data-vibe="${vibe}" onclick="selectVibe(this,'${vibe}')">${mood.label}</button>`).join("");
+    }
+
+    // When a show is on next, in Pacific time: "On now until 8am", "Today at 5pm", "Tomorrow at 8:45am" or "Sunday at 5pm"
+    function nextOnAir(show) {
+      const now = new Date(), next = getNowAndNext(Infinity, now).find(x => x.show === show);
+      if (!next) return "";
+      if (next.startsAt <= now) return "On now until " + formatAirTime(next.end);
+      const day = ["Today", "Tomorrow"][next.day] || (next.day === 7 ? "Next " : "") + DAYS_FULL[(stationDay() + next.day) % 7];
+      return day + " at " + formatAirTime(next.start);
+    }
 
     function selectVibe(btn, vibe) {
       document.querySelectorAll(".vibe-option").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("selected", b === btn)));
-      const rec = VIBE_MAP[vibe];
-      const show = KRML_DATA.shows.find(s => s.id === rec.show);
+      const mood = MOODS[vibe], show = showById(mood.show);
       const el = document.getElementById("vibe-result");
       el.innerHTML = `
         <div class="vibe-result-show">Your show: <span>${escapeHTML(show.name)}</span></div>
-        <div class="vibe-result-desc">${rec.note}</div>
+        <div class="vibe-result-desc">${escapeHTML(mood.line)}</div>
         <div class="vibe-result-links">
-          <a href="#show-${show.id}" onclick="openShowAgain(this); krmlTrack('vibe_show_click',{vibe:'${vibe}',show:'${show.id}'})">See it in the schedule →</a>
-          <span>${show.airTimes[0].day} · ${formatAirTime(show.airTimes[0].start)}</span>
+          ${moodLink(vibe, show, "See it in the schedule →")}
+          <span id="vibe-next" data-show="${show.id}">${nextOnAir(show)}</span>
         </div>
+        <p class="vibe-result-also">Also try ${mood.also.map(showById).map(s => moodLink(vibe, s, escapeHTML(s.name))).join(" or ")}</p>
       `;
       el.classList.add("visible");
       krmlTrack("discover_vibe_select", { vibe, show: show.id });
+    }
+
+    // Keeps "On now until 8am" right while the page is open
+    function freshenMood() {
+      const el = document.getElementById("vibe-next"), text = el && nextOnAir(showById(el.dataset.show));
+      if (el && el.textContent !== text) el.textContent = text;
     }
 
     // The same link pressed twice doesn't change the address, so nothing would happen
@@ -873,7 +1268,7 @@
         <div class="dj-card" role="listitem">
           <div class="dj-photo">
             <div class="dj-initials" aria-hidden="true">${djInitials(dj.name)}</div>
-            ${dj.photo ? `<img class="dj-photo-img" src="${escapeHTML(dj.photo)}" alt="${escapeHTML(dj.name)}" width="400" height="400" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+            ${dj.photo ? `<img class="dj-photo-img" src="${escapeHTML(dj.photo)}" alt="${escapeHTML(dj.name)}" width="400" height="400" ${dj.photoPosition ? `style="--face:${dj.photoPosition}" ` : ""}loading="lazy" decoding="async" onerror="this.remove()">` : ""}
           </div>
           <div class="dj-body">
             <h4 class="dj-name">${escapeHTML(dj.name)}</h4>
@@ -886,12 +1281,16 @@
     }
 
     function renderPeople() {
-      document.getElementById("people").insertAdjacentHTML("beforeend", PEOPLE_GROUPS.map(([category, label]) => `
+      document.getElementById("people").insertAdjacentHTML("beforeend", PEOPLE_GROUPS.map(([category, label]) => {
+        const people = KRML_DATA.djs.filter(d => d.category === category);
+        // One or two people get a wide card each
+        return `
         <h3 class="people-group" id="people-${category}">${label}</h3>
-        <div class="djs-grid" role="list" aria-labelledby="people-${category}">
-          ${KRML_DATA.djs.filter(d => d.category === category).map(personHTML).join("")}
+        <div class="djs-grid ${people.length <= 2 ? "djs-grid--wide" : ""}" role="list" aria-labelledby="people-${category}">
+          ${people.map(personHTML).join("")}
         </div>
-      `).join(""));
+      `;
+      }).join(""));
     }
 
     // ============================================================
@@ -937,9 +1336,18 @@
     // ============================================================
     // INIT: before the page finishes loading, so /listen/#djs lands in the right place
     // ============================================================
-    renderDayTabs();
-    showDay(TODAY);
+    showDay(today);
+    setInterval(tick, 15000);
+    document.addEventListener("visibilitychange", tick);
+    window.addEventListener("resize", fitDay);
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const card = document.getElementById("calCard");
+      if (card && card.contains(document.activeElement)) card.previousElementSibling.focus();
+      closeDetails();
+    });
     renderComingSoon();
+    renderMoods();
     renderPeople();
     if (KRML_CONFIRMED.artists) renderArtists();
     openShowFromAddress();
@@ -960,7 +1368,8 @@
       // mark active link
       const path = window.location.pathname;
       overlay.querySelectorAll('.mobile-drawer-link').forEach(a => {
-        a.classList.toggle('active', path.startsWith(a.getAttribute('href')));
+        const href = a.getAttribute('href');
+        a.classList.toggle('active', href === '/' ? path === '/' : path.startsWith(href));
       });
       krmlTrack('mobile_nav_open', {});
     }
