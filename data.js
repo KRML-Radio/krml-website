@@ -1466,6 +1466,7 @@ function mountNewsletterForms(root) {
     s.async = true;
     s.setAttribute("data-uid", KRML_KIT_FORM_UID);
     s.src = KRML_KIT_FORM_SRC;
+    s.onerror = () => { slot.style.minHeight = "0"; }; // Kit is blocked: don't keep its space empty
     slot.appendChild(s);
   });
 }

@@ -224,7 +224,8 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   (`mountNewsletterForms`) loads the Kit form there. Form uid, archive URL and the "Submit an event"
   Google Form URL are constants at the top of the newsletter section in `data.js`.
 - Every page has one Bay Notes signup, `<section class="bay-notes" id="newsletter">`, above the footer (on /newsletter/ right under the
-  title). It is the homepage design: centered heading, one line, the Kit card at 700px at most, the privacy line. The HTML is the same on
+  title). It is the homepage design: centered heading, one line (18px, 17px on phones, 600px wide at most), the Kit card at 1040px at most, the privacy line (15px). The HTML and CSS keep the card half photo, half form and 590px tall, which is what
+  the whole guitarist needs. Under 640px the photo is on top. The slot keeps that height while Kit loads (396px is the form part on phones: measure it again after a text change). The HTML is the same on
   every page and its CSS is in the SITE STANDARD block. Add `bay-notes--line` where the section above is light, so the two look separate.
 - The signup after an RSVP click (`.nl-prompt`, built by `data.js`) is separate. There is a
   Privacy link next to each signup. Every footer links Blog, Privacy, Accessibility and FCC Applications. RSVP links carry `data-rsvp`; clicking one offers
@@ -473,7 +474,7 @@ Photo source and license are recorded in README.md.
   block. The homepage and /grand-opener/ have their own. A new page's band class goes in that list, in every page.
 - Same content width and left edge for hero, sections and footer (the top bar is as wide as the window); same headline sizes and
   weight; sections 64px apart on phones and 96px from 768px (`--space-6`/`--space-7`). On the homepage, Events and the shop are closer:
-  56px each, 40px on phones.
+  56px each, 40px on phones. Bay Notes (on every page) has the same 56px and 40px.
 - Same button height, padding and shape for each button type; labels stay on one line.
 - Cards in a row have equal heights, with titles, text and links aligned.
 - On phones every form field has 16px text (SITE STANDARD block), or an iPhone zooms in when it is tapped.

@@ -841,18 +841,41 @@
 
     /* Bay Notes signup, the last section before the footer: the homepage design on every page. The card is the Kit form, mounted by data.js.
        .bay-notes--line adds a hairline on top where the section above is light too. */
-    .bay-notes { padding: var(--space-6, 64px) var(--site-pad); background: var(--color-surface, #F0EDE8); color: var(--color-charcoal); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); line-height: 1.5; text-align: center; }
-    @media (min-width: 768px) { .bay-notes { padding-top: var(--space-7, 96px); padding-bottom: var(--space-7, 96px); } }
+    .bay-notes { padding: var(--space-5, 40px) var(--site-pad); background: var(--color-surface, #F0EDE8); color: var(--color-charcoal); font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif); line-height: 1.5; text-align: center; }
+    @media (min-width: 768px) { .bay-notes { padding-top: 56px; padding-bottom: 56px; } }
     .bay-notes--line { border-top: 1px solid var(--color-border, #D8D4CE); }
-    .bay-notes-inner { max-width: 700px; margin: 0 auto; }
-    .bay-notes-title.section-title-std { margin: 0 0 var(--space-2, 8px); color: inherit; }
-    .bay-notes-desc { max-width: 480px; margin: 0 auto var(--space-4, 24px); font-size: 0.9375rem; color: var(--color-text-muted, #6B6560); }
-    .newsletter-privacy { margin: 8px 0 0; font-size: 0.8125rem; color: var(--color-text-muted, #6B6560); }
+    .bay-notes-inner { max-width: 1040px; margin: 0 auto; }
+    .bay-notes-title.section-title-std { margin: 0 0 var(--space-2, 8px); font-size: clamp(1.875rem, 4.3vw, 2.75rem); color: inherit; }
+    .bay-notes-desc { max-width: 600px; margin: 0 auto var(--space-4, 24px); font-size: 1.0625rem; line-height: 1.55; color: var(--color-text-muted, #6B6560); }
+    @media (min-width: 768px) { .bay-notes-desc { font-size: 1.125rem; } }
+    .newsletter-privacy { margin: 12px 0 0; font-size: 0.9375rem; color: var(--color-text-muted, #6B6560); }
     .newsletter-privacy a, .nl-prompt-legal a { color: var(--color-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .newsletter-privacy a { white-space: nowrap; }
     [data-newsletter-slot] { min-height: 48px; }
     [data-newsletter-slot] button { font-family: inherit; line-height: 1.5; }
     /* Kit gives its card min-width 600px from 800px, which is wider than some columns. Without it, a narrow card puts the photo above the form */
     [data-newsletter-slot] .formkit-form { min-width: 0 !important; max-width: 100% !important; margin-left: auto; margin-right: auto; }
+    /* The card in the Bay Notes section: half photo, half form, or the photo on top under 640px. The photo is tall enough to show the whole
+       guitarist, from the bottom up. The slot keeps the card's height while Kit loads, so the page doesn't jump. */
+    .bay-notes [data-newsletter-slot] { min-height: calc((100vw - 32px) * 1.13 + 396px); }
+    .bay-notes .formkit-form.formkit-form.formkit-form [data-style="full"] { display: block; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-background { aspect-ratio: 100 / 113; width: 100%; background-position: 50% 100%; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-column { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-column > * { flex: none; width: 100%; max-width: 400px; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-header { margin-bottom: 28px; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-header h2 { margin: 0; font-size: clamp(2rem, 10.5vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-input { min-height: 54px; font-size: 1.125rem !important; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-submit { min-height: 54px; font-size: 1.125rem; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-submit > span { padding: 14px 24px; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-disclaimer { margin: 12px 0 0; }
+    .bay-notes .formkit-form.formkit-form.formkit-form :is(.formkit-disclaimer > p, .formkit-alert) { font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
+    .bay-notes .formkit-form.formkit-form.formkit-form .formkit-alert { color: var(--color-charcoal); } /* Kit's green and red are too pale to read well */
+    @media (min-width: 640px) {
+      .bay-notes [data-newsletter-slot] { min-height: 590px; }
+      .bay-notes .formkit-form.formkit-form.formkit-form [data-style="full"] { display: grid; grid-template-columns: 1fr 1fr; min-height: 590px; }
+      .bay-notes .formkit-form.formkit-form.formkit-form .formkit-background { aspect-ratio: auto; }
+      .bay-notes .formkit-form.formkit-form.formkit-form .formkit-column { padding: 40px 32px; }
+    }
 
     /* Headlines: one page title size and one section title size, as on the homepage */
     h1.page-title { font-family: var(--font-serif, Georgia, serif); font-size: clamp(2.25rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
