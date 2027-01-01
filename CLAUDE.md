@@ -144,7 +144,9 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
 - Every event card, the featured event and calendar rows offer "Add to calendar" (Google link + .ics built in the browser).
 - /go/ has a desktop month view next to the list, and adds schema.org Event JSON-LD for upcoming events.
 - /go/: the location list (`#heroLocation`) is in the title band beside the buttons and shows when there are upcoming events. Picking a town scrolls to the
-  events and keeps the focus on the list. Its towns match `EVENT_PLACES` in `data.js`: change both. The bar under the band has only the date
+  events and keeps the focus on the list. It is built from the events: only towns with upcoming ones, with how many, and never another town's events
+  under a town. `findEventTown` in `data.js` finds the town: the last one of `EVENT_PLACES` named in the venue and address, otherwise the venue's in
+  `EVENT_VENUE_TOWNS`. Without either, the event is only under All Locations. The bar under the band has only the date
   buttons and the count, and shows only when something is on in the next 7 days. The four controls are 15px and 44px tall. On phones the list has 16px text,
   like every form field.
 - Columns: Status, Title, Short summary (1 line, for cards), Description, Start date, Start time,

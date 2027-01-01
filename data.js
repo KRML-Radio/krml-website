@@ -904,8 +904,30 @@ const KRML_EVENTS_FEED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS
 const KRML_TZ = "America/Los_Angeles";
 const EVENT_CREDIT_SOURCES = ["Good Times", "Santa Cruz Works", "Partner venue"];
 const EVENT_AUDIENCES = ["Public", "Members only", "Public with member early access"];
-// Place names matched in an event's venue/address for the /go/ location filter (most specific first)
-const EVENT_PLACES = ["Carmel Valley", "Carmel", "Big Sur", "Pacific Grove", "Monterey", "Marina", "Seaside", "Salinas", "Santa Cruz"];
+// Towns looked for in an event's venue and address, for the location list on /go/ (Carmel Valley before Carmel)
+const EVENT_PLACES = ["Carmel Valley", "Carmel", "Big Sur", "Pacific Grove", "Monterey", "Marina", "Seaside", "Salinas", "Santa Cruz",
+  "Scotts Valley", "Capitola", "Aptos", "Felton", "Watsonville"];
+// The town of venues whose events often come without one. Only for that list: these aren't in the Venues section
+const EVENT_VENUE_TOWNS = {
+  "Cat & Cloud Training Lab & Roastery": "Santa Cruz",
+  "Idea Fab Labs": "Santa Cruz",
+  "Kuumbwa Jazz Center": "Santa Cruz",
+  "Rio Theatre": "Santa Cruz",
+  "Santa Cruz Civic Auditorium": "Santa Cruz"
+};
+
+// The town of an event, or "" when it isn't known. The last town named counts, because an address ends with it:
+// "101 Monterey Ave, Capitola" is in Capitola.
+function findEventTown(venueName, address, city) {
+  const text = [venueName, address, city].join(", ");
+  let town = "", at = -1;
+  EVENT_PLACES.forEach(place => {
+    const found = [...text.matchAll(new RegExp("\\b" + place + "\\b", "gi"))].pop();
+    if (found && found.index > at) { town = place; at = found.index; }
+  });
+  const venue = String(venueName || "").toLowerCase();
+  return town || EVENT_VENUE_TOWNS[Object.keys(EVENT_VENUE_TOWNS).find(v => venue.includes(v.toLowerCase()))] || "";
+}
 
 // RFC 4180-style CSV parser: quoted fields, "" escapes, commas and line breaks inside quotes
 function parseCSV(text) {
@@ -1074,8 +1096,7 @@ function mapSheetRowToEvent(rec) {
   const venue = venueName
     ? KRML_DATA.venues.find(v => v.name.toLowerCase() === venueName.toLowerCase()) || null
     : null;
-  const placeText = [venueName, address, venue ? venue.city : ""].join(" ").toLowerCase();
-  const place = EVENT_PLACES.find(p => placeText.includes(p.toLowerCase()));
+  const place = findEventTown(venueName, address, venue ? venue.city : "");
 
   const audienceRaw = get("audience");
   const audience = EVENT_AUDIENCES.find(a => a.toLowerCase() === audienceRaw.toLowerCase()) || audienceRaw || "Public";

@@ -845,15 +845,6 @@
         <button type="button" class="btn btn--outline-light btn--sm" id="heroCalendarBtn" onclick="scrollToSection('calendar')" hidden>See the full calendar</button>
         <select class="btn btn--outline-light btn--sm location-select" id="heroLocation" onchange="setLocationFilter(this.value)" aria-label="Filter by location" hidden>
           <option value="all">All Locations</option>
-          <option value="monterey">Monterey</option>
-          <option value="carmel">Carmel</option>
-          <option value="big-sur">Big Sur</option>
-          <option value="pacific-grove">Pacific Grove</option>
-          <option value="marina">Marina</option>
-          <option value="carmel-valley">Carmel Valley</option>
-          <option value="santa-cruz">Santa Cruz</option>
-          <option value="seaside">Seaside</option>
-          <option value="salinas">Salinas</option>
         </select>
         <a class="btn btn--outline-light btn--sm" href="https://docs.google.com/forms/d/e/1FAIpQLSfWJjfbkOFvPwEzVbr1fOyTWq7Z-uZlBECWvVEuJbIZE_mspg/viewform" target="_blank" rel="noopener" onclick="krmlTrack('event_submit_form_open',{from:'go_hero'})">Submit an event ↗</a>
       </div>
@@ -1044,33 +1035,43 @@
     // ============================================================
     // FILTER LOGIC
     // ============================================================
+    const townSlug = town => town.toLowerCase().replace(/\s+/g, "-");
+    const eventTown = e => (e.locationTags && e.locationTags[0]) || ""; // "" = not known: only under All Locations
+
     function atLocation(events) {
-      if (locationFilter === "all") return events;
-      return events.filter(e => e.locationTags && e.locationTags.some(tag =>
-        tag.toLowerCase().replace(/\s+/g,"-") === locationFilter
-      ));
+      return locationFilter === "all" ? events : events.filter(e => townSlug(eventTown(e)) === locationFilter);
+    }
+
+    // The location list: the towns that have upcoming events, with how many. Built again only when that changes
+    function renderLocations(upcoming) {
+      const counts = {};
+      upcoming.map(eventTown).filter(Boolean).forEach(town => { counts[town] = (counts[town] || 0) + 1; });
+      const towns = Object.keys(counts).sort();
+      if (!towns.some(town => townSlug(town) === locationFilter)) locationFilter = "all"; // its last event is over
+      const html = `<option value="all">All Locations</option>` + towns.map(town => `<option value="${townSlug(town)}">${town} (${counts[town]})</option>`).join("");
+      const select = document.getElementById("heroLocation");
+      if (select.dataset.towns !== html) { select.innerHTML = html; select.dataset.towns = html; }
+      select.value = locationFilter;
+      select.hidden = !upcoming.length;
     }
 
     // What to show: the events asked for or, when there are none, the next three with a line that says so.
-    // The calendar further down lists everything in that case.
+    // The calendar further down lists everything in that case. With a town chosen, all of it is from that town.
     function getView() {
       const upcoming = getUpcomingEvents(NOW);
       const first = getFirstEventsFilter(NOW); // null: nothing in the next 7 days, so the date buttons can't help
       if (!dateFilter) dateFilter = first;
-      const select = document.querySelector(".location-select");
-      const place = locationFilter === "all" ? "" : select.options[select.selectedIndex].text;
       const here = atLocation(upcoming);
+      const place = locationFilter === "all" || !here.length ? "" : eventTown(here[0]);
 
       if (first || dateFilter === "all") {
         const asked = atLocation(getEventsInWindow(dateFilter, NOW));
         if (hasEventsOn(asked) || (dateFilter === "all" && asked.length)) return { asked: true, events: asked, calendar: asked, note: "" };
-      } else if (here.length) {
-        return { events: here.slice(0, 3), calendar: here, note: "" }; // under the "Coming up" label
+      } else {
+        return { events: place ? here : here.slice(0, 3), calendar: here, note: "", place }; // under the "Coming up" label
       }
-      const list = here.length ? here : upcoming;
-      const when = here.length && dateFilter ? EVENT_FILTER_WORDS[dateFilter] : "right now";
-      const note = upcoming.length ? `Nothing on ${place ? "in " + place + " " : ""}${when}. Here's what's coming up${place && !here.length ? " around the Bay" : ""}.` : "";
-      return { events: list.slice(0, 3), calendar: list, note };
+      const note = here.length ? `Nothing on ${place ? "in " + place + " " : ""}${EVENT_FILTER_WORDS[dateFilter]}. Here's what's coming up${place ? " there" : ""}.` : "";
+      return { events: here.slice(0, 3), calendar: here, note };
     }
 
     function renderFilters(view) {
@@ -1079,11 +1080,13 @@
       document.getElementById("filterBar").hidden = !first;
       document.querySelectorAll("[data-date]").forEach(b => b.setAttribute("aria-pressed", b.classList.toggle("active", b.dataset.date === dateFilter)));
       document.getElementById("resultsCount").textContent = view.asked ? view.events.length + " event" + (view.events.length !== 1 ? "s" : "") : "";
-      document.getElementById("eventsLabel").hidden = !!view.asked || !!view.note || !upcoming.length;
+      const label = document.getElementById("eventsLabel");
+      label.hidden = !!view.asked || !!view.note || !upcoming.length;
+      label.textContent = "Coming up" + (view.place ? " in " + view.place : "");
       document.getElementById("eventsNote").textContent = view.note;
       document.getElementById("eventsSubtitle").textContent = view.asked ? subtitleFor(dateFilter) : "";
       const heroBtn = document.getElementById("heroEventsBtn");
-      heroBtn.hidden = document.getElementById("heroCalendarBtn").hidden = document.getElementById("heroLocation").hidden = !upcoming.length;
+      heroBtn.hidden = document.getElementById("heroCalendarBtn").hidden = !upcoming.length;
       heroBtn.textContent = first === "tonight" ? "Tonight's Events" : "See what's coming up";
     }
 
@@ -1156,7 +1159,7 @@
     // ============================================================
     // RENDER EVENTS GRID
     // ============================================================
-    function renderEventsGrid(events) {
+    function renderEventsGrid({ events, asked }) {
       const grid = document.getElementById("eventsGrid");
 
       // Nothing upcoming at all: friendly "coming soon" state instead of filters that can't help
@@ -1179,7 +1182,7 @@
         grid.removeAttribute("role");
         grid.innerHTML = `
           <div class="empty-state">
-            <p class="empty-state-title">That's the only one${dateFilter && dateFilter !== "all" && more ? " " + EVENT_FILTER_WORDS[dateFilter] : " for now"}.</p>
+            <p class="empty-state-title">That's the only one${locationFilter === "all" ? "" : " in " + eventTown(featured)}${asked && dateFilter !== "all" && more ? " " + EVENT_FILTER_WORDS[dateFilter] : " for now"}.</p>
             ${more
               ? `<button type="button" class="btn btn--ocean" onclick="showAllEvents()">Show All Events</button>`
               : ""}
@@ -1448,15 +1451,16 @@
     // RENDER ALL
     // ============================================================
     function renderAll() {
+      renderLocations(getUpcomingEvents(NOW));
       const view = getView();
       renderFilters(view);
       renderFeatured(view.events);
-      renderEventsGrid(view.events);
+      renderEventsGrid(view);
       renderCalendar();
     }
 
     function showAllEvents() {
-      locationFilter = document.querySelector(".location-select").value = "all";
+      locationFilter = "all";
       setDateFilter("all");
     }
 
