@@ -21,7 +21,10 @@ The site owner approved this design and its new colors as an exception to the lo
 - On one day, the cards step evenly from the light color to the dark one through each part of the day. A card on its own, the
   week's time tiles and the color key use the light one.
 - All text on the cards, time tiles and color key is white (`#FFFFFF`).
-- Now and today are `#0F2830` with sand text (`#F5F3EF`). "Today" in Week is the site's light gold (`#E2C48A`).
+- The "Now 1:45pm" marker between shows, the pressed side of the Today / Week switch and the today block in Week are `#0F2830`
+  with sand text (`#F5F3EF`). "Today" in Week is the site's light gold (`#E2C48A`).
+- "On now" and the bar along the top of its card are that same light gold (`--color-gold-light`), with `#0F2830` text. The card
+  keeps its own color.
 - The colors are the `--sky-...` variables on `.schedule-section` in `listen/index.html`, so no other part of the site can use
   them by accident.
 - Today is one card for each airing, in time order: one row for up to five, two rows for more. Between 768 and 1100px there are

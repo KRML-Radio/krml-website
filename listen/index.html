@@ -168,9 +168,10 @@
     .day-line { font-size: .9375rem; line-height: 1.5; }
     .day-length { font-size: .9375rem; line-height: 1.5; }
     .now-tab { flex-shrink: 0; padding: 5px 14px; border-radius: 999px 999px 999px 0; background: var(--sky-now); color: var(--color-sand); font-size: .9375rem; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+    .now-tab--on { background: var(--color-gold-light); color: var(--sky-now); } /* "On now", in the gold of "Today" in the week */
     /* The line along the top of the card that is on now, joined to its tab */
     .day-card.is-on { border-top-left-radius: 0; border-top-right-radius: 0; }
-    .day-card.is-on::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 4px; background: var(--sky-now); }
+    .day-card.is-on::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 4px; background: var(--color-gold-light); }
 
     @media (max-width: 767px) {
       .day-row { grid-template-columns: minmax(0, 1fr); }
@@ -1031,10 +1032,10 @@
       }
       if (phone.matches) {
         const item = mark.el.parentElement;
-        if (on) mark.el.insertAdjacentHTML("beforebegin", `<span class="now-tab" aria-hidden="true">${label}</span>`);
+        if (on) mark.el.insertAdjacentHTML("beforebegin", `<span class="now-tab now-tab--on" aria-hidden="true">${label}</span>`);
         else item.insertAdjacentHTML(next ? "beforebegin" : "afterend", `<li class="now-line" role="listitem"><div><span class="now-tab">${label}</span> KRML music</div></li>`);
       } else if (on || next) {
-        mark.cell.insertAdjacentHTML("afterbegin", `<span class="now-tab ${on ? "" : "now-tab--next"}">${label}</span>`);
+        mark.cell.insertAdjacentHTML("afterbegin", `<span class="now-tab ${on ? "now-tab--on" : "now-tab--next"}">${label}</span>`);
         if (on) mark.cell.parentElement.classList.add("day-rail--on");
       } else mark.cell.insertAdjacentHTML("beforeend", `<span class="now-tab now-tab--end">${label}</span>`);
     }
