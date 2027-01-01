@@ -885,13 +885,14 @@ function getEventAudienceLabel(event) {
 /**
  * Credit line for events listed by an outside organization.
  * Returns "" when the event has no source, so those events render unchanged.
+ * twoLines (homepage cards): the link goes on its own line.
  */
-function getEventSourceCredit(event, className = "event-source") {
+function getEventSourceCredit(event, className = "event-source", twoLines = false) {
   const src = event && event.source;
   if (!src || !src.name) return "";
   const id = String(event.id || "").replace(/[^a-z0-9_-]/gi, "");
   const link = /^https?:\/\//i.test(src.url || "")
-    ? ` · <a href="${escapeHTML(src.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); krmlTrack('event_source_click', {id:'${id}'})">View full listing</a>`
+    ? `${twoLines ? "<br>" : " · "}<a href="${escapeHTML(src.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation(); krmlTrack('event_source_click', {id:'${id}'})">View full listing</a>`
     : "";
   return `<p class="${className}">Listing from ${escapeHTML(src.name)}${link}</p>`;
 }
@@ -1419,11 +1420,12 @@ function downloadEventICS(id) {
   krmlTrack("event_add_to_calendar", { id, type: "ics" });
 }
 
-// "Add to calendar: Google · Apple/Outlook (.ics)" links; none for cancelled events
-function getAddToCalendarHTML(event, className = "event-addcal") {
+// "Add to calendar: Google · Apple/Outlook (.ics)" links; none for cancelled events.
+// twoLines (homepage cards): the links go on their own line, without the colon.
+function getAddToCalendarHTML(event, className = "event-addcal", twoLines = false) {
   if (!event || event.cancelled) return "";
   const id = String(event.id).replace(/[^a-z0-9_-]/gi, "");
-  return `<p class="${className}" onclick="event.stopPropagation()">Add to calendar:
+  return `<p class="${className}" onclick="event.stopPropagation()">Add to calendar${twoLines ? "<br>" : ":"}
     <a href="${escapeHTML(getGoogleCalendarUrl(event))}" target="_blank" rel="noopener" onclick="krmlTrack('event_add_to_calendar',{id:'${id}',type:'google'})">Google</a> ·
     <a href="#" role="button" onclick="event.preventDefault(); downloadEventICS('${id}')">Apple / Outlook (.ics)</a></p>`;
 }

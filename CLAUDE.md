@@ -156,6 +156,10 @@ listed with a "Cancelled" label, struck-through title and no RSVP). `loadEvents(
   otherwise the original, otherwise the card without a picture. Cards don't wait for the list of copies. `getEventPicture(event)` is the address in use.
   `fitEventPicture` is the one rule for cropping: a picture fills its frame, favoring the upper part, unless that cuts off more than about a fifth.
   Then the whole picture is shown on fog.
+- Homepage event cards (only there, /go/ and /stay/ have their own sizes), in this order: date and time 18px bold, title Georgia 26px bold,
+  venue 17px, a thin line, then "Listing from ..." and "Add to calendar" at 16px in `--events-quiet` (`#3D3A37`) with their links on a second
+  line (`twoLines` in `getEventSourceCredit` and `getAddToCalendarHTML`), then tags (12px) and RSVP (16px). 24px of space inside.
+  The line is at the same height across a row (subgrid). A card with nothing under the line doesn't show it. "Coming up" is Georgia 20px bold.
 - Source credit ("Listing from …") only for Good Times, Santa Cruz Works and Partner venue rows.
 - Only http/https links are used; every value is rendered as plain text.
 - Past events (end, or start if no end; all-day events after their day) are hidden.
